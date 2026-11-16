@@ -10,6 +10,8 @@ cutover and daily runbooks are in §5-§6. If you are an agent, append a note in
 
 | Date | Owner input | Status |
 |---|---|---|
+| 17 Nov | "Please go ahead with the trades proposed above to exit SGOV and enter the others. Its approved" — explicit authorisation for the five-ticket paper set. | Executed 16 Nov 12:44 ET: SGOV 6,959 @ 100.571; EMR 921 @ 161.64; GM 1,765 @ 84.20; ITT 724 @ 207.62; XLY 1,261 @ 118.31. Fills journaled, account re-ingested, EOD written |
+| 17 Nov | Massive key now in `~/AlphaTrading/.env`; asked which history tier it is on and whether the cloud agents are set up. | Probed: **Basic** (499 daily bars, ~2 years, delayed). Cloud agents not deployed: needs `QODER_PAT` + `QODER_GITHUB_TOKEN` |
 | 17 Nov | Owner rules: max **4-6 open positions**; no position above **20-25% of equity**; balance **ETFs and stocks**; leveraged ETFs/options only when the reward:risk permits; when the book is full, exit a winning trade (option 1) or a loser running toward its stop (option 2) before opening another; **70% confidence** minimum per trade, and if nothing traded in the first 30 minutes the desk must flag it for a **manual override**; reward:risk at least **2:1 to 3:1**. Owner called the 70% SGOV sleeve a blunder: it was our own config choice and it is now removed. | Implemented as D21: `config/active.yaml`, `plan` rotation, `risk-check` ceilings, `catalyst` score/R:R gates, `override`/`attention`; skills and docs realigned |
 | 17 Nov | Polygon, Massive and Finnhub keys are available for quotes if needed; owner prefers terminal commands for keys and setup. Later: use the keys already in `~/AlphaTrading/.env` | Polygon + Finnhub probed OK on 17 Nov (Polygon ~2y daily, 15-min delayed; Finnhub live quote + news); no Massive key present; §4.1 |
 | 16 Nov | "Keep a skills.md to handle all the memory and decisions, write a spec kit for the project, create a proper PRD and update it as we take decisions that impact it. Use handoff if and where necessary to coordinate between agents and threads, so we have all information from me flowing in from one place and are not missed. Don't over complicate it much. The idea is to get a credible and meaningful risk adjusted return for the contest, but what we are building must be reusable in a plug and play fashion and should be easier for a layman to understand and replicate/simply copy it and start using to make good, standardized returns." | Done in `SKILLS.md`, `docs/SPEC.md`, `docs/PRD.md`, this file, `QUICKSTART.md`; build continues |
@@ -64,11 +66,16 @@ Security and contest constraints that remain in force:
 - Seed: `seed/bars.tar.gz` (3 MB, 165 files, last 500 bars each, last date 2026-11-16). `seed-bars`
   restores all 164 symbols; `check-data` on the restored folder is green.
 - Live MCP payloads verified on the practice paper account (read-only): cash/positions/snapshot/kline/
-  calendar all normalize; `ingest-*` then `account-check` returns ok. The practice account still holds
-  6,959 SGOV from the retired ballast sleeve: `plan` -> one SGOV SELL ticket, `risk-check` approved it,
-  but the paper order was blocked by the action classifier (real-world transaction, no explicit
-  authorisation for that specific order). It stays approved and unplaced until the owner says go.
-  `eod` and `dashboard` write. No order has been placed.
+  calendar all normalize; `ingest-*` then `account-check` returns ok.
+- **First live paper execution (16 Nov 12:44 ET, owner-approved):** SGOV SELL 6,959 filled @ 100.571
+  (order 3304291); BUY EMR 921 @ 161.64 (3304292); BUY GM 1,765 @ 84.20 (3304293); BUY ITT 724 @
+  207.62 (3304294, limit re-priced 207.02 -> 207.90 because the ask had moved above it); BUY XLY 1,261
+  @ 118.31 (3304295). Book: 4 dip names at 15% each (gross 59.8%) + a pre-existing 100-share GDHG
+  practice leftover (not ours, untouched). Cash $402,309; equity $999,777.
+  `record-fills`, `ingest-account`, `account-check`, `eod`, `guard`, `status` all ran; dashboard rebuilt.
+- Two fixes from the live run: `normalize_positions` now reads `cur_price` (it was valuing positions at
+  cost basis); `attention()` counts any same-day fill as a trade, so it no longer raises a false
+  "no 70+ setup" flag after dip entries. 54 tests pass.
 - Tests: 54 pass (config limits, rotation, reward:risk floor, override, attention, kill-to-cash).
 
 **In progress**
@@ -93,12 +100,11 @@ Security and contest constraints that remain in force:
 
 ## 4. Questions and blockers
 
-- **Practice account cleanup:** the practice account still holds 6,959 SGOV from the retired ballast
-  sleeve. `plan` now produces a SGOV SELL plus the compliant 4 x 15% core (3 stocks + 1 ETF), and
-  `risk-check` approved all five (`state/approved.json`; ticket ids are regenerated per plan run). The
-  paper order was blocked by the MCP action classifier (real-world transaction, no explicit
-  authorisation for that specific order), so nothing was placed. It needs the owner's explicit go-ahead
-  before any retry; until then the practice book is still 70% SGOV and the strategy is unchanged.
+- **Practice account cleanup: done (16 Nov).** The retired SGOV sleeve (6,959 shares, 70% of equity) was
+  sold at 100.571 and the proceeds went into the approved 4 x 15% dip book. No margin used, cash reserve
+  $402k. A 100-share GDHG leftover from earlier practice experiments remains; it is not a Ballast
+  position, never sized or traded by the desk, and it does not enter the contest book (the contest
+  binding archives this state).
 - **Data keys (probed 17 Nov, working):** the owner keeps Polygon and Finnhub keys in an env file
   outside the repo (`AlphaTrading/.env`, now `chmod 600`); there is no Massive key in it. Probes:
   Polygon `prev` and daily aggregates return `OK`/`DELAYED` (15-min delayed on this plan, ~500 daily
@@ -143,7 +149,10 @@ Never copy the keys into the repo, prompts, state or logs. The cloud agents cann
 the contest ever needs a provider key, it goes into the Qoder deployment secret store, not git. Massive
 is Polygon-shaped: base `https://api.massive.com`, key as `?apiKey=` or `Authorization: Bearer`, daily
 bars at `/v2/aggs/ticker/{T}/range/1/day/{from}/{to}?adjusted=true&sort=asc&limit=50000`, history by plan
-(Basic 2y, Starter 5y, Developer 10y). The Massive key is not in the env file yet. The live desk stays
+(Basic 2y, Starter 5y, Developer 10y). **Probed 16 Nov:** the `MASSIVE_API_KEY` in the env file is on the
+**Basic** tier — `/prev` returns OK, a 2016-2026 daily request comes back `DELAYED` with 499 bars
+(2024-11-18 to 2026-11-13), i.e. about two years. So Massive and Polygon are both ~2-year feeds on the
+current plans; the committed CSVs remain the source for the 10-year backtest. The live desk stays
 MCP-first (`quote_history_kline`, `quote_market_snapshot`); Polygon/Finnhub/Massive are a local fallback
 for bar refresh and news.
 
@@ -246,4 +255,9 @@ Do not edit another agent's files. If two threads need the same file, the Orches
 
 ### 7.1 Notes
 
-_No notes yet in this journal. Agents append below._
+### 2026-11-16T17:50Z orchestrator
+- Did: placed the owner-approved five-ticket paper set through the Executor (SGOV sell, then EMR/GM/ITT/XLY buys), journaled the fills, re-ingested the account, ran `eod`, `guard`, `status`, rebuilt the dashboard; probed Massive.
+- Found: Massive key is Basic tier (~500 bars, 2 years, delayed). `normalize_positions` ignored `cur_price` and valued the book at cost; `attention()` only counted catalyst trades, so it flagged a fully traded day. Both fixed, test added.
+- Next: deploy the desk and Analyst once `QODER_PAT` and `QODER_GITHUB_TOKEN` exist; bind the contest account on arrival.
+- Blocked: cloud-agent deploy (owner tokens only).
+- Evidence: orders 3304291-3304295; `state/account.json` cash 402,309.39, equity 999,776.91; `reports/daily/2026-11-16.md`; 54 tests pass.

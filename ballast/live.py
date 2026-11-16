@@ -187,7 +187,8 @@ def attention(cfg: Cfg, day: pd.Timestamp, mode: str) -> dict | None:
     ds = str(day.date())
     taken = [r for r in store.read_log("orders") if r.get("day") == ds and r.get("status") == "approved"
              and r.get("sleeve") == "catalyst"]
-    if book() or taken:
+    filled = [r for r in store.read_log("fills") if r.get("day") == ds]
+    if book() or taken or filled:                       # any fill counts as a trade, not just catalyst
         return None
     scores = [int(r.get("score") or 0) for r in store.read_log("ideas") if r.get("day") == ds]
     best = max(scores) if scores else 0

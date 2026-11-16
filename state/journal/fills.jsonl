@@ -1,1 +1,6 @@
 {"ts": "2026-11-16T16:46:01+00:00", "day": "2026-11-16", "symbol": "SGOV", "side": "BUY", "qty": 6959, "price": 100.576, "order_id": "3304126", "ticket_id": "2026-11-16-SGOV-cd568e"}
+{"ts": "2026-11-16T17:45:49+00:00", "day": "2026-11-16", "symbol": "SGOV", "side": "SELL", "qty": 6959, "price": 100.571, "ticket_id": "2026-11-16-SGOV-f2835b", "order_id": "3304291"}
+{"ts": "2026-11-16T17:45:49+00:00", "day": "2026-11-16", "symbol": "EMR", "side": "BUY", "qty": 921, "price": 161.64, "ticket_id": "2026-11-16-EMR-19a74e", "order_id": "3304292"}
+{"ts": "2026-11-16T17:45:49+00:00", "day": "2026-11-16", "symbol": "GM", "side": "BUY", "qty": 1765, "price": 84.2, "ticket_id": "2026-11-16-GM-b1ab64", "order_id": "3304293"}
+{"ts": "2026-11-16T17:45:49+00:00", "day": "2026-11-16", "symbol": "ITT", "side": "BUY", "qty": 724, "price": 207.62, "ticket_id": "2026-11-16-ITT-2d506d", "order_id": "3304294"}
+{"ts": "2026-11-16T17:45:49+00:00", "day": "2026-11-16", "symbol": "XLY", "side": "BUY", "qty": 1261, "price": 118.31, "ticket_id": "2026-11-16-XLY-872f13", "order_id": "3304295"}

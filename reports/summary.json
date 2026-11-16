@@ -1,12 +1,16 @@
 {
   "as_of": "2026-11-16",
-  "equity": 999995.24,
-  "return": -1.0000037600210732e-06,
+  "equity": 1000087.46,
+  "return": 9.12203429883629e-05,
   "metrics": {},
   "mode": "normal",
-  "gross_risk": 0.0,
+  "gross_risk": 0.5977,
   "positions": {
-    "SGOV": 6959
+    "EMR": 921,
+    "GDHG": 100,
+    "XLY": 1261,
+    "ITT": 724,
+    "GM": 1765
   },
   "days": 1
 }

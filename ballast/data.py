@@ -222,7 +222,7 @@ def normalize_positions(raw) -> tuple[dict[str, int], dict[str, float], list[dic
         if side in ("short", "sell", "2", "s") or qty < 0:
             qty = -abs(qty)
         positions[sym] = positions.get(sym, 0) + int(qty)
-        px = _first(p, "nominal_price", "last_price", "market_price", "price", "cost_price", "avg_cost")
+        px = _first(p, "nominal_price", "last_price", "market_price", "cur_price", "price", "cost_price", "avg_cost")
         if px not in (None, "", 0):
             prices[sym] = float(px)
         kept.append({**p, "symbol": sym, "qty": int(qty), "price": prices.get(sym)})

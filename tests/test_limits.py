@@ -81,5 +81,7 @@ def test_override_file_and_attention(cfg, state_dir, monkeypatch):
     assert store.read("override.json") == {}
     monkeypatch.setattr(live, "now_et_hhmm", lambda: "10:15")
     assert live.attention(cfg, day, "normal")["kind"] == "manual_override"
+    store.log("fills", {"day": "2026-11-17", "symbol": "EMR", "side": "BUY", "qty": 1, "price": 160.0})
+    assert live.attention(cfg, day, "normal") is None
     store.log("ideas", {"day": "2026-11-17", "score": 75, "decision": "take"})
     assert live.attention(cfg, day, "normal") is None
