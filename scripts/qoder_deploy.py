@@ -149,7 +149,9 @@ def environment_body() -> dict:
              "git config --global user.email 'ballast-desk@users.noreply.github.com'\n")
     return {"name": "ballast", "description": "Ballast contest desk (Python 3.12, pandas, yfinance)",
             "metadata": {"project": "ballast"},
-            "config": {"type": "cloud", "packages": {"pip": pip}, "setup_script": setup}}
+            # networking defaults to "limited" (no git clone, no pip), so it must be explicit
+            "config": {"type": "cloud", "networking": {"type": "unrestricted"},
+                       "packages": {"pip": pip}, "setup_script": setup}}
 
 
 def resources() -> list[dict]:

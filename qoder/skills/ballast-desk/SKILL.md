@@ -1,10 +1,14 @@
 ---
 name: ballast-desk
 description: Operate the Ballast trading desk. How the repo, the state files, the commands and the four agent roles (orchestrator + strategist + risk officer + executor) fit together. Load this first in every Ballast session.
-version: 3.2.0
+version: 3.2.1
 ---
 
 # Ballast desk
+
+**Start here:** the repository is mounted at `/data/workspace/ballast`. Run every command from that
+directory (`cd /data/workspace/ballast`) — not from `/data`, `/mnt` or the home directory. If a path looks
+empty, you are in the wrong place.
 
 Ballast is a risk-first, multi-agent trading desk for the Moomoo x Qoder AI Trading Agent Challenge.
 It trades a moomoo **paper** account (USD 100,000 start) in liquid **US** stocks and ETFs (no penny stocks, no
