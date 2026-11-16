@@ -38,12 +38,23 @@ REPO_URL = os.environ.get("BALLAST_REPO_URL", "https://github.com/Mr-VK/Ballast"
 MOUNT = "/data/workspace/ballast"
 
 
+SECRET_KEYS = {"authorization_token", "token", "api_key", "secret", "password"}
+
+
+def redact(obj):
+    if isinstance(obj, dict):
+        return {k: ("***REDACTED***" if k.lower() in SECRET_KEYS else redact(v)) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [redact(v) for v in obj]
+    return obj
+
+
 def api(method: str, path: str, body=None, files: list | None = None, fields: dict | None = None,
         apply: bool = False):
     url = path if path.startswith("http") else f"{BASE}{path}"
     if not apply:
         shown = body if files is None else {"fields": fields, "files": [f[0] for f in files]}
-        print(f"DRY {method} {url}\n{json.dumps(shown, indent=2)[:4000]}\n")
+        print(f"DRY {method} {url}\n{json.dumps(redact(shown), indent=2)[:4000]}\n")
         return {"id": f"dry_{uuid.uuid4().hex[:8]}", "version": 1}
     headers = {"Authorization": f"Bearer {os.environ['QODER_PAT']}"}
     if files is not None:
