@@ -52,7 +52,8 @@ entrants.
    - Check the credential: `POST /vaults/{id}/credentials/{cred}/mcp_oauth_validate` should give `"status": "valid"`.
    - Set `QODER_VAULT_IDS`.
 4. **Deploy.** `export QODER_GITHUB_TOKEN=...`, then run `python scripts/qoder_deploy.py --apply`. This creates
-   the environment, 5 skills, 4 agents and 14 deployments. Commit `qoder/deployed.json` (it holds ids only).
+   the environment, 5 skills, 4 agents and 14 deployments, and writes the ids to `qoder/deployed.json`
+   (gitignored local state; re-runs reuse it instead of duplicating resources).
 5. **Permissions check.** In the console, open each agent's moomoo tools. Only `ballast-executor` should show
    `sim_trade_input_order` / `modify` / `cancel` as allowed, and the `trading_order_*` tools should be disabled
    everywhere. **Take a screenshot for the deck.**

@@ -76,6 +76,14 @@ Security and contest constraints that remain in force:
 - Two fixes from the live run: `normalize_positions` now reads `cur_price` (it was valuing positions at
   cost basis); `attention()` counts any same-day fill as a trade, so it no longer raises a false
   "no 70+ setup" flag after dip entries. 54 tests pass.
+- **Cloud desk deployed (16 Nov 18:05Z).** Environment `env_00voxzutz49hda067vra`, 4 agents
+  (strategist, risk-officer, executor, orchestrator), 5 skills, 14 active deployments. Ids live in
+  `qoder/deployed.json` (gitignored). Two API issues fixed on the way: `model.effort` is rejected on the
+  `auto` model, and a mid-run failure used to orphan resources (state now saved after every create).
+  Still open: the moomoo vault `vault_00voy5bi3uo01qq87sxz` has no credential yet, so `QODER_VAULT_IDS`
+  is unset; attach it with `--apply --update` after the owner approves the OAuth link. The platform's
+  authorize URL asks for `quote:write`; no agent may call the watchlist write tool (denied in every
+  roster), so the grant is safe if the consent page does not let you drop the scope.
 - Tests: 54 pass (config limits, rotation, reward:risk floor, override, attention, kill-to-cash).
 
 **In progress**
@@ -83,8 +91,9 @@ Security and contest constraints that remain in force:
   (contest account, tokens, SGOV exit go-ahead).
 
 **Next, in order**
-1. Owner binds the contest account and runs the §5 cutover.
-2. Deploy the desk, create the Analyst, enable the mirror (owner tokens).
+1. Owner completes the moomoo OAuth (vault `vault_00voy5bi3uo01qq87sxz`, link in the session), then the desk
+   is attached with `QODER_VAULT_IDS=vault_... python scripts/qoder_deploy.py --apply --update`.
+2. Owner binds the contest account and runs the §5 cutover.
 3. First session: one 1-share smoke order through the Executor, then reconcile and record the fill.
 4. Daily chain; review at 16:10; archive on 28 Nov.
 
@@ -116,7 +125,9 @@ Security and contest constraints that remain in force:
   token used by `scripts/qoder_deploy.py` and `scripts/qoder_forward.py` to create agents, skills,
   deployments and the Analyst. `QODER_GITHUB_TOKEN` is the fine-grained GitHub token (Contents RW +
   Metadata R on `Mr-VK/Ballast`; Contents R for the Analyst) that cloud agents use to clone/pull/push.
-  Neither is a market-data key; local git already works without them.
+  Neither is a market-data key; local git already works without them. Both are now in `~/AlphaTrading/.env`
+  (17 Nov). The GitHub token was printed in cleartext by an early dry run, so it has been rotated; the
+  deploy script now masks secret fields.
 - **Contest account:** not available yet. Do not trade the contest until the owner provides the ID and
   `account-check --require-contest` passes.
 - **Practice discovery (16 Nov, read-only):** the US paper account in the MCP list is id `1506464`,

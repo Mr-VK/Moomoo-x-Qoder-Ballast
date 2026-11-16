@@ -118,7 +118,9 @@ def mcp_configs(desk: dict, groups: list[str]) -> list[dict]:
 
 def model_of(desk: dict, tier: str):
     m = desk["models"][tier]
-    return {"id": m["id"], "effort": m["effort"]} if m.get("effort") else m["id"]
+    if m.get("effort") and m["id"] != "auto":     # the API rejects effort on the auto router
+        return {"id": m["id"], "effort": m["effort"]}
+    return m["id"]
 
 
 def agent_body(name: str, a: dict, desk: dict, skill_ids: dict, agent_ids: dict) -> dict:
@@ -178,6 +180,10 @@ def main() -> int:
     for k in ("skills", "agents", "deployments"):
         st.setdefault(k, {})
 
+    def save() -> None:
+        if args.apply:
+            STATE.write_text(json.dumps(st, indent=2))
+
     if args.pause or args.unpause or args.archive:
         verb = "pause" if args.pause else "unpause" if args.unpause else "archive"
         for name, did in st["deployments"].items():
@@ -187,6 +193,7 @@ def main() -> int:
 
     if not st.get("environment_id"):
         st["environment_id"] = api("POST", "/environments", environment_body(), apply=args.apply)["id"]
+        save()
 
     for folder in sorted((ROOT / "qoder" / "skills").iterdir()):
         if not (folder / "SKILL.md").exists():
@@ -196,6 +203,7 @@ def main() -> int:
             res = api("POST", "/skills", files=z, apply=args.apply,
                       fields={"display_title": folder.name, "metadata": json.dumps({"project": "ballast"})})
             st["skills"][folder.name] = res["id"]
+            save()
         elif args.update:
             api("POST", f"/skills/{st['skills'][folder.name]}/versions", files=z, fields={}, apply=args.apply)
 
@@ -203,6 +211,7 @@ def main() -> int:
         body = agent_body(name, desk["agents"][name], desk, st["skills"], st["agents"])
         if name not in st["agents"]:
             st["agents"][name] = api("POST", "/agents", body, apply=args.apply)["id"]
+            save()
         elif args.update:
             cur = api("GET", f"/agents/{st['agents'][name]}", apply=args.apply)
             api("POST", f"/agents/{st['agents'][name]}", {**body, "version": cur.get("version", 1)},
@@ -221,11 +230,12 @@ def main() -> int:
             body["schedule"] = {"type": "cron", "expression": cron, "timezone": desk["timezone"]}
         if dname not in st["deployments"]:
             st["deployments"][dname] = api("POST", "/deployments", body, apply=args.apply)["id"]
+            save()
         elif args.update:
             api("POST", f"/deployments/{st['deployments'][dname]}", body, apply=args.apply)
 
     if args.apply:
-        STATE.write_text(json.dumps(st, indent=2))
+        save()
         print(f"saved {STATE}")
     return 0
 
