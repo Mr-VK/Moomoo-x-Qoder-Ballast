@@ -288,3 +288,9 @@ Do not edit another agent's files. If two threads need the same file, the Orches
 - Next: Risk Officer should treat TSLA -3 / QQQ -1 / GDHG as owner-side exposure, not desk risk; the desk's own book is still the four 15% dip names. Bind the contest account before any contest trading.
 - Blocked: nothing data-side; contest binding still owner-only.
 - Evidence: `raw/cash_20261116_1335.json`, `raw/positions_20261116_1335.json`, `raw/trading_days_20261116.json` (gitignored); `state/account.json`, `state/calendar.json`, `state/journal/notes.jsonl`.
+
+### 2026-11-16T21:05Z orchestrator (owner pause)
+- Did: paused all 14 deployments (`scripts/qoder_deploy.py --apply --pause`); stopped the local dashboard server. No sessions running, nothing scheduled until unpause.
+- Why: owner is waiting for the contest account details before going live.
+- Next: on the contest account id/title, run `bind-account --contest`, `account-check --require-contest`, then `--unpause`. If unpause happens after a cron slot, trigger `ballast-premarket` by hand once so the day starts from a fresh state.
+- Evidence: 14/14 deployments `status: paused`; local dashboard on 127.0.0.1:8765 stopped.
