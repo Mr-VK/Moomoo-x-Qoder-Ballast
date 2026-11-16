@@ -390,10 +390,13 @@ function agents() {
 }
 function positions() {
   table($("positions"), [["Symbol", "symbol"], ["Sleeve", r => r.sleeve || ""], ["Qty", "qty"],
-    ["Price", r => r.price == null ? "" : money2(r.price)], ["Weight", r => r.weight == null ? "" : pct(r.weight, 1)],
+    ["Price", r => r.price == null ? "" : money2(r.price)],
+    ["Day", r => r.day_pct == null ? "" : (r.day_pct > 0 ? "+" : "") + r.day_pct.toFixed(2) + "%"],
+    ["Weight", r => r.weight == null ? "" : pct(r.weight, 1)],
     ["Entry", r => r.entry == null ? "" : money2(r.entry)], ["Stop", r => r.stop == null ? "" : money2(r.stop)],
     ["Target", r => r.target == null ? "" : money2(r.target)],
     ["Unrealized", r => r.unrealized == null ? "" : money2(r.unrealized)],
+    ["Unrl %", r => r.unrealized_pct == null ? "" : (r.unrealized_pct > 0 ? "+" : "") + r.unrealized_pct.toFixed(2) + "%"],
     ["At risk", r => r.at_risk ? money(r.at_risk) : ""]], S.positions);
 }
 function ideas() {
@@ -461,14 +464,16 @@ setTimeout(() => { if (location.protocol.startsWith("http")) location.reload(); 
 """
 
 
-def write_dashboard() -> Path | None:
+def write_dashboard(status: dict | None = None) -> Path | None:
     """Self-contained reports/dashboard.html with the data inlined (works from a file, a Qoder artifact or
-    GitHub Pages). When served over HTTP, Refresh now and the 15-minute timer fetch a newer status.json."""
-    p = OUT / "status.json"
-    if not p.exists():
-        return None
-    st = json.loads(p.read_text())
-    data = json.dumps(st, default=str).replace("<", "\\u003c")
+    GitHub Pages). When served over HTTP, Refresh now and the 15-minute timer fetch a newer status.json.
+    Pass `status` to inline a payload built elsewhere (scripts/dash_server.py with live quotes)."""
+    if status is None:
+        p = OUT / "status.json"
+        if not p.exists():
+            return None
+        status = json.loads(p.read_text())
+    data = json.dumps(status, default=str).replace("<", "\\u003c")
     out = OUT / "dashboard.html"
     out.write_text(_DASHBOARD.replace("/*DATA*/", data))
     return out
