@@ -281,3 +281,10 @@ Do not edit another agent's files. If two threads need the same file, the Orches
 - Next: deploy the desk and Analyst once `QODER_PAT` and `QODER_GITHUB_TOKEN` exist; bind the contest account on arrival.
 - Blocked: cloud-agent deploy (owner tokens only).
 - Evidence: orders 3304291-3304295; `state/account.json` cash 402,309.39, equity 999,776.91; `reports/daily/2026-11-16.md`; 54 tests pass.
+
+### 2026-11-16T18:45Z strategist (discovery run)
+- Did: confirmed the bound paper account and every read-only MCP shape the desk uses; wrote `state/calendar.json` from `quote_trading_days`; ingested a fresh cash/positions snapshot. **No orders placed.**
+- Found: `state/moomoo.json` 1506464 / market 100 / account_type 1 is the only US paper account (no type-2 competition account); contest is still false. Cash 399,466.23, equity ~990,283 (cash + qty x price), down from 999,777 at the 12:46 ET ingest. Quotes, snapshots, klines and `news_search` all work without a subscription error; `quote_economic_calendar_hot` returns empty for 16 Nov. Calendar: 26 Nov absent (closed), 27 Nov `MORNING` 12,600s (13:00 ET). Non-Ballast activity is live in the account: SGOV BUY 6,959 (3304126, 11:45 ET), GDHG BUY 100 @ 6.52 (3304282) with a resting SELL 7.50 (3304296), and `OD|`-tagged shorts — SPY 1 closed at a small loss, QQQ -1 (3304395) and TSLA -3 (3304405) still open with resting take-profit limits. GDHG is now SUSPENDED at 2.77 (-57%). MCP `total_asset` 994,985.50 vs cash+mv 990,347.22 (~4.6k gap), so trust `balance` + position prices, not `total_asset`.
+- Next: Risk Officer should treat TSLA -3 / QQQ -1 / GDHG as owner-side exposure, not desk risk; the desk's own book is still the four 15% dip names. Bind the contest account before any contest trading.
+- Blocked: nothing data-side; contest binding still owner-only.
+- Evidence: `raw/cash_20261116_1335.json`, `raw/positions_20261116_1335.json`, `raw/trading_days_20261116.json` (gitignored); `state/account.json`, `state/calendar.json`, `state/journal/notes.jsonl`.
