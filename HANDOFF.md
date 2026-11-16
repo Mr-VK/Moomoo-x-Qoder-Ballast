@@ -128,12 +128,21 @@ Security and contest constraints that remain in force:
   Neither is a market-data key; local git already works without them. Both are now in `~/AlphaTrading/.env`
   (17 Nov). The GitHub token was printed in cleartext by an early dry run, so it has been rotated; the
   deploy script now masks secret fields.
+- **Cloud repo mount (16 Nov, blocked twice).** Environment `env_00voxzutz49hda067vra` was created with
+  the default `networking: limited`, which blocks both `git clone` and pip, so every cloud session saw an
+  empty `/data/workspace` and no `ballast` package. The environment is now `networking: unrestricted`
+  (patched live and in `scripts/qoder_deploy.py`). The other half is the token: `QODER_GITHUB_TOKEN` is
+  rejected by GitHub for `Mr-VK/Ballast` (`403 Write access to repository not granted`), so it must be
+  recreated with Contents: Read & Write on that repo only, then attached to the deployments with
+  `scripts/qoder_deploy.py --apply --update` (deployment updates re-send `resources`, token included).
 - **Contest account:** not available yet. Do not trade the contest until the owner provides the ID and
   `account-check --require-contest` passes.
-- **Practice discovery (16 Nov, read-only):** the US paper account in the MCP list is id `1506464`,
-  market 100, type 1, title "US Margin Account [Paper Trading]", cash/equity about $999,996, no
-  positions. It was used to verify payload shapes only; it is not the contest account and its margin
-  buying power is never used. The contest account replaces it with `bind-account`.
+- **Practice discovery (16 Nov 13:22 ET, read-only):** the US paper account in the MCP list is id
+  `1506464`, market 100, title "US Margin Account [Paper Trading]", `account_type 1` (practice) — **no
+  `account_type 2` competition account exists in this login**. Cash 402,309.39, long MV 595,890.39,
+  total asset 998,200.79, 5 Ballast positions + a 100-share GDHG leftover (penny stock, resting SELL
+  7.50 order 3304296 placed outside the desk; untouched). Account type and equity confirm it is not the
+  contest account; contest trading stays blocked until `bind-account --contest`.
 - **Seed archive:** built and verified on 16 Nov (`seed/bars.tar.gz`, 3 MB, all 164 symbols,
   last date 2026-11-16). Refresh it from MCP during the contest; do not commit `data/`.
 - **Dashboard host:** default is the public `BallastStatus` mirror. Owner must add the
