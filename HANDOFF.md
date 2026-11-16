@@ -11,7 +11,7 @@ cutover and daily runbooks are in §5-§6. If you are an agent, append a note in
 | Date | Owner input | Status |
 |---|---|---|
 | 17 Nov | Owner rules: max **4-6 open positions**; no position above **20-25% of equity**; balance **ETFs and stocks**; leveraged ETFs/options only when the reward:risk permits; when the book is full, exit a winning trade (option 1) or a loser running toward its stop (option 2) before opening another; **70% confidence** minimum per trade, and if nothing traded in the first 30 minutes the desk must flag it for a **manual override**; reward:risk at least **2:1 to 3:1**. Owner called the 70% SGOV sleeve a blunder: it was our own config choice and it is now removed. | Implemented as D21: `config/active.yaml`, `plan` rotation, `risk-check` ceilings, `catalyst` score/R:R gates, `override`/`attention`; skills and docs realigned |
-| 17 Nov | Polygon, Massive and Finnhub keys are available for quotes if needed; owner prefers terminal commands for keys and setup | Not used yet; MCP data path is live. Setup commands are in §4 |
+| 17 Nov | Polygon, Massive and Finnhub keys are available for quotes if needed; owner prefers terminal commands for keys and setup. Later: use the keys already in `~/AlphaTrading/.env` | Polygon + Finnhub probed OK on 17 Nov (Polygon ~2y daily, 15-min delayed; Finnhub live quote + news); no Massive key present; §4.1 |
 | 16 Nov | "Keep a skills.md to handle all the memory and decisions, write a spec kit for the project, create a proper PRD and update it as we take decisions that impact it. Use handoff if and where necessary to coordinate between agents and threads, so we have all information from me flowing in from one place and are not missed. Don't over complicate it much. The idea is to get a credible and meaningful risk adjusted return for the contest, but what we are building must be reusable in a plug and play fashion and should be easier for a layman to understand and replicate/simply copy it and start using to make good, standardized returns." | Done in `SKILLS.md`, `docs/SPEC.md`, `docs/PRD.md`, this file, `QUICKSTART.md`; build continues |
 | 16 Nov | "We will have to use MCP and not openD. The paper trading account that you see is different. We can use that to experiment. The actual account will be made available tomorrow and then I will share the account details with you to configure it for the contest. Build the entire thing for the contest, only switching the moomoo account would be required then." | MCP-only path built; account binding built; contest account pending |
 | 16 Nov | "As part of the Moomoo x Qoder contest, I have drafted the PRD and how Qoder agents could be put to use ... make full and proper use of [the Skills, MCP and Open API] ... do your full first draft plan, which I review and approve before we proceed to build it entirely." | Plan reviewed; build in progress |
@@ -99,9 +99,18 @@ Security and contest constraints that remain in force:
   paper order was blocked by the MCP action classifier (real-world transaction, no explicit
   authorisation for that specific order), so nothing was placed. It needs the owner's explicit go-ahead
   before any retry; until then the practice book is still 70% SGOV and the strategy is unchanged.
-- **Extra data keys (optional):** Polygon, Massive and Finnhub are available. Store them outside the repo
-  (never commit) and export them only in the agent sandbox that needs them; the current MCP path is
-  sufficient for live planning, so this is a fallback, not a blocker.
+- **Data keys (probed 17 Nov, working):** the owner keeps Polygon and Finnhub keys in an env file
+  outside the repo (`AlphaTrading/.env`, now `chmod 600`); there is no Massive key in it. Probes:
+  Polygon `prev` and daily aggregates return `OK`/`DELAYED` (15-min delayed on this plan, ~500 daily
+  bars, i.e. about 2 years, even when asked for 10); Finnhub `/quote` is intraday-live and
+  `/company-news` returns 247 NVDA items for a week. So: keep the committed CSVs for the 10-year
+  backtest, use Polygon only for recent-bar refresh and Finnhub for quotes/news. No key is copied into
+  the repo or into `~/.config/ballast`; the live desk stays MCP-first.
+- **QODER_PAT / QODER_GITHUB_TOKEN are deploy-only.** `QODER_PAT` is a Qoder console personal access
+  token used by `scripts/qoder_deploy.py` and `scripts/qoder_forward.py` to create agents, skills,
+  deployments and the Analyst. `QODER_GITHUB_TOKEN` is the fine-grained GitHub token (Contents RW +
+  Metadata R on `Mr-VK/Ballast`; Contents R for the Analyst) that cloud agents use to clone/pull/push.
+  Neither is a market-data key; local git already works without them.
 - **Contest account:** not available yet. Do not trade the contest until the owner provides the ID and
   `account-check --require-contest` passes.
 - **Practice discovery (16 Nov, read-only):** the US paper account in the MCP list is id `1506464`,
@@ -119,26 +128,22 @@ Security and contest constraints that remain in force:
   negative after 5+ trades.
 - **Credits:** confirm the plan and model IDs on launch night; stop if usage approaches 1,350.
 
-### 4.1 Optional data keys (owner runs these in a terminal)
+### 4.1 Data keys (already in place)
 
-Keys live outside the repo, `chmod 600`, and are loaded per shell only:
+The owner's env file lives outside the repo at `~/AlphaTrading/.env` (mode 600) and holds
+`POLYGON_API_KEY` and `FINNHUB_API_KEY` (plus unrelated OpenAI/Webull entries). Load it per shell only:
 
 ```bash
-mkdir -p ~/.config/ballast && chmod 700 ~/.config/ballast
-cat > ~/.config/ballast/env <<'EOF'
-POLYGON_API_KEY=PASTE_POLYGON_KEY
-FINNHUB_API_KEY=PASTE_FINNHUB_KEY
-MASSIVE_API_KEY=PASTE_MASSIVE_KEY
-EOF
-chmod 600 ~/.config/ballast/env
-set -a; . ~/.config/ballast/env; set +a
+set -a; . ~/AlphaTrading/.env; set +a
 curl -s "https://api.polygon.io/v2/aggs/ticker/SPY/prev?adjusted=true&apiKey=$POLYGON_API_KEY"
 curl -s "https://finnhub.io/api/v1/quote?symbol=AAPL&token=$FINNHUB_API_KEY"
 ```
 
-Massive: paste the key the same way and tell me the base URL from its dashboard; I will not guess an
-endpoint. The live desk keeps using MCP (`quote_history_kline`, `quote_market_snapshot`) until a probe
-proves a provider is better; these keys are a fallback for fast bar refresh, not a new dependency.
+Never copy the keys into the repo, prompts, state or logs. The cloud agents cannot read this file; if
+the contest ever needs a provider key, it goes into the Qoder deployment secret store, not git. There is
+no Massive key; if the owner adds one, the base URL comes from the Massive dashboard (not guessed). The
+live desk stays MCP-first (`quote_history_kline`, `quote_market_snapshot`); Polygon/Finnhub are a local
+fallback for bar refresh and news.
 
 ## 5. Contest-account cutover (runbook)
 
