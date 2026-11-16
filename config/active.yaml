@@ -28,6 +28,8 @@ universe:
 portfolio:
   target_vol_annual: 0.07       # whole-portfolio volatility target (SGOV counts as zero)
   max_gross_risk: 0.95          # rule-based sleeves; cash only, no margin (risk-check enforces cash)
+  max_total_gross: 0.98         # hard ceiling for core + catalyst together (2% cash always remains)
+  min_cash_reserve: 0.05        # hard floor after any buy; the 30% cash_buffer is the normal operating target
   max_weight: 0.20              # per risk asset
   top_n: 5                      # trend sleeve holds the strongest N eligible assets
   vol_lookback: 20              # days, realized vol per asset
@@ -103,6 +105,29 @@ risk:
   max_orders_per_day: 40        # kickoff mentioned a 200-trade cap; we stay far below it
   price_band: 0.03              # reject an order priced more than 3% from the last price
 
+research:                        # what the Strategist may read and watch; US markets only (owner, 17 Nov)
+  market: US                     # no HK/SG/JP/CN symbols, news or calendars anywhere in the desk
+  calendars: [nyse, nasdaq, us_earnings, fomc]
+  themes:                        # watch segments; a name still needs price/volume confirmation and a score
+    - name: AI, semis and hyperscalers
+      symbols: [NVDA, AMD, AVGO, MU, ORCL, MSFT, GOOGL, META, AMZN, AAPL, QCOM, TXN, AMAT, INTU, NOW, ADBE, CRM]
+      watch: "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers"
+    - name: Retail and e-commerce
+      symbols: [AMZN, WMT, COST, HD, LOW, TJX, NKE, BKNG, UBER, PYPL, DKS, BURL, WSM, CROX, F, GM, UPS, FDX]
+      watch: "Black Friday week and holiday sales: guidance, traffic and promotions; 27 Nov is a half day"
+    - name: Food, beverage and restaurants
+      symbols: [KO, PEP, MCD, SBUX, MDLZ, MO, PM, CASY, USFD, PFGC, TXRH, WING, CELH]
+      watch: "Holiday season volumes and input costs; defensive rotation if macro turns risk-off"
+    - name: Healthcare and medical
+      symbols: [LLY, UNH, JNJ, ABBV, MRK, TMO, ABT, DHR, AMGN, ISRG, MDT, ELV, GILD, SYK, CVS, BMY, EHC, THC]
+      watch: "FDA decisions, trial read-outs, Medicare/policy headlines and managed-care guidance"
+  events:                        # dated hard catalysts; confirm on the primary source before trading
+    - {date: "2026-11-17", event: "NVDA Q3 earnings after the close; CEO transition"}
+    - {date: "2026-11-18", event: "FOMC October minutes, 14:00 ET; Anthropic IPO final price (per tracker, subject to clearance)"}
+    - {date: "2026-11-19", event: "Anthropic first trading day (per tracker, subject to clearance)"}
+    - {date: "2026-11-26", event: "Thanksgiving, US markets closed"}
+    - {date: "2026-11-27", event: "Black Friday; US markets close 13:00 ET"}
+
 catalyst:                       # news/event trades, scored 0-100 (ballast/catalyst.py documents the score)
   enabled: true
   min_score: 70                 # owner's rule: trade only when the risk/reward score is 70+
@@ -117,8 +142,8 @@ catalyst:                       # news/event trades, scored 0-100 (ballast/catal
   min_dollar_volume: 50000000   # 20-day average dollar volume
   allow_short: true             # large, liquid names only (the liquidity rule)
   max_swing_sessions: 2         # multi-day holds: at most 2 sessions
-  flat_by_et: "15:45"           # intraday trades closed by then
-  flat_by_half_day_et: "12:45"
+  flat_by_et: "15:10"           # no new intraday entries after this; leaves room before the 15:20 close chain
+  flat_by_half_day_et: "12:10"  # same rule on the 27 Nov half day (13:00 close)
   leveraged_list: [TQQQ, SQQQ, SOXL, SOXS, UPRO, SPXU, TNA, TZA, TECL, FAS, LABU, NVDL, TSLL, TSLQ]
   options:                      # single-leg calls/puts only; experimental, dropped if it loses
     enabled: true

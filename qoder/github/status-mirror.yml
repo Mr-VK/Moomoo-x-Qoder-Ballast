@@ -1,0 +1,59 @@
+name: status-mirror
+
+# Publishes the paper-only status feed and dashboard to the public BallastStatus repo so the owner and
+# the judges can open one link. The main repo stays private. Requires a repository secret
+# STATUS_MIRROR_TOKEN: fine-grained, Mr-VK/BallastStatus only, Contents: Read and write.
+# Enable GitHub Pages on BallastStatus (branch main, folder /) once; index.html is the dashboard and
+# status.json is its feed.
+
+on:
+  push:
+    branches: [main]
+    paths: [reports/status.json, reports/dashboard.html]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: status-mirror
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refuse to publish anything that is not the paper status feed
+        run: |
+          python - <<'PY'
+          import json, sys
+          try:
+              st = json.load(open("reports/status.json"))
+          except FileNotFoundError:
+              sys.exit("no reports/status.json; nothing to mirror")
+          blob = json.dumps(st).lower()
+          for bad in ("account_id", "password", "token", "secret", "api_key"):
+              if bad in blob:
+                  sys.exit(f"refusing to publish: found {bad!r} in status.json")
+          print("status.json ok:", st.get("as_of"), "equity", st.get("equity"))
+          PY
+
+      - name: Push to Mr-VK/BallastStatus
+        env:
+          TOKEN: ${{ secrets.STATUS_MIRROR_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$TOKEN" || { echo "missing STATUS_MIRROR_TOKEN"; exit 1; }
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/Mr-VK/BallastStatus.git" mirror
+          cp reports/status.json mirror/status.json
+          if [ -f reports/dashboard.html ]; then cp reports/dashboard.html mirror/index.html; fi
+          cd mirror
+          git config user.name 'Ballast desk'
+          git config user.email 'ballast-desk@users.noreply.github.com'
+          git add status.json
+          if [ -f index.html ]; then git add index.html; fi
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "status: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin HEAD:main

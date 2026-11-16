@@ -4,7 +4,7 @@ Flow (all files in state/):
   Strategist writes ideas.json -> `ballast ideas` scores + sizes them -> catalyst_tickets.json
   Risk Officer `risk-check` also checks catalyst tickets -> approved.json (sleeve "catalyst")
   Executor places them; `record-fills` opens/closes positions in catalyst_book.json
-  Guardian `guard` writes exit_tickets.json for stops, targets, time exits and kills.
+  Risk Officer `guard` writes exit_tickets.json for stops, targets, time exits and kills.
 
 Idea format (one per object):
   {"id", "symbol", "side": "long"|"short", "instrument": "stock"|"etf"|"option", "entry", "stop", "target",
@@ -96,13 +96,18 @@ def size_idea(cfg: Cfg, idea: dict, equity: float) -> tuple[int, float]:
 
 
 def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd.DataFrame],
-                       equity: float) -> tuple[list[dict], list[dict]]:
+                       equity: float, now_hhmm: str | None = None,
+                       flat_by: str | None = None) -> tuple[list[dict], list[dict]]:
     k, taken, scored = cfg.catalyst, [], []
     for idea in ideas:
         sym = idea["symbol"].upper().removeprefix("US.")
         sc = score_idea(cfg, idea, bars.get(sym))
         row = {"day": day, "idea_id": idea.get("id"), "symbol": sym, "side": idea.get("side", "long"),
                "instrument": idea.get("instrument", "stock"), **sc}
+        if now_hhmm and flat_by and idea.get("horizon", "intraday") == "intraday" and now_hhmm >= flat_by:
+            row["decision"] = f"skip: intraday entries are closed after {flat_by} ET"
+            scored.append(row)
+            continue
         if sc["fails"] or sc["score"] < k.min_score:
             row["decision"] = "skip: " + ("; ".join(sc["fails"]) or f"score {sc['score']} < {k.min_score}")
             scored.append(row)
@@ -139,13 +144,18 @@ def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd
 
 
 def check(cfg: Cfg, tickets: list[dict], book: dict, equity: float, cash: float, prices: dict[str, float],
-          mode: str, opened_today: int) -> tuple[list[dict], list[dict]]:
-    """Independent check of catalyst entries. Can only reject."""
+          mode: str, opened_today: int, core_gross: float = 0.0,
+          max_total_gross: float | None = None, min_cash_reserve: float = 0.0,
+          now_hhmm: str | None = None, flat_by: str | None = None) -> tuple[list[dict], list[dict]]:
+    """Independent check of catalyst entries. Can only reject. `core_gross` is the post-trade gross weight of
+    the rule-based book, so the two sleeves cannot add up to a margin-funded portfolio."""
     k, ok, bad = cfg.catalyst, [], []
     open_n = len(book)
     gross = sum(abs(b["qty"]) * b.get("mark", b["entry"]) * (100 if b.get("instrument") == "option" else 1)
                 for b in book.values()) / equity
     risk_open = sum(b.get("money_at_risk", 0) for b in book.values())
+    total_cap = 1.0 if max_total_gross is None else float(max_total_gross)
+    reserve = float(min_cash_reserve) * equity
     budget = cash
     for t in tickets:
         why = None
@@ -157,6 +167,8 @@ def check(cfg: Cfg, tickets: list[dict], book: dict, equity: float, cash: float,
             why = f"risk mode {mode}: no new catalyst trades"
         elif not k.get("enabled", True):
             why = "catalyst sleeve disabled"
+        elif now_hhmm and flat_by and t.get("horizon", "intraday") == "intraday" and now_hhmm >= flat_by:
+            why = f"intraday entries are closed after {flat_by} ET"
         elif open_n + len(ok) >= k.max_open:
             why = f"{k.max_open} catalyst trades already open"
         elif opened_today + len(ok) >= k.max_new_per_day:
@@ -169,10 +181,14 @@ def check(cfg: Cfg, tickets: list[dict], book: dict, equity: float, cash: float,
             why = f"entry {t['limit']} more than {band:.0%} from last {last}"
         elif gross + value / equity > k.max_gross + 0.005:
             why = f"catalyst gross would exceed {k.max_gross:.0%}"
+        elif core_gross + gross + value / equity > total_cap + 0.005:
+            why = f"total gross would exceed {total_cap:.0%} (core {core_gross:.0%} + catalyst {gross + value / equity:.0%})"
         elif (risk_open + t.get("money_at_risk", 0)) > k.max_open_risk * equity:
             why = f"open catalyst risk would exceed {k.max_open_risk:.1%} of equity"
         elif t["side"] == "BUY" and value > budget:
             why = "not enough cash"
+        elif t["side"] == "BUY" and budget - value < reserve - 1e-6:
+            why = f"cash after trade would be below the {min_cash_reserve:.0%} reserve"
         if why:
             bad.append({**t, "rejected": why})
             continue

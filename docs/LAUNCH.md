@@ -1,30 +1,34 @@
 # Launch-night checklist (16-17 Nov 2026)
 
-Goal: the desk runs unattended from Tue 17 Nov, 08:05 ET (21:05 SGT), without spending credits on experiments.
+Goal: the desk runs unattended from Tue 17 Nov, 08:45 ET (21:45 SGT), without spending credits on experiments.
 Creating environments, skills, agents and deployments costs nothing; only sessions (runs) use credits.
 
 ## Credit budget (estimates; the docs give ~1-3 credits for a simple Q&A and ~20-50 for multi-turn tool work)
 
 | Run | Per run | Runs | Total |
 |---|---|---|---|
-| Morning (Researcher, cheap) | 2-6 | 8 | 16-48 |
-| Catalyst chains: pre-market, open, midday | 10-30 | 23 | 230-690 |
-| Guardian (cheap; no kill) | 1-3 | 90 | 90-270 |
-| Closing chain (lead + 4 agents) | 20-50 | 8 | 160-400 |
+| Pre-market chain (data refresh + full chain) | 15-40 | 8 | 120-320 |
+| Open and midday chains | 10-30 | 15 | 150-450 |
+| Guard (cheap; no kill) | 1-3 | 45 | 45-135 |
+| Closing chain (full chain) | 20-50 | 8 | 160-400 |
 | Report (standard) | 8-20 | 8 | 64-160 |
 | Discovery + 1 dry run + 1 kill drill | 30-70 | once | 30-70 |
 | Final report | 15-30 | once | 15-30 |
-| **Contest total** | | | **~600-1,650** |
+| **Contest total** | | | **~580-1,565** |
 
-- Fits a 2,000-credit Pro plan, with less room than before (the intraday runs roughly doubled it). **Do not run it on the 300-credit trial:** at the high end
-  the trial would run out by about day 3, and a run that runs out of credits stops mid-task.
+- Target **<= 1,350 credits** on the Pro plan (1,500 + bonus). The intraday runs roughly doubled the estimate,
+  so there is less room than before. If usage runs high, cut the guard to every two hours, then drop the midday run.
+  **Do not run it on the 300-credit trial:** it would run out by about day 3, and a run that runs out of credits
+  stops mid-task.
 - Sandbox time is billed per second while a session runs. The Executor's 10-minute wait for fills is the
   longest stretch (docs: sandbox time is typically 5-10% of a session's credits).
 - Each session reports `usage.total_credits`. After day 1, check the real numbers
-  (`GET /sessions?limit=20`, or the console), and if they're running high, cut the Guardian to :45 only first, then drop the midday run.
+  (`GET /sessions?limit=20`, or the console), and if they're running high, cut the guard to every two hours first,
+  then drop the midday run.
 
 ## Before kickoff (no credits)
 - [ ] Repo up to date (`git pull`), `python -m pytest -q` green.
+- [ ] `seed/bars.tar.gz` present; `python -m ballast seed-bars` and `python -m ballast check-data` agree.
 - [ ] `python scripts/qoder_deploy.py` (dry run) and read the requests.
 - [ ] Fine-grained GitHub token for Mr-VK/Ballast only: Contents read/write, Metadata read. Keep it in your
       password manager, never in the repo.
@@ -48,13 +52,14 @@ entrants.
    - Check the credential: `POST /vaults/{id}/credentials/{cred}/mcp_oauth_validate` should give `"status": "valid"`.
    - Set `QODER_VAULT_IDS`.
 4. **Deploy.** `export QODER_GITHUB_TOKEN=...`, then run `python scripts/qoder_deploy.py --apply`. This creates
-   the environment, 4 skills, 7 agents and 11 deployments. Commit `qoder/deployed.json` (it holds ids only).
+   the environment, 5 skills, 4 agents and 14 deployments. Commit `qoder/deployed.json` (it holds ids only).
 5. **Permissions check.** In the console, open each agent's moomoo tools. Only `ballast-executor` should show
    `sim_trade_input_order` / `modify` / `cancel` as allowed, and the `trading_order_*` tools should be disabled
    everywhere. **Take a screenshot for the deck.**
-6. **Discovery** (about 3-5 credits). Run `ballast-discovery` (Run button). Check that `state/moomoo.json` has
-   the market-100 paper account and that the note says which quote tools work. If yfinance is blocked in the
-   sandbox, say so in `docs/DECISIONS.md` (the Researcher then uses `quote_history_kline`).
+6. **Discovery** (about 3-5 credits). Run `ballast-discovery` (Run button) as the Strategist. It should identify
+   the market-100 paper account and say which quote tools work; the owner then binds it with `bind-account`. Check
+   `python -m ballast account-check` and the note. The cloud uses MCP + the seed, not Yahoo; if a data tool is
+   blocked, record it in `docs/DECISIONS.md`.
 7. **Dry run** (about 15-40 credits). Run `ballast-desk-dryrun` with the market open, ideally Mon 16 Nov
    15:20 ET (04:20 SGT Tue). If the market is closed, the chain stops at session-info, which still tests setup,
    the clone and the delegation. Expect a snapshot, a plan with a thesis, a risk verdict and "would place ..."
@@ -62,8 +67,8 @@ entrants.
 8. **Kill drill** (optional, about 10-20 credits; good demo material). Run `python -m ballast stop` and push,
    run `ballast-kill-now` with the account flat (nothing to sell), then run `python -m ballast resume` and push.
    Keep the session log.
-9. **Go.** The schedules are already active and first fire on Tue 17 Nov at 08:05 ET (21:05 SGT). Look at the first morning
-   run, then check the dashboard once a day (`docs/RUNBOOK.md`).
+9. **Go.** The schedules are already active and first fire on Tue 17 Nov at 08:45 ET (21:45 SGT). Look at the first
+   pre-market run, then check the dashboard once a day (`docs/RUNBOOK.md`).
 
 ## If something breaks
 - Pause everything: `python scripts/qoder_deploy.py --apply --pause` (`--unpause` to resume).
@@ -75,4 +80,6 @@ entrants.
 - After 27 Nov: run `ballast-final`, then `python scripts/qoder_deploy.py --apply --archive`.
 
 ## After the desk is live (in Qoder)
-Build the monitoring dashboard and the Ballast Analyst (Forward mode, A2A) from `docs/QODER_BUILD.md`.
+The dashboard is generated by the Orchestrator (`python -m ballast dashboard`); the public mirror needs the
+`STATUS_MIRROR_TOKEN` secret and Pages enabled once on `Mr-VK/BallastStatus`. Create the read-only Analyst with
+`python scripts/qoder_forward.py` (dry run first, then `--apply --test`), following `docs/QODER_BUILD.md` §2.

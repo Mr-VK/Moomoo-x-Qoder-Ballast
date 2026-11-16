@@ -43,6 +43,46 @@ def test_live_tools_disabled_for_everyone():
             assert live <= denied
 
 
+def test_catalog_covers_every_tool():
+    catalog = qd.tool_catalog(DESK)
+    assert len(catalog) == 104, "keep qoder/moomoo_tools.txt in step with the server"
+    for name in DESK["agents"]:
+        allowed, denied = _allowed(name)
+        if allowed:
+            assert not (allowed & denied), name
+            assert allowed | denied == catalog, f"{name} leaves a tool unconfigured"
+
+
+def test_live_and_crypto_tools_disabled_for_everyone():
+    catalog = qd.tool_catalog(DESK)
+    never = {t for t in catalog if t.startswith("trading_order_") or t.startswith("crypto_")}
+    for name in DESK["agents"]:
+        allowed, denied = _allowed(name)
+        assert not (never & allowed), name
+        if allowed:
+            assert never <= denied, name
+
+
+def test_roster_is_three_workers_and_one_orchestrator():
+    agents = DESK["agents"]
+    assert set(agents) == {"ballast-strategist", "ballast-risk-officer", "ballast-executor",
+                           "ballast-orchestrator"}
+    coordinators = [n for n, a in agents.items() if a.get("multiagent")]
+    assert coordinators == ["ballast-orchestrator"]
+    assert set(agents["ballast-orchestrator"]["multiagent"]) == {
+        "ballast-strategist", "ballast-risk-officer", "ballast-executor"}
+    assert agents["ballast-orchestrator"]["moomoo"] == []
+    assert "order_write" not in agents["ballast-risk-officer"]["moomoo"]
+
+
+def test_strategist_has_the_research_and_sentiment_sources():
+    groups = set(DESK["agents"]["ballast-strategist"]["moomoo"])
+    assert {"research", "fundamentals", "sentiment", "screens", "watchlist"} <= groups
+    catalog = qd.tool_catalog(DESK)
+    for group in ("research", "fundamentals", "sentiment", "screens", "watchlist"):
+        assert set(DESK["moomoo_tools"][group]) <= catalog
+
+
 def test_deployments_reference_agents_and_dates():
     for row in DESK["deployments"]:
         assert row[1] in DESK["agents"]

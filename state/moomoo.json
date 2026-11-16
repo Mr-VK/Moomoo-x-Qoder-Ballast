@@ -1,0 +1,12 @@
+{
+  "account_id": "1506464",
+  "market": 100,
+  "account_type": 1,
+  "title": "US Margin Account [Paper Trading]",
+  "contest": false,
+  "start_equity": 999996.24,
+  "equity": 999996.24,
+  "cash": 999996.24,
+  "bound_at": "2026-11-16T16:44:36+00:00",
+  "source": "owner"
+}

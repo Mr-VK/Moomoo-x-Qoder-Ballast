@@ -1,16 +1,19 @@
 """Live session steps. Each one is a CLI command owned by one agent; they talk only through `state/` files.
 
-  Researcher  -> data/bars/*.json|csv, state/snapshot.json, state/events.json
-  Strategist  -> `plan`        : state/plan.json + state/tickets.json
+  Strategist  -> data/bars/*.json|csv, state/snapshot.json, state/events.json
+                 `plan` : state/plan.json + state/tickets.json
   Risk Officer-> `risk-check`  : state/approved.json + state/rejected.json   (can only shrink or block)
   Executor    -> places approved orders via the moomoo MCP, writes state/fills.json + state/account.json,
                  then `record-fills`
-  Guardian    -> `guard` 3x a day + start of the closing chain: may write state/kill_tickets.json (flatten risk to SGOV)
-  Reporter    -> `eod`         : equity journal, metrics, reports/daily/<day>.md, reports/dashboard.html
+  Risk Officer-> `guard` hourly at :15 + start of the closing chain: may write state/kill_tickets.json
+                 (flatten risk to SGOV)
+  Orchestrator-> `eod`         : equity journal, metrics, reports/daily/<day>.md, reports/dashboard.html
 """
 from __future__ import annotations
 
 import datetime as dt
+import json
+import shutil
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -27,6 +30,12 @@ ET = ZoneInfo("America/New_York")
 
 def today_et() -> pd.Timestamp:
     return pd.Timestamp(dt.datetime.now(ET).date())
+
+
+def flat_by(cfg: Cfg, day: pd.Timestamp | None = None) -> str:
+    day = (day or today_et()).normalize()
+    half = str(day.date()) in set(cfg.execution.get("half_days") or [])
+    return cfg.catalyst.get("flat_by_half_day_et" if half else "flat_by_et", "15:10")
 
 
 def prices_now(cfg: Cfg, bars: dict[str, pd.DataFrame], acct: dict) -> dict[str, float]:
@@ -69,11 +78,14 @@ def now_et_hhmm() -> str:
 
 def prev_close_equity(cfg: Cfg, day: pd.Timestamp) -> float:
     rows = [r for r in store.read_log("equity") if r.get("day") < str(day.date())]
-    return float(rows[-1]["equity"]) if rows else float(cfg.account.start_equity)
+    return float(rows[-1]["equity"]) if rows else store.start_equity(cfg)
 
 
 def current_mode(cfg: Cfg, day: pd.Timestamp, equity: float) -> tuple[str, dict, list[str]]:
-    state = store.read("state.json") or risk.new_state(cfg)
+    if not store.contest_snapshot().get("start_equity"):
+        store.ensure_contest_start(cfg, equity)
+    start = store.start_equity(cfg) or equity
+    state = store.read("state.json") or risk.new_state(cfg, start_equity=start)
     mode, state, notes = risk.update_mode(cfg, state, equity, day, prev_close_equity(cfg, day))
     if store.stop_requested():
         mode = "kill_day"
@@ -94,6 +106,10 @@ def load_bars(cfg: Cfg, folder: str | Path, day: pd.Timestamp) -> dict[str, pd.D
 def plan(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dict:
     day = (day or today_et()).normalize()
     bars = load_bars(cfg, bars_dir, day)
+    bench = cfg.universe.benchmark
+    if bench not in bars or bars[bench].index[-1].normalize() != day:
+        last = str(bars[bench].index[-1].date()) if bench in bars and len(bars[bench]) else "missing"
+        raise RuntimeError(f"stale data: {bench} last bar {last}, need a current-session snapshot for {day.date()}")
     missing = [s for s in symbols(cfg) if s not in bars]
     acct = store.account()
     px = prices_now(cfg, bars, acct)
@@ -105,7 +121,10 @@ def plan(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dic
                            equity=eq)
     out = {"day": str(day.date()), "equity": round(eq, 2), "mode": mode, "risk_notes": notes,
            "weights": p.weights, "reasons": p.reasons, "diagnostics": p.diagnostics,
-           "missing_data": missing, "pending_mr_state": p.mr_state}
+           "missing_data": missing, "pending_mr_state": p.mr_state,
+           "thesis": "Liquid large/mid caps in a 200-day uptrend that just had a sharp RSI(2) pullback tend to "
+                     "bounce; T-bills hold the rest. No new entries while SPY is below its 200-day average.",
+           "invalidation": "Per trade: 3 ATR(10) stop or 5-session time exit. Sleeve: SPY below its 200-day average."}
     store.write("plan.json", out)
     store.write("tickets.json", tickets)
     store.log("decisions", {k: out[k] for k in ("day", "equity", "mode", "weights", "reasons", "risk_notes")}
@@ -123,14 +142,25 @@ def risk_check(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) 
     tickets = [t for t in (store.read("tickets.json", []) or []) if t.get("day") == str(day.date())]
     placed_today = len([r for r in store.read_log("orders") if r.get("day") == str(day.date())
                         and r.get("status") == "approved"])
-    ok, bad = risk.check_orders(cfg, tickets, core_positions(cfg, acct), acct["cash"], px, mode, placed_today,
-                                equity=eq)
+    core = core_positions(cfg, acct)
+    ok, bad = risk.check_orders(cfg, tickets, core, acct["cash"], px, mode, placed_today, equity=eq)
+    core_after = dict(core)
+    for t in ok:
+        sign = 1 if t["side"] == "BUY" else -1
+        core_after[t["symbol"]] = core_after.get(t["symbol"], 0) + sign * t["qty"]
+        if core_after[t["symbol"]] == 0:
+            core_after.pop(t["symbol"])
+    core_gross = risk.gross_of(cfg, core_after, px, eq)
     if (cfg.get("catalyst") or {}).get("enabled"):
         ctk = [t for t in (store.read("catalyst_tickets.json", []) or []) if t.get("day") == str(day.date())]
         cash_left = acct["cash"] + sum(t["qty"] * t["limit"] * (1 if t["side"] == "SELL" else -1) for t in ok)
         opened = len([r for r in store.read_log("orders") if r.get("day") == str(day.date())
                       and r.get("status") == "approved" and r.get("sleeve") == "catalyst" and r.get("action") == "open"])
-        cok, cbad = catalyst.check(cfg, ctk, book(), eq, cash_left, px, mode, opened)
+        cok, cbad = catalyst.check(cfg, ctk, book(), eq, cash_left, px, mode, opened,
+                                   core_gross=core_gross,
+                                   max_total_gross=cfg.portfolio.get("max_total_gross", 0.98),
+                                   min_cash_reserve=cfg.portfolio.get("min_cash_reserve", 0.0),
+                                   now_hhmm=now_et_hhmm(), flat_by=flat_by(cfg, day))
         ok, bad = ok + cok, bad + cbad
         store.write("catalyst_tickets.json", [])
     store.write("approved.json", ok)
@@ -194,16 +224,20 @@ def ideas(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
     raw = store.read("ideas.json", []) or []
     syms = sorted({i["symbol"].upper().removeprefix("US.") for i in raw})
     bars = data.load_all(bars_dir, syms) if syms else {}
+    snap = {store.clean_symbol(k): v for k, v in (store.read("snapshot.json", {}) or {}).items()}
+    if snap:
+        bars = data.apply_snapshot(bars, snap, day)
     acct = store.account()
     px = prices_now(cfg, load_bars(cfg, bars_dir, day), acct)
     eq = equity_of(acct, px)
-    taken, scored = catalyst.tickets_from_ideas(cfg, str(day.date()), raw, bars, eq)
+    taken, scored = catalyst.tickets_from_ideas(cfg, str(day.date()), raw, bars, eq,
+                                                now_hhmm=now_et_hhmm(), flat_by=flat_by(cfg, day))
     store.write("catalyst_tickets.json", taken)
     for r in scored:
         store.log("ideas", r)
     store.write("ideas.json", [])
     return {"day": str(day.date()), "equity": round(eq, 2), "min_score": cfg.catalyst.min_score,
-            "scored": scored, "tickets": taken}
+            "scored": scored, "tickets": taken, "flat_by_et": flat_by(cfg, day)}
 
 
 def record_fills(cfg: Cfg) -> dict:
@@ -237,6 +271,7 @@ def eod(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dict
     px = prices_now(cfg, bars, acct)
     eq = equity_of(acct, px)
     mode, state, _ = current_mode(cfg, day, eq)
+    store.ensure_contest_start(cfg, store.start_equity(cfg) or eq)
     rows = [r for r in store.read_log("equity") if r.get("day") != str(day.date())]
     gross = sum(q * px.get(s, 0) for s, q in acct["positions"].items() if s != cfg.universe.ballast) / eq
     rec = {"day": str(day.date()), "equity": round(eq, 2), "cash": round(acct["cash"], 2),
@@ -245,3 +280,154 @@ def eod(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dict
     store.log("equity", rec)
     paths = report.write_live(cfg, rows + [rec])
     return {"equity": rec, "reports": [str(p) for p in paths]}
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Account binding, MCP payload ingest, and the contest account switch
+# ---------------------------------------------------------------------------------------------------------------------
+
+def bind_account(cfg: Cfg, account_id: str, market: int = 100, account_type: int = 1,
+                 title: str = "", equity: float | None = None, cash: float | None = None,
+                 start_equity: float | None = None, contest: bool = False, reset: bool = False,
+                 source: str = "owner") -> dict:
+    """Bind the paper account used by every order path. Switching to a different account archives the old state
+    and starts a clean contest journal, so the practice experiments never leak into the contest report."""
+    old = store.binding()
+    switched = bool(old.get("account_id")) and str(old["account_id"]) != str(account_id)
+    do_reset = reset or switched
+    ts = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    if do_reset:
+        arch = store.ROOT / "archive" / f"bind_{old.get('account_id') or 'unbound'}_{ts}"
+        arch.mkdir(parents=True, exist_ok=True)
+        for name in ("moomoo.json", "contest.json", "state.json", "account.json"):
+            p = store.path(name)
+            if p.exists():
+                shutil.copy2(p, arch / name)
+        j = store.ROOT / "journal"
+        if j.exists():
+            shutil.move(str(j), arch / "journal")
+        for name in ("state.json", "contest.json", "account.json", "catalyst_book.json", "tickets.json",
+                     "approved.json", "rejected.json", "fills.json", "plan.json", "exit_tickets.json",
+                     "ideas.json", "kill_tickets.json", "catalyst_tickets.json", "STOP"):
+            store.path(name).unlink(missing_ok=True)
+        store.log("notes", {"role": "owner", "note": f"account bind reset: {old.get('account_id')} -> {account_id}",
+                            "archive": str(arch)})
+    start = float(start_equity if start_equity is not None else (equity if equity is not None
+                                                                 else cfg.account.start_equity))
+    binding = {"account_id": str(account_id), "market": int(market), "account_type": int(account_type),
+               "title": title, "contest": bool(contest), "start_equity": round(start, 2),
+               "equity": round(float(equity), 2) if equity is not None else None,
+               "cash": round(float(cash), 2) if cash is not None else None,
+               "bound_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+               "source": source}
+    store.write("moomoo.json", binding)
+    store.write("contest.json", {"start_equity": round(start, 2),
+                                 "start_at": binding["bound_at"],
+                                 "account_id": str(account_id), "market": int(market),
+                                 "account_type": int(account_type), "title": title,
+                                 "contest": bool(contest), "source": source})
+    store.write("state.json", risk.new_state(cfg, start_equity=start))
+    store.log("notes", {"role": "owner", "note": f"account bound: {account_id} ({title or 'no title'}), "
+                                                 f"contest={contest}, start=${start:,.2f}"})
+    return {"binding": binding, "reset": do_reset, "switched": switched}
+
+
+def _load_json(path: str | Path):
+    return json.loads(Path(path).read_text())
+
+
+def ingest_account(cfg: Cfg, cash_file: str | Path, positions_file: str | Path | None = None,
+                   snapshot_file: str | Path | None = None) -> dict:
+    """Turn raw MCP cash/positions payloads into state/account.json. This is the only account snapshot the engine
+    trusts; the agents never hand-write cash or positions."""
+    cinfo = data.normalize_cash(_load_json(cash_file))
+    positions, prices, rows = {}, {}, []
+    if positions_file:
+        positions, prices, rows = data.normalize_positions(_load_json(positions_file))
+    if snapshot_file and Path(snapshot_file).exists():
+        snap = data.normalize_snapshot(_load_json(snapshot_file))
+        for s, q in snap.items():
+            prices.setdefault(s, q["last"])
+    cash = float(cinfo["cash"])
+    computed = cash + sum(q * prices.get(s, 0) * (100 if store.is_option(s) else 1) for s, q in positions.items())
+    equity = computed if positions and all(prices.get(s) for s in positions) else (cinfo["equity"] or computed)
+    meta = store.account_meta()
+    b = store.binding()
+    meta = {**{k: b.get(k) for k in ("account_id", "market", "account_type", "title", "contest") if b.get(k) is not None},
+            **meta}
+    start = store.start_equity(cfg) or equity
+    acct = {"as_of": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "cash": round(cash, 2), "positions": positions, "prices": prices,
+            "equity": round(float(equity), 2), "start_equity": round(float(start), 2),
+            "source": "moomoo MCP", **meta}
+    store.write("account.json", acct)
+    if not store.contest_snapshot().get("start_equity"):
+        store.ensure_contest_start(cfg, equity, meta)
+    store.log("notes", {"role": "strategist", "note": f"account ingested: cash ${cash:,.2f}, equity ${equity:,.2f}, "
+                                                    f"{len(positions)} positions"})
+    return acct
+
+
+def ingest_snapshot(raw_file: str | Path) -> dict:
+    snap = data.normalize_snapshot(_load_json(raw_file))
+    store.write("snapshot.json", snap)
+    store.log("notes", {"role": "strategist", "note": f"snapshot ingested: {len(snap)} symbols"})
+    return {"symbols": len(snap), "names": sorted(snap)[:20], "as_of": dt.datetime.now(dt.timezone.utc).isoformat()}
+
+
+def ingest_bars(folder: str | Path, symbol: str, raw_file: str | Path) -> dict:
+    df, path = data.ingest_bars(folder, symbol.upper().removeprefix("US."), _load_json(raw_file))
+    last = str(df.index[-1].date())
+    store.log("notes", {"role": "strategist", "note": f"bars ingested: {symbol} {len(df)} rows, last {last}"})
+    return {"symbol": symbol, "rows": len(df), "last": last, "path": str(path)}
+
+
+def ingest_calendar(raw_file: str | Path) -> dict:
+    cal = data.normalize_calendar(_load_json(raw_file))
+    store.write("calendar.json", cal)
+    return {"days": len(cal), "first": min(cal) if cal else None, "last": max(cal) if cal else None}
+
+
+def account_check(cfg: Cfg, require_contest: bool = False) -> dict:
+    b = store.binding()
+    a = store.read("account.json", {}) or {}
+    problems = []
+    if not b:
+        problems.append("no state/moomoo.json binding: run bind-account")
+    if require_contest and not b.get("contest"):
+        problems.append("the bound account is not marked contest=true")
+    if b and int(b.get("market") or 0) != 100:
+        problems.append(f"market must be 100 (US), got {b.get('market')}")
+    if b and int(b.get("account_type") or 0) not in (1, 2):
+        problems.append(f"account_type must be 1 or 2, got {b.get('account_type')}")
+    title = str(b.get("title") or a.get("title") or "")
+    if title and "paper" not in title.lower() and not b.get("contest"):
+        problems.append(f"account title does not look like a paper account: {title!r}")
+    if not a:
+        problems.append("no state/account.json: run ingest-account")
+    elif b and a.get("account_id") and str(a["account_id"]) != str(b["account_id"]):
+        problems.append(f"account snapshot is for {a['account_id']}, binding is {b['account_id']}")
+    if a and float(a.get("equity") or 0) <= 0:
+        problems.append("account equity is missing or zero")
+    return {"ok": not problems, "problems": problems, "binding": b,
+            "account": {k: a.get(k) for k in ("as_of", "cash", "equity", "account_id", "market", "title")}}
+
+
+def seed_bars(target: str | Path = "data/bars", force: bool = False) -> dict:
+    """Extract the compact recent-bar seed shipped with the repo. The live desk refreshes from MCP after this."""
+    import tarfile
+    src = Path(__file__).resolve().parent.parent / "seed" / "bars.tar.gz"
+    if not src.exists():
+        raise FileNotFoundError(f"seed archive missing: {src}")
+    target = Path(target)
+    target.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(src, "r:gz") as tf:
+        members = [m for m in tf.getmembers() if m.isfile() and m.name.endswith(".csv")]
+        for m in members:
+            dest = target / Path(m.name).name
+            if dest.exists() and not force:
+                continue
+            with tf.extractfile(m) as f, open(dest, "wb") as out:
+                shutil.copyfileobj(f, out)
+    return {"target": str(target), "files": len(list(target.glob("*.csv"))), "source": str(src)}
+

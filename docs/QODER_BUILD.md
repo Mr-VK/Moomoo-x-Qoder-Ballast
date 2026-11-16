@@ -9,7 +9,7 @@ Context to load first: `docs/PRD.md`, `docs/AGENTS.md`, `qoder/desk.yaml`, `conf
 ## 0. Deploy the trading desk (Cloud Agents, Managed mode)
 - Follow `docs/LAUNCH.md`. `python scripts/qoder_deploy.py` prints every API request (a dry run). Add
   `--apply` to create them.
-- This creates 7 agents, 5 skills, 10 scheduled and 5 manual deployments.
+- This creates 4 agents (3 workers + 1 orchestrator), 5 skills, 9 scheduled and 5 manual deployments.
 - Ask QCA to check each agent's moomoo tool permissions in the console. Only `ballast-executor` may call
   `sim_trade_input_order`, `sim_trade_modify_order` and `sim_trade_cancel_order`. Take a screenshot for the deck.
 
@@ -50,13 +50,20 @@ and push it. These are its fields:
 
 **Hosting.** The repo is private, so the page needs authenticated access to `status.json`. Options (pick one
 in Qoder):
-- **(a)** A Reporter-generated `reports/dashboard.html`, with the data inlined at each run and an
-  `<meta http-equiv="refresh" content="900">` tag, opened from a Qoder deliverable (`DeliverArtifacts`).
+- **(a)** An Orchestrator-generated `reports/dashboard.html`, with the data inlined at each run and a
+  **Refresh now** button plus a 15-minute auto refresh. This is implemented: `python -m ballast dashboard`
+  rebuilds it from `reports/status.json`, and `eod` (and every command that writes status) refreshes it.
+  Open it as a Qoder deliverable (`DeliverArtifacts`) or from the repo.
 - **(b)** A small page that fetches the GitHub contents API with a read-only token that the owner pastes in once
   (kept in localStorage).
-- **(c)** Make a separate public status repo that receives only `status.json`.
+- **(c)** A separate public status repo that receives only `status.json`. This is implemented:
+  `qoder/github/status-mirror.yml` (inactive until the git token has `workflow` scope; then copy it to
+  `.github/workflows/`) publishes `status.json` + `dashboard.html` (as `index.html`) to
+  `Mr-VK/BallastStatus` using the `STATUS_MIRROR_TOKEN` secret, and refuses files with account ids or secrets.
+  Turn on GitHub Pages for that repo once; the same dashboard then fetches fresh `status.json` over HTTPS.
 
-Keep both light and dark themes, and make it readable on a phone.
+Keep both light and dark themes, and make it readable on a phone. The shipped page follows the OS theme,
+has a theme toggle, and uses a responsive grid with horizontal scroll for wide tables.
 
 **Done when:** the owner opens one link and sees numbers no older than 30 minutes during market hours.
 
@@ -64,6 +71,11 @@ Keep both light and dark themes, and make it readable on a phone.
 
 **Requirement.** An agent that answers questions about screening, portfolio, strategy, risk, planning, sentiment
 and fundamentals. It is read-only and cannot place orders.
+
+**Implemented here:** `scripts/qoder_forward.py` (dry run by default). It creates the environment, template and
+identity, saves ids to `qoder/analyst.json`, and `--test` asks one question on a 5-credit budget. The template has
+no moomoo MCP server, no order tools, no Write/Edit, and six A2A skills; `tests/test_forward.py` proves it. Run it
+on launch night after the PAT and read-only GitHub token are set.
 
 **Forward API** (base `https://api.qoder.com/api/v1/forward`, `Authorization: Bearer <PAT>`). Steps:
 1. Create an environment: `POST /environments`, with the same body as the Managed one (pip: pandas, numpy,

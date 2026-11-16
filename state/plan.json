@@ -1,0 +1,24 @@
+{
+  "day": "2026-11-16",
+  "equity": 999996.24,
+  "mode": "normal",
+  "risk_notes": [],
+  "weights": {
+    "SGOV": 0.7
+  },
+  "reasons": {
+    "SGOV": "ballast: T-bills hold everything not at risk"
+  },
+  "diagnostics": {
+    "mode": "normal",
+    "trend_candidates": [],
+    "unscaled_portfolio_vol": 0.0,
+    "regime_notes": [],
+    "risk_scale": 1.0,
+    "gross_risk": 0
+  },
+  "missing_data": [],
+  "pending_mr_state": {},
+  "thesis": "Liquid large/mid caps in a 200-day uptrend that just had a sharp RSI(2) pullback tend to bounce; T-bills hold the rest. No new entries while SPY is below its 200-day average.",
+  "invalidation": "Per trade: 3 ATR(10) stop or 5-session time exit. Sleeve: SPY below its 200-day average."
+}

@@ -1,54 +1,108 @@
 # Ballast
 
-A risk-first, multi-agent trading desk for the **Moomoo x Qoder AI Trading Agent Challenge** (Singapore, Nov 2026).
-Six Qoder Cloud Agents run a moomoo paper account: Researcher, Strategist, Risk Officer, Executor, Guardian, Reporter.
+A risk-first, multi-agent **paper-trading desk** for the **Moomoo x Qoder AI Trading Agent Challenge**
+(Singapore, Nov 2026). A $100,000 moomoo paper account is run by **three Qoder Cloud Agents plus an
+orchestrator**: a Strategist (research and plan), an independent Risk Officer (risk and guard), an Executor
+(orders), and a Desk Orchestrator (chains, reporting). A read-only Analyst answers questions in Forward mode.
 
-- Plan and reasoning: `docs/PLAN.md`
-- Day-by-day operations (SGT): `docs/RUNBOOK.md`
-- Setting it up in Qoder: `docs/PORTING.md`
-- Decision log: `docs/DECISIONS.md`; trading log: `state/journal/*.jsonl`
-- Growth profile for the fund-manager comparison: `config/growth.yaml` (backtest/shadow only)
-- Judging checklist: `docs/JUDGING.md`; kickoff questions: `docs/KICKOFF_QUESTIONS.md`
-- How the strategy was chosen (data, biases, results): `docs/RESEARCH.md`; research code: `research/`
+Paper only. No margin, no penny stocks, no HFT, no live order tools. Past and paper results do not
+predict live results. Not investment advice.
 
-## Strategy in brief
-Most of the account sits in SGOV (T-bills) plus a 10% cash buffer. Each day near the close the desk buys a fixed 3%
-slice of up to 10 liquid large/mid-cap stocks that are in a long-term uptrend but just had a sharp 1-3 day pullback
-(RSI(2) < 5), and sells each one on the bounce (close above its 5-day average), after 5 sessions, or on a 3-ATR stop.
-A one-day pre-holiday SPY slice into 25 Nov. Four kill switches move everything to SGOV. Long only, no leverage.
+## Start here
 
-Backtest gate (10 years, 502 simulated 8-session contests): passed. 68% of contests positive, median +0.09%,
-5th-percentile drawdown -1.22%, Sharpe 1.12 (0.36 over T-bills). Method, biases and stress tests: `docs/RESEARCH.md`.
+| If you want to... | Read |
+|---|---|
+| Run it for the first time | `QUICKSTART.md` |
+| See the shared decisions and non-negotiables | `SKILLS.md` |
+| Understand the product and how it is judged | `docs/PRD.md` |
+| See the build contract, data shapes and acceptance tests | `docs/SPEC.md` |
+| See what is in flight and who is doing what | `HANDOFF.md` |
+| See why a choice was made | `docs/DECISIONS.md` |
+| Map the repo to Qoder | `docs/PORTING.md` |
+| See the agent/tool matrix | `docs/AGENTS.md` |
+| See which news, sentiment, fundamentals and backtest sources are allowed | `docs/SOURCES.md` |
+| See the strategy research | `docs/RESEARCH.md` |
+
+## What it does
+
+- **Core (rule-based).** Buys liquid large/mid caps with RSI(2) < 5 while the close is above the 200-day
+  average and SPY is above its 200-day average. Exits above the 5-day average, after 5 sessions, or on a
+  3-ATR(10) stop. One 3x index ETF slot uses RSI(2) < 10 at 15% weight. Idle money sits in SGOV; 30% is
+  the normal cash target. A +10% SPY overlay holds into 25 Nov.
+- **Catalyst (agent-found, rule-scored).** The Strategist writes ideas with entry, stop, target, horizon,
+  catalyst text, strength and sources. `ballast ideas` scores 0-100 (reward:risk 40, trend 20, catalyst
+  20, liquidity 10, stop sanity 10); only >= 70 trades. Risk 0.5% per trade, 2% open risk, 30% catalyst
+  gross, 4 open, 6 new/day, <= 2 swing sessions, intraday flat by 15:10 (12:10 on 27 Nov).
+- **Risk.** Soft at -2% (half risk, no new entries), daily kill at -3%, drawdown kill at -6%. 40
+  orders/day, 3% price band, no margin. The Risk Officer can only shrink or veto; only the Executor
+  places orders; the Risk Officer writes kill/exit tickets and the Orchestrator hands them over.
+- **Audit.** Every idea, score, risk verdict, order, fill, risk event and daily report is in
+  `state/journal/` and `reports/`.
 
 ## Quick start
+
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q                         # 16 tests
-./scripts/backtest_local.sh                 # download free daily data, run the gate for both profiles
-python -m ballast backtest --synthetic      # plumbing only: results mean nothing
-python -m ballast gate                      # PLAN section 5 gate on data/bars (writes reports/backtest/)
+python -m pytest -q
+python -m ballast seed-bars          # recent daily bars shipped with the repo
+python -m ballast check-data
+python -m ballast backtest --start 2016-01-01
+python -m ballast gate
 ```
 
-## Live commands (each agent owns one)
+Then connect a paper account and run a day:
+
+```bash
+python -m ballast bind-account --account-id <ID> --market 100 --account-type 1 \
+  --title "<paper title>" --equity <EQUITY> --cash <CASH> --contest
+python -m ballast ingest-account --cash raw/cash.json --positions raw/positions.json --snapshot raw/quotes.json
+python -m ballast account-check --require-contest
+python -m ballast session-info
+python -m ballast plan
+python -m ballast risk-check
+python -m ballast guard
+python -m ballast eod
 ```
-python -m ballast session-info   # is the market open, plan time
-python -m ballast plan           # Strategist  -> state/plan.json, state/tickets.json
+
+Full instructions, account switching, troubleshooting and safety rules: `QUICKSTART.md`.
+
+## Live commands
+
+```bash
+python -m ballast session-info   # is today a session, when is the plan (ET)
+python -m ballast plan           # Strategist -> state/plan.json, state/tickets.json
 python -m ballast risk-check     # Risk Officer -> state/approved.json, state/rejected.json
-python -m ballast record-fills   # Executor    <- state/fills.json
-python -m ballast guard          # Guardian    -> state/kill_tickets.json on a kill
-python -m ballast eod            # Reporter    -> reports/daily/<day>.md, reports/dashboard.html
+python -m ballast record-fills   # Executor <- state/fills.json
+python -m ballast guard          # Risk Officer -> kill/exit tickets
+python -m ballast eod            # Orchestrator -> reports/daily, reports/status.json, dashboard
+python -m ballast dashboard      # rebuild reports/dashboard.html from status.json
 python -m ballast stop | resume  # owner's manual kill switch
+python -m ballast account-check  # binding + account snapshot sanity
 ```
 
 ## Layout
+
 ```
-ballast/      strategy, risk, orders, live steps, backtest, metrics, reports, CLI
-config/       contest.yaml (default), conservative.yaml (fallback)
-qoder/        desk.yaml (agents, permissions, schedules), skills/ (4 Qoder skills)
-scripts/      qoder_deploy.py (Qoder API), backtest_local.sh
-state/        shared files between agents + journals (committed: this is the audit trail)
-reports/      daily reports, dashboard, backtest output
+ballast/      strategy, risk, orders, live steps, MCP ingest, backtest, reports, CLI
+config/       active.yaml (default), contest.yaml (fallback), conservative.yaml, growth.yaml
+qoder/        desk.yaml (4 agents: 3 workers + orchestrator, 5 skills, 14 deployments), role skills
+scripts/      qoder_deploy.py (agents), qoder_forward.py (Analyst), backtest_local.sh
+state/        shared files + append-only journals (committed: the audit trail)
+reports/      daily reports, status.json, dashboard, backtest output
+seed/         compact recent daily bars for a cold cloud start
+tests/        engine, risk, live, Qoder permissions, dashboard, Analyst
+qoder/github/ status-mirror.yml: paper-only status feed to the public mirror (move to `.github/workflows/` after granting the token `workflow` scope)
 ```
 
-Paper trading only. Past and paper results do not predict live results. Not investment advice.
+## Docs
+
+- `docs/PRD.md` — product requirements, personas, judging map, risks, timeline.
+- `docs/SPEC.md` — spec kit: requirements, data contracts, acceptance, reuse, change protocol.
+- `SKILLS.md` — shared memory, decisions, read order, agent rules.
+- `HANDOFF.md` — owner input log, current state, cutover and daily runbooks.
+- `QUICKSTART.md` — layman path from clone to paper trading.
+- `docs/AGENTS.md` — agent roster, tools, schedule.
+- `docs/SOURCES.md` — news, sentiment, fundamentals, backtest/simulation sources and the copy-trading decision.
+- `docs/RESEARCH.md` — strategy research and backtest method.
+- `docs/DECISIONS.md` — dated decision history.

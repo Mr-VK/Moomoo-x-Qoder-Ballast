@@ -1,20 +1,29 @@
 ---
 name: ballast-catalyst
 description: Strategist playbook for Ballast catalyst trades. How to find news, opening-range, earnings and theme setups in liquid US stocks/ETFs/options, write them as scored ideas, and let `ballast ideas` decide (70+ only).
-version: 1.0.0
+version: 1.3.0
 ---
 
 # Catalyst trades (Ballast Active)
+
+Read `SKILLS.md`, `HANDOFF.md` and `docs/PRD.md` first. The live numbers are in `config/active.yaml`.
+Run `python -m ballast account-check` before any trading step; if it fails, stop.
 
 Goal: a few high-quality trades a day with a clear stop and take-profit, on top of the rule-based dip-buy core.
 Every idea is scored 0-100 by `python -m ballast ideas` (formula in `ballast/catalyst.py`); only 70+ is traded.
 You propose; the score, the Risk Officer and the limits decide. Never pad an idea to reach 70.
 
 ## Rules that never bend
+- **US only.** US-listed stocks and ETFs, US news and calendars only. Ignore HK, SG, JP and CN symbols, news,
+  holidays and flows. The desk runs only when `session-info` says `is_session` is true: never on weekends, 26 Nov
+  (Thanksgiving) or any NYSE/Nasdaq holiday; 27 Nov is a half day (close 13:00 ET).
 - Liquid names only: price $5+ (no penny stocks), 20-day average dollar volume $50M+. Prefer mega caps and
   index/sector ETFs. Leveraged ETFs are allowed (smaller cap per trade). No margin beyond cash.
 - Every idea has an entry, a stop and a target. Reward:risk at least 1.5, aim for 2+. Stop 0.5-2 x ATR(10).
-- Holding: `intraday` (closed by 15:45 ET) or `swing` (at most 2 sessions). Nothing longer.
+- Holding: `intraday` (no new entries after 15:10 ET; 12:10 ET on 27 Nov) or `swing` (at most 2 sessions).
+  Nothing longer. The 15:20 closing chain is for swing/core decisions, not a new intraday entry.
+- Combined core + catalyst gross <= 98% of equity; keep the 30% cash target and the 5% hard cash floor
+  (SGOV is the cash sleeve). No margin.
 - Options: single-leg calls/puts only, 1-2 day expiry, near the money, only for a strong dated catalyst
   (strength 3). Premium paid is the whole risk (max 1% of equity per trade). Exit at -50% or +100% premium.
 - Shorts: only liquid large caps or inverse ETFs, only with a bearish catalyst and a downtrend.
@@ -28,10 +37,23 @@ You propose; the score, the Risk Officer and the limits decide. Never pad an ide
 | Midday 12:30 | Bull/bear flags after a morning trend; sector rotation; news since the open |
 | Closing 15:20 | Swing into next day for a dated catalyst (earnings after the close, Black Friday); `horizon: "swing"` |
 
-Theme radar (headline keywords that moved liquid names this month): Anthropic IPO (watch listed AI names and
-cloud partners: AMZN, GOOGL), OpenAI, SpaceX / Musk (TSLA), xAI, Trump / tariffs, NVDA earnings (18 Nov after the
-close: NVDA, AMD, AVGO, SMCI, SOXL, QQQ), Black Friday retail (27 Nov: WMT, AMZN, TGT, COST, BBY, XRT), macro (CPI,
-PPI, FOMC minutes 18 Nov). A headline only counts if a liquid ticker is named and price/volume confirm it.
+Theme radar (`config/active.yaml` -> `research.themes` and `research.events`; verify each dated claim on the
+primary source before trading):
+- **Tech / AI / semis.** NVDA CEO transition (Jensen Huang resigned 12 Nov 2026; CFO Colette Kress is interim
+  CEO) and NVDA Q3 earnings on **Tue 17 Nov after the close** (confirm on NVIDIA IR). Read-through: AMD, AVGO,
+  MU, ORCL, MSFT, GOOGL, META, AMZN. Anthropic is private: its IPO is priced **Wed 18 Nov** and expected to
+  trade **Thu 19 Nov** (subject to clearance), so trade listed AI names and cloud partners, not Anthropic itself.
+- **Retail / e-commerce.** Black Friday week (27 Nov, half day), holiday sales, promotions and guidance:
+  AMZN, WMT, COST, HD, LOW, TJX, NKE, BKNG, UBER, PYPL, DKS, BURL, WSM, CROX.
+- **F&B.** Holiday volumes, input costs, defensive rotation: KO, PEP, MCD, SBUX, MDLZ, MO, PM, CASY, USFD,
+  PFGC, TXRH, WING.
+- **Healthcare.** FDA decisions, trial read-outs, Medicare/policy headlines, managed-care guidance: LLY, UNH,
+  JNJ, ABBV, MRK, TMO, ABT, DHR, AMGN, ISRG, MDT, ELV, GILD, SYK, CVS, BMY.
+- **Macro.** FOMC October minutes on **Wed 18 Nov, 14:00 ET** (federalreserve.gov). No FOMC meeting is
+  scheduled inside 17-27 Nov; the next one is 8-9 Dec. Also CPI/PPI releases if they land in the window.
+
+A headline only counts if a liquid US ticker is named and price/volume confirm it. Two headlines on one name
+still count as one catalyst.
 
 Evidence from earlier research (owner's intraday study, 123 days of 1-minute data): an opening-range breakout by
 10:00 ET (15-min range, 1% stop, 0.7% trailing exit after +1%) was positive only on TSLA (+2.6% over 93 trades,
@@ -40,9 +62,26 @@ on other names they need a real catalyst to score. Which headline matters beats 
 
 ## How to research quickly (keep tool calls few)
 1. `news_search` and `quote_economic_calendar_hot` (moomoo), plus 1-3 WebSearch queries on the theme radar.
-2. For candidates: `python -m ballast fetch --years 1 --symbols A B C` (daily bars), then today's price from
-   `python -m ballast snapshot` output or moomoo `quote_cur_kline` (ktype 1 = 1-minute bars for the opening range).
-3. Write `state/ideas.json`:
+   `news_search` gives articles, notices and reports with sources; put the primary URL in the idea.
+2. Context, in this order of trust:
+   - **Fundamentals** (support, not a trade trigger): `quote_company_profile`, `quote_financials_statements`,
+     `quote_research_analyst_consensus`, `quote_valuation_detail`. Use them to reject broken stories and to
+     sanity-check a target, not to generate an intraday entry.
+   - **Positioning/sentiment** (weak evidence, never the sole reason): `quote_capital_flow` /
+     `quote_capital_flow_history`, `quote_short_interest`, `quote_daily_short_volume`,
+     `quote_insider_trade_list`, `quote_shareholders_institutional`, `quote_shareholders_holding_changes`.
+     Community posts (`quote_community_search`) are unverified; they can point at a theme but never raise
+     catalyst strength above 1 without a named source and price/volume confirmation.
+   - **Screens/themes**: `quote_stock_screen` (US), `quote_plate_list`, `quote_plate_stock`,
+     `quote_owner_plate`, `quote_ipo_list_us`, option IV from `quote_option_chain` / `quote_option_volatility`.
+   `quote_top_ten_brokers` is HK-only and does not apply. Do not use another trader's copied trades as an
+   idea: see `docs/SOURCES.md` (no leaderboard API; the copy button is app-only and outside our audit trail).
+3. For candidates, use the existing daily bars in `data/bars/` first. If a name is missing, pull
+   `quote_history_kline` from MCP and write it with `python -m ballast ingest-bars --symbol <SYM> --raw <file>`.
+   For today's price, use `quote_cur_kline` (ktype 1 = 1-minute bars for the opening range) or
+   `quote_market_snapshot`, then write `state/snapshot.json` with `python -m ballast ingest-snapshot --raw <file>`.
+   `python -m ballast fetch` / `snapshot` (yfinance) is for a laptop only; the Qoder cloud cannot reach Yahoo.
+4. Write `state/ideas.json`:
 ```json
 [{"id": "2026-11-17-TSLA-orb", "symbol": "TSLA", "side": "long", "instrument": "stock",
   "entry": 351.2, "stop": 347.6, "target": 358.4, "horizon": "intraday", "session": "regular",

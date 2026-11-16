@@ -13,11 +13,11 @@ def test_mode_transitions(cfg):
     d = pd.Timestamp("2026-11-17")
     m, s, _ = risk.update_mode(cfg, s, 100_000, d, 100_000)
     assert m == "normal"
-    m, s, _ = risk.update_mode(cfg, s, 99_200, d)
+    m, s, _ = risk.update_mode(cfg, s, 98_000, d)
     assert m == "soft"
     m, s, _ = risk.update_mode(cfg, s, 99_900, d)
     assert m == "soft", "the worst mode of the day sticks"
-    m, s, _ = risk.update_mode(cfg, s, 98_700, d)
+    m, s, _ = risk.update_mode(cfg, s, 96_900, d)
     assert m == "kill_day"
     m, s, _ = risk.update_mode(cfg, s, 98_700, pd.Timestamp("2026-11-18"), 98_700)
     assert m == "normal", "new session resets the daily mode"
@@ -26,7 +26,7 @@ def test_mode_transitions(cfg):
 def test_drawdown_kill_cooloff_and_new_peak(cfg):
     s = risk.new_state(cfg)
     m, s, _ = risk.update_mode(cfg, s, 101_000, pd.Timestamp("2026-11-17"), 100_000)
-    m, s, _ = risk.update_mode(cfg, s, 98_400, pd.Timestamp("2026-11-18"), 98_600)
+    m, s, _ = risk.update_mode(cfg, s, 94_900, pd.Timestamp("2026-11-18"), 98_600)
     assert m == "kill_dd" and s["kill_dd_until"] == "2026-11-19"
     m, s, _ = risk.update_mode(cfg, s, 98_500, pd.Timestamp("2026-11-19"), 98_500)
     assert m == "kill_dd"

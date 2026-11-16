@@ -1,7 +1,8 @@
 # Ballast: plan for the Moomoo x Qoder AI Trading Agent Challenge
 
-> **Update 16 Nov (after kickoff):** the contest runs the Active profile with a catalyst sleeve. The current spec is
-> `docs/PRD.md`; the schedule is in `docs/AGENTS.md`. This file is kept as the 15 Nov plan.
+> **Update 17 Nov:** the desk is now three workers plus one orchestrator. `docs/PRD.md` is the current spec;
+> `docs/AGENTS.md` is the current roster and schedule. This file is kept as the 15 Nov plan, with the roster and
+> schedule below updated to match.
 
 Prepared 15 Nov 2026. Separate from Project Alpha: no shared code, strategy, data or accounts.
 
@@ -12,7 +13,7 @@ Judging (per the event page, "subject to change"):
 | Criterion | Weight | What it rewards | Ballast's answer |
 |---|---|---|---|
 | Risk-adjusted return | 25% | Return per unit of risk over 17-28 Nov | Small, steady gains with a tiny drawdown: most of the account in T-bills, small fixed slices in oversold uptrending stocks |
-| Qoder & Cloud Agent usage | 30% | Multi-agent orchestration, automation, dashboards, reports, reusable skills | Six Cloud Agents on schedules, per-agent MCP permissions, four reusable skills, a live dashboard, daily reports |
+| Qoder & Cloud Agent usage | 30% | Multi-agent orchestration, automation, dashboards, reports, reusable skills | Three Cloud Agents plus one orchestrator on schedules, per-agent MCP permissions, five reusable skills, a live dashboard, daily reports |
 | Strategy & risk design | 30% | Clear thesis, invalidation, position limits, drawdown responses, kill switches | Written thesis per sleeve, hard limits in config, soft stop / daily kill / drawdown kill / manual STOP, independent risk officer |
 | Reusability & docs | 15% | Others can run and understand it | One config file, one CLI, tests, runbook, decision log in git |
 
@@ -77,23 +78,25 @@ agent-run, 8-session contest, and it stays private.
 | Manual kill | `python -m ballast stop` creates `state/STOP`: same as daily kill until `resume` |
 | Order checks | Universe, whole shares, no shorting, cash available after sells, limit within 3% of last, 30 orders/day |
 | Separation of duties | Only the Executor agent may place orders (Qoder MCP permission policy: always_allow for the Executor, always_deny for everyone else); the Risk Officer can only shrink or veto |
-| Stops | moomoo paper orders are limit or market only (no STOP), so the Guardian agent checks at 10:00, 12:00, 14:00 ET and at the start of the closing chain, and raises the kill |
+| Stops | moomoo paper orders are limit or market only (no STOP), so the Risk Officer `guard` runs every hour at :15 (10:15-15:15 ET) and at the start of the closing chain, and raises the kill |
 
 ## 4. The agent desk on Qoder
 
-Six role agents plus two thin coordinators, each with its own system prompt, model tier, skills and moomoo MCP
-permissions (`qoder/desk.yaml`; who does what and why: `docs/AGENTS.md`). The closing chain is one Qoder
-multi-agent session: the desk lead delegates to Researcher -> Strategist -> Risk Officer -> Executor in a shared
-sandbox; every hand-off is a file, committed to git at the end (that is the decision log).
+Three worker agents plus an orchestrator, each with its own system prompt, model tier, skills and moomoo MCP
+permissions (`qoder/desk.yaml`; who does what and why: `docs/AGENTS.md`). The chains are Qoder multi-agent
+sessions: the orchestrator delegates to Strategist -> Risk Officer -> Executor in a shared sandbox; every hand-off
+is a file, committed to git at the end (that is the decision log).
 
 | Deployment | When (ET / SGT) | Agents | Does |
 |---|---|---|---|
-| ballast-morning | 09:05 / 22:05 | Researcher | Daily bars, events calendar, account snapshot |
-| ballast-guardian | 10:00, 12:00, 14:00 / 23:00, 01:00, 03:00 | Guardian (+ Executor child) | Loss check; on a kill the Executor flattens in the same session |
-| ballast-desk | 15:20 / 04:20 | Desk lead -> Researcher, Strategist, Risk Officer, Executor | Guard, snapshot, `plan` + thesis, `risk-check` verdict, approved LIMIT orders (sells first, one re-price), fills |
-| ballast-report | 16:10 / 05:10 | Reporter | `ballast eod`: daily report, dashboard, summary for the deck |
+| ballast-premarket | 08:45 / 21:45 | Orchestrator -> Strategist, Risk Officer, Executor | Bars, events, account; plan + thesis; verdict; approved LIMIT orders (sells first, one re-price) |
+| ballast-open | 09:50 / 22:50 | Orchestrator -> full chain | Opening-range and news follow-through |
+| ballast-midday | 12:30 / 01:30 | Orchestrator -> full chain | Midday re-plan (not 27 Nov) |
+| ballast-guard | :15, 10:15-15:15 / hourly | Orchestrator -> Risk Officer, Executor | Loss, stop and target checks; the Executor flattens on a kill |
+| ballast-close | 15:20 / 04:20 | Orchestrator -> full chain | Snapshot, plan, verdict, orders, fills |
+| ballast-report | 16:10 / 05:10 | Orchestrator | `ballast eod`: daily report, dashboard, summary for the deck |
 
-Half day 27 Nov: Guardian 10:00 and 11:00 ET, desk 12:20 ET (01:20 SGT Sat), report 13:10 ET.
+Half day 27 Nov: guard to 12:15, close 12:20 ET (01:20 SGT Sat), report 13:10 ET.
 
 ## 5. Gate before trading (run 15 Nov, before kickoff)
 

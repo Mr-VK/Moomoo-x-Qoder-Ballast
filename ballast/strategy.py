@@ -270,7 +270,10 @@ def build_plan(cfg: Cfg, bars: dict[str, pd.DataFrame], day: pd.Timestamp, mode:
     w = {s: round(x, 4) for s, x in w.items() if x > 0.0005}
     buf = float(p.get("cash_buffer", 0.0))      # cash kept beside SGOV so entries don't force an SGOV sale each time
     if p.get("use_ballast", True):              # active profiles keep idle money as cash (intraday trades need it)
-        w[cfg.universe.ballast] = round(max(0.0, 1 - sum(w.values()) - buf), 4)
+        if k == 0:                              # kill mode: everything to T-bills, no operating cash buffer
+            w = {cfg.universe.ballast: 1.0}
+        else:
+            w[cfg.universe.ballast] = round(max(0.0, 1 - sum(w.values()) - buf), 4)
         reasons[cfg.universe.ballast] = "ballast: T-bills hold everything not at risk"
     diag["gross_risk"] = round(sum(x for s, x in w.items() if s != cfg.universe.ballast), 4)
     return Plan(day, w, {s: reasons.get(s, "") for s in w}, diag, new_mr)

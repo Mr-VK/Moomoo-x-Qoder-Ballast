@@ -1,0 +1,160 @@
+# SKILLS.md: shared memory and decisions
+
+_Last updated: 17 Nov 2026, SGT. Owner: Karthik. Repo: `Mr-VK/Ballast`._
+
+This is **not** a Qoder skill. It is the read-first memory file for every Ballast agent and human
+thread. Read it before your role skill. It tells you what we are doing, what has been decided, where
+the source of truth is, and what you must never do.
+
+## 1. The brief in one paragraph
+
+Ballast is a paper-trading desk for the **Moomoo x Qoder AI Trading Agent Challenge** (Singapore,
+Nov 2026). It runs a $100,000 US paper account for 8 sessions: 17-20 and 23-25 Nov full days, 26 Nov
+closed, and 27 Nov a half day (13:00 ET close). Submission is 30 Nov 23:59 SGT; finals are 8 Dec.
+The product must produce a **credible, risk-adjusted return** through a repeatable process, and it
+must be **reusable**: another person can copy the repo, edit one config file, connect their own
+paper account, and run the same daily loop. "Standardized" means a standardized process and risk
+limits, **not** a guaranteed or fixed return.
+
+## 2. Non-negotiables
+
+- **Paper only.** Live `trading_order_*` and crypto order tools are disabled for every agent. Only the
+  Executor may call `sim_trade_input_order`, `sim_trade_modify_order`, or `sim_trade_cancel_order`.
+- **MCP only** for market data, account data and orders. No OpenD anywhere in this project.
+- **No margin beyond cash. No penny stocks. No high-frequency trading.**
+- **No secrets in the repo.** The GitHub token is fine-grained to `Mr-VK/Ballast` (Contents RW,
+  Metadata R) and lives in the owner's password manager. Never commit `.env`, credentials, raw
+  account payloads, or downloaded market data (`data/`, `raw/`).
+- The moomoo OAuth grant **skips `quote:write`**. Never load live-account credentials into an agent.
+- **No trade on stale or missing data.** Stop and report instead.
+- If a decision, permission or data shape is unclear, write the question in `HANDOFF.md` §4. Do not
+  improvise a trade.
+- Nothing here is investment advice. Backtests and paper results do not predict live results.
+
+## 3. Read order and source of truth
+
+| Question | Read |
+|---|---|
+| What are we doing, and what is decided? | `SKILLS.md` (this file) |
+| What is in flight, and what did the owner last ask? | `HANDOFF.md` |
+| What must the product do, for whom, and how is it judged? | `docs/PRD.md` |
+| What are the interfaces, data shapes and acceptance tests? | `docs/SPEC.md` |
+| Which news, sentiment, fundamentals and backtest sources are allowed? | `docs/SOURCES.md` |
+| What are the live numbers? | `config/active.yaml` |
+| What is the bound account and contest start? | `state/moomoo.json`, `state/contest.json` |
+| What happened? | `state/journal/*.jsonl`, `reports/status.json` |
+| Why was a choice made? | `docs/DECISIONS.md` (append-only history) |
+| How do I run or port it? | `QUICKSTART.md`, `docs/PORTING.md` |
+| What does my role do? | `qoder/skills/<role>/SKILL.md` |
+
+Rules of precedence:
+1. **Numbers and limits:** `config/active.yaml` wins over prose.
+2. **Account identity:** `state/moomoo.json` + `state/contest.json` win; account IDs are never
+   hardcoded in prompts or code.
+3. **Requirements:** `docs/PRD.md` wins for intent; `docs/SPEC.md` wins for interfaces.
+4. **History:** `docs/DECISIONS.md` is never rewritten; supersede with a new dated entry.
+5. If two docs disagree, use the rule above, then log the correction. Do not silently pick one.
+
+## 4. Decisions
+
+Statuses: **Approved** (owner or contest rule), **Build default** (implemented; owner can change),
+**Open** (needs the owner).
+
+| ID | Date | Decision | Status | Where |
+|---|---|---|---|---|
+| D01 | 16 Nov | 8 US paper sessions; $100k; submission 30 Nov 23:59 SGT; finals 8 Dec | Approved | PRD |
+| D02 | 16 Nov | MCP only for data/account/orders; no OpenD | Approved | SPEC §2 |
+| D03 | 16 Nov | Active profile: stock dip 10 x 8% + one 3x ETF slot at 15%; SGOV ballast; 30% cash target | Approved | `config/active.yaml` |
+| D04 | 16 Nov | Kills -2% soft / -3% day / -6% drawdown; 40 orders/day; 3% price band | Approved | `config/active.yaml` |
+| D05 | 16 Nov | Catalyst sleeve: score >= 70, 0.5% risk/trade, 2% open risk, 30% gross, 4 open, 6 new/day, <= 2 swing sessions, 1% option premium, shorts allowed | Approved | `config/active.yaml`, `ballast/catalyst.py` |
+| D06 | 16 Nov | Intraday entries stop at **15:10 ET**, half day **12:10 ET** (was 15:45/12:45) | Build default; owner confirm | `config/active.yaml` |
+| D07 | 16 Nov | Combined core + catalyst gross ceiling **98%**, hard cash floor **5%** after any risk-asset buy; SGOV is exempt because it is the cash sleeve | Build default; owner confirm | `config/active.yaml`, `ballast/risk.py` |
+| D08 | 16 Nov | Account switch is a **binding**, not a config edit: `bind-account` archives the old journal and starts a clean contest journal | Approved | `ballast/live.py`, CLI |
+| D09 | 16 Nov | Data path is MCP-first; the cloud cannot reach Yahoo; ship a recent-bar seed and refresh from MCP | Approved | `ballast/data.py`, `seed/` |
+| D10 | 16 Nov | Dashboard and Ballast Analyst are built in Qoder; Analyst is read-only, Forward mode with A2A, fed by `reports/status.json` and the journal. Dashboard is also generated by `ballast dashboard` and mirrored (paper-only) to the public `BallastStatus` repo | Approved in principle; owner adds the mirror token and enables Pages | `docs/QODER_BUILD.md`, `qoder/github/status-mirror.yml` |
+| D11 | 16 Nov | 7 agents, 5 skills, 15 deployments (10 scheduled + 5 manual) | Superseded by D18 | `qoder/desk.yaml` |
+| D12 | 16 Nov | "Standardized returns" means a repeatable process and limits, not a promise; report risk-adjusted metrics, not just raw return | Approved framing | PRD §3 |
+| D13 | 16 Nov | Shorts and single-leg options are experiments; drop a setup after 5 losing trades or a hard broker rejection | Approved | PRD §7 |
+| D14 | 16 Nov | Credit target <= 1,350 of the 1,500 Pro credits; hard stop if usage approaches the cap | Open | `docs/LAUNCH.md` |
+| D15 | 16 Nov | Contest account arrives 17 Nov; the current practice account is for experiments only | Approved | HANDOFF §5 |
+| D16 | 16 Nov | ATR = simple mean of true range over n days; this is the backtested definition. Do not change to Wilder smoothing without rerunning the backtest | Build default | `ballast/indicators.py`, SPEC §5 |
+| D17 | 16 Nov | All 104 moomoo tools are listed in `qoder/moomoo_tools.txt`; the deploy script requires it and marks every tool allow or deny | Approved | `qoder/`, `scripts/qoder_deploy.py` |
+| D18 | 17 Nov | **3 worker agents + 1 orchestrator.** Strategist = research + plan (absorbs Researcher); Risk Officer = risk check + guard (absorbs Guardian); Executor = orders; Orchestrator = chains + reporting (absorbs Reporter/Desk Lead). 5 skills, 14 deployments (9 scheduled + 5 manual). Separation of duties is unchanged: Risk never places, Executor only places approved tickets | Approved (owner) | `qoder/desk.yaml`, `docs/AGENTS.md` |
+| D19 | 17 Nov | **No copy-trading automation.** The moomoo leaderboard Copy button is app-only; there is no MCP/OpenAPI endpoint for top traders or their positions. Copying is selection-biased, lagged, unauditable and incompatible with our risk limits. A leaderboard name may be a weak idea lead (strength <= 1) that still passes `ideas` and `risk-check`; it is never a strategy or an order source | Approved | `docs/SOURCES.md` §7, `qoder/skills/ballast-catalyst` |
+| D20 | 17 Nov | **US only.** No HK/SG/JP/CN symbols, news, calendars or flows. Weekends, 26 Nov and NYSE/Nasdaq holidays are no-op days; 27 Nov is a half day. Theme radar: tech/AI and semis (NVDA CEO transition, earnings 17 Nov; Anthropic prices 18 Nov and trades 19 Nov), retail/e-commerce (Black Friday), F&B, healthcare. FOMC October minutes 18 Nov 14:00 ET; no FOMC meeting in the window | Approved (owner) | `config/active.yaml` `research:`, `qoder/skills/ballast-catalyst` |
+
+## 5. Current build state
+
+- **Done:** account binding, MCP payload normalizers, `bind-account` / `ingest-*` / `account-check` /
+  `seed-bars` CLI, combined gross + cash reserve, flat-by enforcement, kill mode moves everything to
+  SGOV, Active profile is the default config, docs and 5 skills aligned, all 104 moomoo tools
+  configured, self-contained dashboard + public status mirror workflow, Forward/A2A Analyst script,
+  seed archive (164 symbols, 3 MB), live MCP payload verification, end-to-end dry run on the practice
+  paper account, 39 tests pass.
+- **In progress:** none code-side. The remaining work needs the contest account or owner tokens.
+- **Not started:** deploy the desk, create the Analyst, enable the mirror, 1-share smoke order,
+  contest-account cutover, final deck and post-mortem.
+- **Known gap:** the contest account id is still pending; do not trade the contest until it is bound and
+  `account-check --require-contest` passes.
+
+## 6. Agent roster and rules
+
+Three workers plus one orchestrator (D18). The Analyst is a separate read-only Forward agent, not part of
+the trading chain.
+
+| Agent | Job | May place orders? | Must read |
+|---|---|---|---|
+| Ballast Orchestrator | Run the fixed chains and hourly guard; delegate, report, dashboard, final package | No | desk + report |
+| Ballast Strategist | Data, news/sentiment/fundamentals research, catalyst ideas, core plan | No | desk + catalyst + moomoo |
+| Ballast Risk Officer | Approve, shrink or veto; hourly guard; write kill/exit tickets | No | desk + risk + moomoo |
+| Ballast Executor | Place exactly the approved tickets; reconcile fills | **Yes, paper only** | desk + moomoo |
+| Ballast Analyst | Read-only Q&A for the owner and judges | No | Analyst spec |
+
+Every agent:
+1. Read `SKILLS.md`, `HANDOFF.md`, `docs/PRD.md`, and your role skill before acting.
+2. Run `python -m ballast account-check` before any trading step. If it fails, stop.
+3. Write only the files your role owns. Do not edit another agent's output or the risk limits.
+4. Append a 5-line note to `HANDOFF.md` when done: what you did, what you found, what is next,
+   what is blocked, and the evidence path.
+5. Never use a live order tool, never write a secret, never fetch Yahoo from the cloud, and never
+   place an order if the data is stale.
+6. If you want to change a limit or the strategy, write a proposal in `HANDOFF.md` §4. Only the owner
+   approves it.
+
+## 7. Owner input and open questions
+
+- **Contest account:** ID, title, market, account type and starting equity arrive 17 Nov. Until then,
+  the practice account may be used for experiments only.
+- **D06 / D07:** confirm 15:10 flat-by and the 98% / 5% combined limits.
+- **Dashboard hosting:** public `BallastStatus` repo + Qoder Sites or GitHub Pages, or keep it
+  private and show it from the session Files API? Owner decision.
+- **Options and shorts:** keep only if the paper account accepts them and the first live results are
+  not negative after 5+ trades.
+- **Credits/models:** confirm the Pro plan and model IDs on launch night; target <= 1,350 credits.
+- **Final deck:** who narrates the Qoder-usage story and the risk process.
+
+## 8. Update protocol
+
+When the owner makes a decision that changes scope, limits, architecture or a deliverable:
+1. Add a row to §4 (one or two lines).
+2. Append a dated entry to `docs/DECISIONS.md` with the reason and the alternatives considered.
+3. Update `docs/PRD.md` if a requirement or success measure changed.
+4. Update `docs/SPEC.md` if an interface, data shape or acceptance test changed.
+5. Update `HANDOFF.md` if another agent or thread must act.
+6. Never delete history. Mark the old row as superseded and link the new ID.
+
+When the owner sends a message, log it in `HANDOFF.md` §1 first. That is the single chronological
+inbox, so nothing is lost between agents or threads.
+
+## 9. Glossary
+
+- **Core:** the rule-based stock dip-buy plus the single 3x ETF slot.
+- **Catalyst:** a news, event or opening-range trade proposed by the Strategist and scored 0-100.
+- **SGOV:** the T-bill ETF used as the cash/ballast sleeve.
+- **Binding:** the account identity in `state/moomoo.json`; switching it archives the old state.
+- **Ticket:** a proposed order with symbol, side, quantity, limit, reason and risk fields.
+- **Kill:** a risk mode that moves risk assets to SGOV and blocks new risk.
+- **Flat-by:** the ET time after which no new intraday catalyst entry is allowed.
+- **R:** reward multiple; average R is the average profit or loss divided by the initial risk.
+- **A2A:** agent-to-agent mode used by the read-only Analyst.
+- **MCP:** the moomoo Model Context Protocol server; the only market-data/order path.

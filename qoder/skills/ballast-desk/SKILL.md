@@ -1,66 +1,89 @@
 ---
 name: ballast-desk
-description: Operate the Ballast trading desk. How the repo, the state files, the commands and the six agent roles fit together. Load this first in every Ballast session.
-version: 2.0.0
+description: Operate the Ballast trading desk. How the repo, the state files, the commands and the four agent roles (orchestrator + strategist + risk officer + executor) fit together. Load this first in every Ballast session.
+version: 3.1.0
 ---
 
 # Ballast desk
 
 Ballast is a risk-first, multi-agent trading desk for the Moomoo x Qoder AI Trading Agent Challenge.
-It trades a moomoo **paper** account (USD 100,000 start) in liquid US stocks and ETFs (no penny stocks, no margin).
-The contest profile is `config/active.yaml` (`BALLAST_CONFIG`); the product spec is `docs/PRD.md`.
+It trades a moomoo **paper** account (USD 100,000 start) in liquid **US** stocks and ETFs (no penny stocks, no
+margin). There is no HK, SG, JP or CN exposure, news or calendar in this desk.
+The contest profile is `config/active.yaml` (`BALLAST_CONFIG`); the product spec is `docs/PRD.md`; the build
+contract is `docs/SPEC.md`; the shared decisions are in `SKILLS.md`; the source inventory is `docs/SOURCES.md`.
+Read `SKILLS.md` and `HANDOFF.md` first.
 
 ## The idea in one paragraph
 Two sleeves. **Core (rule-based, backtested):** near the close, buy an 8% slice of up to 10 liquid stocks in a
 long-term uptrend that just had a sharp pullback (RSI(2) under 5), plus one 3x index ETF slot at 15% (RSI(2) under
 10); exit on the bounce above the 5-day average, after 5 sessions, or on a 3-ATR stop. Idle money sits in SGOV,
-with 30% kept as cash. **Catalyst (agent-found, rule-scored):** the Strategist finds news, theme and opening-range
-ideas; `ballast ideas` scores each 0-100 and only 70+ becomes a ticket, risking 0.5% of equity to a hard stop,
-intraday or held 2 sessions at most (skill `ballast-catalyst`). A risk officer can only shrink or block trades.
-Kill switches (-2% soft, -3% day, -6% drawdown) stop new risk and flatten.
+with 30% kept as cash. **Catalyst (agent-found, rule-scored):** the Strategist researches news, sentiment,
+fundamentals and opening-range setups; `ballast ideas` scores each 0-100 and only 70+ becomes a ticket, risking
+0.5% of equity to a hard stop, intraday or held 2 sessions at most (skill `ballast-catalyst`). The Risk Officer
+can only shrink or block trades. Kill switches (-2% soft, -3% day, -6% drawdown) stop new risk and flatten.
 
-## Session setup (every agent, every run)
+## The four roles (3 workers + 1 orchestrator)
+- **Orchestrator** (`ballast-orchestrator`): runs the chains and guard checks, delegates in a fixed order,
+  commits, and writes the daily report/dashboard/final package. No analysis, approval or trading power.
+- **Strategist** (`ballast-strategist`): data, news/sentiment/fundamentals research, catalyst ideas, core plan.
+  Never trades. Replaces the old Researcher + Strategist.
+- **Risk Officer** (`ballast-risk-officer`): independent `risk-check`, plus the hourly `guard` run. Can approve,
+  shrink or veto planned tickets. Writes `exit_tickets.json` / `kill_tickets.json`, never places an order.
+  Replaces the old Risk Officer + Guardian.
+- **Executor** (`ballast-executor`): the only role allowed to place, modify or cancel orders. Places exactly
+  what is in `approved.json` / `exit_tickets.json` / `kill_tickets.json`, nothing else.
+
+## Session setup (orchestrator; children skip)
 1. Work inside the repo checkout (attached as a resource, or `git clone` it). `cd` into it.
 2. `pip install -r requirements.txt -q`
 3. `git pull --rebase` so you see the other agents' latest state.
 4. `python -m ballast session-info`. Stop (after one line in `state/journal/notes.jsonl`) when:
    - `is_session` is false (weekend, 26 Nov), or
-   - you are an intraday role (Guardian, desk lead and the agents it delegates to) and `market_open_now` is
-     false, except the pre-market run (`ballast-premarket`, 08:45 ET), which runs before the open. On the 27 Nov half day the market closes 13:00 ET; the `-hd` deployments run the chain at 12:20 ET.
-   In a closing-chain session the desk lead does steps 1-4 once; the agents it delegates to share the same
-   sandbox and checkout, so they skip straight to their role (no clone, no pull) and the lead commits at the end.
-   The morning Researcher runs before the open and the Reporter after the close; they skip only on non-sessions.
-5. Do your role's steps (below). 6. `git add state reports data && git commit -m "<role>: <day> <what>" && git push`.
-   If the push is rejected, `git pull --rebase` and push again (never force-push).
+   - the run is not the pre-market run and `market_open_now` is false. The pre-market chain (08:45 ET) runs
+     before the open. On the 27 Nov half day the market closes 13:00 ET; the `-hd` deployments run at 12:20 ET.
+5. Run `python -m ballast account-check`; if it fails, stop and write the problem in the journal.
+6. Run the chain. In a chain session the orchestrator does steps 1-5 once; the agents it delegates to share the
+   same sandbox and checkout, so they skip straight to their role (no clone, no pull) and the orchestrator
+   commits at the end.
+7. `git add state reports && git commit -m "<role>: <day> <what>" && git push`.
+   Never commit `data/` or `raw/`. If the push is rejected, `git pull --rebase` and push again (never force-push).
 
 ## How the agents run on Qoder
-- `ballast-morning` (08:05 ET): Researcher alone. Bars, events, account.
-- `ballast-premarket` (08:45), `ballast-open` (09:50), `ballast-midday` (12:30, not 27 Nov): catalyst chains,
-  desk lead -> Researcher -> Strategist -> Risk Officer -> Executor.
-- `ballast-guardian` (:15 and :45, 10:15-15:45 ET; to 12:45 on 27 Nov): Guardian, with the Executor as its child
-  for kill and exit tickets.
-- `ballast-desk` (15:20 ET; 12:20 on 27 Nov): desk lead -> Researcher (snapshot) -> Strategist -> Risk Officer ->
-  Executor, one session, one shared sandbox.
-- `ballast-report` (16:10 ET; 13:10 on 27 Nov): Reporter alone.
-- Manual: `ballast-discovery`, `ballast-desk-dryrun` (BALLAST_MODE=dry), `ballast-catalyst-now`,
-  `ballast-kill-now`, `ballast-final`.
+- `ballast-premarket` (08:45 ET), `ballast-open` (09:50), `ballast-midday` (12:30, not 27 Nov):
+  orchestrator -> Strategist -> Risk Officer -> Executor. The pre-market chain refreshes bars, account,
+  quotes, calendar and events before it looks for catalysts; there is no separate morning session.
+- `ballast-guard` (every hour at :15, 10:15-15:15 ET; 10:15-12:15 on 27 Nov):
+  orchestrator -> Risk Officer (refresh account/snapshot, run `guard`) -> Executor only if tickets exist.
+- `ballast-close` (15:20 ET; 12:20 on 27 Nov): orchestrator -> Strategist (snapshot + core plan + swing
+  catalysts) -> Risk Officer -> Executor. No new intraday entry after 15:10 ET (12:10 on 27 Nov).
+- `ballast-report` (16:10 ET; 13:10 on 27 Nov): orchestrator runs `eod`, writes the daily note and dashboard.
+- Manual: `ballast-discovery` (Strategist), `ballast-desk-dryrun` (`BALLAST_MODE=dry`),
+  `ballast-catalyst-now`, `ballast-kill-now`, `ballast-final`.
 
 ## Files (the only way agents talk to each other)
 | File | Written by | Read by |
 |---|---|---|
-| `data/bars/<SYM>.json` or `.csv` | Researcher | everyone via `ballast` |
-| `state/moomoo.json` | discovery run | Executor, Researcher (paper `acc_id`, `market` 100) |
+| `data/bars/<SYM>.json` or `.csv` | Strategist | everyone via `ballast` |
+| `state/moomoo.json` | owner (`bind-account`) | Executor, Risk Officer (paper account binding) |
+| `state/contest.json` | `bind-account` / first snapshot | Orchestrator, Risk Officer (frozen start equity) |
+| `state/calendar.json` | Strategist (`ingest-calendar`) | `session-info` (holidays/half days) |
 | `state/orders.json` | Executor | Executor (re-price, idempotency) |
-| `state/snapshot.json` | Researcher (`ballast snapshot`) | Strategist, Risk Officer, Guardian |
-| `state/events.json` | Researcher | Strategist |
-| `state/account.json` | Researcher (AM), Executor (after fills) | everyone |
+| `state/snapshot.json` | Strategist (`ingest-snapshot`); Risk Officer on a guard refresh | Strategist, Risk Officer |
+| `state/events.json` | Strategist | Strategist (next-session events halve risk) |
+| `state/account.json` | Strategist (`ingest-account`); Executor after fills; Risk Officer on a guard refresh | everyone |
 | `state/plan.json`, `state/tickets.json` | Strategist (`plan`) | Risk Officer |
 | `state/approved.json`, `state/rejected.json` | Risk Officer (`risk-check`) | Executor |
-| `state/kill_tickets.json` | Guardian (`guard`) | Executor |
+| `state/kill_tickets.json` | Risk Officer (`guard`) | Executor |
+| `state/exit_tickets.json` | Risk Officer (`guard`) | Executor |
+| `state/catalyst_book.json` | `record-fills` | Risk Officer, Orchestrator |
+| `state/ideas.json` | Strategist | `ideas` (then cleared) |
 | `state/fills.json` | Executor | `record-fills` |
-| `state/journal/*.jsonl` | the commands | Reporter, judges |
-| `reports/` | Reporter (`eod`) | owner, deck |
+| `state/journal/*.jsonl` | the commands | Orchestrator, judges |
+| `reports/` | Orchestrator (`eod`) | owner, deck |
 | `state/STOP` | owner (`ballast stop`) | everyone: forces kill mode |
+
+One writer per file **per run**: the Strategist refreshes account/snapshot in the planning chain; the Risk
+Officer refreshes the same two files in a guard run. Never write them concurrently.
 
 Formats:
 - `account.json`: `{"as_of": ISO, "cash": 12345.67, "positions": {"SPY": 40, "SGOV": 600}, "prices": {"SPY": 590.1}}`
@@ -70,27 +93,21 @@ Formats:
 - `events.json`: `{"2026-11-19": "NVDA earnings after close (QQQ/XLK risk)"}` (next-session events halve risk)
 
 ## Commands (all print JSON)
-`python -m ballast symbols | check-data | fetch | snapshot | plan | risk-check | guard | record-fills | eod | status | session-info | stop | resume | backtest`
-
-## Roles
-- **Researcher**: bars, quotes, events, AM account snapshot. Never trades.
-- **Strategist**: runs `plan`, explains the plan in plain words. Never trades.
-- **Risk Officer**: runs `risk-check`, reviews every ticket and the rejections, can veto (empty `approved.json`) but never add.
-- **Executor**: the only role allowed to place, modify or cancel orders. Places exactly what is in
-  `approved.json` / `kill_tickets.json`, nothing else.
-- **Guardian**: three checks a day in market hours (plus one at the start of the closing chain), runs `guard`;
-  on a kill, delegates `kill_tickets.json` to its Executor child in the same session.
-- **Desk lead**: sequences the closing chain; no planning, approval or trading power.
-- **Reporter**: runs `eod`, writes the daily summary, keeps the dashboard and the deck material current.
+`python -m ballast symbols | check-data | fetch | snapshot | plan | risk-check | guard | record-fills | eod | dashboard | status | session-info | stop | resume | backtest | bind-account | ingest-account | ingest-snapshot | ingest-bars | ingest-calendar | account-check | account | seed-bars`
 
 ## Rules that never bend
 - Paper (SIMULATE) account only. If an MCP call would touch a REAL account, stop and report.
-- Only symbols in `config/contest.yaml`. No options, no shorting, no margin.
-- Never edit `config/contest.yaml` during the contest without the owner's written approval in the repo
+- Only symbols in `config/active.yaml`. Shorts and single-leg options only through catalyst tickets, with
+  the catalyst limits; no margin.
+- Never edit `config/active.yaml` during the contest without the owner's written approval in the repo
   (`docs/DECISIONS.md` entry first).
 - If anything is unclear or a file is stale (older than this session), do nothing risky: skip and report.
+- The leaderboard copy-trading button in the moomoo app is not an API and is not part of Ballast; see
+  `docs/SOURCES.md`. Do not copy trades from other users.
 
 ## Pitfalls
 - moomoo paper orders are limit or market only (no STOP, no MOC): Ballast does not rely on broker stops. The
-  Guardian is the stop.
+  hourly Risk Officer `guard` run is the stop.
 - Times: US Eastern. SGT = ET + 13 h during the contest. The US market is closed 26 Nov; 27 Nov closes 13:00 ET.
+- `quote_top_ten_brokers` is HK-only; do not use it for the US contest. `quote_community_search` returns posts,
+  not positions. `quote_user_security` reads only your own watchlist.

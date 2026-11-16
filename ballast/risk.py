@@ -4,9 +4,9 @@ The risk officer can only say no or make things smaller. It never adds risk.
 
 Modes (the most severe one reached during a session sticks until the next session):
   normal    full size
-  soft      day P&L <= -0.75%: risk sleeves halved, no new entries
-  kill_day  day P&L <= -1.25%: everything to SGOV for the rest of the session
-  kill_dd   equity -2.5% from peak: everything to SGOV, wait `cooloff_sessions`, then restart with a new peak
+  soft      day P&L <= -2%: risk sleeves halved, no new entries
+  kill_day  day P&L <= -3%: everything to SGOV for the rest of the session
+  kill_dd   equity -6% from peak: everything to SGOV, wait `cooloff_sessions`, then restart with a new peak
 """
 from __future__ import annotations
 
@@ -17,10 +17,11 @@ from .config import Cfg
 SEVERITY = {"normal": 0, "soft": 1, "kill_day": 2, "kill_dd": 3}
 
 
-def new_state(cfg: Cfg) -> dict:
-    eq = float(cfg.account.start_equity)
+def new_state(cfg: Cfg, start_equity: float | None = None) -> dict:
+    eq = float(start_equity if start_equity is not None else cfg.account.start_equity)
     return {"peak_equity": eq, "day": None, "day_start_equity": eq, "mode_today": "normal",
             "kill_dd_until": None, "mr": {}, "history": []}
+
 
 
 def _sessions_after(day: pd.Timestamp, n: int, cfg: Cfg) -> pd.Timestamp:
@@ -84,13 +85,23 @@ def allowance(cfg: Cfg, symbol: str) -> float:
     return w
 
 
+def gross_of(cfg: Cfg, positions: dict[str, float], prices: dict[str, float], equity: float) -> float:
+    """Risk-asset gross weight, excluding the T-bill ballast. Options use the cash premium (already a multiplier
+    in the position quantity on the account snapshot)."""
+    if not equity:
+        return 0.0
+    return sum(abs(q) * prices.get(s, 0) for s, q in positions.items()
+               if s != cfg.universe.ballast) / equity
+
+
 def check_orders(cfg: Cfg, tickets: list[dict], positions: dict[str, float], cash: float,
                  prices: dict[str, float], mode: str, orders_today: int = 0,
                  equity: float | None = None) -> tuple[list[dict], list[dict]]:
-    r, u = cfg.risk, cfg.universe
+    r, u, p = cfg.risk, cfg.universe, cfg.portfolio
     allowed = {u.ballast, *u.risk_assets, *(u.get("stocks") or []), *(u.get("leveraged") or [])}
     if equity is None:
         equity = cash + sum(q * prices.get(s, 0) for s, q in positions.items())
+    reserve = float(p.get("min_cash_reserve", 0.0)) * equity
     pos = dict(positions)
     approved, rejected = [], []
     budget = cash
@@ -121,12 +132,14 @@ def check_orders(cfg: Cfg, tickets: list[dict], positions: dict[str, float], cas
         cost = q * t["limit"]
         if cost > budget + 1e-6:
             reject(t, "not enough cash after sells"); continue
+        if s != u.ballast and budget - cost < reserve - 1e-6:
+            reject(t, f"cash after trade would be below the {p.get('min_cash_reserve', 0):.0%} reserve"); continue
         new_w = (pos.get(s, 0) + q) * last / equity if equity else 1
         if s != u.ballast and new_w > allowance(cfg, s) + 0.005:
             reject(t, f"post-trade weight {new_w:.1%} above limit {allowance(cfg, s):.1%}"); continue
         gross = sum((pos.get(x, 0) + (q if x == s else 0)) * prices.get(x, 0) for x in set(pos) | {s}
                     if x != u.ballast) / equity
-        cap = cfg.portfolio.max_gross_risk + (cfg.calendar.extra_weight if cfg.calendar.enabled else 0)
+        cap = p.max_gross_risk
         if s != u.ballast and gross > cap + 0.005:
             reject(t, f"post-trade gross risk {gross:.1%} above {cap:.1%}"); continue
         pos[s] = pos.get(s, 0) + q

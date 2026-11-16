@@ -1,58 +1,71 @@
-# Judging checklist
+# Judging checklist (current)
 
-> **Update 16 Nov (after kickoff):** the contest runs the Active profile with a catalyst sleeve. The current spec is
-> `docs/PRD.md`; the schedule is in `docs/AGENTS.md`. This file is kept as the 15 Nov plan.
+_Source of truth: `docs/PRD.md` v3 and `config/active.yaml`. This page is the one-screen evidence map; the
+PRD has the full requirements, and `docs/SPEC.md` has the acceptance tests. The 15 Nov plan is historical._
 
-Each judging criterion from the event page (`docs/CONTEST.md`, "subject to change"), what it asks for, our proof,
-and what is left. Status: **done**, **kickoff** (needs Qoder / moomoo access from 16 Nov), **contest** (made by
-running the desk 17-27 Nov), **after** (28-30 Nov).
+## How to read this
+
+- **Done:** code/docs exist and tests pass.
+- **Contest:** evidence is produced by running the desk 17-27 Nov.
+- **After:** final report, deck and post-mortem, 28-30 Nov.
+- **Open:** needs the owner or a launch-night check.
 
 ## Risk-adjusted return (25%)
-| Asked for | Our proof | Status |
+
+| What is asked | Our proof | Status |
 |---|---|---|
-| Performance relative to risk taken | Contest profile: 3% stock dip-buy slices, rest in T-bills. 502 simulated contests: 68% positive, bad-case drawdown -1.2% (`docs/RESEARCH.md`, scorecard) | done (backtest), contest (live) |
-| Know the metric | Ask at kickoff: Sharpe, Sortino or return/drawdown; valuation dates; must positions be closed | kickoff |
+| Return relative to risk | Active profile: 10 x 8% stock dip + 15% 3x slot + catalyst sleeve; 66% of 502 simulated contests positive, median +0.13%, bad case -3.1%, CAGR 6.0%, max drawdown -18.5%, Sharpe 0.59 | Done (backtest); Contest (live) |
+| Know the metric | Report return, Sharpe/Sortino/Calmar, max drawdown, hit rate and average R daily in `reports/summary.json` and the dashboard | Done (format); Contest (data) |
+| Honest limits | The gate fails the old Sharpe > 1 and bad-case drawdown > -1.5% tests; this is the accepted cost of the Active choice. Disclosed in the PRD | Done |
 
 ## Qoder and Qoder Cloud Agent usage (30%)
-| Asked for | Our proof | Status |
+
+| What is asked | Our proof | Status |
 |---|---|---|
-| Agent engineering | Six agents with one job each (`qoder/desk.yaml`): Researcher, Strategist, Risk Officer, Executor, Guardian, Reporter | done (spec), kickoff (deploy) |
-| Multi-agent orchestration | Qoder multiagent: desk lead coordinates Researcher -> Strategist -> Risk Officer -> Executor in one session (15:20 ET); Guardian coordinates its Executor child on a kill; hand-offs are files, committed to git (`docs/AGENTS.md`) | done (spec), kickoff (deploy) |
-| Automation | 7 cron deployments (America/New_York, explicit contest dates incl. half day 27 Nov) + 4 manual ones (discovery, dry run, kill-now, final); `scripts/qoder_deploy.py` creates, updates, pauses them by API | done (script), kickoff (run) |
-| Permissions as a control | moomoo `sim_trade_input/modify/cancel_order`: always_allow for the Executor only, disabled for every other agent; live-account order tools disabled for all; tested in `tests/test_qoder.py` | done (spec + test), kickoff (verify in console, screenshot) |
-| Dashboards | `python -m ballast eod` writes `reports/dashboard.html` daily; strategy scorecard artifact | done, contest (daily) |
-| Reports | Daily report per session, desk notes with thesis/invalidation, final summary JSON | done (code), contest |
-| Reusable skills | 4 Qoder skills: ballast-desk, ballast-risk, ballast-moomoo, ballast-report | done (files), kickoff (upload) |
-| Visible use of Qoder itself | Build/iterate in Qoder IDE during the window; keep its session logs; generate the deck in Qoder | contest, after |
+| Agent engineering | 4 agents with one job each: Orchestrator (chains, git, reports), Strategist (research + plan), Risk Officer (independent check + hourly guard), Executor (orders) | Done (spec); Contest (deploy) |
+| Multi-agent orchestration | Orchestrator -> Strategist -> Risk Officer -> Executor in one shared sandbox; on a guard, Risk Officer -> Executor only if tickets exist | Done (spec); Contest (deploy) |
+| Automation | 9 scheduled + 5 manual = 14 deployments, explicit contest dates, 26 Nov skipped, 27 Nov half day | Done (script); Contest (run) |
+| Permissions as a control | `sim_trade_input/modify/cancel_order` only for the Executor; live `trading_order_*` disabled everywhere; tested | Done (test); Launch (console screenshot) |
+| Skills | 5 skills: desk, risk, moomoo, report, catalyst | Done |
+| Forward/A2A Analyst | Read-only Q&A, cites status/journal/PRD, refuses order requests | Script + tests ready; create on launch night |
+| Visible Qoder use | Build/iterate in the Qoder IDE; keep session logs; generate the deck in Qoder | Contest / After |
 
 ## Strategy and risk design (30%)
-| Asked for | Our proof | Status |
+
+| What is asked | Our proof | Status |
 |---|---|---|
-| Clear thesis and edge | PLAN section 2 per sleeve; RESEARCH shows the edge over T-bills (Sharpe 0.36 excess) and its limits | done |
-| Conditions that invalidate it | Per trade: 3-ATR stop, 5-session limit. Sleeve: SPY below 200-day stops entries. Idea: live hit rate vs backtest 64% reported daily | done (rules), contest (tracking) |
-| Position limits | 3% per stock, 10 positions, 60% gross cap, universe whitelist, whole shares, 30 orders/day, price band 3% (`ballast/risk.py`, tested) | done |
-| Drawdown responses | Soft stop -0.75% day (halve, no entries), daily kill -1.25%, drawdown kill -2.5% with cool-off | done |
-| Kill switches | Above + manual `ballast stop` / `ballast-kill-now` deployment; moomoo paper has no STOP orders, so the Guardian checks 3 times a day plus at the start of the chain | done; kickoff (dry-run a kill and record it for the demo) |
-| Independent risk check | Risk Officer can only approve, shrink or veto; never add | done |
-| Pre-trading gate | 10-year backtest + 502 contests, criteria set before looking; first plan failed it and was replaced | done |
+| Clear thesis and edge | Core: short-horizon mean reversion in liquid uptrends; catalyst: dated news/opening-range setups; backtest and research in `docs/RESEARCH.md` | Done |
+| Invalidation | Per trade: 3-ATR stop, 5-session limit or catalyst stop/target. Sleeve: SPY below its 200-day average stops new core entries. Catalyst: drop a setup after 5 losing trades | Done (rules); Contest (tracking) |
+| Position limits | 8% stock slices, 10 core positions, 15% 3x slot, 95% core gross, 98% total gross, 30% cash target, 5% hard cash floor, 30% catalyst gross, 40 orders/day, 3% price band | Done (`risk.py`, tests) |
+| Drawdown response | Soft -2% (halve, no new entries), daily kill -3%, drawdown kill -6% with a 1-session cool-off | Done |
+| Kill switches | Above + manual `ballast stop` / `ballast-kill-now`; paper has no STOP orders, so the Risk Officer guard runs hourly at :15 and at the start of the closing chain | Done; Launch (drill) |
+| Independent risk check | Risk Officer can only approve, shrink or veto; never add | Done |
+| Pre-trading gate | 10-year backtest + 502 simulated contests, criteria set before looking; the first plan failed and was replaced | Done |
 
 ## Reusability and documentation (15%)
-| Asked for | Our proof | Status |
+
+| What is asked | Our proof | Status |
 |---|---|---|
-| Reference-ready agent templates | `qoder/desk.yaml` + deploy script; one config file per profile (contest, conservative, growth) | done |
-| Reusable skills and scripts | 4 skills; one CLI (`python -m ballast ...`, JSON out); `scripts/backtest_local.sh` | done |
-| Slides or report explaining it | `docs/DECK.md` outline; deck generated in Qoder from it and `reports/summary.json` | after |
-| Runnable package | `pip install -r requirements.txt`, 17 tests, synthetic mode needs no data | done |
-| Log of decisions, fills, results | `docs/DECISIONS.md`, `state/journal/*.jsonl`, daily reports | done (format), contest (content) |
-| Demo of what worked, what failed, why | Daily desk notes + final post-mortem section; RESEARCH already documents what failed in research | after |
+| Reference-ready templates | `qoder/desk.yaml` + deploy script; one config file (`config/active.yaml`) | Done |
+| Reusable skills and scripts | 5 skills; one CLI with JSON output; `scripts/backtest_local.sh`; `QUICKSTART.md` | Done |
+| Slides or report | `docs/DECK.md` outline; deck generated in Qoder from it and `reports/summary.json` | After |
+| Runnable package | `pip install -r requirements.txt`; 48 tests; `QUICKSTART.md`; seed bars | Done; seed archive pending |
+| Log of decisions, fills, results | `docs/DECISIONS.md`, `state/journal/*.jsonl`, daily reports | Done (format); Contest (content) |
+| Demo of what worked/failed/why | Daily desk notes + final post-mortem; research failures documented | After |
 
-## Extra that strengthens the story
-- **Growth profile "Ballast Core"** (`config/growth.yaml`): same desk, 80% index core with a trend filter + dip-buy.
-  10 years: 12.6%/yr vs SPY 15.1%, max drawdown -17% vs -34%, Sharpe 1.03 vs 0.87. Shadow book only.
-- **Pre-registered gate and honest failures** in the deck: judges asked for "what failed and why".
+## What strengthens the story
 
-## Kickoff-night list (16 Nov)
-1. Ask: metric, valuation, order types, ETF/SGOV allowed, history quota, deck product, code ownership.
-2. Qoder: environment, vault (moomoo OAuth), upload skills, `qoder_deploy.py --apply`, discovery run.
-3. Check MCP permissions in the console (screenshot). Dry-run the chain with the market closed.
-4. Dry-run a manual kill (`ballast stop` -> Guardian -> Executor) and keep the log for the demo.
+- **The control plane:** `SKILLS.md` (memory/decisions), `docs/PRD.md` (product), `docs/SPEC.md` (build
+  contract), `HANDOFF.md` (coordination), `QUICKSTART.md` (layman path).
+- **Account portability:** one `bind-account` command switches the paper account and archives the old journal.
+- **Honest failures:** the gate failed two criteria; the catalyst sleeve is untested on history; the stock
+  list has survivorship bias. Say so in the deck.
+
+## Open items before the deck
+
+- [ ] Contest account bound and `account-check --require-contest` passes.
+- [ ] Seed bars installed; `check-data` green.
+- [ ] Dashboard public/private choice made; freshness banner works.
+- [ ] Analyst answers a question with a citation and refuses an order request.
+- [ ] First 1-share paper order tagged and reconciled.
+- [ ] Credit usage after the dry run is inside the budget.

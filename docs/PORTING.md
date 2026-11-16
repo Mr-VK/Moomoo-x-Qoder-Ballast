@@ -6,14 +6,16 @@ This page is the reference for how the repo maps onto the Qoder API (Managed mod
 ## Pieces
 | Qoder object | Ballast | Created by |
 |---|---|---|
-| Environment (`POST /environments`) | `ballast`: cloud container, pip packages from `requirements.txt` + yfinance, git identity in `setup_script` | deploy script |
-| Skills (`POST /skills`, multipart zip, one top folder = `name`) | `qoder/skills/ballast-{desk,risk,moomoo,report}` | deploy script |
-| Agents (`POST /agents`) | 6 roles + 2 coordinators; `tools` (built-ins + `mcp_toolset` with per-tool `configs`), `mcp_servers`, `skills`, `multiagent` | deploy script |
+| Environment (`POST /environments`) | `ballast`: cloud container, pip packages from `requirements.txt`, git identity in `setup_script`; daily bars come from the seed/MCP, not Yahoo | deploy script |
+| Skills (`POST /skills`, multipart zip, one top folder = `name`) | `qoder/skills/ballast-{desk,risk,moomoo,report,catalyst}` | deploy script |
+| Agents (`POST /agents`) | 4 agents: 3 workers (Strategist, Risk Officer, Executor) + 1 orchestrator that is the only coordinator. `tools` (built-ins + `mcp_toolset` with per-tool `configs`), `mcp_servers`, `skills`, `multiagent` | deploy script |
 | Vault + `mcp_oauth` credential | moomoo OAuth for `https://mcp.moomoo.com/mcp` (matched by URL) | owner, via `/oauth/start` |
 | Deployment resources | `github_repository` Mr-VK/Ballast mounted at `/data/workspace/ballast`, with a fine-grained token (wired as `GH_TOKEN`) | deploy script |
-| Deployments (`POST /deployments`) | 7 crons (5-field, `timezone: America/New_York`) + 4 manual; prompt = `initial_events` | deploy script |
+| Deployments (`POST /deployments`) | 9 scheduled (5-field, `timezone: America/New_York`) + 5 manual = 14; prompt = `initial_events` | deploy script |
 
 ## Key API facts we rely on
+- **MCP only:** market data, account data and paper orders go through the moomoo MCP. No OpenD, no live order
+  tools, no Yahoo dependency inside the cloud sandbox.
 - Base URL `https://api.qoder.com/api/v1/cloud`, `Authorization: Bearer <PAT>`. Updates are POST, and agents
   need the current `version` (409 if it's stale). If you send `tools` / `skills` / `multiagent`, that array is
   replaced, not merged.
@@ -27,7 +29,7 @@ This page is the reference for how the repo maps onto the Qoder API (Managed mod
 - Multi-agent: `multiagent: {"type": "coordinator", "agents": [{"type": "agent", "id": ..., "version": "latest"}]}`.
   The coordinator also needs the built-in toolset. Children share the sandbox and the vaults, and run one level
   deep only.
-- Outputs: the agents commit `state/` and `reports/` to git. The Reporter also calls `DeliverArtifacts`, so
+- Outputs: the agents commit `state/` and `reports/` to git. The Orchestrator also calls `DeliverArtifacts`, so
   the dashboard is downloadable from the session (Files API).
 - Credits: model tokens times the model's `price_factor`, plus sandbox seconds while running. Each session
   shows `usage.total_credits`.

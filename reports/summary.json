@@ -1,0 +1,12 @@
+{
+  "as_of": "2026-11-16",
+  "equity": 999995.24,
+  "return": -1.0000037600210732e-06,
+  "metrics": {},
+  "mode": "normal",
+  "gross_risk": 0.0,
+  "positions": {
+    "SGOV": 6959
+  },
+  "days": 1
+}

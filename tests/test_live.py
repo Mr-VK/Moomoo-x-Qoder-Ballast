@@ -47,8 +47,8 @@ def test_guard_kill_flattens_to_sgov(cfg, bars, state_dir, tmp_path):
     store.log("equity", {"day": "2026-11-16", "equity": 100_000})
     spy = float(bars["SPY"]["close"].iloc[-1])
     qty = int(20_000 / spy)
-    # equity well below yesterday's close -> daily kill
-    store.write("account.json", {"cash": 78_000, "positions": {"SPY": qty}})
+    # equity -4% on the day -> daily kill (Active: soft -2%, kill -3%)
+    store.write("account.json", {"cash": 76_000, "positions": {"SPY": qty}})
     store.write("snapshot.json", {"SPY": {"last": spy}})
     g = live.guard(cfg, bars_dir, day)
     assert g["mode"] == "kill_day"
@@ -60,6 +60,7 @@ def test_stop_file_forces_kill(cfg, bars, state_dir, tmp_path):
     bars_dir = tmp_path / "bars"
     _write_bars(bars_dir, bars, "2026-11-16")
     store.write("account.json", {"cash": 100_000, "positions": {}})
+    store.write("snapshot.json", {"SPY": {"last": float(bars["SPY"]["close"].iloc[-1])}})
     store.write("STOP", {"on": True})
     out = live.plan(cfg, bars_dir, pd.Timestamp("2026-11-17"))
     assert out["mode"] == "kill_day" and set(out["weights"]) == {"SGOV"}

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "2026-11-16-SGOV-cd568e",
+    "day": "2026-11-16",
+    "symbol": "SGOV",
+    "side": "BUY",
+    "qty": 6959,
+    "limit": 100.63,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "est_value": 699901.4,
+    "target_weight": 0.7,
+    "reason": "ballast: T-bills hold everything not at risk"
+  }
+]

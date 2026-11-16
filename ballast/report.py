@@ -64,7 +64,7 @@ def _table(rows: list[dict], cols: list[str]) -> str:
 def write_live(cfg: Cfg, equity_rows: list[dict]) -> list[Path]:
     OUT.mkdir(exist_ok=True)
     (OUT / "daily").mkdir(exist_ok=True)
-    start = float(cfg.account.start_equity)
+    start = store.start_equity(cfg)
     eq = pd.Series({pd.Timestamp(r["day"]): r["equity"] for r in equity_rows}).sort_index()
     eq = pd.concat([pd.Series({eq.index[0] - pd.Timedelta(days=1): start}), eq]) if len(eq) else eq
     m = metrics.summary(eq) if len(eq) > 2 else {}
@@ -158,7 +158,7 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         if v:
             px[store.clean_symbol(s)] = float(v)
     eq = L.equity_of(acct, px)
-    start = float(cfg.account.start_equity)
+    start = store.start_equity(cfg)
     eq_rows = store.read_log("equity")
     prev = [r for r in eq_rows if r.get("day") < today]
     day_start = float(prev[-1]["equity"]) if prev else start
@@ -176,19 +176,22 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         if b:
             row.update({"entry": round(b["entry"], 4), "stop": b["stop"], "target": b["target"],
                         "horizon": b.get("horizon"), "unrealized": round((p - b["entry"]) * b["qty"] * mult, 2),
-                        "reason": b.get("reason")})
+                        "reason": b.get("reason"),
+                        "at_risk": round(abs(float(b["qty"])) * abs(float(b["entry"]) - float(b["stop"])) * mult, 2)})
         elif s in mr:
             ep = mr[s].get("entry_price")
             row.update({"entry": ep, "entry_date": mr[s].get("entry_date"),
                         "unrealized": round((p - ep) * q, 2) if ep else None})
+        row.setdefault("at_risk", 0.0)
         positions.append(row)
     todays = lambda j: [r for r in store.read_log(j) if r.get("day") == today]
     notes = store.read_log("notes")
     agents = {}
     for j in ("notes", "decisions", "orders", "fills", "risk", "ideas", "equity"):
         for r in store.read_log(j):
-            role = r.get("role") or {"decisions": "strategist", "orders": "risk-officer", "fills": "executor",
-                                     "risk": "guardian", "ideas": "strategist", "equity": "reporter"}.get(j)
+            role = r.get("role") or {"decisions": "strategist", "orders": "executor", "fills": "executor",
+                                     "risk": "risk-officer", "ideas": "strategist",
+                                     "equity": "orchestrator"}.get(j)
             if role and r.get("ts") and r["ts"] > agents.get(role, {}).get("ts", ""):
                 agents[role] = {"ts": r["ts"], "what": (r.get("thesis") or r.get("verdict") or r.get("decision")
                                                         or r.get("status") or r.get("note") or j)}
@@ -211,4 +214,259 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
     p = OUT / "status.json"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(status, indent=1, default=str))
+    write_dashboard()
     return p
+
+
+_DASHBOARD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Ballast desk</title><style>
+:root{--bg:#f7f8fa;--card:#fff;--fg:#1d2433;--muted:#667085;--line:#e3e7ee;--ok:#1a7f4b;--warn:#b26a00;
+--bad:#b42318;--accent:#2a6fdb;--chip:#eef2f8}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#0f1319;--card:#171d26;--fg:#e6eaf0;
+--muted:#9aa4b2;--line:#273040;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--accent:#7aa7f0;--chip:#1e2633}}
+html[data-theme="dark"]{--bg:#0f1319;--card:#171d26;--fg:#e6eaf0;--muted:#9aa4b2;--line:#273040;
+--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--accent:#7aa7f0;--chip:#1e2633}
+html[data-theme="light"]{--bg:#f7f8fa;--card:#fff;--fg:#1d2433;--muted:#667085;--line:#e3e7ee;
+--ok:#1a7f4b;--warn:#b26a00;--bad:#b42318;--accent:#2a6fdb;--chip:#eef2f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.brand{font-size:18px}.sub{color:var(--muted);font-size:12px;margin-left:8px}
+.hdr-right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;
+padding:6px 10px;font:inherit;cursor:pointer}button:hover{border-color:var(--accent)}
+.pill{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:var(--chip)}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+.muted{color:var(--muted)}.time{font-size:12px;color:var(--muted)}
+.banner{margin:14px 18px 0;padding:8px 12px;border-radius:8px;font-size:13px;border:1px solid var(--line)}
+.banner.ok{background:color-mix(in srgb,var(--ok) 10%,var(--card));color:var(--ok)}
+.banner.warn{background:color-mix(in srgb,var(--warn) 12%,var(--card));color:var(--warn)}
+.banner.bad{background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad)}
+main{padding:14px 18px 28px;max-width:1100px;margin:0 auto}
+h2{font-size:15px;margin:22px 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tile .k{font-size:12px;color:var(--muted)}.tile .v{font-size:20px;font-weight:650;margin-top:2px}
+.tile .s{font-size:11px;color:var(--muted);margin-top:2px}
+.v.ok{color:var(--ok)}.v.warn{color:var(--warn)}.v.bad{color:var(--bad)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}
+.chip{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;background:var(--chip)}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.agent{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.agent .row{display:flex;gap:7px;align-items:center;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bad)}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}
+.agent .what{font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.score{position:relative;height:14px;background:var(--chip);border-radius:4px;min-width:130px}
+.score i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px}
+.score b{position:absolute;top:-2px;bottom:-2px;left:70%;width:2px;background:var(--warn)}
+.note{padding:6px 0;border-bottom:1px solid var(--line)}.note:last-child{border-bottom:0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:0 18px 24px}
+@media(max-width:520px){.tile .v{font-size:17px}th,td{padding:5px}}
+</style></head><body>
+<header><div><span class="brand"><strong>Ballast</strong></span><span class="sub" id="profile"></span></div>
+<div class="hdr-right"><span class="pill" id="fresh"></span><span class="pill" id="mode"></span>
+<span class="time" id="asof"></span><button id="refresh">Refresh now</button>
+<button id="theme" title="Light / dark">&#9681;</button><span class="time" id="countdown"></span></div></header>
+<div class="banner ok" id="banner"></div><main>
+<section><h2>At a glance</h2><div class="tiles" id="tiles"></div></section>
+<section><h2>Equity</h2><div class="panel" id="curve"></div></section>
+<section><h2>Agents</h2><div class="agents" id="agents"></div></section>
+<section><h2>Positions</h2><div class="panel" id="positions"></div></section>
+<section><h2>Ideas scored today <span class="muted">(bar marks the entry threshold)</span></h2>
+<div class="panel" id="ideas"></div></section>
+<section><h2>Desk notes</h2><div class="panel" id="notes"></div></section>
+<section><h2>Orders today</h2><div class="panel" id="orders"></div></section>
+<section><h2>Fills today</h2><div class="panel" id="fills"></div></section>
+</main><footer>Paper trading only. Not investment advice. Source: reports/status.json.</footer>
+<script>
+let S = /*DATA*/;
+const MIN = 60000, REFRESH_MIN = 15;
+const $ = id => document.getElementById(id);
+const money = v => Number(v).toLocaleString(undefined, {style:"currency", currency:"USD", maximumFractionDigits:0});
+const money2 = v => Number(v).toLocaleString(undefined, {style:"currency", currency:"USD", minimumFractionDigits:2});
+const pct = (v, d=2) => (Number(v)*100).toFixed(d) + "%";
+const signed = v => (Number(v) >= 0 ? "+" : "") + pct(v);
+const cls = v => Number(v) > 0 ? "ok" : Number(v) < 0 ? "bad" : "";
+const esc = t => String(t == null ? "" : t);
+function el(tag, c, text) { const e = document.createElement(tag); if (c) e.className = c;
+  if (text != null) e.textContent = esc(text); return e; }
+function table(box, cols, rows) {
+  box.innerHTML = ""; if (!rows || !rows.length) { box.appendChild(el("p", "muted", "None.")); return; }
+  const t = el("table"), hr = el("tr");
+  cols.forEach(c => hr.appendChild(el("th", null, c[0])));
+  t.appendChild(hr);
+  rows.forEach(r => { const tr = el("tr");
+    cols.forEach(c => tr.appendChild(el("td", null, typeof c[1] === "function" ? c[1](r) : r[c[1]])));
+    t.appendChild(tr); });
+  box.appendChild(t);
+}
+function etParts(d) {
+  const p = new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", weekday:"short",
+    hour:"2-digit", minute:"2-digit", hour12:false}).formatToParts(d);
+  const g = t => p.find(x => x.type === t).value;
+  return {wd:g("weekday"), mins:(Number(g("hour")) % 24) * 60 + Number(g("minute"))};
+}
+const marketOpen = d => { const p = etParts(d);
+  return ["Mon","Tue","Wed","Thu","Fri"].includes(p.wd) && p.mins >= 570 && p.mins < 960; };
+const ageMin = () => Math.max(0, (Date.now() - new Date(S.as_of)) / MIN);
+const ago = m => m < 1 ? "just now" : m < 90 ? Math.round(m) + " min ago"
+  : (m / 60).toFixed(1) + " h ago";
+const etTime = ts => !ts ? "" : new Date(ts).toLocaleTimeString("en-US", {timeZone:"America/New_York",
+  hour:"2-digit", minute:"2-digit", second:"2-digit"});
+function freshness() {
+  const m = ageMin(), open = marketOpen(new Date()), b = $("banner"), f = $("fresh");
+  let kind = "ok", text;
+  if (S.stop_file) { kind = "bad"; text = "MANUAL STOP is set. The next guard run flattens risk and blocks new entries."; }
+  else if (!open) { kind = "warn"; text = "Market is closed (ET). Last update " + ago(m) + "."; }
+  else if (m > 30) { kind = "bad"; text = "STALE: last update " + ago(m) + " during market hours. Check the agents."; }
+  else if (m > 15) { kind = "warn"; text = "Aging: last update " + ago(m) + "."; }
+  else { text = "Live: updated " + ago(m) + "."; }
+  b.className = "banner " + kind; b.textContent = text;
+  f.className = "pill " + kind; f.textContent = S.stop_file ? "STOP" : !open ? "closed" : m > 30 ? "stale" : "fresh";
+}
+function header() {
+  const mode = S.mode || "normal";
+  $("profile").textContent = (S.profile || "active") + " profile | start " + money(S.start_equity);
+  const m = $("mode"); m.textContent = mode; m.className = "pill " + (mode === "normal" ? "ok" : mode === "soft" ? "warn" : "bad");
+  $("asof").textContent = new Date(S.as_of).toLocaleString("en-US", {timeZone:"America/New_York",
+    month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) + " ET";
+}
+function tiles() {
+  const box = $("tiles"); box.innerHTML = "";
+  const catRisk = (S.positions || []).filter(p => p.sleeve === "catalyst")
+    .reduce((a, p) => a + (Number(p.at_risk) || 0), 0);
+  const lim = S.limits || {};
+  const add = (k, v, sub, c) => { const t = el("div", "tile"); t.appendChild(el("div", "k", k));
+    t.appendChild(el("div", "v " + (c || ""), v)); if (sub) t.appendChild(el("div", "s", sub)); box.appendChild(t); };
+  add("Equity", money2(S.equity), "cash " + money(S.cash));
+  add("Contest return", signed(S.contest_return), "since start", cls(S.contest_return));
+  add("Today P&L", signed(S.day_pnl), "soft " + pct(lim.daily_soft_stop ?? -0.02, 1) +
+      " | kill " + pct(lim.daily_kill ?? -0.03, 1), cls(S.day_pnl));
+  add("Drawdown", pct(S.drawdown || 0), "kill at " + pct(lim.drawdown_kill ?? -0.06, 1), cls(S.drawdown));
+  add("Peak equity", money(S.peak_equity), "manual stop: " + (S.stop_file ? "SET" : "no"));
+  add("Catalyst at risk", money(catRisk), "to stops, open trades",
+      catRisk > 200 ? "warn" : "");
+}
+function curve() {
+  const box = $("curve"), rows = S.equity_curve || [];
+  box.innerHTML = "";
+  if (rows.length < 2) { box.appendChild(el("p", "muted", "Not enough data yet.")); return; }
+  const W = 720, H = 220, P = 10;
+  const vals = rows.map(r => Number(r.equity)).concat([Number(S.start_equity)]);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (hi <= lo) hi = lo + 1;
+  const x = i => P + i * (W - 2*P) / (rows.length - 1);
+  const y = v => H - P - (v - lo) / (hi - lo) * (H - 2*P);
+  const pts = rows.map((r, i) => x(i).toFixed(1) + "," + y(Number(r.equity)).toFixed(1)).join(" ");
+  const sy = y(Number(S.start_equity)).toFixed(1);
+  box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Equity curve">' +
+    '<line x1="' + P + '" x2="' + (W-P) + '" y1="' + sy + '" y2="' + sy + '" stroke="var(--muted)" stroke-dasharray="4 4"/>' +
+    '<polyline fill="none" stroke="var(--accent)" stroke-width="2" points="' + pts + '"/>' +
+    '<text x="' + P + '" y="' + (H-1) + '" font-size="11" fill="var(--muted)">' + esc(rows[0].day) + '</text>' +
+    '<text x="' + (W-P) + '" y="' + (H-1) + '" font-size="11" text-anchor="end" fill="var(--muted)">' +
+    esc(rows[rows.length-1].day) + '</text></svg>';
+}
+function agents() {
+  const box = $("agents"); box.innerHTML = "";
+  const roles = [["orchestrator", "Orchestrator"], ["strategist", "Strategist"],
+    ["risk-officer", "Risk officer"], ["executor", "Executor"]];
+  roles.forEach(([key, label]) => {
+    const a = (S.agents || {})[key], card = el("div", "agent");
+    const row = el("div", "row"), dot = el("span", "dot warn");
+    if (a) { const mins = (Date.now() - new Date(a.ts)) / MIN;
+      dot.className = "dot " + (mins <= 45 ? "ok" : "warn"); }
+    row.appendChild(dot); row.appendChild(el("span", null, label)); card.appendChild(row);
+    card.appendChild(el("div", "what", a ? (a.what || "ran") + " | " + ago((Date.now() - new Date(a.ts)) / MIN)
+      : "no run yet"));
+    box.appendChild(card);
+  });
+}
+function positions() {
+  table($("positions"), [["Symbol", "symbol"], ["Sleeve", r => r.sleeve || ""], ["Qty", "qty"],
+    ["Price", r => r.price == null ? "" : money2(r.price)], ["Weight", r => r.weight == null ? "" : pct(r.weight, 1)],
+    ["Entry", r => r.entry == null ? "" : money2(r.entry)], ["Stop", r => r.stop == null ? "" : money2(r.stop)],
+    ["Target", r => r.target == null ? "" : money2(r.target)],
+    ["Unrealized", r => r.unrealized == null ? "" : money2(r.unrealized)],
+    ["At risk", r => r.at_risk ? money(r.at_risk) : ""]], S.positions);
+}
+function ideas() {
+  const box = $("ideas"); box.innerHTML = "";
+  const rows = S.ideas_today || [];
+  if (!rows.length) { box.appendChild(el("p", "muted", "No ideas scored today.")); return; }
+  rows.forEach(r => {
+    const wrap = el("div", "note");
+    const head = el("div", "row");
+    head.appendChild(el("strong", null, (r.symbol || "?") + " " + (r.side || "")));
+    head.appendChild(el("span", "muted", " score " + (r.score ?? "?")));
+    const bar = el("div", "score"); const fill = el("i");
+    fill.style.width = Math.max(0, Math.min(100, Number(r.score) || 0)) + "%";
+    bar.appendChild(fill); bar.appendChild(el("b"));
+    head.appendChild(bar);
+    wrap.appendChild(head);
+    wrap.appendChild(el("div", "what", r.decision || ""));
+    box.appendChild(wrap);
+  });
+}
+function notes() {
+  const box = $("notes"); box.innerHTML = "";
+  const rows = S.notes_today || [];
+  if (!rows.length) { box.appendChild(el("p", "muted", "No notes today.")); return; }
+  rows.slice().reverse().forEach(r => {
+    const wrap = el("div", "note");
+    wrap.appendChild(el("strong", null, r.role || "desk"));
+    const text = [r.thesis, r.invalidation, r.verdict, r.why].filter(Boolean).join(" | ");
+    wrap.appendChild(el("div", "what", text || r.note || ""));
+    box.appendChild(wrap);
+  });
+}
+function tape() {
+  table($("orders"), [["Time (ET)", r => etTime(r.ts)],
+    ["Side", "side"], ["Symbol", "symbol"], ["Qty", "qty"],
+    ["Price", r => r.limit == null ? "" : money2(r.limit)], ["Status / note", r => r.status || r.decision || r.reason || ""]],
+    S.orders_today);
+  table($("fills"), [["Time (ET)", r => etTime(r.ts)],
+    ["Side", "side"], ["Symbol", "symbol"], ["Qty", "qty"],
+    ["Price", r => r.price == null ? "" : money2(r.price)], ["Ticket", r => r.ticket_id || r.order_id || ""]],
+    S.fills_today);
+}
+function render() { header(); freshness(); tiles(); curve(); agents(); positions(); ideas(); notes(); tape(); }
+let next = Date.now() + REFRESH_MIN * MIN;
+function tick() { const left = Math.max(0, next - Date.now());
+  $("countdown").textContent = "auto refresh in " + Math.ceil(left / MIN) + " min";
+  if (left <= 0) { next = Date.now() + REFRESH_MIN * MIN; if (location.protocol.startsWith("http")) location.reload(); } }
+$("refresh").onclick = async () => {
+  if (location.protocol.startsWith("http")) {
+    try { const r = await fetch("status.json?ts=" + Date.now(), {cache:"no-store"});
+      if (r.ok) { S = await r.json(); next = Date.now() + REFRESH_MIN * MIN; render(); return; } } catch (e) {}
+  }
+  location.reload();
+};
+const saved = localStorage.getItem("ballast-theme") || "auto";
+if (saved !== "auto") document.documentElement.dataset.theme = saved;
+$("theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || "auto";
+  const nxt = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = nxt; localStorage.setItem("ballast-theme", nxt);
+};
+render(); setInterval(tick, 1000); tick();
+setTimeout(() => { if (location.protocol.startsWith("http")) location.reload(); }, REFRESH_MIN * MIN);
+</script></body></html>
+"""
+
+
+def write_dashboard() -> Path | None:
+    """Self-contained reports/dashboard.html with the data inlined (works from a file, a Qoder artifact or
+    GitHub Pages). When served over HTTP, Refresh now and the 15-minute timer fetch a newer status.json."""
+    p = OUT / "status.json"
+    if not p.exists():
+        return None
+    st = json.loads(p.read_text())
+    data = json.dumps(st, default=str).replace("<", "\\u003c")
+    out = OUT / "dashboard.html"
+    out.write_text(_DASHBOARD.replace("/*DATA*/", data))
+    return out

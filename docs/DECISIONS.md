@@ -2,6 +2,25 @@
 
 Newest first. Change a decision by adding a new entry; never edit history.
 
+## 2026-11-17: three workers plus one orchestrator; sources documented; copy trading is out
+Owner: "I don't think we need 6 agents. Stick to 3 agents and an orchestrator." Also asked for the source list
+and whether moomoo's leaderboard copy button can be a strategy.
+- **D18 desk.** `ballast-strategist` (research + plan; absorbs Researcher), `ballast-risk-officer` (risk check +
+  hourly guard; absorbs Guardian), `ballast-executor` (orders), `ballast-orchestrator` (chains, git, `eod`,
+  dashboard, final package; absorbs Desk Lead + Reporter). 5 skills, 14 deployments (9 scheduled + 5 manual).
+  Separation of duties is unchanged: Risk never places; the Executor only places approved, kill or exit tickets.
+- **Guard cadence.** Every hour at :15 from 10:15 to 15:15 ET (to 12:15 on 27 Nov) instead of :15/:45. Cost:
+  up to 60 minutes of exposure between checks. Compensated by smaller slices, the -2%/-3%/-6% kills and SGOV.
+  No separate 08:05 morning run: the 08:45 pre-market chain refreshes data first.
+- **D19 copy trading.** No copy-trading automation. The leaderboard Copy button is an app feature; the 104-tool
+  MCP has no leaderboard, top-trader or copy endpoint (`quote_top_ten_brokers` is the HK broker queue;
+  `quote_community_search` returns posts; `quote_user_security` reads only our own watchlist). Copied books are
+  selection-biased, lagged and unauditable, and cannot be sized inside 0.5%/2%/30% limits. A leaderboard name
+  may be a weak idea lead (strength <= 1) that still has to pass `ballast ideas` and `risk-check`.
+  Manual study of another trader, in a separate practice account, is allowed but is not part of the desk.
+- **Sources.** `docs/SOURCES.md` lists every news, sentiment, fundamentals, backtest and simulation source with
+  a trust tier (Wired, Proven, Candidate, Not usable). Weak sources cap idea strength; every idea carries a URL.
+
 ## 2026-11-16: after the kickoff, Active profile, catalyst sleeve, Qoder builds the dashboard and analyst
 The kickoff changed the brief: returns weigh about 55%, placing no orders fails, intraday and pre/post-market
 trades, long and short, options single-leg, enter only at a risk/reward score of 70+. Qoder.
@@ -99,3 +118,39 @@ Read the moomoo MCP and Qoder Cloud Agents docs (downloaded on the owner's Mac; 
 - **Kill switches: -0.75% soft stop, -1.25% daily kill, -2.5% drawdown kill, manual STOP.** Qoder.
 - **Events: 18 Nov flagged (NVDA after the 17 Nov close, confirmed by Nvidia; FOMC minutes 2pm ET).** First night at half risk.
 - **Pending: real-data backtest gate on 16 Nov** (PLAN section 5). Until then only synthetic plumbing tests have run.
+
+## 2026-11-16 (after kickoff): Active profile, catalyst sleeve, account binding
+- **Active profile replaces the 15 Nov default.** 10 x 8% stock dip sleeves, one 3x ETF slot at 15%, SGOV ballast,
+  30% cash target. Kills -2% soft, -3% daily, -6% drawdown, 40 orders/day, 3% price band. The 10-year gate and
+  502 simulated contests pass on the axes that matter (66% positive, median +0.13%, bad-case -3.1%); Sharpe > 1 and
+  a bad-case drawdown above -1.5% are not met and that cost is accepted. Numbers live in `docs/SPEC.md`.
+- **Catalyst sleeve added.** Score 0-100 (reward:risk 40, trend 20, catalyst 20, liquidity 10, stop 10); only 70+
+  becomes a ticket; 0.5% risk/trade, 2% open risk, 30% gross, 4 open, 6 new/day, <= 2 swing sessions, 1% option
+  premium, shorts allowed. It is a controlled experiment, not a certainty; drop a setup after 5 losing trades.
+- **Intraday entries stop at 15:10 ET (12:10 half day)**, not 15:45: the closing chain starts at 15:20 and must not
+  add new intraday risk. Exits, kills and take-profit orders can still run after flat-by.
+- **Combined gross ceiling 98% and a 5% hard cash floor**, with SGOV exempt because it is the cash sleeve. Without
+  the combined cap the core and catalyst sleeves could each pass their own test and add to a margin-funded book.
+- **Kill mode moves everything to SGOV**, including the operating cash buffer, rather than leaving 30% idle while
+  claiming to be flat.
+- **The account switch is a binding, not a config edit.** `bind-account` writes `state/moomoo.json` and
+  `state/contest.json` and archives the old journal. Account IDs never appear in prompts or code.
+- **MCP-first data; no Yahoo from the cloud.** `ingest-account`, `ingest-snapshot`, `ingest-bars` and
+  `ingest-calendar` normalize raw MCP payloads; `seed-bars` unpacks a recent-bar seed for a cold start. yfinance
+  remains a laptop-only convenience.
+- **Docs and skills are one system.** `SKILLS.md` holds decisions and rules, `docs/PRD.md` holds intent,
+  `docs/SPEC.md` holds interfaces and acceptance, `HANDOFF.md` holds coordination, `QUICKSTART.md` holds the layman
+  path. `docs/PLAN.md` keeps its 15 Nov banner as history.
+- **ATR stays the simple mean of true range over n days.** This is the definition every backtest number was
+  measured on. Do not swap in Wilder smoothing without rerunning the backtest and updating `docs/SPEC.md`.
+- **All 104 moomoo tools are configured explicitly.** `qoder/moomoo_tools.txt` is required by the deploy script;
+  every tool is either `always_allow` for the listed groups or `always_deny`. Tests fail if a tool is unconfigured
+  or if any agent other than the Executor allows a paper order tool, or anyone allows a live/crypto order tool.
+- **The dashboard is generated by the repo, not hand-written.** `ballast dashboard` (and every status write) builds
+  a self-contained `reports/dashboard.html`: data inlined, freshness banner, agent dots, mode pill, refresh button,
+  15-minute refresh, light/dark and a phone layout. A GitHub Action mirrors only `status.json` + the page to the
+  public `BallastStatus` repo and refuses files containing account ids or secrets. This keeps the private repo
+  private while giving the owner and judges one link.
+- **The Analyst is a separate Forward template with no MCP server and no write tools.** It answers from the repo
+  and cites the file each number came from; the system prompt refuses trade requests. The hard guarantee is the
+  template: there is no moomoo credential and no order tool to misuse, not just a polite prompt.

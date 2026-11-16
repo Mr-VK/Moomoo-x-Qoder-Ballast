@@ -1,11 +1,12 @@
 ---
 name: ballast-moomoo
 description: Use the moomoo MCP (https://mcp.moomoo.com/mcp) for Ballast. Exact sim_trade_* and quote_* calls to read the paper account, get bars and quotes, and place approved orders; rate limits, errors and safety rules.
-version: 2.0.0
+version: 2.2.0
 ---
 
 # moomoo MCP for Ballast
 
+Read `SKILLS.md`, `HANDOFF.md` and `docs/PRD.md` first. The live limits are in `config/active.yaml`.
 The MCP server is attached as `moomoo`; its OAuth credential lives in a Qoder Vault (you never see a token).
 Paper trading uses the **`sim_trade_*`** tools only. The live tools (`trading_order_*`, `account_*` writes) are
 disabled for every Ballast agent; if one ever appears callable, do not call it and report it.
@@ -14,11 +15,17 @@ disabled for every Ballast agent; if one ever appears callable, do not call it a
 - Paper account: `sim_trade_account_list` -> the row with `market_id` **100** (US margin paper; title like
   "US Margin Account [Paper Trading]"; `account_type` 2 = competition, 1 = practice). Use its `account_id` as
   `acc_id` (a 64-bit id: keep it as a string) and pass `market: 100` on every call that takes `market`.
-  If more than one market-100 account exists, prefer `account_type` 2 and record the choice in
-  `state/journal/notes.jsonl`. The discovery run writes it to `state/moomoo.json` (`{"acc_id", "market": 100}`).
+  If more than one market-100 account exists, prefer `account_type` 2 (competition) for the contest and
+  `account_type` 1 (practice) for experiments. The discovery run **proposes** the account; the owner binds it
+  with `python -m ballast bind-account ...`, which writes `state/moomoo.json` and freezes `state/contest.json`.
+  Never assume a binding exists; run `python -m ballast account-check` first.
+- **Shorts:** the Active profile allows shorts through catalyst tickets only (liquid large caps or inverse
+  ETFs with a bearish catalyst). The Executor sells short with `order_side: 2` when the ticket says
+  `position_side: "short"`. If the paper account rejects it, record the error and move on.
 - Order types: **limit (1) or market (3) only**. No stop, MOC/LOC or time-in-force input (orders are day orders).
-  So Ballast stops are enforced by the Guardian, and closing trades are marketable limits placed ~15:30 ET.
-- Sides on input: 1 buy, 2 sell. In records: 3 sell short, 4 buy back (Ballast never shorts).
+  So Ballast stops are enforced by the hourly Risk Officer `guard` run, and closing trades are marketable limits placed ~15:30 ET.
+- Sides on input: 1 buy, 2 sell. In records: 3 sell short, 4 buy back. Shorts are allowed only through
+  catalyst tickets (`position_side: "short"`), never as a core position.
 - Order status: 1 pending new, 2 submitted, 3 partly filled, 4 filled, 5 cancelled, 6 rejected,
   7 partly filled then cancelled. Modify/cancel work only while status is 2.
 - Times: trading tools use **microseconds** since epoch; quote tools use milliseconds.
@@ -26,7 +33,8 @@ disabled for every Ballast agent; if one ever appears callable, do not call it a
   shared IP range. A rate-limit is usually **HTTP 200 with code -11** (`rate_limited`): wait 2 s (or `Retry-After`),
   then retry a READ up to 3 times with doubling waits. **Never auto-retry an order** (see below).
 - Other codes: -3 bad parameter (fix, do not retry blindly), -5 backend error (e.g. market/account mismatch),
-  -12 history quota exceeded (stop pulling history; use yfinance).
+  -12 history quota exceeded (stop pulling history; use the seed or the bars already in `data/bars/`; do not
+  fall back to Yahoo in the cloud).
 
 ## Discovery run (once, manual deployment `ballast-discovery`)
 1. `sim_trade_account_list`; pick the account as above; write `state/moomoo.json`.
@@ -40,24 +48,28 @@ disabled for every Ballast agent; if one ever appears callable, do not call it a
 ## Account snapshot -> `state/account.json`
 - `sim_trade_cash_info {acc_id}` -> `cash` = `balance` (the cash figure; not `max_power_long`, which includes margin).
 - `sim_trade_position_list {acc_id, market: 100}` -> for each row: symbol without the `US.` prefix, `qty`, `cur_price`.
-- Write `{"as_of": ISO, "cash": balance, "positions": {"SPY": 40}, "prices": {"SPY": 590.1}}`.
+- Write the raw MCP payloads to `raw/` and normalize them with the CLI; do not hand-write cash or positions:
+  `python -m ballast ingest-account --cash raw/cash.json --positions raw/positions.json --snapshot raw/quotes.json`.
+  The command writes `state/account.json` and freezes the contest start on the first snapshot.
 
-## Bars (Researcher, morning)
-1. First choice: `python -m ballast fetch --years 2` then `python -m ballast check-data` (yfinance, free, no
-   moomoo quota). Every symbol's `last` must be the previous session.
-2. If yfinance is blocked from the sandbox: for missing symbols only, `quote_history_kline {symbol: "US.XXX",
-   end: <yesterday>, ktype: 2, autype: 1, num: 260}`; save rows to `data/bars/XXX.json`
-   (fields `date/timeKey, open, high, low, close, volume` are understood). History is quota'd per distinct
-   symbol over a rolling 7 days (limit unpublished): pull each symbol once, then only append with `quote_cur_kline`.
-   On -12 stop and report which symbols are missing.
+## Bars (Strategist, start of the pre-market chain)
+1. First choice: the shipped seed (`python -m ballast seed-bars`) plus the existing `data/bars/`. Run
+   `python -m ballast check-data`; every symbol's `last` must be the previous session.
+2. For missing symbols only, `quote_history_kline {symbol: "US.XXX", end: <yesterday>, ktype: 2, autype: 1,
+   num: 260}`; save the raw payload to `raw/` and run
+   `python -m ballast ingest-bars --symbol XXX --raw raw/XXX_klines.json`.
+   History is quota'd per distinct symbol over a rolling 7 days: pull each symbol once, then append with
+   `quote_cur_kline`. On -12 stop and report which symbols are missing; do not fall back to Yahoo in the cloud.
+3. `python -m ballast fetch` (yfinance) is for a laptop only. The Qoder cloud cannot reach Yahoo.
 
-## Late-session snapshot (Researcher, closing chain ~15:20 ET; 12:20 on 27 Nov)
-- First choice: `python -m ballast snapshot` (yfinance, today's partial daily bar for every symbol, one request).
-  Check its `missing` list: held symbols and dip candidates must not be missing.
-- Otherwise `quote_cur_kline {symbol, num: 1, ktype: 2, autype: 1}` per symbol for the held symbols and today's
-  candidates only (keep under ~60 calls), or `quote_market_snapshot {code_list: [...]}` (≤400 codes) if the
-  discovery run showed it works.
-- Write `state/snapshot.json`: `{"SPY": {"last", "open", "high", "low", "volume"}, ...}`.
+## Late-session snapshot (Strategist, closing chain ~15:20 ET; 12:20 on 27 Nov; Risk Officer on a guard refresh)
+- First choice: `quote_market_snapshot {code_list: [...]}` (<= 400 codes) if discovery showed it works;
+  otherwise `quote_cur_kline {symbol, num: 1, ktype: 2, autype: 1}` per held symbol and today's candidates
+  only (keep under ~60 calls). Save the raw payload and run
+  `python -m ballast ingest-snapshot --raw raw/quotes.json`.
+- Check the normalized `state/snapshot.json`: held symbols and dip candidates must not be missing. If a held
+  symbol is missing, stop and report; do not plan on stale data.
+- `python -m ballast snapshot` (yfinance) is for a laptop only.
 
 ## Executor: placing orders
 Input: `state/approved.json` (or `state/kill_tickets.json` on a kill). Check `BALLAST_MODE`: if `dry`, print the
@@ -99,3 +111,5 @@ calls you would make and stop. Check the file's `day` is today (ET). Then, **sel
 - If a call asks for a trade password, a confirmation (`need_order_confirm`), or names a non-paper account: stop.
 - Regular-session orders 09:35-15:55 ET (12:55 on 27 Nov). Extended hours (`order_trade_time_type` 2) only for
   catalyst tickets marked `session` pre/post, LIMIT only.
+- No new intraday catalyst entry after 15:10 ET (12:10 on 27 Nov). Exits, kills and take-profit orders can
+  still be placed; the flat-by rule blocks entries, not risk reduction.

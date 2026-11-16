@@ -8,7 +8,7 @@ import os
 
 import yaml
 
-DEFAULT = Path(__file__).resolve().parent.parent / "config" / "contest.yaml"
+DEFAULT = Path(__file__).resolve().parent.parent / "config" / "active.yaml"
 
 
 class Cfg(dict):

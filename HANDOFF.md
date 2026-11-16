@@ -1,31 +1,202 @@
 # Handoff
 
-_Last updated: 16 Nov 2026, night SGT (after the kickoff)._
+_Last updated: 16 Nov 2026, night SGT. Owner: Karthik. Read `SKILLS.md` first._
 
-## State
-- Product spec: `docs/PRD.md`. Contest profile: `config/active.yaml` (`BALLAST_CONFIG`), owner's "Active" choice:
-  stock dip-buy 10 x 8% + one 3x ETF slot at 15%, SGOV, 30% cash, kills -2% / -3% / -6%.
-  Fallbacks: `config/contest.yaml` (3%), `config/conservative.yaml` (2%). Growth profile: shadow only.
-- Catalyst sleeve: `ballast/catalyst.py` + skill `qoder/skills/ballast-catalyst`. Strategist writes
-  `state/ideas.json`, `ballast ideas` scores 0-100 (70+ trades), `risk-check` sizes and checks, Guardian `guard`
-  writes exit tickets (stop, target, flat-by, 2-session max), `book-set-tp` records resting take-profits.
-- Gate for Active: CAGR 6.0%, 66% of contests positive, median +0.13%, bad case -3.06%; fails 2 of the old
-  criteria (logged in DECISIONS). Method: RESEARCH step 4. The 3x ETF history is synthetic before inception.
-- Qoder: `qoder/desk.yaml` (7 agents, 10 scheduled + 5 manual deployments), `scripts/qoder_deploy.py`.
-  Schedule and agent map: `docs/AGENTS.md`. Launch and credits (~600-1,650): `docs/LAUNCH.md`.
-- **Built in Qoder, not here (owner's rule):** monitoring dashboard and Ballast Analyst (Forward mode, A2A).
-  Brief: `docs/QODER_BUILD.md`. The engine writes their data feed, `reports/status.json`, after every command.
-- 25 tests pass. Data is not in git (`./scripts/backtest_local.sh`; synthetic 3x bars via
-  `research/make_synthetic_leveraged.py`).
+This is the single coordination ledger for every Ballast agent and human thread. Owner messages are
+logged in §1; current work is in §2; decisions waiting on the owner are in §3; the contest-account
+cutover and daily runbooks are in §5-§6. If you are an agent, append a note in §7 when you finish.
 
-## Next
-1. Launch per `docs/LAUNCH.md` (models, vault + moomoo OAuth, `qoder_deploy.py --apply`, discovery, dry run).
-   First run Tue 17 Nov 08:05 ET (21:05 SGT); pre-market chain 08:45 ET.
-2. Owner builds the dashboard and the Analyst in Qoder from `docs/QODER_BUILD.md` §1-2.
-3. Daily: catalyst hit rate and average R per setup; tune skills, not risk limits; log changes.
+## 1. Owner input log (newest first)
 
-## Watch out
-- `report.write_status` writes to the repo's `reports/` even when `BALLAST_STATE` points elsewhere (tests).
-- Credits: Guardian runs 90 times; if costs run high, cut it to :45 only, then drop midday.
-- Catalyst sleeve is untested on history; shorts and options may be rejected by the paper account.
-- Costs: at 10 bps per side the dip-buy edge over T-bills disappears. Limit orders, large/mid caps only.
+| Date | Owner input | Status |
+|---|---|---|
+| 16 Nov | "Keep a skills.md to handle all the memory and decisions, write a spec kit for the project, create a proper PRD and update it as we take decisions that impact it. Use handoff if and where necessary to coordinate between agents and threads, so we have all information from me flowing in from one place and are not missed. Don't over complicate it much. The idea is to get a credible and meaningful risk adjusted return for the contest, but what we are building must be reusable in a plug and play fashion and should be easier for a layman to understand and replicate/simply copy it and start using to make good, standardized returns." | Done in `SKILLS.md`, `docs/SPEC.md`, `docs/PRD.md`, this file, `QUICKSTART.md`; build continues |
+| 16 Nov | "We will have to use MCP and not openD. The paper trading account that you see is different. We can use that to experiment. The actual account will be made available tomorrow and then I will share the account details with you to configure it for the contest. Build the entire thing for the contest, only switching the moomoo account would be required then." | MCP-only path built; account binding built; contest account pending |
+| 16 Nov | "As part of the Moomoo x Qoder contest, I have drafted the PRD and how Qoder agents could be put to use ... make full and proper use of [the Skills, MCP and Open API] ... do your full first draft plan, which I review and approve before we proceed to build it entirely." | Plan reviewed; build in progress |
+
+Security and contest constraints that remain in force:
+- GitHub token is fine-grained to `Mr-VK/Ballast` (Contents RW, Metadata R) and stays in the password
+  manager. Never commit secrets, `.env`, `data/` or `raw/`.
+- The moomoo OAuth grant skips `quote:write`.
+- Live `trading_order_*` and crypto order tools are disabled for every agent; paper only.
+- Only the Executor may place orders; the Risk Officer writes kill/exit tickets and the Orchestrator hands them over.
+- Never load live account credentials into an agent.
+- No margin, no penny stocks, no HFT.
+
+## 2. State
+
+**Done**
+- `SKILLS.md`: shared memory, non-negotiables, decision table, read order, agent rules.
+- `docs/SPEC.md`: spec kit with requirements, data contracts, acceptance, reuse and change protocol.
+- `docs/PRD.md` v3: proper PRD with personas, judging map, requirements, risks, timeline, disclaimer.
+- `QUICKSTART.md`: layman path from clone to paper trading.
+- Account abstraction: `bind-account`, `ingest-account`, `ingest-snapshot`, `ingest-bars`,
+  `ingest-calendar`, `account-check`, `account`, `seed-bars` CLI commands.
+- Risk: combined gross ceiling, cash reserve, flat-by enforcement, kill mode moves everything to SGOV.
+- Config: Active profile is the default; 15:10/12:10 flat-by; 98% total gross; 5% cash floor; 30% cash
+  target; 40 orders/day; 3% price band.
+- Docs aligned to the Active profile: README, PRD v3, SPEC, QUICKSTART, LAUNCH, PORTING, AGENTS,
+  JUDGING; PLAN keeps its 15 Nov banner and is history.
+- Skills v2: desk, risk, moomoo, report, catalyst match the Active limits, account binding and MCP-first data.
+- Desk: 3 workers (Strategist, Risk Officer, Executor) + 1 orchestrator; 5 skills, 14 deployments. The
+  hourly guard replaces the old 3x Guardian; no separate morning data run. `docs/AGENTS.md` is the roster.
+- Sources: `docs/SOURCES.md` maps every news, sentiment, fundamentals, backtest and simulation source with
+  its trust tier. Copy trading is a non-goal: the MCP has no leaderboard or copy endpoint.
+- Permissions: `qoder/moomoo_tools.txt` lists all 104 servers tools; the deploy script now requires it and
+  configures every tool as allow or deny. Tests prove only the Executor allows the three paper order tools
+  and nobody allows live/crypto order tools.
+- Dashboard: `python -m ballast dashboard` (and every status write) builds a self-contained
+  `reports/dashboard.html` with inlined data, freshness banner, agent dots, mode pill, refresh button,
+  15-minute refresh, light/dark and phone layout. `tests/test_report.py` covers it.
+- Status mirror: `qoder/github/status-mirror.yml` publishes only `status.json` + `dashboard.html`
+  to `Mr-VK/BallastStatus` and refuses account ids/secrets. Needs the `STATUS_MIRROR_TOKEN` secret,
+  Pages enabled once, and a git token with `workflow` scope before the file is copied to `.github/workflows/`
+  (the current token push is rejected for workflow files).
+- Analyst: `scripts/qoder_forward.py` (dry run by default) creates the Forward environment, template
+  and identity, saves ids to `qoder/analyst.json`, and `--apply --test` asks one question on a 5-credit
+  budget. No MCP server, no order tools, no Write/Edit, six A2A skills; `tests/test_forward.py` proves it.
+- Seed: `seed/bars.tar.gz` (3 MB, 165 files, last 500 bars each, last date 2026-11-16). `seed-bars`
+  restores all 164 symbols; `check-data` on the restored folder is green.
+- Live MCP payloads verified on the practice paper account (read-only): cash/positions/snapshot/kline/
+  calendar all normalize; `ingest-*` then `account-check` returns ok. `plan` -> 1 SGOV ticket,
+  `risk-check` approves it, `eod` and `dashboard` write. No order was placed.
+- Tests: 48 pass.
+
+**In progress**
+- Nothing code-side before the contest account arrives; the remaining steps need the owner (below).
+
+**Next, in order**
+1. Owner binds the contest account and runs the §5 cutover.
+2. Deploy the desk, create the Analyst, enable the mirror (owner tokens).
+3. First session: one 1-share smoke order through the Executor, then reconcile and record the fill.
+4. Daily chain; review at 16:10; archive on 28 Nov.
+
+## 3. Decisions waiting on the owner
+
+| ID | Question | Default if not answered |
+|---|---|---|
+| D06 | Confirm intraday entries stop at 15:10 ET / 12:10 half day | 15:10/12:10 (already in config) |
+| D07 | Confirm 98% total gross + 5% cash floor | enabled (already in config) |
+| D14 | Confirm Pro credits and model IDs; target <= 1,350 | Pro, cheap/standard tiers |
+| D10 | Dashboard hosting: public `BallastStatus` repo + Qoder Sites/GH Pages, or private session files | public mirror implemented; owner adds `STATUS_MIRROR_TOKEN` and enables Pages |
+| D15 | Contest account ID/title/equity | no contest trading until bound |
+
+## 4. Questions and blockers
+
+- **Contest account:** not available yet. Do not trade the contest until the owner provides the ID and
+  `account-check --require-contest` passes.
+- **Practice discovery (16 Nov, read-only):** the US paper account in the MCP list is id `1506464`,
+  market 100, type 1, title "US Margin Account [Paper Trading]", cash/equity about $999,996, no
+  positions. It was used to verify payload shapes only; it is not the contest account and its margin
+  buying power is never used. The contest account replaces it with `bind-account`.
+- **Seed archive:** built and verified on 16 Nov (`seed/bars.tar.gz`, 3 MB, all 164 symbols,
+  last date 2026-11-16). Refresh it from MCP during the contest; do not commit `data/`.
+- **Dashboard host:** default is the public `BallastStatus` mirror. Owner must add the
+  `STATUS_MIRROR_TOKEN` secret (fine-grained, Contents RW on that repo only) and enable Pages once.
+- **Analyst tokens:** `QODER_PAT` and a read-only GitHub token (Contents R, same repo) for
+  `scripts/qoder_forward.py`. The Analyst template has no MCP server and no order tools, so even the
+  Bash tool cannot trade.
+- **Options/shorts:** keep only if the paper account accepts them and the first live results are not
+  negative after 5+ trades.
+- **Credits:** confirm the plan and model IDs on launch night; stop if usage approaches 1,350.
+
+## 5. Contest-account cutover (runbook)
+
+Run this after the owner provides the contest account. It archives the practice journal and starts a
+clean contest journal; it does not change any strategy or prompt.
+
+1. Ask MCP for the paper account list and confirm: US market (`market=100`), type 1 or 2, title contains
+   "paper", and the starting equity. Never use a live account.
+2. Bind it (this archives the old state under `state/archive/`):
+   ```bash
+   python -m ballast bind-account \
+     --account-id <CONTEST_ACCOUNT_ID> \
+     --market 100 --account-type 1 \
+     --title "<paper account title>" \
+     --equity <STARTING_EQUITY> --cash <STARTING_CASH> \
+     --contest
+   ```
+3. Ingest fresh MCP payloads (the Strategist writes the raw JSON to `raw/`; never commit it):
+   ```bash
+   python -m ballast ingest-account --cash raw/cash.json --positions raw/positions.json --snapshot raw/quotes.json
+   python -m ballast ingest-snapshot --raw raw/quotes.json
+   python -m ballast ingest-calendar --raw raw/calendar.json
+   ```
+4. Verify:
+   ```bash
+   python -m ballast account-check --require-contest
+   python -m ballast session-info
+   python -m ballast status
+   ```
+   `account-check` must print `"ok": true`. If it does not, stop and fix the binding or the ingest.
+5. Refresh daily bars from MCP for the universe (one `ingest-bars --symbol ... --raw ...` per symbol;
+   paginate history at the source). Then:
+   ```bash
+   python -m ballast check-data
+   ```
+6. Run a dry plan (no orders) and read the reasons/limits:
+   ```bash
+   python -m ballast plan
+   python -m ballast risk-check
+   ```
+7. First session: place one 1-share paper order through the Executor, tag it with the ticket id, then
+   reconcile with `sim_trade_history_order_list`; record the fill with `record-fills`.
+
+Never reuse the practice account's state for the contest. Never copy old `state/` files into the new
+journal. The archive is for evidence, not for mixing.
+
+## 6. Daily operating runbook (ET)
+
+| Step | Command / action | Owner |
+|---|---|---|
+| Pre-run | `account-check`; `session-info`; `check-data` | Orchestrator / Strategist |
+| Data refresh | Ingest account, quotes, bars, calendar, events; `status` | Strategist (Risk Officer on guard) |
+| Pre-market / open / midday | `plan` -> `risk-check` -> Executor places approved tickets -> `record-fills` | Orchestrator -> Strategist -> Risk Officer -> Executor |
+| Guard (hourly :15) | `guard`; if kill tickets exist, Executor places them; reconcile | Risk Officer -> Executor |
+| Close | `plan` -> `risk-check` -> Executor -> `record-fills`; then `eod` | Orchestrator -> full chain |
+| Report | `eod`; check `reports/status.json` and the dashboard | Orchestrator |
+| Stop | `python -m ballast stop`; verify `status` shows `stop_file: true`; next plan is kill mode | Owner / Risk Officer |
+| Resume | `python -m ballast resume` | Owner |
+
+Rules:
+- Sells before buys; one re-price; no blind resend; tag every order with the ticket id.
+- No new intraday entry after 15:10 ET (12:10 on 27 Nov).
+- 26 Nov is closed; 27 Nov closes at 13:00 ET.
+- If any step fails, stop the chain and write the reason in the journal and §7.
+
+## 7. Agent/thread coordination
+
+**Read before acting:** `SKILLS.md` -> `HANDOFF.md` -> `docs/PRD.md` -> `docs/SPEC.md` ->
+`config/active.yaml` -> your role skill.
+
+**Single writer per area**
+- Strategist: `state/account.json`, `state/snapshot.json`, `state/calendar.json`, `state/events.json`,
+  raw MCP payloads under `raw/`.
+- Strategist: `state/ideas.json`, `state/plan.json`, `state/tickets.json` (via `plan`/`ideas`).
+- Risk Officer: `state/approved.json`, `state/rejected.json` (via `risk-check`).
+- Executor: `state/fills.json`, order placement/reconciliation.
+- Risk Officer: `state/exit_tickets.json`, `state/kill_tickets.json`, `STOP` (via `guard`/`stop`).
+- Orchestrator: `reports/daily/*`, `reports/summary.json`, `reports/status.json`, `reports/dashboard.html`.
+- Owner: `config/active.yaml`, account binding, this file's owner log.
+
+Do not edit another agent's files. If two threads need the same file, the Orchestrator assigns one writer.
+
+**Handoff note format** (append to §7.1):
+```
+### <ISO timestamp> <agent/thread>
+- Did:
+- Found:
+- Next:
+- Blocked:
+- Evidence:
+```
+
+**Escalate, do not improvise**
+- A limit change, a new instrument, a new broker or a new data source needs an owner decision in §3.
+- A missing/stale data source or a failed account check stops the chain.
+- A rejected order is recorded, not retried blindly.
+- A live-account credential or a secret is never loaded, printed or committed.
+
+### 7.1 Notes
+
+_No notes yet in this journal. Agents append below._

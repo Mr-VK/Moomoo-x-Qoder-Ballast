@@ -79,17 +79,26 @@ def zip_skill(folder: Path) -> bytes:
     return buf.getvalue()
 
 
-def mcp_configs(desk: dict, groups: list[str]) -> list[dict]:
-    """Per-tool policies: allowed groups always_allow; every other known moomoo tool disabled.
+def tool_catalog(desk: dict) -> set[str]:
+    """Every moomoo tool the server exposes. Required: a tool not listed stays unconfigured, and the docs
+    give no default for that case, so an omission could silently grant access."""
+    path = ROOT / "qoder" / "moomoo_tools.txt"
+    if not path.exists():
+        raise SystemExit(f"missing {path}: list every moomoo tool (one per line) so each one is configured")
+    known = {ln.strip().removeprefix("mcp__moomoo__") for ln in path.read_text().splitlines()
+             if ln.strip() and not ln.startswith("#")}
+    named = {t for names in desk["moomoo_tools"].values() for t in names}
+    missing = named - known
+    if missing:
+        raise SystemExit(f"{path.name} does not list tools named in desk.yaml: {sorted(missing)}")
+    return known
 
-    The docs give no default for tools without a config, so everything we know of is listed explicitly.
-    """
+
+def mcp_configs(desk: dict, groups: list[str]) -> list[dict]:
+    """Per-tool policies: allowed groups always_allow; every other known moomoo tool disabled."""
     tools = desk["moomoo_tools"]
     allowed = {t for g in groups for t in tools[g]}
-    known = {t for g, names in tools.items() for t in names}
-    extra = ROOT / "qoder" / "moomoo_tools.txt"      # optional: full tool list (one name per line)
-    if extra.exists():
-        known |= {ln.strip() for ln in extra.read_text().splitlines() if ln.strip() and not ln.startswith("#")}
+    known = tool_catalog(desk)
     out = [{"name": t, "enabled": True, "permission_policy": {"type": "always_allow"}} for t in sorted(allowed)]
     out += [{"name": t, "enabled": False, "permission_policy": {"type": "always_deny"}}
             for t in sorted(known - allowed)]
