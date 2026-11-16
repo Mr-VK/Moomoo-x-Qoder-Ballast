@@ -1,0 +1,101 @@
+# Ballast: contest configuration (Moomoo x Qoder AI Trading Agent Challenge, Nov 2026).
+# Separate from Project Alpha. Nothing here is shared with the internal engine.
+
+account:
+  start_equity: 100000          # paper balance given to every entrant (USD)
+
+universe:
+  ballast: SGOV                 # 0-3 month T-bill ETF: the "cash" sleeve, near-zero volatility
+  risk_assets: [SPY, QQQ, IWM, DIA, GLD, TLT, XLK, XLF, XLE, XLV, XLP, XLU, XLY, XLI]
+  # Large and mid caps for the stock dip-buy sleeve: 100 S&P 100-style large caps + 41 liquid S&P 400-style mid
+  # caps (BLD, SKX, CMA dropped: no data). Chosen in Nov 2026, so a backtest on them has survivorship bias.
+  stocks: [
+    AAPL, MSFT, NVDA, AMZN, GOOGL, META, BRK-B, AVGO, TSLA, JPM, LLY, V, UNH, XOM, MA, JNJ, PG, HD, COST,
+    ABBV, MRK, CVX, WMT, KO, PEP, BAC, ADBE, CRM, NFLX, AMD, ORCL, TMO, ACN, MCD, CSCO, ABT, LIN, DHR, WFC,
+    INTC, TXN, DIS, VZ, PM, CMCSA, NEE, AMGN, IBM, QCOM, HON, UNP, CAT, GS, LOW, SPGI, INTU, RTX, BA, AMAT,
+    ISRG, BKNG, MS, BLK, GE, SBUX, DE, PLD, MDT, T, AXP, ELV, GILD, LMT, SYK, ADP, MDLZ, CVS, C, TJX, MO,
+    MMM, SCHW, CB, USB, PYPL, BMY, COP, DUK, SO, CL, EMR, F, GM, NKE, UPS, FDX, MU, NOW, UBER, DECK, WSM,
+    EME, FIX, CSL, RS, LII, TOL, OC, JBL, WSO, MANH, SAIA, CASY, EXP, TXRH, RPM, BURL, CW, ITT, CHE, GGG,
+    NVT, LECO, FND, ONTO, CELH, ELF, DKS, CROX, AYI, FLR, MTZ, AAON, WING, UFPI, KNSL, RGA, EWBC, FHN, ALLY,
+    EHC, THC, USFD, PFGC]
+  benchmark: SPY
+
+portfolio:
+  target_vol_annual: 0.07       # whole-portfolio volatility target (SGOV counts as zero)
+  max_gross_risk: 0.60          # at most 60% of equity outside SGOV
+  max_weight: 0.20              # per risk asset
+  top_n: 5                      # trend sleeve holds the strongest N eligible assets
+  vol_lookback: 20              # days, realized vol per asset
+  cov_lookback: 60              # days, covariance for portfolio vol
+  trend_sma: 200                # asset must close above its 200-day average
+  momentum_lookback: 63         # and have a positive 3-month return
+  rebalance_drift: 0.02         # skip trades smaller than 2% of equity in weight change
+  cash_buffer: 0.10             # keep 10% in cash beside SGOV, so each stock entry/exit doesn't trade SGOV too
+  ballast_drift: 0.05           # rebalance SGOV only when it is 5%+ of equity away from target
+  min_trade_value: 1000         # USD
+
+trend:                          # ETF trend sleeve (the "portfolio" block sizes it)
+  enabled: false                # off by default since the 15 Nov research: it lowered 8-session risk-adjusted
+                                # results in every combination we tested (docs/RESEARCH.md)
+
+dip_sleeves:                    # buy a sharp pullback inside an uptrend, exit on the bounce
+  - name: stock_dip
+    enabled: true
+    symbols: stocks             # a universe list name, or an explicit list
+    max_positions: 10
+    weight: 0.03                # fixed slice per position (3% of equity)
+    rsi_entry: 5                # RSI(2) below this
+    exit_sma: 5                 # exit when the close is back above the 5-day average
+    max_hold_days: 5
+    stop_atr: 3.0               # catastrophic stop: close 3 ATR(10) below entry
+    require_benchmark_uptrend: true   # no new entries while SPY is below its 200-day average
+  - name: etf_dip                # off by default: survivorship-free check of the same idea, but it lowered
+    enabled: false              # the combined result in the engine (RESEARCH.md); turn on for a mixed book
+    symbols: risk_assets
+    max_positions: 3
+    weight: 0.06
+    rsi_entry: 5
+    exit_sma: 5
+    max_hold_days: 5
+    stop_atr: 3.0
+    require_benchmark_uptrend: true
+
+calendar:                       # pre-holiday overlay: hold from the prior close to the close of these days
+  enabled: true
+  sessions: ["2026-11-25"]      # day before Thanksgiving (US markets closed 26 Nov, half day 27 Nov)
+  symbol: SPY
+  extra_weight: 0.10
+
+regime:
+  high_vol_annual: 0.25         # SPY 20-day realized vol above this halves the risk sleeves
+  high_vol_scale: 1.0           # was 0.5; off since 15 Nov: halving open dip-buys cost more than it saved (RESEARCH.md)
+  benchmark_below_sma_scale: 1.0   # was 0.5; the dip sleeves already stop new entries below SPY's 200-day average
+
+events:                         # sessions with known scheduled risk; risk sleeves scaled down the day before
+  scale: 0.5
+  # Verify dates at kickoff (16 Nov). The Research agent appends confirmed events to state/events.json.
+  # Key = the session the risk lands on; the plan the evening before is halved.
+  sessions:
+    "2026-11-18": "NVDA results after the 17 Nov close (nvidia.com IR, 28 Oct); FOMC minutes 2pm ET (federalreserve.gov)"
+
+risk:
+  daily_soft_stop: -0.0075      # day P&L at -0.75%: halve the risk sleeves, no new entries today
+  daily_kill: -0.0125           # day P&L at -1.25%: everything to SGOV for the rest of the day
+  drawdown_kill: -0.025         # -2.5% from peak equity: everything to SGOV
+  cooloff_sessions: 1           # sessions to wait after a drawdown kill before re-entering
+  max_orders_per_day: 30
+  price_band: 0.03              # reject an order priced more than 3% from the last price
+
+execution:
+  limit_offset_bps: 5           # marketable limit: buy at last +5 bps, sell at last -5 bps
+  slippage_bps: 3               # used by the backtest (stocks and ETFs, per side)
+  ballast_slippage_bps: 1       # SGOV: very tight spread
+  fee_per_order: 0.99           # moomoo SG platform fee per order (paper may charge nothing)
+  plan_time_et: "15:35"         # plan, risk-check and place orders in the last 25 minutes
+  half_day_plan_time_et: "12:35"
+  half_days: ["2026-11-27"]
+  holidays: ["2026-11-26"]
+
+backtest:                       # backtest-only settings; the live desk ignores them
+  proxies:
+    SGOV: BIL                   # SGOV launched mid-2020: before that, use BIL (1-3 month T-bills) rescaled to join

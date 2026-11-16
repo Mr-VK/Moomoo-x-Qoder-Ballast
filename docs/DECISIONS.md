@@ -1,0 +1,101 @@
+# Decision log
+
+Newest first. Change a decision by adding a new entry; never edit history.
+
+## 2026-11-16: after the kickoff, Active profile, catalyst sleeve, Qoder builds the dashboard and analyst
+The kickoff changed the brief: returns weigh about 55%, placing no orders fails, intraday and pre/post-market
+trades, long and short, options single-leg, enter only at a risk/reward score of 70+. Qoder.
+- **Contest profile is now `config/active.yaml`** (owner chose "Active" on the decision card): stock dip-buy
+  10 x 8% plus one 3x index ETF slot at 15% (RSI(2) < 10). `config/contest.yaml` (3%) stays as a fallback.
+- **Kill switches moved to -2% soft, -3% day, -6% drawdown**, backed by the gate: the old tight kills stopped the
+  bigger slices too often (engine v0-v4 in RESEARCH step 4). SGOV kept, 30% cash kept for catalyst trades.
+- **Gate result logged, two criteria failed:** CAGR 6.0%, Sharpe 0.59, max drawdown -18.5%, 66% of contests
+  positive, median +0.13%, bad case -3.06%, bad-case drawdown -3.9%. Fails Sharpe > 1 and bad-case drawdown better
+  than -1.5%; accepted as the cost of the owner's higher-return choice.
+- **Catalyst sleeve added** (`ballast/catalyst.py`, skill `ballast-catalyst`): the Strategist finds news, theme and
+  opening-range ideas (the owner's intraday study: only TSLA was positive), `ballast ideas` scores them 0-100 on
+  reward:risk, trend, catalyst, liquidity and stop sanity, and only 70+ trades. 0.5% of equity at risk per trade,
+  2% open, 4 open, 6 new a day, intraday (flat by 15:45) or swing (2 sessions at most). Shorts and single-leg
+  options are allowed as experiments, dropped if they don't work. Ideas only from Project Alpha, no code.
+- **Intraday schedule:** pre-market 08:45, open 09:50, midday 12:30, close 15:20, Guardian at :15 and :45.
+  Credit estimate rises to about 600-1,650 for the contest.
+- **The monitoring dashboard and the Ballast Analyst (Forward mode, A2A) are built in Qoder, not here** (owner:
+  "These should go into md file for qoder"). Specs in `docs/QODER_BUILD.md`; product spec in `docs/PRD.md`. The
+  engine writes the dashboard's data feed, `reports/status.json`, after every step.
+- **Fixed:** the risk allowance double-counted the calendar slice, so SPY's cap is now 10% (test updated).
+
+## 2026-11-15 (late night): Qoder + moomoo launch design, from the real docs
+Read the moomoo MCP and Qoder Cloud Agents docs (downloaded on the owner's Mac; no API calls, no credits). Qoder.
+- **Closing chain = one Qoder multi-agent session** (`ballast-desk`, 15:20 ET): a thin desk lead delegates to
+  Researcher -> Strategist -> Risk Officer -> Executor in a shared sandbox. Replaces four separate deployments:
+  one setup instead of four, fewer credits, and a clearer orchestration story.
+- **Guardian is a coordinator with the Executor as its only child**, so a kill is placed in the same session
+  and the Guardian never holds order permission. Guardian checks cut from every 30 min to 10:00, 12:00, 14:00 ET
+  plus a guard at the start of the chain (credits; kills in the backtest are close-based anyway).
+- **Permissions:** `sim_trade_input/modify/cancel_order` always_allow for the Executor only; every other known
+  moomoo tool disabled per agent; live `trading_order_*` disabled for everyone. Test: `tests/test_qoder.py`.
+- **moomoo paper orders are LIMIT/MARKET only** (no STOP, MOC, time-in-force): the Guardian stays the stop, orders
+  are marketable limits near the close, tagged with the ticket id because placement is not idempotent.
+- **Data: yfinance in the sandbox** (`ballast fetch`, new `ballast snapshot`), since moomoo quote snapshots need a
+  subscription the MCP does not expose and history is quota'd per symbol. moomoo klines are the fallback.
+- **Crons name explicit contest dates** (17-20, 23-25, 27 Nov) in America/New_York; manual deployments for
+  discovery, dry run (`BALLAST_MODE=dry`), kill-now and the final report.
+- **Credits:** estimated 270-700 for the whole contest; run it on the contest Pro credits, not the 300-credit
+  trial. Open question for kickoff: the docs say personal-mode Cloud Agents uses Teams add-on credits.
+
+## 2026-11-15 (late): contest sizing and growth profile
+- **Contest trades the 3% slices (config/contest.yaml).** Owner chose it on the decision card over Qoder's 2%
+  recommendation. 2% (config/conservative.yaml) stays the fallback.
+- **4% and 5% slices rejected:** in the contest simulation both fail the gate (bad-case contest drawdown -1.6% and
+  -2.0%; Sharpe 0.91 and 0.73) and add almost no return, because the daily loss limits trip more often.
+- **Growth profile "Ballast Core" (config/growth.yaml)** for the fund-manager story: 40% SPY + 40% QQQ while each is
+  above its 200-day average, plus the stock dip-buy (10 x 2%), wider kill switches (-3% / -5% day, -20% drawdown).
+  Backtest and shadow book only: it never trades the contest account. Engine, 10 years: 12.6%/yr vs SPY 15.1%,
+  max drawdown -16.8% vs -33.7%, Sharpe 1.03 vs 0.87. Since 2008: 10.3%/yr vs 11.6%, drawdown -18% vs -51%.
+  Claim we make: index-like returns with half the drawdown and better risk-adjusted return; not that it beats the
+  index outright.
+
+## 2026-11-15 (night): strategy scorecard
+- **Nine strategies scored with the real engine** (`research/scorecard.py`, `reports/backtest/scorecard.json`):
+  30% contests positive, 25% median in-contest Sharpe, 25% bad-case contest drawdown, 20% Sharpe over T-bills.
+  ETF dip-buy 75 (but ~4 orders per contest and almost no edge over T-bills), stock dip 10 x 2% 67,
+  stock dip 10 x 3% (default) 61, first plan (ETF trend 7%) 40. Qoder.
+- **Recommendation: trade the conservative stock dip (10 x 2%)**: same edge over T-bills and trade count as the
+  default, smaller drawdowns, higher score. Pending the owner's choice; config default unchanged until then.
+
+## 2026-11-15 (evening): gate run, strategy revised
+- **Gate result (PLAN section 5), 10 years to 13 Nov 2026, 502 simulated 8-session contests.** Qoder.
+  - First plan (ETF trend + index IBS dip-buy): **fail**. Sharpe 1.08 (0.61 over T-bills), but 5th-percentile
+    8-session drawdown -1.74% and the drawdown kill in 6.4% of windows. Conservative version: fail (kill 2.5%).
+  - **Default (stock dip-buy, 10 x 3%, 10% cash buffer): pass.** Sharpe 1.12 (0.36 over T-bills), max DD -4.1%,
+    68% of contests positive, median +0.09%, 5th-percentile contest DD -1.22%, drawdown kill 0.2%, ~24 orders.
+  - **Conservative (10 x 2%): pass.** Sharpe 1.46 (0.35 over T-bills), 69% positive, 5th-pct DD -0.80%.
+  - **We trade the default**, per the plan's rule. Same edge over T-bills as conservative, a bit more return.
+- **Strategy changed from ETF trend to a stock dip-buy sleeve.** Owner asked for a stable, risk-adjusted strategy
+  over large/mid caps and ETFs with enough trades to demonstrate the agents; ~25 variants tested
+  (`docs/RESEARCH.md`). Stock dip-buy had the best edge over T-bills and the best 8-session profile.
+  Textbook parameters (RSI(2) < 5, 200-day trend, exit above the 5-day average), not the best-looking ones.
+- **ETF trend sleeve and ETF dip-buy sleeve kept in code, off by default:** both lowered risk-adjusted results.
+- **Regime halving (SPY vol > 25%, SPY below 200-day) switched off:** it sold open dip-buys near their lows.
+  Event halving (NVDA/FOMC, 18 Nov) and all kill switches kept.
+- **10% cash buffer + SGOV rebalanced only at 5% drift:** stress test showed each stock trade also traded SGOV,
+  doubling costs; at 10 bps per side the default failed. After the fix it passes base, next-day-signal and
+  2008-start checks. Still fails Sharpe at 10 bps per side: costs are the main live risk.
+- **Gate measured on simulated contests**, not one 10-year run: the drawdown kill in a continuous run measures from
+  a years-old peak, which is not how a fresh contest account works.
+- **Known bias:** the stock list is today's names (survivorship), so stock results are optimistic. The survivorship-
+  free ETF version of the same rule also works on its own.
+- **Data:** free Yahoo daily bars via yfinance, downloaded on the owner's Mac (sandbox blocks Yahoo). Not committed.
+- **New repo Mr-VK/Ballast** (owner created it), separate from Project Alpha.
+
+## 2026-11-15
+- **Ballast is a separate project from Project Alpha.** Owner: "Do not break or change our internal strategy. The
+  competition strategy and everything should be separate." No shared code, config, data or accounts.
+- **Daily, ETF-only, long-only, T-bill ballast + volatility-targeted trend + small dip-buy and pre-holiday overlays.**
+  Qoder. Why: judging is 25% risk-adjusted return and 75% design/Qoder/docs; 8 sessions make raw return mostly luck;
+  daily decisions suit scheduled cloud agents and need no minute-level stop babysitting (the paper account may reject
+  STOP orders).
+- **Six agents with separation of duties; only the Executor may place orders (MCP permission policies).** Qoder.
+- **Kill switches: -0.75% soft stop, -1.25% daily kill, -2.5% drawdown kill, manual STOP.** Qoder.
+- **Events: 18 Nov flagged (NVDA after the 17 Nov close, confirmed by Nvidia; FOMC minutes 2pm ET).** First night at half risk.
+- **Pending: real-data backtest gate on 16 Nov** (PLAN section 5). Until then only synthetic plumbing tests have run.

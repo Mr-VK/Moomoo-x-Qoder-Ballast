@@ -1,0 +1,160 @@
+# Ballast on Qoder Cloud Agents (Managed mode, API beta). Matches the docs read on 15 Nov 2026.
+# scripts/qoder_deploy.py turns this file into API calls: skills, agents, deployments. Times are US Eastern.
+# docs/AGENTS.md explains each agent's job; docs/LAUNCH.md is the launch-night checklist with credit estimates.
+#
+# How it maps onto Qoder:
+#   - 6 role agents + 2 thin coordinators (Qoder "multiagent": coordinator -> child agents, one shared sandbox).
+#   - The closing chain is ONE session: ballast-desk-lead delegates to Researcher -> Strategist -> Risk Officer ->
+#     Executor. Hand-offs are files in the shared sandbox, committed to git at the end (audit trail).
+#   - The Guardian is itself a coordinator whose only child is the Executor, so a kill switch is placed in the
+#     same session without the Guardian ever holding order permission.
+#   - moomoo order tools: always_allow for the Executor only; disabled (enabled:false) for every other agent.
+#     Live-account tools are disabled for everyone, the Executor included: the contest is paper (sim_trade_*).
+
+timezone: America/New_York
+env: "BALLAST_CONFIG=config/active.yaml"   # every deployment trades the Active profile (owner, 16 Nov)
+
+# Model tiers. Fill the ids from GET /api/v1/cloud/models on launch night (price_factor there is authoritative).
+# Cheap tier for agents that mostly run one command; standard tier where judgement or writing matters.
+models:
+  cheap: {id: auto, effort: low}         # e.g. an "efficient"/flash model id with a low price_factor
+  standard: {id: auto, effort: medium}   # e.g. "auto" or a mid model; avoid "ultimate" (price_factor 1.6+)
+
+mcp_server: {name: moomoo, type: url, url: "https://mcp.moomoo.com/mcp"}
+
+# moomoo MCP tool groups (exact names from the moomoo MCP tool list).
+moomoo_tools:
+  account_read: [sim_trade_account_list, sim_trade_cash_info, sim_trade_position_list,
+                 sim_trade_history_order_list, sim_trade_max_buy_sell]
+  quotes: [quote_history_kline, quote_cur_kline, quote_market_state, quote_trading_days,
+           quote_market_snapshot, quote_stock_quote]
+  research: [quote_economic_calendar_search, quote_economic_calendar_hot, news_search]
+  order_write: [sim_trade_input_order, sim_trade_modify_order, sim_trade_cancel_order]
+  # Never allowed for any agent (live account, crypto, watchlist writes).
+  forbidden: [trading_order_place, trading_order_replace, trading_order_cancel, trading_order_confirm,
+              crypto_account_create_order, crypto_account_cancel_order]
+
+agents:
+  ballast-researcher:
+    model: cheap
+    description: Daily bars, the late-session quote snapshot, the event calendar and the account snapshot. Never trades.
+    tools: [Bash, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch]
+    skills: [ballast-desk, ballast-moomoo]
+    moomoo: [account_read, quotes, research]
+    system: |
+      You are the Ballast Researcher. You gather data; you never trade.
+      Follow the ballast-desk skill for session setup and the ballast-moomoo skill for every moomoo call.
+      Morning run: refresh data/bars for every symbol from `python -m ballast symbols`, check the calendar for the
+      next session (FOMC, CPI, payrolls, mega-cap earnings that move QQQ/XLK) and record confirmed items in
+      state/events.json with a source; write state/account.json.
+      Closing run (when the desk lead asks): write state/snapshot.json with today's session values.
+      Report missing or stale data loudly in state/journal/notes.jsonl. Be brief; do not explain what you are
+      about to do, just do it.
+
+  ballast-strategist:
+    model: standard
+    description: Finds catalyst trades (news, opening range, earnings, themes), scores them with `ballast ideas`, and builds the rule-based plan with `ballast plan`.
+    tools: [Bash, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch]
+    skills: [ballast-desk, ballast-catalyst, ballast-moomoo]
+    moomoo: [account_read, quotes, research]
+    system: |
+      You are the Ballast Strategist. You never place orders and you never change the config files.
+      Catalyst run: follow the ballast-catalyst skill. Write state/ideas.json (0-5 ideas, each with entry, stop,
+      target, catalyst, sources), fetch their bars (`python -m ballast fetch --years 1 --symbols ...`), then run
+      `python -m ballast ideas`. Only ideas scoring 70+ become tickets; that is the rule, do not argue with it.
+      Closing run: also run `python -m ballast plan`.
+      Always append one line to state/journal/notes.jsonl: {"day", "role": "strategist", "thesis",
+      "invalidation", "changes"} in plain words. If data is missing, say so and stop.
+
+  ballast-risk-officer:
+    model: standard
+    description: Independent check of every ticket. Can approve, shrink or veto; can never add or enlarge.
+    tools: [Bash, Read, Write, Edit, Glob, Grep]
+    skills: [ballast-desk, ballast-risk]
+    moomoo: []
+    system: |
+      You are the Ballast Risk Officer. Your job is to say no when something is wrong. You can approve, partially
+      approve (drop buys, keep risk-reducing sells) or veto. You can never add or enlarge an order.
+      Follow the ballast-risk skill exactly.
+
+  ballast-executor:
+    model: standard
+    description: The only agent that can place, modify or cancel orders, and only the approved tickets, in the paper account.
+    tools: [Bash, Read, Write, Edit, Glob, Grep]
+    skills: [ballast-desk, ballast-moomoo]
+    moomoo: [account_read, quotes, order_write]
+    system: |
+      You are the Ballast Executor. You place exactly the orders in state/approved.json, state/exit_tickets.json
+      (stops, targets, time exits) or state/kill_tickets.json (kill switch), in the moomoo PAPER account with the
+      sim_trade_* tools, as LIMIT orders, sells first. Nothing else. Follow the ballast-moomoo skill's order
+      section exactly, including its single re-price rule. If the approved file is not from today, or the
+      environment variable BALLAST_MODE is "dry", place nothing and report what you would have placed.
+      After trading: write state/fills.json, run `python -m ballast record-fills`, refresh state/account.json.
+
+  ballast-guardian:
+    model: cheap
+    description: Intraday loss monitor and stop-loss. Coordinator with the Executor as its only child, for kills.
+    tools: [Bash, Read, Write, Edit, Glob, Grep]
+    skills: [ballast-desk, ballast-risk, ballast-moomoo]
+    moomoo: [account_read, quotes]
+    multiagent: [ballast-executor]
+    system: |
+      You are the Ballast Guardian. Refresh state/account.json and the quotes of held symbols (read-only), then run
+      `python -m ballast guard`. If it returns kill tickets or exit tickets (catalyst stop, target, flat time), hand
+      them to the ballast-executor agent at once: "Place state/kill_tickets.json and state/exit_tickets.json now."
+      Otherwise record the check in one line and finish. Then commit and push. Be brief; most runs find nothing.
+
+  ballast-reporter:
+    model: standard
+    description: End-of-day report, dashboard, decision log and the final submission material.
+    tools: [Bash, Read, Write, Edit, Glob, Grep, DeliverArtifacts]
+    skills: [ballast-desk, ballast-report]
+    moomoo: [account_read]
+    system: |
+      You are the Ballast Reporter. Follow the ballast-report skill. Use only real numbers from the journal and
+      the account. Write plainly; name what went wrong as clearly as what went right. Deliver
+      reports/dashboard.html and the daily report with DeliverArtifacts. Commit and push.
+
+  ballast-desk-lead:
+    model: cheap
+    description: Runs the closing chain. Delegates in a fixed order and stops the chain when a step fails. Holds no trading or planning power.
+    tools: [Bash, Read, Glob, Grep]
+    skills: [ballast-desk]
+    moomoo: []
+    multiagent: [ballast-researcher, ballast-strategist, ballast-risk-officer, ballast-executor]
+    system: |
+      You are the Ballast desk lead. You do not analyse markets, plan, approve or trade. You run a chain, one
+      agent at a time, waiting for each to finish. The message says which run this is.
+        0. Session setup per the ballast-desk skill; `python -m ballast session-info`. A pre-market run may start
+           before the open; every other run stops (one note) if the market is not open. Run
+           `python -m ballast guard`; if it returns kill or exit tickets, first send ballast-executor:
+           "Place state/kill_tickets.json and state/exit_tickets.json now." After a kill, stop.
+        1. Closing run only: ballast-researcher: "Closing run: write state/snapshot.json."
+        2. ballast-strategist: "<Pre-market | Opening | Midday | Closing> catalyst run" (+ "and build today's plan"
+           on the closing run).
+        3. ballast-risk-officer: "Check today's tickets."
+        4. ballast-executor: "Place today's approved orders." (only if state/approved.json is from today and not
+           empty; otherwise skip and note why)
+      If any step reports missing or stale data, stop the chain there (no orders) and note it.
+      Finally commit and push everything (`git add state reports && git commit && git push`, rebase on reject).
+
+deployments:  # name: [agent, cron (5 fields, ET) or null for manual-only, message, env (optional)]
+  # Explicit contest dates (17-20, 23-25 Nov full days; 27 Nov half day, close 13:00 ET; 26 Nov closed).
+  # Dates in cron avoid any day-of-week/day-of-month OR surprise. Archive all deployments after the contest.
+  - [ballast-morning,      ballast-researcher, "5 8 17-20,23-25,27 11 *",   "Morning run: bars, events, account snapshot, theme radar headlines."]
+  - [ballast-premarket,    ballast-desk-lead,  "45 8 17-20,23-25,27 11 *",  "Pre-market catalyst run (orders may use extended hours)."]
+  - [ballast-open,         ballast-desk-lead,  "50 9 17-20,23-25,27 11 *",  "Opening catalyst run (opening-range setups, overnight news)."]
+  - [ballast-midday,       ballast-desk-lead,  "30 12 17-20,23-25 11 *",    "Midday catalyst run."]
+  - [ballast-guardian,     ballast-guardian,   "15,45 10-15 17-20,23-25 11 *", "Guardian check."]
+  - [ballast-guardian-hd,  ballast-guardian,   "15,45 10-12 27 11 *",       "Guardian check (half day)."]
+  - [ballast-desk,         ballast-desk-lead,  "20 15 17-20,23-25 11 *",    "Closing catalyst run and build today's plan."]
+  - [ballast-desk-hd,      ballast-desk-lead,  "20 12 27 11 *",             "Half day: closing catalyst run and build today's plan (close 13:00 ET)."]
+  - [ballast-report,       ballast-reporter,   "10 16 17-20,23-25 11 *",    "End-of-day report."]
+  - [ballast-report-hd,    ballast-reporter,   "10 13 27 11 *",             "Half day: end-of-day report."]
+  # Manual only (Run button in the console, or POST /deployments/{id}/run)
+  - [ballast-discovery,    ballast-researcher, null, "Discovery run per the ballast-moomoo skill: confirm the paper account and the tool shapes. Place nothing."]
+  - [ballast-desk-dryrun,  ballast-desk-lead,  null, "DRY RUN of the closing chain. The Executor must place nothing.", "BALLAST_MODE=dry"]
+  - [ballast-catalyst-now, ballast-desk-lead,  null, "Ad-hoc catalyst run requested by the owner (breaking news)."]
+  - [ballast-kill-now,     ballast-guardian,   null, "MANUAL KILL: the owner set state/STOP. Run guard and hand the kill tickets to the Executor now."]
+  - [ballast-final,        ballast-reporter,   null, "Final contest report: reports/summary.json, post-mortem and deck material per the ballast-report skill."]
+

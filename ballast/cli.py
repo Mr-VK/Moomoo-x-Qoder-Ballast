@@ -1,0 +1,150 @@
+"""Command line: `python -m ballast <command>`. Every command prints JSON so agents can read the result."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+import pandas as pd
+
+from . import config, data, live, report, store
+from .config import symbols
+
+
+def _print(obj) -> None:
+    print(json.dumps(obj, indent=2, default=str))
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="ballast")
+    ap.add_argument("--config", default=None)
+    ap.add_argument("--data", default="data/bars", help="folder of daily bars (CSV or MCP JSON per symbol)")
+    ap.add_argument("--day", default=None, help="session date YYYY-MM-DD (default: today in New York)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("symbols", help="list the symbols the Researcher must fetch")
+    sub.add_parser("check-data", help="report which symbols are present and how fresh")
+    sub.add_parser("plan", help="Strategist: target weights + order tickets")
+    sub.add_parser("risk-check", help="Risk Officer: approve or reject tickets")
+    sub.add_parser("guard", help="Guardian: intraday loss check, kill tickets if needed")
+    sub.add_parser("record-fills", help="Executor: journal state/fills.json")
+    sub.add_parser("eod", help="Reporter: equity point, daily report, dashboard")
+    sub.add_parser("status", help="risk state and latest plan")
+    sub.add_parser("session-info", help="is today a trading session, and when is the plan time (ET)")
+    sub.add_parser("stop", help="manual kill switch on")
+    sub.add_parser("resume", help="manual kill switch off")
+    bt = sub.add_parser("backtest", help="daily backtest on the bars folder")
+    bt.add_argument("--start")
+    bt.add_argument("--end")
+    bt.add_argument("--synthetic", action="store_true", help="plumbing test on random data (results mean nothing)")
+    ga = sub.add_parser("gate", help="PLAN section 5 gate: backtest the config and check the criteria")
+    ga.add_argument("--start", default=None, help="default: 10 years before the last bar")
+    ga.add_argument("--end")
+    ga.add_argument("--fill-lag", type=int, default=0)
+    fe = sub.add_parser("fetch", help="download daily history with yfinance (needs network + yfinance)")
+    fe.add_argument("--years", type=int, default=10)
+    fe.add_argument("--symbols", nargs="*", help="only these (e.g. catalyst idea tickers)")
+    sub.add_parser("ideas", help="Strategist/Risk: score + size state/ideas.json -> catalyst tickets")
+    tp = sub.add_parser("book-set-tp", help="Executor: remember the resting take-profit order of a catalyst trade")
+    tp.add_argument("symbol")
+    tp.add_argument("order_id")
+    sub.add_parser("snapshot", help="Researcher: today's partial bars via yfinance -> state/snapshot.json")
+    a = ap.parse_args(argv)
+
+    cfg = config.load(a.config)
+    day = pd.Timestamp(a.day) if a.day else None
+
+    if a.cmd == "symbols":
+        _print(symbols(cfg))
+    elif a.cmd == "check-data":
+        bars = data.load_all(a.data, symbols(cfg))
+        _print({"present": {s: {"rows": len(df), "last": str(df.index[-1].date())} for s, df in bars.items()},
+                "missing": [s for s in symbols(cfg) if s not in bars]})
+    elif a.cmd == "plan":
+        _print(live.plan(cfg, a.data, day))
+    elif a.cmd == "risk-check":
+        _print(live.risk_check(cfg, a.data, day))
+    elif a.cmd == "guard":
+        _print(live.guard(cfg, a.data, day))
+    elif a.cmd == "record-fills":
+        _print(live.record_fills(cfg))
+    elif a.cmd == "eod":
+        _print(live.eod(cfg, a.data, day))
+    elif a.cmd == "status":
+        _print({"state": store.read("state.json"), "plan": store.read("plan.json"), "stop": store.stop_requested()})
+    elif a.cmd == "session-info":
+        d = (day or live.today_et()).normalize()
+        e = cfg.execution
+        ds = str(d.date())
+        is_session = d.weekday() < 5 and ds not in set(e.holidays)
+        half = ds in set(e.half_days)
+        import datetime as _dt
+        now = _dt.datetime.now(live.ET)
+        close = "13:00" if half else "16:00"
+        open_now = (is_session and ds == str(now.date())
+                    and "09:30" <= now.strftime("%H:%M") < close)
+        _print({"day": ds, "is_session": is_session, "half_day": half, "close_et": close,
+                "plan_time_et": e.half_day_plan_time_et if half else e.plan_time_et,
+                "now_et": now.strftime("%Y-%m-%d %H:%M"), "market_open_now": open_now})
+    elif a.cmd == "stop":
+        store.write("STOP", {"on": True})
+        store.log("risk", {"day": str(live.today_et().date()), "mode": "kill_day", "notes": ["manual STOP"]})
+        _print({"stop": True})
+    elif a.cmd == "resume":
+        store.path("STOP").unlink(missing_ok=True)
+        _print({"stop": False})
+    elif a.cmd == "backtest":
+        from . import backtest, synthetic
+        prox = (cfg.get("backtest") or {}).get("proxies") or {}
+        bars = synthetic.make(symbols(cfg)) if a.synthetic else data.load_all(a.data, symbols(cfg) + list(prox.values()))
+        if not a.synthetic:
+            for tgt, prx in prox.items():
+                bars = data.splice(bars, tgt, prx)
+        if cfg.universe.benchmark not in bars:
+            print(f"no data for {cfg.universe.benchmark} in {a.data}", file=sys.stderr)
+            return 2
+        res = backtest.run(cfg, bars, a.start, a.end)
+        paths = report.write_backtest(res)
+        _print({k: res[k] for k in ("summary", "first_half", "second_half", "benchmark_summary",
+                                    "contest_windows", "benchmark_windows", "avg_gross_risk", "orders")}
+               | {"reports": [str(p) for p in paths], "synthetic": a.synthetic})
+    elif a.cmd == "gate":
+        from . import gate
+        bars = data.load_all(a.data, symbols(cfg) + list((cfg.get("backtest") or {}).get("proxies", {}).values()))
+        for tgt, prx in ((cfg.get("backtest") or {}).get("proxies") or {}).items():
+            bars = data.splice(bars, tgt, prx)
+        last = bars[cfg.universe.benchmark].index[-1]
+        start = a.start or str((last - pd.DateOffset(years=10)).date())
+        g = gate.evaluate(cfg, bars, start, a.end, a.fill_lag)
+        res, rows = g.pop("_res"), g.pop("_contests")
+        from pathlib import Path
+        out = Path("reports/backtest"); out.mkdir(parents=True, exist_ok=True)
+        tag = Path(a.config).stem if a.config else "contest"
+        rows.to_csv(out / f"contests_{tag}.csv", index=False)
+        res["curve"].to_csv(out / f"equity_{tag}.csv")
+        (out / f"gate_{tag}.json").write_text(json.dumps(g, indent=2, default=str))
+        _print(g)
+    elif a.cmd == "fetch":
+        prox = list(((cfg.get("backtest") or {}).get("proxies") or {}).values())
+        want = [x.upper() for x in a.symbols] if a.symbols else symbols(cfg) + prox
+        got = data.fetch_yfinance(want, a.data, a.years)
+        _print({"fetched": len(got), "missing": [s for s in want if s not in got]})
+    elif a.cmd == "ideas":
+        _print(live.ideas(cfg, a.data, day))
+    elif a.cmd == "book-set-tp":
+        _print(live.set_tp(a.symbol.upper(), a.order_id))
+    elif a.cmd == "snapshot":
+        today = day or pd.Timestamp.now(tz="America/New_York").tz_localize(None).normalize()
+        snap = data.snapshot_yfinance(symbols(cfg), today)
+        store.write("snapshot.json", snap)
+        _print({"day": str(today.date()), "symbols": len(snap), "missing": [s for s in symbols(cfg) if s not in snap]})
+    if a.cmd in ("plan", "risk-check", "guard", "record-fills", "eod", "ideas", "book-set-tp", "status", "stop",
+                 "resume"):
+        try:
+            report.write_status(cfg)               # reports/status.json for the monitoring dashboard
+        except Exception as e:                     # never let monitoring break a trading step
+            print(json.dumps({"status_json_error": str(e)}), file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

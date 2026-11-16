@@ -1,0 +1,244 @@
+"""Catalyst sleeve: news / event trades proposed by the Strategist, scored 0-100, taken only at min_score+.
+
+Flow (all files in state/):
+  Strategist writes ideas.json -> `ballast ideas` scores + sizes them -> catalyst_tickets.json
+  Risk Officer `risk-check` also checks catalyst tickets -> approved.json (sleeve "catalyst")
+  Executor places them; `record-fills` opens/closes positions in catalyst_book.json
+  Guardian `guard` writes exit_tickets.json for stops, targets, time exits and kills.
+
+Idea format (one per object):
+  {"id", "symbol", "side": "long"|"short", "instrument": "stock"|"etf"|"option", "entry", "stop", "target",
+   "horizon": "intraday"|"swing", "catalyst": text, "catalyst_strength": 0-3, "sources": [urls],
+   "session": "regular"|"pre"|"post",
+   option only: "option_symbol" (moomoo code), "option_premium" (per share), "option_stop", "option_target"}
+Stop/target/entry are prices of the underlying. For options, sizing uses the premium (max loss = premium paid).
+
+Score (0-100), each part documented so judges and the owner can audit every decision:
+  reward:risk   40  (>=3: 40, >=2.5: 34, >=2: 28, >=1.5: 16; below 1.5 is rejected)
+  trend         20  (long: close > SMA20 +10, SMA20 > SMA50 +10; short mirrored)
+  catalyst      20  (strength 0/1/2/3 -> 0/8/14/20; no source -> 0)
+  liquidity     10  (20-day average dollar volume >= $1B: 10, >= $250M: 6, >= min: 2; below min rejected)
+  stop sanity   10  (stop distance 0.5-2.0 x ATR(10): 10; 0.3-3.0: 5; else 0)
+Hard rejects: price under min_price (no penny stocks), stop on the wrong side, missing bars, shorts disabled.
+"""
+from __future__ import annotations
+
+import math
+import uuid
+
+import pandas as pd
+
+from .config import Cfg
+
+
+def _ind(df: pd.DataFrame) -> dict:
+    c = df["close"]
+    tr = pd.concat([df["high"] - df["low"], (df["high"] - c.shift()).abs(), (df["low"] - c.shift()).abs()], axis=1).max(axis=1)
+    return {"close": float(c.iloc[-1]), "sma20": float(c.rolling(20).mean().iloc[-1]),
+            "sma50": float(c.rolling(50).mean().iloc[-1]), "atr": float(tr.rolling(10).mean().iloc[-1]),
+            "adv": float((c * df["volume"]).rolling(20).mean().iloc[-1])}
+
+
+def score_idea(cfg: Cfg, idea: dict, df: pd.DataFrame | None) -> dict:
+    k = cfg.catalyst
+    side, e, s, t = idea.get("side", "long"), float(idea["entry"]), float(idea["stop"]), float(idea["target"])
+    fails, parts = [], {}
+    if df is None or len(df) < 50:
+        return {"score": 0, "parts": {}, "fails": ["no daily bars for the underlying (fetch them first)"]}
+    x = _ind(df)
+    if side == "short" and not k.get("allow_short", True):
+        fails.append("shorts disabled")
+    risk = (e - s) if side == "long" else (s - e)
+    reward = (t - e) if side == "long" else (e - t)
+    if risk <= 0 or reward <= 0:
+        fails.append("stop/target on the wrong side of entry")
+        rr = 0.0
+    else:
+        rr = reward / risk
+    if min(e, x["close"]) < k.min_price:
+        fails.append(f"price under ${k.min_price} (no penny stocks)")
+    parts["reward_risk"] = 40 if rr >= 3 else 34 if rr >= 2.5 else 28 if rr >= 2 else 16 if rr >= 1.5 else 0
+    if rr < 1.5:
+        fails.append(f"reward:risk {rr:.2f} below 1.5")
+    up1, up2 = x["close"] > x["sma20"], x["sma20"] > x["sma50"]
+    parts["trend"] = (10 * up1 + 10 * up2) if side == "long" else (10 * (not up1) + 10 * (not up2))
+    strength = int(idea.get("catalyst_strength", 0)) if idea.get("sources") else 0
+    parts["catalyst"] = [0, 8, 14, 20][max(0, min(3, strength))]
+    adv = x["adv"]
+    parts["liquidity"] = 10 if adv >= 1e9 else 6 if adv >= 2.5e8 else 2 if adv >= k.min_dollar_volume else 0
+    if adv < k.min_dollar_volume:
+        fails.append(f"average dollar volume ${adv/1e6:.0f}M below ${k.min_dollar_volume/1e6:.0f}M")
+    m = risk / x["atr"] if x["atr"] > 0 and risk > 0 else 0
+    parts["stop_sanity"] = 10 if 0.5 <= m <= 2.0 else 5 if 0.3 <= m <= 3.0 else 0
+    score = int(sum(parts.values()))
+    return {"score": score, "parts": parts, "fails": fails, "reward_risk": round(rr, 2),
+            "stop_atr": round(m, 2), "adv_musd": round(adv / 1e6, 1), "last_close": round(x["close"], 2)}
+
+
+def is_leveraged(cfg: Cfg, symbol: str) -> bool:
+    return symbol in set(cfg.catalyst.get("leveraged_list") or []) | set(cfg.universe.get("leveraged") or [])
+
+
+def size_idea(cfg: Cfg, idea: dict, equity: float) -> tuple[int, float]:
+    """Quantity and money at risk. Stocks/ETFs: risk_per_trade to the stop, capped by position size.
+    Options: contracts so the premium (the maximum loss) stays under max_premium_per_trade."""
+    k = cfg.catalyst
+    if idea.get("instrument") == "option":
+        prem = float(idea["option_premium"]) * 100
+        n = math.floor(k.options.max_premium_per_trade * equity / prem) if prem > 0 else 0
+        return n, n * prem
+    e, s = float(idea["entry"]), float(idea["stop"])
+    per = abs(e - s)
+    q = math.floor(k.risk_per_trade * equity / per) if per > 0 else 0
+    cap = k.max_position_leveraged if is_leveraged(cfg, idea["symbol"]) else k.max_position
+    q = min(q, math.floor(cap * equity / e))
+    return max(q, 0), q * per
+
+
+def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd.DataFrame],
+                       equity: float) -> tuple[list[dict], list[dict]]:
+    k, taken, scored = cfg.catalyst, [], []
+    for idea in ideas:
+        sym = idea["symbol"].upper().removeprefix("US.")
+        sc = score_idea(cfg, idea, bars.get(sym))
+        row = {"day": day, "idea_id": idea.get("id"), "symbol": sym, "side": idea.get("side", "long"),
+               "instrument": idea.get("instrument", "stock"), **sc}
+        if sc["fails"] or sc["score"] < k.min_score:
+            row["decision"] = "skip: " + ("; ".join(sc["fails"]) or f"score {sc['score']} < {k.min_score}")
+            scored.append(row)
+            continue
+        qty, at_risk = size_idea(cfg, idea, equity)
+        if qty <= 0:
+            row["decision"] = "skip: size rounds to zero"
+            scored.append(row)
+            continue
+        opt = idea.get("instrument") == "option"
+        if opt and not k.options.enabled:
+            row["decision"] = "skip: options disabled"
+            scored.append(row)
+            continue
+        prem = float(idea.get("option_premium", 0))
+        tk = {"id": f"{day}-C-{sym}-{uuid.uuid4().hex[:6]}", "day": day, "sleeve": "catalyst", "action": "open",
+              "idea_id": idea.get("id"), "symbol": idea["option_symbol"] if opt else sym, "underlying": sym,
+              "instrument": idea.get("instrument", "stock"),
+              "side": "BUY" if (opt or idea.get("side", "long") == "long") else "SELL",
+              "position_side": "long" if opt else idea.get("side", "long"),
+              "qty": int(qty), "limit": round(prem if opt else float(idea["entry"]), 2),
+              "order_type": "LIMIT", "tif": "DAY", "session": idea.get("session", "regular"),
+              "horizon": idea.get("horizon", "intraday"),
+              "stop": round(float(idea.get("option_stop") or prem * 0.5) if opt else float(idea["stop"]), 2),
+              "target": round(float(idea.get("option_target") or prem * 2.0) if opt else float(idea["target"]), 2),
+              "underlying_stop": float(idea["stop"]), "underlying_target": float(idea["target"]),
+              "money_at_risk": round(at_risk, 2), "score": sc["score"], "reason": idea.get("catalyst", ""),
+              "sources": idea.get("sources", [])}
+        tk["est_value"] = round(tk["qty"] * tk["limit"] * (100 if opt else 1), 2)
+        row["decision"] = f"take: score {sc['score']}, qty {qty}, risk ${at_risk:,.0f}"
+        scored.append(row)
+        taken.append(tk)
+    return taken, scored
+
+
+def check(cfg: Cfg, tickets: list[dict], book: dict, equity: float, cash: float, prices: dict[str, float],
+          mode: str, opened_today: int) -> tuple[list[dict], list[dict]]:
+    """Independent check of catalyst entries. Can only reject."""
+    k, ok, bad = cfg.catalyst, [], []
+    open_n = len(book)
+    gross = sum(abs(b["qty"]) * b.get("mark", b["entry"]) * (100 if b.get("instrument") == "option" else 1)
+                for b in book.values()) / equity
+    risk_open = sum(b.get("money_at_risk", 0) for b in book.values())
+    budget = cash
+    for t in tickets:
+        why = None
+        mult = 100 if t.get("instrument") == "option" else 1
+        value = t["qty"] * t["limit"] * mult
+        last = prices.get(t["underlying"])
+        band = 0.05 if t.get("session") in ("pre", "post") else cfg.risk.price_band
+        if mode != "normal":
+            why = f"risk mode {mode}: no new catalyst trades"
+        elif not k.get("enabled", True):
+            why = "catalyst sleeve disabled"
+        elif open_n + len(ok) >= k.max_open:
+            why = f"{k.max_open} catalyst trades already open"
+        elif opened_today + len(ok) >= k.max_new_per_day:
+            why = f"{k.max_new_per_day} new catalyst trades today already"
+        elif t.get("money_at_risk", 0) > k.risk_per_trade * equity * 1.05 and t.get("instrument") != "option":
+            why = "money at risk above the per-trade limit"
+        elif t.get("instrument") == "option" and value > k.options.max_premium_per_trade * equity * 1.05:
+            why = "option premium above the per-trade limit"
+        elif t.get("instrument") != "option" and last and abs(t["limit"] / last - 1) > band:
+            why = f"entry {t['limit']} more than {band:.0%} from last {last}"
+        elif gross + value / equity > k.max_gross + 0.005:
+            why = f"catalyst gross would exceed {k.max_gross:.0%}"
+        elif (risk_open + t.get("money_at_risk", 0)) > k.max_open_risk * equity:
+            why = f"open catalyst risk would exceed {k.max_open_risk:.1%} of equity"
+        elif t["side"] == "BUY" and value > budget:
+            why = "not enough cash"
+        if why:
+            bad.append({**t, "rejected": why})
+            continue
+        if t["side"] == "BUY":
+            budget -= value
+        gross += value / equity
+        risk_open += t.get("money_at_risk", 0)
+        ok.append(t)
+    return ok, bad
+
+
+def apply_fill(book: dict, ticket: dict, fill: dict) -> dict:
+    """Open or reduce a catalyst position from a fill of one of its tickets."""
+    sym, q, px = ticket["symbol"], int(fill["qty"]), float(fill["price"])
+    if ticket.get("action") == "open":
+        b = book.get(sym)
+        sign = 1 if ticket.get("position_side", "long") == "long" else -1
+        if b:
+            tot = abs(b["qty"]) + q
+            b["entry"] = (b["entry"] * abs(b["qty"]) + px * q) / tot
+            b["qty"] = sign * tot
+        else:
+            book[sym] = {k: ticket.get(k) for k in ("underlying", "instrument", "horizon", "stop", "target",
+                                                    "money_at_risk", "idea_id", "score", "reason")}
+            book[sym].update({"qty": sign * q, "entry": px, "opened": fill.get("day") or ticket["day"],
+                              "side": ticket.get("position_side", "long"), "ticket_id": ticket["id"]})
+    else:
+        b = book.get(sym)
+        if b:
+            left = abs(b["qty"]) - q
+            if left <= 0:
+                book.pop(sym)
+            else:
+                b["qty"] = left if b["qty"] > 0 else -left
+    return book
+
+
+def exits(cfg: Cfg, day: str, book: dict, prices: dict[str, float], now_hhmm: str, mode: str,
+          flat_by: str, sessions_held: dict[str, int] | None = None) -> list[dict]:
+    """Exit tickets: stop, target, intraday flat time, swing time limit, kill switch."""
+    k, out = cfg.catalyst, []
+    for sym, b in book.items():
+        opt = b.get("instrument") == "option"
+        px = prices.get(sym)
+        if px is None:
+            continue
+        long_ = b["qty"] > 0
+        why = None
+        if mode in ("kill_day", "kill_dd"):
+            why = f"kill switch ({mode})"
+        elif (long_ and px <= b["stop"]) or (not long_ and px >= b["stop"]):
+            why = f"stop {b['stop']} hit (last {px})"
+        elif (long_ and px >= b["target"]) or (not long_ and px <= b["target"]):
+            why = f"target {b['target']} reached (last {px})"
+        elif b.get("horizon", "intraday") == "intraday" and now_hhmm >= flat_by:
+            why = f"intraday trade: flat by {flat_by} ET"
+        elif sessions_held and sessions_held.get(sym, 0) >= k.max_swing_sessions:
+            why = f"held {k.max_swing_sessions} sessions"
+        if not why:
+            continue
+        off = cfg.execution.limit_offset_bps / 1e4 * (4 if "stop" in why or "kill" in why else 1)
+        side = "SELL" if long_ else "BUY"
+        limit = round(px * (1 - off) if side == "SELL" else px * (1 + off), 2)
+        out.append({"id": f"{day}-X-{sym}-{uuid.uuid4().hex[:6]}", "day": day, "sleeve": "catalyst",
+                    "action": "close", "symbol": sym, "underlying": b.get("underlying", sym),
+                    "instrument": b.get("instrument", "stock"), "side": side, "qty": abs(int(b["qty"])),
+                    "limit": limit, "order_type": "LIMIT", "tif": "DAY", "reason": why,
+                    "tp_order_id": b.get("tp_order_id"), "est_value": round(abs(b["qty"]) * px * (100 if opt else 1), 2)})
+    return out
