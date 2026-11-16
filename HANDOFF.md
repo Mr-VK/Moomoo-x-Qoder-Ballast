@@ -140,10 +140,12 @@ curl -s "https://finnhub.io/api/v1/quote?symbol=AAPL&token=$FINNHUB_API_KEY"
 ```
 
 Never copy the keys into the repo, prompts, state or logs. The cloud agents cannot read this file; if
-the contest ever needs a provider key, it goes into the Qoder deployment secret store, not git. There is
-no Massive key; if the owner adds one, the base URL comes from the Massive dashboard (not guessed). The
-live desk stays MCP-first (`quote_history_kline`, `quote_market_snapshot`); Polygon/Finnhub are a local
-fallback for bar refresh and news.
+the contest ever needs a provider key, it goes into the Qoder deployment secret store, not git. Massive
+is Polygon-shaped: base `https://api.massive.com`, key as `?apiKey=` or `Authorization: Bearer`, daily
+bars at `/v2/aggs/ticker/{T}/range/1/day/{from}/{to}?adjusted=true&sort=asc&limit=50000`, history by plan
+(Basic 2y, Starter 5y, Developer 10y). The Massive key is not in the env file yet. The live desk stays
+MCP-first (`quote_history_kline`, `quote_market_snapshot`); Polygon/Finnhub/Massive are a local fallback
+for bar refresh and news.
 
 ## 5. Contest-account cutover (runbook)
 
