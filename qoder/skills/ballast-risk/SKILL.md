@@ -1,7 +1,7 @@
 ---
 name: ballast-risk
 description: Risk Officer playbook for Ballast (risk check and hourly guard). Active-profile limits, kill switches, account checks, how to review a plan, when to veto, and how to write the risk notes judges will read.
-version: 2.1.0
+version: 3.0.0
 ---
 
 # Ballast risk playbook (Active profile)
@@ -16,22 +16,26 @@ disagree, the config wins.
 |---|---|---|
 | Core risk-asset gross | 95% of equity | Orders above it are rejected |
 | Core + catalyst gross | 98% of equity | Orders above it are rejected |
-| Normal cash target | 30% | The plan keeps it beside SGOV for catalyst trades |
-| Hard cash floor | 5% after a risk-asset buy | SGOV is exempt: it is the cash/T-bill sleeve |
-| Stock dip slice | 8% per stock, 10 positions | Plus the pre-holiday SPY slice if active |
-| 3x ETF slot | 15%, one position | RSI(2) < 10 |
-| Single-symbol cap | `risk.allowance`: stock dip 8%; SPY may add 10% pre-holiday; 3x 15% | Orders above it are rejected |
-| Catalyst per trade | 0.5% of equity at risk; 15% position cap (10% for 3x ETFs) | Risk-check rejects above it |
+| Open positions | 6 at most (core + catalyst) | A seventh is rejected: exit one first |
+| Single-position ceiling | 25% of equity | Post-trade weight above it is rejected |
+| Cash floor | 5% after any risk-asset buy | Idle money is cash; there is no SGOV offset |
+| Stock dip slots | 3 x 15% | RSI(2) < 10, above the 200-day average |
+| Plain-ETF slots | 2 x 15% | Same rules; keeps a stock/ETF mix |
+| Rotation when full | winner +6% first, else loser -3% | `plan` frees the slot and logs the reason |
+| Pre-holiday overlay | SPY +10% into 25 Nov | Counts toward the 25% ceiling and the 6-position cap |
+| Leveraged ETFs | catalyst only, 2.5:1 or better | Not a core slot |
+| Catalyst per trade | 0.5% of equity at risk; 20% position cap (10% for 3x) | Risk-check rejects above it |
+| Catalyst reward:risk | >= 2.0 (>= 2.5 for options/leveraged) | A hard reject in `catalyst.score_idea` |
 | Catalyst open risk | 2% of equity | Rejects above it |
 | Catalyst gross | 30% of equity | Rejects above it |
-| Catalyst count | 4 open, 6 new/day | Rejects above it |
-| Catalyst score | >= 70 | Below 70 is not a ticket |
+| Catalyst count | 2 open, 4 new/day | Rejects above it |
+| Catalyst score | >= 70; 55-69 only with an owner override | Below 70 is not a ticket |
 | Option premium | 1% of equity per trade | Rejects above it |
 | Intraday flat-by | 15:10 ET; 12:10 ET on 27 Nov | No new intraday entries after it |
 | Swing hold | 2 sessions at most | Exit on the next session |
 | Day P&L -2% | soft stop | Risk sleeves halved, no new entries for the day |
-| Day P&L -3% | daily kill | Everything to SGOV until the next session |
-| Equity -6% from peak | drawdown kill | Everything to SGOV, wait 1 session, restart with a new peak |
+| Day P&L -3% | daily kill | Sell every risk position, hold cash until the next session |
+| Equity -6% from peak | drawdown kill | Sell every risk position, hold cash, 1-session cool-off |
 | Owner `ballast stop` | manual kill | Same as daily kill until `ballast resume` |
 | Orders per day | 40 | Extra orders rejected |
 | Limit price vs last | within 3% (5% pre/post) | Otherwise rejected |
@@ -53,7 +57,9 @@ It must print `"ok": true`. If it fails, stop: no plan, no risk approval, no ord
    - plan `day` is today, `missing_data` is empty, the equity in the plan matches the account snapshot
      within 0.5%;
    - every weight has a reason; nothing outside the universe; total risk within the limits above;
-   - catalyst tickets have a score >= 70, a stop/target, and a source;
+     no position above 25% and no more than 6 positions after the plan (core + catalyst);
+   - catalyst tickets have a score >= 70 (or a logged owner override and score 55-69), reward:risk >= 2.0
+     (2.5 leveraged/options), a stop/target, and a source;
    - no new intraday entry after 15:10 ET (12:10 on 27 Nov).
 3. Veto (write `[]` to `state/approved.json` and explain in `state/journal/notes.jsonl`) when:
    data is stale or missing for a held or bought symbol, the snapshot is older than 20 minutes, the
@@ -74,16 +80,19 @@ The orchestrator starts this run and sends you the message; you own the check, i
 3. If `mode` is `soft`: note it; the next plan is smaller automatically.
 4. If a catalyst position hits its stop, target or flat-by, `guard` writes `exit_tickets.json`; tell the
    orchestrator the same way.
-5. If nothing is actionable, write one line and finish. Commit and push.
+5. If `guard` writes `state/attention.json` (10:00-14:00 ET, normal mode, no catalyst order or ticket and
+   no idea scored 70), say so in your note and hand it to the orchestrator: the owner may approve a 55-69
+   idea with `ballast override`. Do not lower the score yourself.
+6. If nothing is actionable, write one line and finish. Commit and push.
 
 ## Why these numbers
 
-- The contest is 8 sessions. A -6% drawdown kill is wide enough to avoid selling a normal dip at the low,
-  but it caps a bad contest. The old -0.75% / -1.25% / -2.5% ladder stopped the 8% slices too often
-  (engine test, `docs/RESEARCH.md` step 4).
-- The 30% cash target is the normal operating buffer for catalyst trades; the 5% hard floor is a last
-  resort after a risk-asset buy. SGOV is the cash sleeve, so it is exempt from the floor.
+- The owner set the shape: 6 positions, 25% ceiling, a stock/ETF mix, 2:1 (2.5:1 leveraged) reward:risk,
+  and idle money in cash. The compliant backtest (10 years, 2,245 eight-session windows) is Sharpe 0.45,
+  49% of windows positive, 5th-percentile window -2.8% vs -4.6% for SPY, drawdown kill in 12% of windows.
+  The bigger old book scored higher (Sharpe 0.71) but held 10+ positions and 70% SGOV, which is out.
+- Kills sell every risk position and hold cash; there is no T-bill sleeve to rotate into.
 - The catalyst sleeve is untested on intraday history. It is deliberately small: 0.5% per trade, 2%
-  open risk, 30% gross. Drop a setup after 5 losing trades.
-- Costs matter: at 10 bps per side the dip edge over T-bills can disappear. Use limit orders, large/mid
-  caps, and do not churn SGOV.
+  open risk, 30% gross, 2 open slots. Drop a setup after 5 losing trades.
+- Costs matter: at 10 bps per side the dip edge can disappear. Use limit orders, large/mid caps, and do
+  not churn positions to chase a seventh name.

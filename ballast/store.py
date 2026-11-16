@@ -10,7 +10,7 @@ Files (under `state/` by default; override with BALLAST_STATE):
   events.json       {YYYY-MM-DD: "description"} scheduled risk confirmed by the Strategist
   plan.json, tickets.json, approved.json, rejected.json, fills.json
   journal/*.jsonl   decisions, orders, fills, equity, risk  (the decision log the contest asks for)
-  STOP              if present, everything goes to SGOV and no risk is added (manual kill switch)
+  STOP              if present, sell every risk position, hold cash and add no risk (manual kill switch)
 
 The account is a *binding*, not a config value: switching from the practice account to the contest account is
 `python -m ballast bind-account ...` plus fresh MCP account/quote ingests. No agent prompt or strategy changes.

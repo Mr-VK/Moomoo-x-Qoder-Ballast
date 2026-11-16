@@ -12,19 +12,26 @@ def _write_bars(folder, bars, end):
 
 
 def test_end_to_end_session(cfg, bars, state_dir, tmp_path):
+    day = pd.Timestamp("2023-11-06")            # SPY above its 200-day average in the synthetic data
+    bars = {s: df[df.index <= day] for s, df in bars.items()}
+    for s in ("AAPL", "MSFT", "NVDA"):          # a sharp RSI(2) pullback inside the uptrend
+        df = bars[s].copy()
+        i = df.index.get_loc(day)
+        df.iloc[i, df.columns.get_loc("close")] *= 0.93
+        df.iloc[i, df.columns.get_loc("low")] *= 0.93
+        bars[s] = df
     bars_dir = tmp_path / "bars"
-    _write_bars(bars_dir, bars, "2026-11-16")
-    day = pd.Timestamp("2026-11-17")
-    store.write("account.json", {"as_of": "2026-11-17T15:30:00-05:00", "cash": 100_000, "positions": []})
-    snap = {f"US.{s}": {"last": float(df["close"].iloc[-1]) * 1.001} for s, df in bars.items()}
-    store.write("snapshot.json", snap)
+    _write_bars(bars_dir, bars, "2023-11-06")
+    store.write("account.json", {"as_of": "2023-11-06T15:30:00-05:00", "cash": 100_000, "positions": []})
 
     out = live.plan(cfg, bars_dir, day)
     assert out["mode"] == "normal" and out["tickets"]
+    assert "SGOV" not in out["weights"]
+    assert len([s for s in out["weights"] if s != "SGOV"]) <= cfg.portfolio.max_positions
     chk = live.risk_check(cfg, bars_dir, day)
     assert chk["approved"] and not chk["rejected"]
 
-    fills = [{"day": "2026-11-17", "symbol": f"US.{t['symbol']}", "side": t["side"], "qty": t["qty"],
+    fills = [{"day": "2023-11-06", "symbol": f"US.{t['symbol']}", "side": t["side"], "qty": t["qty"],
               "price": t["limit"]} for t in chk["approved"]]
     store.write("fills.json", fills)
     assert live.record_fills(cfg)["recorded"] == len(fills)
@@ -33,14 +40,14 @@ def test_end_to_end_session(cfg, bars, state_dir, tmp_path):
     pos, cash = apply_fills({}, 100_000, [{**f, "symbol": f["symbol"][3:]} for f in fills])
     store.write("account.json", {"cash": cash, "positions": [{"code": f"US.{s}", "qty": q} for s, q in pos.items()]})
     res = live.eod(cfg, bars_dir, day)
-    assert res["equity"]["day"] == "2026-11-17"
+    assert res["equity"]["day"] == "2023-11-06"
     assert (store.ROOT / "journal" / "decisions.jsonl").exists()
 
     g = live.guard(cfg, bars_dir, day)
     assert g["mode"] == "normal" and g["kill_tickets"] == []
 
 
-def test_guard_kill_flattens_to_sgov(cfg, bars, state_dir, tmp_path):
+def test_guard_kill_flattens_to_cash(cfg, bars, state_dir, tmp_path):
     bars_dir = tmp_path / "bars"
     _write_bars(bars_dir, bars, "2026-11-16")
     day = pd.Timestamp("2026-11-17")
@@ -53,7 +60,7 @@ def test_guard_kill_flattens_to_sgov(cfg, bars, state_dir, tmp_path):
     g = live.guard(cfg, bars_dir, day)
     assert g["mode"] == "kill_day"
     sides = {(t["symbol"], t["side"]) for t in g["kill_tickets"]}
-    assert ("SPY", "SELL") in sides and ("SGOV", "BUY") in sides
+    assert ("SPY", "SELL") in sides and ("SGOV", "BUY") not in sides
 
 
 def test_stop_file_forces_kill(cfg, bars, state_dir, tmp_path):
@@ -63,7 +70,7 @@ def test_stop_file_forces_kill(cfg, bars, state_dir, tmp_path):
     store.write("snapshot.json", {"SPY": {"last": float(bars["SPY"]["close"].iloc[-1])}})
     store.write("STOP", {"on": True})
     out = live.plan(cfg, bars_dir, pd.Timestamp("2026-11-17"))
-    assert out["mode"] == "kill_day" and set(out["weights"]) == {"SGOV"}
+    assert out["mode"] == "kill_day" and out["weights"] == {}
 
 
 def test_normalize_mcp_style_json(tmp_path):

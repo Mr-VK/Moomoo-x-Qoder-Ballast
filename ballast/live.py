@@ -6,7 +6,7 @@
   Executor    -> places approved orders via the moomoo MCP, writes state/fills.json + state/account.json,
                  then `record-fills`
   Risk Officer-> `guard` hourly at :15 + start of the closing chain: may write state/kill_tickets.json
-                 (flatten risk to SGOV)
+                 (sell every risk position, hold cash)
   Orchestrator-> `eod`         : equity journal, metrics, reports/daily/<day>.md, reports/dashboard.html
 """
 from __future__ import annotations
@@ -123,7 +123,8 @@ def plan(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dic
            "weights": p.weights, "reasons": p.reasons, "diagnostics": p.diagnostics,
            "missing_data": missing, "pending_mr_state": p.mr_state,
            "thesis": "Liquid large/mid caps in a 200-day uptrend that just had a sharp RSI(2) pullback tend to "
-                     "bounce; T-bills hold the rest. No new entries while SPY is below its 200-day average.",
+                     "bounce; up to 6 positions (stocks and ETFs), 25% ceiling each, idle money in cash. "
+                     "No new entries while SPY is below its 200-day average.",
            "invalidation": "Per trade: 3 ATR(10) stop or 5-session time exit. Sleeve: SPY below its 200-day average."}
     store.write("plan.json", out)
     store.write("tickets.json", tickets)
@@ -160,7 +161,8 @@ def risk_check(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) 
                                    core_gross=core_gross,
                                    max_total_gross=cfg.portfolio.get("max_total_gross", 0.98),
                                    min_cash_reserve=cfg.portfolio.get("min_cash_reserve", 0.0),
-                                   now_hhmm=now_et_hhmm(), flat_by=flat_by(cfg, day))
+                                   now_hhmm=now_et_hhmm(), flat_by=flat_by(cfg, day),
+                                   core_count=len(core_after))
         ok, bad = ok + cok, bad + cbad
         store.write("catalyst_tickets.json", [])
     store.write("approved.json", ok)
@@ -177,8 +179,44 @@ def risk_check(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) 
     return {"mode": mode, "approved": ok, "rejected": bad}
 
 
+def attention(cfg: Cfg, day: pd.Timestamp, mode: str) -> dict | None:
+    """Owner ping (owner rule, 17 Nov): no 70+ setup and no catalyst trade in the first 30 minutes."""
+    now = now_et_hhmm()
+    if mode != "normal" or now < "10:00" or now > "14:00":
+        return None
+    ds = str(day.date())
+    taken = [r for r in store.read_log("orders") if r.get("day") == ds and r.get("status") == "approved"
+             and r.get("sleeve") == "catalyst"]
+    if book() or taken:
+        return None
+    scores = [int(r.get("score") or 0) for r in store.read_log("ideas") if r.get("day") == ds]
+    best = max(scores) if scores else 0
+    if best >= int(cfg.catalyst.min_score):
+        return None
+    return {"day": ds, "as_of": now, "kind": "manual_override", "best_score": best,
+            "detail": f"No {cfg.catalyst.min_score}+ setup by {now} ET (best {best}). To approve a "
+                      f"{cfg.catalyst.get('override_min_score', 55)}+ idea: python -m ballast override "
+                      f"--idea-id <id> --note '<why>'."}
+
+
+def set_override(day: pd.Timestamp | None, idea_id: str = "", note: str = "", clear: bool = False) -> dict:
+    """Owner manual override for one sub-70 idea (state/override.json, consumed by the next `ideas` run)."""
+    day = (day or today_et()).normalize()
+    if clear:
+        store.write("override.json", {})
+        store.log("notes", {"day": str(day.date()), "kind": "override", "detail": "cleared"})
+        return {"day": str(day.date()), "cleared": True}
+    if not idea_id:
+        raise ValueError("--idea-id is required unless --clear is used")
+    doc = {"day": str(day.date()), "idea_id": idea_id, "note": note or "owner manual override",
+           "at": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds")}
+    store.write("override.json", doc)
+    store.log("notes", {"day": str(day.date()), "kind": "override", **doc})
+    return doc
+
+
 def guard(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dict:
-    """Intraday check. On a kill, write tickets that sell every risk asset and park the cash in SGOV."""
+    """Intraday check. On a kill, write tickets that sell every risk asset and hold cash."""
     day = (day or today_et()).normalize()
     bars = load_bars(cfg, bars_dir, day)
     acct = store.account()
@@ -188,10 +226,10 @@ def guard(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
     kill = []
     core = core_positions(cfg, acct)
     if mode in ("kill_day", "kill_dd"):
-        w = {cfg.universe.ballast: 0.995} if cfg.portfolio.get("use_ballast", True) else {}
+        w = {cfg.universe.ballast: 0.995} if cfg.portfolio.get("use_ballast", False) else {}
         kill = make_tickets(cfg, str(day.date()), w, core, acct["cash"], px,
-                            {s: f"kill switch ({mode})" for s in set(core) | {cfg.universe.ballast}}, equity=eq)
-        kill = [t for t in kill if t["side"] == "SELL" or t["symbol"] == cfg.universe.ballast]
+                            {s: f"kill switch ({mode})" for s in core}, equity=eq)
+        kill = [t for t in kill if t["side"] == "SELL"]
         ok, _ = risk.check_orders(cfg, kill, core, acct["cash"], px, mode, equity=eq)
         kill = ok
     store.write("kill_tickets.json", kill)
@@ -212,9 +250,11 @@ def guard(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
         for t in ex:
             store.log("orders", {"day": t["day"], "status": "approved", **t})
     store.write("exit_tickets.json", ex)
+    att = attention(cfg, day, mode)
+    store.write("attention.json", att or {})
     out = {"day": str(day.date()), "equity": round(eq, 2), "mode": mode, "notes": notes,
            "check": state.get("last_check"), "kill_tickets": kill, "exit_tickets": ex,
-           "catalyst_open": book()}
+           "catalyst_open": book(), "attention": att}
     return out
 
 
@@ -230,14 +270,22 @@ def ideas(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
     acct = store.account()
     px = prices_now(cfg, load_bars(cfg, bars_dir, day), acct)
     eq = equity_of(acct, px)
+    ov = store.read("override.json", {}) or {}
+    if ov.get("day") != str(day.date()):
+        ov = None
     taken, scored = catalyst.tickets_from_ideas(cfg, str(day.date()), raw, bars, eq,
-                                                now_hhmm=now_et_hhmm(), flat_by=flat_by(cfg, day))
+                                                now_hhmm=now_et_hhmm(), flat_by=flat_by(cfg, day),
+                                                override=ov)
     store.write("catalyst_tickets.json", taken)
     for r in scored:
         store.log("ideas", r)
     store.write("ideas.json", [])
+    if ov:
+        store.write("override.json", {})                    # one override, one scoring run
+        store.log("notes", {"day": str(day.date()), "kind": "override_used", "idea_id": ov["idea_id"],
+                            "taken": any(t.get("idea_id") == ov["idea_id"] for t in taken)})
     return {"day": str(day.date()), "equity": round(eq, 2), "min_score": cfg.catalyst.min_score,
-            "scored": scored, "tickets": taken, "flat_by_et": flat_by(cfg, day)}
+            "override": bool(ov), "scored": scored, "tickets": taken, "flat_by_et": flat_by(cfg, day)}
 
 
 def record_fills(cfg: Cfg) -> dict:

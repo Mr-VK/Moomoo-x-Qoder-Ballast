@@ -1,5 +1,12 @@
 # Ballast research: how the strategy was chosen (15 Nov 2026)
 
+> **Update 17 Nov:** rows that use a 70% SGOV ballast or 10 x 8% slices describe the 15 Nov profile, which
+> the owner has since ruled out (D21: 6 positions, 25% ceiling, 3 stock + 2 plain-ETF slots at 15%, idle
+> money in cash, R:R 2:1). The compliant re-test on the same bars is in `docs/PRD.md` §8: Sharpe 0.45,
+> 49% of 2,245 eight-session windows positive, p05 -2.85%, drawdown kill in 12.4%. The research method
+> below still applies; the "chosen by the owner" label on the 10 x 8% row is corrected here: that sizing
+> was the desk's own choice, not an owner instruction.
+
 Question: which long-only, daily strategy gives the best **risk-adjusted** result over an 8-session contest, while
 trading often enough to show the agent desk at work?
 
@@ -99,7 +106,7 @@ The kickoff said returns weigh about 55% and placing no orders fails, so the 3% 
 | Version | Mean contest | 1-in-20 good | 1-in-20 bad drawdown |
 |---|---|---|---|
 | 10 x 3% (old contest profile) | +0.14% | | -1.4% |
-| 10 x 8% + one 3x slot at 15% (**chosen by the owner**) | +0.29% (+0.57% in 2025-26) | +3.05% | -4.85% |
+| 10 x 8% + one 3x slot at 15% (**desk choice on 16 Nov; later rejected by the owner, D21**) | +0.29% (+0.57% in 2025-26) | +3.05% | -4.85% |
 | 10 x 10% + two 3x slots at 20% | +0.39% | +4.4% | -7.4% |
 | Holding TQQQ | +1.8% | | -21% |
 

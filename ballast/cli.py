@@ -45,6 +45,10 @@ def main(argv: list[str] | None = None) -> int:
     fe.add_argument("--years", type=int, default=10)
     fe.add_argument("--symbols", nargs="*", help="only these (e.g. catalyst idea tickers)")
     sub.add_parser("ideas", help="Strategist/Risk: score + size state/ideas.json -> catalyst tickets")
+    ov = sub.add_parser("override", help="Owner: approve a 55-69 idea for today, or --clear")
+    ov.add_argument("--idea-id", default="")
+    ov.add_argument("--note", default="")
+    ov.add_argument("--clear", action="store_true")
     tp = sub.add_parser("book-set-tp", help="Executor: remember the resting take-profit order of a catalyst trade")
     tp.add_argument("symbol")
     tp.add_argument("order_id")
@@ -197,6 +201,8 @@ def main(argv: list[str] | None = None) -> int:
         _print({"fetched": len(got), "missing": [s for s in want if s not in got]})
     elif a.cmd == "ideas":
         _print(live.ideas(cfg, a.data, day))
+    elif a.cmd == "override":
+        _print(live.set_override(day, a.idea_id, a.note, a.clear))
     elif a.cmd == "book-set-tp":
         _print(live.set_tp(a.symbol.upper(), a.order_id))
     elif a.cmd == "snapshot":

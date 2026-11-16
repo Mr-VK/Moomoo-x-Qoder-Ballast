@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-16T11:47:09-05:00",
+ "as_of": "2026-11-16T12:22:34-05:00",
  "profile": "active",
  "equity": 999995.24,
  "cash": 300086.86,
@@ -21,6 +21,7 @@
    "at_risk": 0.0
   }
  ],
+ "attention": null,
  "orders_today": [
   {
    "ts": "2026-11-16T16:44:54+00:00",
@@ -36,6 +37,96 @@
    "est_value": 699901.4,
    "target_weight": 0.7,
    "reason": "ballast: T-bills hold everything not at risk"
+  },
+  {
+   "ts": "2026-11-16T17:14:48+00:00",
+   "day": "2026-11-16",
+   "status": "approved",
+   "id": "2026-11-16-SGOV-56e676",
+   "symbol": "SGOV",
+   "side": "SELL",
+   "qty": 6959,
+   "limit": 100.53,
+   "order_type": "LIMIT",
+   "tif": "DAY",
+   "est_value": 699908.38,
+   "target_weight": 0.0,
+   "reason": "rebalance"
+  },
+  {
+   "ts": "2026-11-16T17:22:34+00:00",
+   "day": "2026-11-16",
+   "status": "approved",
+   "id": "2026-11-16-SGOV-f2835b",
+   "symbol": "SGOV",
+   "side": "SELL",
+   "qty": 6959,
+   "limit": 100.53,
+   "order_type": "LIMIT",
+   "tif": "DAY",
+   "est_value": 699908.38,
+   "target_weight": 0.0,
+   "reason": "rebalance"
+  },
+  {
+   "ts": "2026-11-16T17:22:34+00:00",
+   "day": "2026-11-16",
+   "status": "approved",
+   "id": "2026-11-16-EMR-19a74e",
+   "symbol": "EMR",
+   "side": "BUY",
+   "qty": 921,
+   "limit": 162.77,
+   "order_type": "LIMIT",
+   "tif": "DAY",
+   "est_value": 149837.49,
+   "target_weight": 0.15,
+   "reason": "stock_dip entry: RSI(2) 6.4 < 10, above 200-day average, SPY in uptrend"
+  },
+  {
+   "ts": "2026-11-16T17:22:34+00:00",
+   "day": "2026-11-16",
+   "status": "approved",
+   "id": "2026-11-16-GM-b1ab64",
+   "symbol": "GM",
+   "side": "BUY",
+   "qty": 1765,
+   "limit": 84.99,
+   "order_type": "LIMIT",
+   "tif": "DAY",
+   "est_value": 149936.74,
+   "target_weight": 0.15,
+   "reason": "stock_dip entry: RSI(2) 7.3 < 10, above 200-day average, SPY in uptrend"
+  },
+  {
+   "ts": "2026-11-16T17:22:34+00:00",
+   "day": "2026-11-16",
+   "status": "approved",
+   "id": "2026-11-16-ITT-2d506d",
+   "symbol": "ITT",
+   "side": "BUY",
+   "qty": 724,
+   "limit": 207.02,
+   "order_type": "LIMIT",
+   "tif": "DAY",
+   "est_value": 149810.08,
+   "target_weight": 0.15,
+   "reason": "stock_dip entry: RSI(2) 8.0 < 10, above 200-day average, SPY in uptrend"
+  },
+  {
+   "ts": "2026-11-16T17:22:34+00:00",
+   "day": "2026-11-16",
+   "status": "approved",
+   "id": "2026-11-16-XLY-872f13",
+   "symbol": "XLY",
+   "side": "BUY",
+   "qty": 1261,
+   "limit": 118.95,
+   "order_type": "LIMIT",
+   "tif": "DAY",
+   "est_value": 149920.16,
+   "target_weight": 0.15,
+   "reason": "etf_dip entry: RSI(2) 8.1 < 10, above 200-day average, SPY in uptrend"
   }
  ],
  "fills_today": [
@@ -58,12 +149,12 @@
    "what": "account bound: 1506464 (US Margin Account [Paper Trading]), contest=False, start=$999,996.24"
   },
   "strategist": {
-   "ts": "2026-11-16T16:46:01+00:00",
-   "what": "account ingested: cash $300,086.86, equity $999,995.25, 1 positions"
+   "ts": "2026-11-16T17:22:34+00:00",
+   "what": "decisions"
   },
   "executor": {
-   "ts": "2026-11-16T16:46:01+00:00",
-   "what": "fills"
+   "ts": "2026-11-16T17:22:34+00:00",
+   "what": "approved"
   },
   "orchestrator": {
    "ts": "2026-11-16T16:47:09+00:00",

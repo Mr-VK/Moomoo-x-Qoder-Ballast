@@ -5,8 +5,11 @@ The risk officer can only say no or make things smaller. It never adds risk.
 Modes (the most severe one reached during a session sticks until the next session):
   normal    full size
   soft      day P&L <= -2%: risk sleeves halved, no new entries
-  kill_day  day P&L <= -3%: everything to SGOV for the rest of the session
-  kill_dd   equity -6% from peak: everything to SGOV, wait `cooloff_sessions`, then restart with a new peak
+  kill_day  day P&L <= -3%: every risk position is sold, the desk holds cash for the session
+  kill_dd   equity -6% from peak: same, hold cash for `cooloff_sessions`, then restart with a new peak
+
+Owner limits enforced on every ticket: at most `portfolio.max_positions` open positions at once and no
+single position above `portfolio.max_position_pct` of equity (defaults 6 and 25%).
 """
 from __future__ import annotations
 
@@ -102,6 +105,8 @@ def check_orders(cfg: Cfg, tickets: list[dict], positions: dict[str, float], cas
     if equity is None:
         equity = cash + sum(q * prices.get(s, 0) for s, q in positions.items())
     reserve = float(p.get("min_cash_reserve", 0.0)) * equity
+    cap_pct = float(p.get("max_position_pct", 0.25))
+    max_pos = int(p.get("max_positions", 6))
     pos = dict(positions)
     approved, rejected = [], []
     budget = cash
@@ -127,14 +132,19 @@ def check_orders(cfg: Cfg, tickets: list[dict], positions: dict[str, float], cas
             budget += q * t["limit"]
             approved.append(t); continue
         # BUY
-        if mode in ("kill_day", "kill_dd") and s != u.ballast:
-            reject(t, f"risk mode {mode}: only SGOV buys allowed"); continue
+        if mode in ("kill_day", "kill_dd"):
+            reject(t, f"risk mode {mode}: no new buys, the desk is flat to cash"); continue
         cost = q * t["limit"]
         if cost > budget + 1e-6:
             reject(t, "not enough cash after sells"); continue
         if s != u.ballast and budget - cost < reserve - 1e-6:
             reject(t, f"cash after trade would be below the {p.get('min_cash_reserve', 0):.0%} reserve"); continue
+        open_now = sum(1 for x, qty in pos.items() if qty)
+        if pos.get(s, 0) == 0 and open_now >= max_pos:
+            reject(t, f"{max_pos} open positions already; exit one before opening {s}"); continue
         new_w = (pos.get(s, 0) + q) * last / equity if equity else 1
+        if new_w > cap_pct + 0.005:
+            reject(t, f"post-trade position {new_w:.1%} above the {cap_pct:.0%} single-position ceiling"); continue
         if s != u.ballast and new_w > allowance(cfg, s) + 0.005:
             reject(t, f"post-trade weight {new_w:.1%} above limit {allowance(cfg, s):.1%}"); continue
         gross = sum((pos.get(x, 0) + (q if x == s else 0)) * prices.get(x, 0) for x in set(pos) | {s}

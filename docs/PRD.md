@@ -126,10 +126,10 @@ ready** = designed, not deployed; **ongoing** = a continuous deliverable.
 | # | Requirement | How Ballast meets it | Status |
 |---|---|---|---|
 | R1 | Trade every session | Rule-based core plus up to four catalyst runs a day; a kill is still a risk decision, not a missing order | built |
-| R2 | Risk-adjusted core | Active profile: stock dip 10 x 8% + one 3x ETF slot at 15%; SGOV ballast; 30% cash target | built |
-| R3 | Enter only at score >= 70 | `ballast ideas` scores reward:risk, trend, catalyst, liquidity and stop sanity; only >= 70 becomes a ticket | built |
+| R2 | Risk-adjusted core | Owner limits (D21): 6 positions max, 25% single-position ceiling, 3 stock + 2 ETF dip slots at 15%, rotation when full, idle money in cash | built |
+| R3 | Enter only at score >= 70 | `ballast ideas` scores reward:risk, trend, catalyst, liquidity and stop sanity; only >= 70 becomes a ticket (55-69 only with an owner override and a note) | built |
 | R4 | Intraday, pre/post, <= 2-day holds | Catalyst `horizon`: intraday (no new entries after 15:10; 12:10 on 27 Nov) or swing (<= 2 sessions); pre/post sessions flagged | built |
-| R5 | Long/short; stocks, ETFs, leveraged ETFs, options | Shorts on liquid names; 3x ETFs capped at 10% per trade; single-leg options capped at 1% premium | built; options/shorts experimental |
+| R5 | Long/short; stocks, ETFs, leveraged ETFs, options | Shorts on liquid large caps; leveraged ETFs only through a scored catalyst at 2.5:1 or better, 10% per trade; single-leg options at 2.5:1, 1% premium | built; options/shorts experimental |
 | R6 | Independent risk control | Risk Officer can only shrink/veto; kills -2%/-3%/-6%; only Executor places orders | built |
 | R7 | Owner monitoring | Dashboard fed by `reports/status.json`, auto-refresh 10-15 min, manual refresh, freshness banner | built (`ballast dashboard`); public mirror needs the token + Pages |
 | R8 | Q&A agent | Ballast Analyst in Qoder Forward mode with A2A, read-only, cites status/journal/PRD | built (`scripts/qoder_forward.py`, tested); create on launch night |
@@ -145,33 +145,47 @@ Detailed acceptance criteria and data contracts are in `docs/SPEC.md` §3-§5.
 
 ## 8. Strategy and risk summary
 
-**Core.** Buy liquid large/mid caps with RSI(2) < 5 while the close is above the 200-day average and
-SPY is above its 200-day average. Exit above the 5-day average, after 5 sessions, or on a 3-ATR(10)
-stop. One 3x index ETF slot uses RSI(2) < 10 and 15% weight. Idle money sits in SGOV; 30% is the normal
-cash target. A +10% SPY overlay holds into 25 Nov.
+**Core (D21).** The hard limits are the owner's: at most 6 open positions, no position above 25% of
+equity, at most 3 single-stock slots, and idle money in cash (no SGOV parking sleeve). The rule-based
+core fills up to 3 stock slots and 2 plain-ETF slots at 15% each: RSI(2) < 10 while the close is above
+the 200-day average and SPY is above its 200-day average; exit above the 5-day average, after 5
+sessions, or on a 3-ATR(10) stop. When the book is full, the plan first takes profit on a winner up 6%+
+and otherwise cuts a loser down 3%+ that is running toward its stop. A +10% SPY overlay holds into
+25 Nov. Leveraged ETFs are never a core slot; they are only a scored catalyst.
 
 **Catalyst.** The Strategist finds news, theme and opening-range ideas. `ballast ideas` scores each
-0-100 (reward:risk 40, trend 20, catalyst 20, liquidity 10, stop sanity 10). Only >= 70 trades. Risk
-0.5% of equity per trade, 2% open risk, 30% catalyst gross, 4 open, 6 new/day, <= 2 swing sessions.
-Single-leg options use at most 1% of equity as premium; shorts are allowed on liquid names.
+0-100 (reward:risk 40, trend 20, catalyst 20, liquidity 10, stop sanity 10). Only >= 70 trades; an
+owner override in `state/override.json` can accept 55-69 with a note. Reward:risk floor 2.0 (2.5 for
+leveraged ETFs and options). Risk 0.5% of equity per trade, 2% open risk, 30% catalyst gross, 2 open,
+4 new/day, <= 2 swing sessions. Single-leg options use at most 1% of equity as premium; shorts are
+allowed on liquid large caps. If it is 10:00-14:00 ET and no idea has scored 70, `guard` writes
+`state/attention.json` and the dashboard raises ACTION REQUIRED instead of the desk silently sitting out.
 
 **Risk.** Soft at -2% (half risk, no new entries), daily kill at -3%, drawdown kill at -6% with a
-1-session cool-off. 40 orders/day, 3% price band, no margin. The Risk Officer can only shrink or veto.
+1-session cool-off; kill mode sells every risk position and holds cash. 40 orders/day, 3% price band,
+no margin. The Risk Officer can only shrink or veto.
 
 **Execution.** Marketable LIMIT orders at last +/- 5 bps, sells before buys, one re-price, every order
 tagged with the ticket id. Paper orders have no STOP; the hourly Risk Officer `guard` is the stop.
 
-**Backtest (10 years, 502 simulated 8-session contests)**
+**Backtest (compliant geometry, 10 years, 2,245 simulated 8-session contests)**
 
 | Metric | Result |
 |---|---|
-| Contests ending positive | 66% |
-| Median contest return | +0.13% |
-| 1-in-20 good contest | +2.7% |
-| 1-in-20 bad contest | -3.1% |
-| CAGR | 6.0% |
-| Sharpe | 0.59 |
-| Max drawdown | -18.5% |
+| Contests ending positive | 49% |
+| Median contest return | 0.0% |
+| 1-in-20 good contest | +2.9% |
+| 1-in-20 bad contest | -2.8% |
+| Drawdown kill hit in an 8-session window | 12% |
+| Same window, SPY benchmark: positive / p05 | 63% / -4.6% |
+| CAGR | 4.1% |
+| Sharpe | 0.45 |
+| Max drawdown | -18.7% |
+| Average gross exposure | 42% |
+
+For comparison, the old core (10 x 8% + 31% of 3x and ETF slots) scored Sharpe 0.71, but it held 10+
+positions and a 70% SGOV sleeve, so it breaks the owner's limits. We trade the compliant geometry and
+report the lower numbers honestly.
 
 The gate fails the old Sharpe > 1 and bad-case drawdown > -1.5% criteria; that is the accepted cost of
 the owner's higher-return Active choice. The catalyst sleeve has no historical intraday backtest; it is
@@ -230,7 +244,7 @@ survivorship bias. Paper results do not predict live results.
 | 8 sessions is mostly luck | Raw return may be noisy | Report risk-adjusted metrics; keep the process and limits disciplined; do not chase |
 | Catalyst sleeve untested | Live losses | 0.5% risk/trade, 2% open risk, 30% gross, drop a setup after 5 losing trades |
 | Options/shorts rejected by the broker | Missed trades | Treat as experiments; fall back to stocks/ETFs; log the rejection |
-| Costs erase the dip edge | Lower return | Limit orders, large/mid caps, 40 orders/day, no unnecessary SGOV churn |
+| Costs erase the dip edge | Lower return | Limit orders, large/mid caps, 40 orders/day, no unnecessary trading |
 | Survivorship bias | Optimistic backtest | Disclose it; prefer liquid, well-known names; judge live results |
 | Stale or missing data | Bad orders | Hard stale-data guard; `account-check` before every trading step |
 | Account switch error | Mixed journals or wrong account | `bind-account` archives and resets; `account-check --require-contest`; no hardcoded id |
@@ -257,7 +271,7 @@ The canonical decision table is `SKILLS.md` §4; the history is `docs/DECISIONS.
 | ID | Decision | Status |
 |---|---|---|
 | D02 | MCP only; no OpenD | Approved |
-| D03 | Active profile: 10 x 8% + 15% 3x slot | Approved |
+| D03 | Active profile: stock dip 10 x 8% + 15% 3x slot | Superseded by D21 |
 | D04 | Kills -2% / -3% / -6%; 40 orders/day | Approved |
 | D05 | Catalyst score >= 70 and the 0.5%/2%/30% risk stack | Approved |
 | D06 | Flat-by 15:10 / 12:10 | Build default; owner confirm |
@@ -268,6 +282,7 @@ The canonical decision table is `SKILLS.md` §4; the history is `docs/DECISIONS.
 | D15 | Contest account details | Pending 17 Nov |
 | D18 | 3 workers + 1 orchestrator (Strategist, Risk Officer, Executor + Orchestrator); 5 skills, 14 deployments | Approved 17 Nov |
 | D19 | No copy-trading automation; leaderboard copy is app-only and unauditable | Approved 17 Nov |
+| D21 | Owner limits: 6 positions max, 25% single-position ceiling, stock/ETF balance, 2:1 (2.5:1 leveraged) reward:risk, 70 confidence with a recorded owner override for 55-69, slot rotation when full, idle money in cash | Approved 17 Nov |
 
 ## 15. Out of scope
 

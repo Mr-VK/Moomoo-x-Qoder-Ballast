@@ -25,17 +25,26 @@ predict live results. Not investment advice.
 
 ## What it does
 
-- **Core (rule-based).** Buys liquid large/mid caps with RSI(2) < 5 while the close is above the 200-day
-  average and SPY is above its 200-day average. Exits above the 5-day average, after 5 sessions, or on a
-  3-ATR(10) stop. One 3x index ETF slot uses RSI(2) < 10 at 15% weight. Idle money sits in SGOV; 30% is
-  the normal cash target. A +10% SPY overlay holds into 25 Nov.
+- **Owner limits (hard).** At most **6 open positions** at once, no single position above **25% of
+  equity**, a **mix of stocks and ETFs** (at most 3 single-stock slots), reward:risk of at least **2:1**
+  (2.5:1 for leveraged names and options). Idle money stays in **cash**; there is no SGOV parking sleeve.
+  When the book is full, the plan first takes profit on a winner up 6%+ and otherwise cuts a loser down
+  3%+ that is running toward its stop, before it can open a seventh name.
+- **Core (rule-based).** 3 stock dip slots at 15% (RSI(2) < 10, close above the 200-day average, SPY
+  above its 200-day average) and 2 plain-ETF slots at 15% (SPY QQQ IWM DIA GLD TLT sectors). Exits above
+  the 5-day average, after 5 sessions, or on a 3-ATR(10) stop. A +10% SPY overlay holds into 25 Nov.
 - **Catalyst (agent-found, rule-scored).** The Strategist writes ideas with entry, stop, target, horizon,
   catalyst text, strength and sources. `ballast ideas` scores 0-100 (reward:risk 40, trend 20, catalyst
-  20, liquidity 10, stop sanity 10); only >= 70 trades. Risk 0.5% per trade, 2% open risk, 30% catalyst
-  gross, 4 open, 6 new/day, <= 2 swing sessions, intraday flat by 15:10 (12:10 on 27 Nov).
-- **Risk.** Soft at -2% (half risk, no new entries), daily kill at -3%, drawdown kill at -6%. 40
-  orders/day, 3% price band, no margin. The Risk Officer can only shrink or veto; only the Executor
-  places orders; the Risk Officer writes kill/exit tickets and the Orchestrator hands them over.
+  20, liquidity 10, stop sanity 10); only **>= 70** trades (55-69 only with an owner override and a
+  note). Risk 0.5% per trade, 2% open risk, 30% catalyst gross, 2 open, 4 new/day, <= 2 swing sessions,
+  intraday flat by 15:10 (12:10 on 27 Nov). Leveraged ETFs and options need 2.5:1.
+- **Attention flag.** If it is 10:00-14:00 ET, the mode is normal and nothing has scored 70, `guard`
+  writes `state/attention.json` and the dashboard shows ACTION REQUIRED so the owner can decide on an
+  override instead of the desk silently sitting out.
+- **Risk.** Soft at -2% (half risk, no new entries), daily kill at -3%, drawdown kill at -6%: kill mode
+  sells every risk position and holds cash. 40 orders/day, 3% price band, no margin. The Risk Officer
+  can only shrink or veto; only the Executor places orders; the Risk Officer writes kill/exit tickets
+  and the Orchestrator hands them over.
 - **Audit.** Every idea, score, risk verdict, order, fill, risk event and daily report is in
   `state/journal/` and `reports/`.
 

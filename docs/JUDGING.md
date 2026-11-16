@@ -14,7 +14,7 @@ PRD has the full requirements, and `docs/SPEC.md` has the acceptance tests. The 
 
 | What is asked | Our proof | Status |
 |---|---|---|
-| Return relative to risk | Active profile: 10 x 8% stock dip + 15% 3x slot + catalyst sleeve; 66% of 502 simulated contests positive, median +0.13%, bad case -3.1%, CAGR 6.0%, max drawdown -18.5%, Sharpe 0.59 | Done (backtest); Contest (live) |
+| Return relative to risk | Owner limits: 6 positions, 25% per position, 3 stock + 2 ETF dip slots at 15%, catalyst sleeve at 70+ confidence and 2:1 reward:risk. Compliant 10-year backtest: 49% of 2,245 eight-session windows positive, median 0.0%, bad case -2.8% (SPY -4.6%), drawdown kill in 12%, CAGR 4.1%, max drawdown -18.7%, Sharpe 0.45 | Done (backtest); Contest (live) |
 | Know the metric | Report return, Sharpe/Sortino/Calmar, max drawdown, hit rate and average R daily in `reports/summary.json` and the dashboard | Done (format); Contest (data) |
 | Honest limits | The gate fails the old Sharpe > 1 and bad-case drawdown > -1.5% tests; this is the accepted cost of the Active choice. Disclosed in the PRD | Done |
 
@@ -36,7 +36,7 @@ PRD has the full requirements, and `docs/SPEC.md` has the acceptance tests. The 
 |---|---|---|
 | Clear thesis and edge | Core: short-horizon mean reversion in liquid uptrends; catalyst: dated news/opening-range setups; backtest and research in `docs/RESEARCH.md` | Done |
 | Invalidation | Per trade: 3-ATR stop, 5-session limit or catalyst stop/target. Sleeve: SPY below its 200-day average stops new core entries. Catalyst: drop a setup after 5 losing trades | Done (rules); Contest (tracking) |
-| Position limits | 8% stock slices, 10 core positions, 15% 3x slot, 95% core gross, 98% total gross, 30% cash target, 5% hard cash floor, 30% catalyst gross, 40 orders/day, 3% price band | Done (`risk.py`, tests) |
+| Position limits | 6 positions max, 25% per position, 3 stock + 2 ETF core slots at 15%, rotation when full, 95% core gross, 98% total gross, 5% hard cash floor, 30% catalyst gross, 40 orders/day, 3% price band | Done (`risk.py`, tests) |
 | Drawdown response | Soft -2% (halve, no new entries), daily kill -3%, drawdown kill -6% with a 1-session cool-off | Done |
 | Kill switches | Above + manual `ballast stop` / `ballast-kill-now`; paper has no STOP orders, so the Risk Officer guard runs hourly at :15 and at the start of the closing chain | Done; Launch (drill) |
 | Independent risk check | Risk Officer can only approve, shrink or veto; never add | Done |

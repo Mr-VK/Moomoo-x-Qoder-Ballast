@@ -8,8 +8,8 @@ Three sleeves, all long-only, all in liquid ETFs:
      (RSI(2) under 5) get a fixed small slice; exit when the close recovers above the 5-day average, after
      5 sessions, or on an ATR stop. Most oversold first when there are more signals than free slots.
   3. Pre-holiday overlay: an extra SPY slice held from the prior close to the close of configured sessions.
-Everything not allocated sits in SGOV (T-bills). The risk mode from `risk.py` can shrink or zero the
-risk sleeves; it can never enlarge them.
+Everything not allocated stays in cash; SGOV is never bought (owner rule, 17 Nov). The risk mode from
+`risk.py` can shrink or zero the risk sleeves; it can never enlarge them.
 """
 from __future__ import annotations
 
@@ -122,6 +122,32 @@ def benchmark_uptrend(cfg: Cfg, bars, day) -> bool:
     return bool(row["close"] > row["sma200"])
 
 
+def rotation_pick(cfg: Cfg, held: dict, bars, day) -> tuple[str, str] | None:
+    """Slot rotation when the book is full: take profit on a winner first, else cut a loser near its stop.
+
+    Owner rule (17 Nov): before the desk opens a new position beyond the slot limit it exits a high-flying
+    winner, or a trade that has turned negative and is running toward its stop.
+    """
+    p = cfg.portfolio
+    win = float(p.get("rotate_win_gain", 0.06))
+    loss = float(p.get("rotate_loss_gain", -0.03))
+    rows = []
+    for s, h in held.items():
+        df = bars.get(s)
+        if df is None or day not in df.index or not h.get("entry_price"):
+            continue
+        rows.append((float(df.loc[day, "close"]) / float(h["entry_price"]) - 1, s))
+    if not rows:
+        return None
+    gain, best = max(rows)
+    if gain >= win:
+        return best, f"winner {gain:+.1%}: take profit to free a slot"
+    gain, worst = min(rows)
+    if gain <= loss:
+        return worst, f"loser {gain:+.1%}: running toward its stop, cut to free a slot"
+    return None
+
+
 def dip_sleeves(cfg: Cfg, bars, day, book: dict, allow_entries: bool = True
                 ) -> tuple[dict[str, float], dict, dict[str, str]]:
     """Run every enabled dip-buy sleeve. `book` maps symbol -> open position info (entry date/price/ATR, sleeve).
@@ -172,6 +198,14 @@ def dip_sleeves(cfg: Cfg, bars, day, book: dict, allow_entries: bool = True
             if up and row["rsi2"] < sl.rsi_entry and (spy_up or not sl.get("require_benchmark_uptrend", True)):
                 cands.append((row["rsi2"], s, row))
         free = int(sl.max_positions) - sum(1 for s in new_book if new_book[s].get("sleeve") == name)
+        if free <= 0 and cands:
+            rot = rotation_pick(cfg, held_here, bars, day)
+            if rot:
+                old, txt = rot
+                new_book.pop(old, None)
+                w.pop(old, None)
+                why[old] = f"{name} rotate out: {txt}"
+                free += 1
         for r2, s, row in sorted(cands, key=lambda x: x[0])[:max(free, 0)]:
             if not allow_entries:
                 why[s] = f"{name} entry skipped (risk mode)"
@@ -267,13 +301,18 @@ def build_plan(cfg: Cfg, bars: dict[str, pd.DataFrame], day: pd.Timestamp, mode:
     gross = sum(w.values())
     if gross > p.max_gross_risk:
         w = {s: x * p.max_gross_risk / gross for s, x in w.items()}
-    w = {s: round(x, 4) for s, x in w.items() if x > 0.0005}
-    buf = float(p.get("cash_buffer", 0.0))      # cash kept beside SGOV so entries don't force an SGOV sale each time
-    if p.get("use_ballast", True):              # active profiles keep idle money as cash (intraday trades need it)
-        if k == 0:                              # kill mode: everything to T-bills, no operating cash buffer
-            w = {cfg.universe.ballast: 1.0}
-        else:
-            w[cfg.universe.ballast] = round(max(0.0, 1 - sum(w.values()) - buf), 4)
+    cap = float(p.get("max_position_pct", 0.25))   # hard ceiling per position (owner rule)
+    for s in list(w):
+        if w[s] > cap:
+            w[s] = cap
+            reasons[s] = (reasons.get(s, "") + f"; capped at {cap:.0%} per position").lstrip("; ")
+    if k == 0:                                     # kill mode: sell everything, hold cash
+        w = {}
+        notes.append("kill mode: flat to cash")
+    if p.get("use_ballast", False):                # optional T-bill sleeve, off by default
+        w[cfg.universe.ballast] = round(max(0.0, 1 - sum(w.values())), 4)
         reasons[cfg.universe.ballast] = "ballast: T-bills hold everything not at risk"
+    w = {s: round(x, 4) for s, x in w.items() if x > 0.0005}
     diag["gross_risk"] = round(sum(x for s, x in w.items() if s != cfg.universe.ballast), 4)
+    diag["positions"] = len([s for s in w if s != cfg.universe.ballast])
     return Plan(day, w, {s: reasons.get(s, "") for s in w}, diag, new_mr)

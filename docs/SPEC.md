@@ -60,9 +60,9 @@ Hard constraints:
 | FR-01 | **Account binding.** The owner can bind one paper account; switching archives the old state and starts a clean contest journal. | `bind-account` writes `state/moomoo.json` + `state/contest.json`; a second account archives the first under `state/archive/`; no order path reads an account id from a prompt. |
 | FR-02 | **MCP ingest.** The Strategist can turn raw MCP cash, position, quote, kline and calendar payloads into normalized files. | `ingest-account`, `ingest-snapshot`, `ingest-bars`, `ingest-calendar` accept the raw payloads and produce the documented shapes; malformed payloads fail with a clear error, not a silent zero. |
 | FR-03 | **Session and freshness guard.** No plan or order on stale data. | `plan` refuses if the benchmark has no current-session bar; `session-info` respects the MCP calendar (26 Nov closed, 27 Nov half day); the dashboard shows a freshness banner. |
-| FR-04 | **Core plan.** Produce target weights and tickets for the Active profile. | `plan` uses RSI(2), the 200-day trend, SPY regime, the 3x slot, the pre-holiday overlay, SGOV and the cash buffer; output includes a reason per position. |
-| FR-05 | **Catalyst scoring.** Score each idea 0-100 and only take >= 70. | `ideas` writes scored rows and tickets; hard rejects for penny stocks, illiquidity, wrong-side stops, disabled shorts; score parts are auditable. |
-| FR-06 | **Independent risk check.** The Risk Officer can only shrink or veto. | `risk-check` rejects overweight, over-gross, over-order-count, price-band, cash-reserve, kill-mode and universe violations; approved and rejected lists are written. |
+| FR-04 | **Core plan.** Produce target weights and tickets for the Active profile. | `plan` uses RSI(2), the 200-day trend, SPY regime, 3 stock + 2 ETF slots, slot rotation when the book is full (winner +6% first, else loser -3%), the 25% ceiling and the 6-position cap; idle money stays in cash; output includes a reason per position. |
+| FR-05 | **Catalyst scoring.** Score each idea 0-100 and only take >= 70 (55-69 only with a recorded owner override). | `ideas` writes scored rows and tickets; hard rejects for penny stocks, illiquidity, wrong-side stops, reward:risk below 2.0/2.5, disabled shorts; score parts are auditable; the override is consumed by one run and logged. |
+| FR-06 | **Independent risk check.** The Risk Officer can only shrink or veto. | `risk-check` rejects overweight, over-gross, over-position-count, over-order-count, price-band, cash-reserve, kill-mode and universe violations; approved and rejected lists are written. |
 | FR-07 | **Executor-only orders.** Only the Executor can place paper orders. | The deployed toolset grants `sim_trade_input/modify/cancel_order` to the Executor only; every other agent has them disabled; live `trading_order_*` is disabled everywhere. |
 | FR-08 | **Risk Officer guard and kill.** Hourly checks flatten risk assets on a kill and enforce catalyst exits. | `guard` writes kill/exit tickets, respects flat-by, and hands placement to the orchestrator/Executor; a manual `STOP` forces kill mode. |
 | FR-09 | **Reporting and status.** Every step updates the audit trail and dashboard feed. | `eod` writes `reports/daily/<day>.md`, `reports/summary.json`, `reports/dashboard.html`; `reports/status.json` includes equity, positions, mode, orders, fills, agents, limits and per-position `at_risk`; `dashboard` rebuilds the page from status alone. The page is self-contained, has a freshness banner, agent dots (green within 45 min, amber otherwise), a mode pill, a refresh button and a 15-minute auto refresh, and works in light/dark on a phone. |
@@ -96,14 +96,18 @@ Hard constraints:
 | Key | Meaning | Active value |
 |---|---|---|
 | `account.start_equity` | Fallback contest start if no account snapshot exists | 100,000 |
-| `portfolio.cash_buffer` | Normal cash target beside SGOV | 0.30 |
+| `portfolio.max_positions` | Open positions allowed at once, core + catalyst | 6 |
+| `portfolio.max_position_pct` | Single-position ceiling after any trade | 0.25 |
+| `portfolio.max_stock_positions` | Balance: at most this many single-stock core slots | 3 |
+| `portfolio.rotate_win_gain` / `rotate_loss_gain` | When full: take a winner this high, else cut a loser this low | 0.06 / -0.03 |
 | `portfolio.min_cash_reserve` | Hard cash floor after a risk-asset buy | 0.05 |
 | `portfolio.max_gross_risk` | Core risk-asset gross cap | 0.95 |
 | `portfolio.max_total_gross` | Core + catalyst hard gross cap | 0.98 |
-| `dip_sleeves` | Core rules: symbols, max positions, weight, RSI, exit, hold, ATR stop | stock 10 x 8%; lev 1 x 15% |
+| `portfolio.use_ballast` | Parking sleeve; false means idle money stays in cash | false |
+| `dip_sleeves` | Core rules: symbols, max positions, weight, RSI, exit, hold, ATR stop | stock 3 x 15%; ETF 2 x 15%; lev off |
 | `calendar` | Pre-holiday overlay | SPY +10% into 2026-11-25 |
 | `risk` | Kills, order cap, price band | -2% / -3% / -6%, 40, 3% |
-| `catalyst` | Score, risk, gross, count, flat-by, options | >=70, 0.5%, 30%, 4/6, 15:10/12:10, 1% |
+| `catalyst` | Score, reward:risk, override floor, risk, gross, count, flat-by, options | >=70, 2.0/2.5, 55, 0.5%, 30%, 2/4, 15:10/12:10, 1% |
 | `execution` | Limit offset, fees, plan times, holidays, half days | 5 bps, $0.99, 15:35/12:35, 26 Nov, 27 Nov |
 | `backtest.proxies` | SGOV history proxy | BIL |
 
@@ -120,6 +124,8 @@ Hard constraints:
 | `snapshot.json` | `ingest-snapshot` | `{SYM: {last, open, high, low, volume, prev_close, pre, after, overnight, update_time, ...}}` |
 | `calendar.json` | `ingest-calendar` | `{YYYY-MM-DD: {type, seconds}}` |
 | `events.json` | Strategist | `{YYYY-MM-DD: "confirmed event"}` |
+| `override.json` | owner (`override`) | `{day, idea_id, note, at}`; same day only, consumed by one `ideas` run |
+| `attention.json` | Risk Officer (`guard`) | `{kind: "manual_override", day, detail, best_score, at}` when nothing scored 70 in the 10:00-14:00 ET window |
 | `plan.json` | `plan` | Target weights, reasons, diagnostics, pending core book |
 | `tickets.json` | `plan` | Core order tickets |
 | `approved.json` / `rejected.json` | `risk-check` | Risk verdicts |
@@ -193,33 +199,39 @@ The authoritative per-agent list is `docs/AGENTS.md` and `qoder/desk.yaml`. Summ
 | Partial fill | record the filled quantity; re-evaluate the remainder; do not assume full fill |
 | Orphan position (not in book) | Risk Officer logs it and asks the owner; do not silently sell |
 | Duplicate order risk | check history by ticket tag before resend |
-| Kill mode | cancel new risk, flatten risk assets, park in SGOV, journal the reason |
+| Kill mode | cancel new risk, sell every risk position, hold cash, journal the reason |
 | Half day / holiday | `session-info` uses `calendar.json`; no plan outside a session |
 
 ## 6. Strategy specification
 
-**Core (rule-based):** buy liquid large/mid caps with RSI(2) < 5 while the close is above the 200-day
-average and SPY is above its 200-day average; exit above the 5-day average, after 5 sessions, or on a
-3-ATR(10) stop. One 3x index ETF slot uses RSI(2) < 10 and 15% weight. Idle money sits in SGOV; 30% is
-kept as the normal cash buffer. A +10% SPY overlay holds into 25 Nov.
+**Core (rule-based):** owner limits apply (D21): at most 6 open positions, 25% single-position ceiling,
+at most 3 single-stock slots, idle money in cash. Buy liquid large/mid caps with RSI(2) < 10 while the
+close is above the 200-day average and SPY is above its 200-day average; 3 slots at 15%. Fill 2 plain-ETF
+slots at 15% the same way. Exit above the 5-day average, after 5 sessions, or on a 3-ATR(10) stop. When
+the book is full, take profit on a winner up 6%+ first, else cut a loser down 3%+ running toward its
+stop. A +10% SPY overlay holds into 25 Nov.
 
 **Catalyst (agent-found, rule-scored):** the Strategist writes ideas with entry, stop, target, horizon,
 catalyst text, strength and sources. `ideas` scores 0-100: reward:risk 40, trend 20, catalyst 20,
-liquidity 10, stop sanity 10. Only >= 70 trades. Risk 0.5% per trade, 2% open risk, 30% catalyst gross,
-4 open, 6 new/day, <= 2 swing sessions, intraday flat by 15:10 (12:10 on 27 Nov). Single-leg options
-use at most 1% of equity as premium; shorts are allowed on liquid names.
+liquidity 10, stop sanity 10. Only >= 70 trades; a 55-69 idea needs the owner's one-day override. Risk
+0.5% per trade, 2% open risk, 30% catalyst gross, 2 open, 4 new/day, reward:risk >= 2.0 (2.5 for
+options/leveraged), <= 2 swing sessions, intraday flat by 15:10 (12:10 on 27 Nov). Single-leg options
+use at most 1% of equity as premium; shorts are allowed on liquid large caps.
 
 **Risk:** soft at -2% (half risk, no new entries), daily kill at -3%, drawdown kill at -6% with a
-1-session cool-off. 40 orders/day, 3% price band, no margin. The Risk Officer can only shrink or veto.
+1-session cool-off; kills sell every risk position and hold cash. 40 orders/day, 3% price band, no
+margin. The Risk Officer can only shrink or veto; `guard` writes the attention flag when nothing has
+scored 70 by 14:00 ET.
 
 **Execution:** marketable LIMIT orders at last +/- 5 bps, sells before buys, one re-price, tag every
 order with the ticket id. Paper orders have no STOP; the hourly Risk Officer `guard` is the stop.
 
-**Backtest (10 years, 502 simulated 8-session contests):** 66% positive, median +0.13%, 1-in-20 good
-+2.7%, 1-in-20 bad -3.1%, CAGR 6.0%, max drawdown -18.5%, Sharpe 0.59. The gate fails the old
-Sharpe > 1 and bad-case drawdown > -1.5% criteria; this is the accepted cost of the owner's higher-return
-Active choice. The catalyst sleeve has no historical intraday backtest and is judged live by hit rate
-and average R. Survivorship bias is present in the stock list.
+**Backtest (compliant geometry, 10 years, 2,245 simulated 8-session contests):** 49% positive, median
+0.0%, 1-in-20 good +2.9%, 1-in-20 bad -2.8%, drawdown kill in 12% of windows, CAGR 4.1%, max drawdown
+-18.7%, Sharpe 0.45, average gross 42%. The same windows for SPY: 63% positive, 5th percentile -4.6%.
+The old 10 x 8% + 70% SGOV book scored higher (Sharpe 0.71) but breaks the owner's limits. The catalyst
+sleeve has no historical intraday backtest and is judged live by hit rate and average R. Survivorship
+bias is present in the stock list.
 
 ## 7. Operating schedule (ET)
 
@@ -246,7 +258,7 @@ tests for any new risk or account path.
 - [ ] `plan` runs on a current-session snapshot and produces staged tickets.
 - [ ] `risk-check` approves/rejects with reasons; no order exceeds a limit.
 - [ ] A dry run places nothing; a 1-share paper smoke order is tagged and reconciled.
-- [ ] `guard` can flatten a test position and buy SGOV.
+- [ ] `guard` can flatten a test position to cash and writes `attention.json` when no idea scores 70.
 - [ ] `eod` writes the report and `status.json`; the dashboard shows the same equity.
 - [ ] The Analyst answers a question with a citation and refuses an order request.
 - [ ] No secret, `.env`, `data/` or `raw/` is tracked; the denylist test passes.
@@ -312,4 +324,4 @@ Then update the PRD if the user-facing requirement changed, and `HANDOFF.md` if 
 
 See `SKILLS.md` §9. Additional terms: **TATR/ATR** = average true range; **ADV** = average daily dollar
 volume; **R** = reward multiple; **flat-by** = no new intraday entries after this ET time; **binding** =
-the account identity file; **kill** = move risk assets to SGOV and stop new risk.
+the account identity file; **kill** = sell every risk position and hold cash, blocking new risk.

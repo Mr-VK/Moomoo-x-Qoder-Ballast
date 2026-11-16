@@ -9,11 +9,14 @@ from ballast.strategy import build_plan, next_session
 def test_weights_sum_to_one_and_respect_caps(cfg, bars):
     day = bars["SPY"].index[400]
     p = build_plan(cfg, bars, day)
-    assert abs(sum(p.weights.values()) + cfg.portfolio.get("cash_buffer", 0) - 1) < 1e-3
+    assert "SGOV" not in p.weights, "idle money stays in cash; SGOV is never a sleeve"
     risk = {s: w for s, w in p.weights.items() if s != "SGOV"}
     assert sum(risk.values()) <= cfg.portfolio.max_gross_risk + 1e-6
+    assert 1 - sum(risk.values()) >= cfg.portfolio.min_cash_reserve - 1e-6
     for s, w in risk.items():
         assert w <= allowance(cfg, s) + 1e-6
+        assert w <= cfg.portfolio.max_position_pct + 1e-6
+    assert len(risk) <= cfg.portfolio.max_positions
     assert all(p.reasons[s] for s in p.weights)
 
 
@@ -24,11 +27,11 @@ def test_no_look_ahead(cfg, bars):
     assert build_plan(cfg, cut, day).weights == full.weights
 
 
-def test_kill_modes_hold_only_ballast(cfg, bars):
+def test_kill_modes_hold_only_cash(cfg, bars):
     day = bars["SPY"].index[400]
     for mode in ("kill_day", "kill_dd"):
         p = build_plan(cfg, bars, day, mode=mode)
-        assert list(p.weights) == ["SGOV"] and p.weights["SGOV"] >= 0.89
+        assert p.weights == {} and p.diagnostics["positions"] == 0
 
 
 def test_soft_mode_halves_risk(cfg, bars):

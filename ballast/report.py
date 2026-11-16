@@ -82,7 +82,7 @@ def write_live(cfg: Cfg, equity_rows: list[dict]) -> list[Path]:
 
     md = [f"# Ballast daily report: {last['day']}", "",
           f"- Equity: ${last['equity']:,.2f} ({_pct(last['equity'] / start - 1)} since start)",
-          f"- Risk mode at close: {last['mode']}; money at risk (outside SGOV): {_pct(last['gross_risk'], 1)}",
+          f"- Risk mode at close: {last['mode']}; money at risk: {_pct(last['gross_risk'], 1)}",
           f"- Max drawdown so far: {_pct(m.get('max_drawdown'))}; Sharpe (annualised, small sample): {m.get('sharpe')}",
           f"- Positions: {last['positions']}", ""]
     if decisions:
@@ -202,6 +202,7 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         "mode": state.get("mode_today", "normal"), "peak_equity": state.get("peak_equity"),
         "drawdown": round(eq / float(state.get("peak_equity") or eq) - 1, 5),
         "stop_file": store.stop_requested(), "positions": positions,
+        "attention": store.read("attention.json", {}) or None,
         "orders_today": todays("orders")[-60:], "fills_today": todays("fills")[-60:],
         "ideas_today": todays("ideas")[-40:], "notes_today": [n for n in notes if n.get("day") == today][-20:],
         "agents": agents,
@@ -322,6 +323,7 @@ function freshness() {
   const m = ageMin(), open = marketOpen(new Date()), b = $("banner"), f = $("fresh");
   let kind = "ok", text;
   if (S.stop_file) { kind = "bad"; text = "MANUAL STOP is set. The next guard run flattens risk and blocks new entries."; }
+  else if (S.attention && S.attention.detail) { kind = "warn"; text = "ACTION REQUIRED: " + S.attention.detail; }
   else if (!open) { kind = "warn"; text = "Market is closed (ET). Last update " + ago(m) + "."; }
   else if (m > 30) { kind = "bad"; text = "STALE: last update " + ago(m) + " during market hours. Check the agents."; }
   else if (m > 15) { kind = "warn"; text = "Aging: last update " + ago(m) + "."; }

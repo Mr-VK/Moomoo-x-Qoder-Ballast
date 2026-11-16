@@ -1,6 +1,6 @@
 # Handoff
 
-_Last updated: 16 Nov 2026, night SGT. Owner: Karthik. Read `SKILLS.md` first._
+_Last updated: 17 Nov 2026, morning SGT. Owner: Karthik. Read `SKILLS.md` first._
 
 This is the single coordination ledger for every Ballast agent and human thread. Owner messages are
 logged in §1; current work is in §2; decisions waiting on the owner are in §3; the contest-account
@@ -10,6 +10,8 @@ cutover and daily runbooks are in §5-§6. If you are an agent, append a note in
 
 | Date | Owner input | Status |
 |---|---|---|
+| 17 Nov | Owner rules: max **4-6 open positions**; no position above **20-25% of equity**; balance **ETFs and stocks**; leveraged ETFs/options only when the reward:risk permits; when the book is full, exit a winning trade (option 1) or a loser running toward its stop (option 2) before opening another; **70% confidence** minimum per trade, and if nothing traded in the first 30 minutes the desk must flag it for a **manual override**; reward:risk at least **2:1 to 3:1**. Owner called the 70% SGOV sleeve a blunder: it was our own config choice and it is now removed. | Implemented as D21: `config/active.yaml`, `plan` rotation, `risk-check` ceilings, `catalyst` score/R:R gates, `override`/`attention`; skills and docs realigned |
+| 17 Nov | Polygon, Massive and Finnhub keys are available for quotes if needed; owner prefers terminal commands for keys and setup | Not used yet; MCP data path is live. Setup commands are in §4 |
 | 16 Nov | "Keep a skills.md to handle all the memory and decisions, write a spec kit for the project, create a proper PRD and update it as we take decisions that impact it. Use handoff if and where necessary to coordinate between agents and threads, so we have all information from me flowing in from one place and are not missed. Don't over complicate it much. The idea is to get a credible and meaningful risk adjusted return for the contest, but what we are building must be reusable in a plug and play fashion and should be easier for a layman to understand and replicate/simply copy it and start using to make good, standardized returns." | Done in `SKILLS.md`, `docs/SPEC.md`, `docs/PRD.md`, this file, `QUICKSTART.md`; build continues |
 | 16 Nov | "We will have to use MCP and not openD. The paper trading account that you see is different. We can use that to experiment. The actual account will be made available tomorrow and then I will share the account details with you to configure it for the contest. Build the entire thing for the contest, only switching the moomoo account would be required then." | MCP-only path built; account binding built; contest account pending |
 | 16 Nov | "As part of the Moomoo x Qoder contest, I have drafted the PRD and how Qoder agents could be put to use ... make full and proper use of [the Skills, MCP and Open API] ... do your full first draft plan, which I review and approve before we proceed to build it entirely." | Plan reviewed; build in progress |
@@ -32,12 +34,16 @@ Security and contest constraints that remain in force:
 - `QUICKSTART.md`: layman path from clone to paper trading.
 - Account abstraction: `bind-account`, `ingest-account`, `ingest-snapshot`, `ingest-bars`,
   `ingest-calendar`, `account-check`, `account`, `seed-bars` CLI commands.
-- Risk: combined gross ceiling, cash reserve, flat-by enforcement, kill mode moves everything to SGOV.
-- Config: Active profile is the default; 15:10/12:10 flat-by; 98% total gross; 5% cash floor; 30% cash
-  target; 40 orders/day; 3% price band.
+- Risk: combined gross ceiling, cash reserve, flat-by enforcement, kill mode sells every risk position and
+  holds cash (no SGOV buys).
+- Owner limits (D21): 6 positions total, 25% single-position ceiling, 3 stock + 2 ETF core slots at 15%,
+  rotation out of a winner 6%+ or a loser 3%+ when the book is full, catalyst score 70 (override 55-69),
+  reward:risk 2.0 (2.5 leveraged/options), attention flag when nothing scores 70 in the first hours.
+- Config: Active profile is the default; 15:10/12:10 flat-by; 98% total gross; 5% cash floor; idle money
+  in cash (`use_ballast: false`); 40 orders/day; 3% price band.
 - Docs aligned to the Active profile: README, PRD v3, SPEC, QUICKSTART, LAUNCH, PORTING, AGENTS,
   JUDGING; PLAN keeps its 15 Nov banner and is history.
-- Skills v2: desk, risk, moomoo, report, catalyst match the Active limits, account binding and MCP-first data.
+- Skills v3: desk, risk, moomoo, report, catalyst match the owner limits, account binding and MCP-first data.
 - Desk: 3 workers (Strategist, Risk Officer, Executor) + 1 orchestrator; 5 skills, 14 deployments. The
   hourly guard replaces the old 3x Guardian; no separate morning data run. `docs/AGENTS.md` is the roster.
 - Sources: `docs/SOURCES.md` maps every news, sentiment, fundamentals, backtest and simulation source with
@@ -58,12 +64,16 @@ Security and contest constraints that remain in force:
 - Seed: `seed/bars.tar.gz` (3 MB, 165 files, last 500 bars each, last date 2026-11-16). `seed-bars`
   restores all 164 symbols; `check-data` on the restored folder is green.
 - Live MCP payloads verified on the practice paper account (read-only): cash/positions/snapshot/kline/
-  calendar all normalize; `ingest-*` then `account-check` returns ok. `plan` -> 1 SGOV ticket,
-  `risk-check` approves it, `eod` and `dashboard` write. No order was placed.
-- Tests: 48 pass.
+  calendar all normalize; `ingest-*` then `account-check` returns ok. The practice account still holds
+  6,959 SGOV from the retired ballast sleeve: `plan` -> one SGOV SELL ticket, `risk-check` approved it,
+  but the paper order was blocked by the action classifier (real-world transaction, no explicit
+  authorisation for that specific order). It stays approved and unplaced until the owner says go.
+  `eod` and `dashboard` write. No order has been placed.
+- Tests: 54 pass (config limits, rotation, reward:risk floor, override, attention, kill-to-cash).
 
 **In progress**
-- Nothing code-side before the contest account arrives; the remaining steps need the owner (below).
+- Skill and doc realignment to D21 is done in the code-adjacent docs; the remaining steps need the owner
+  (contest account, tokens, SGOV exit go-ahead).
 
 **Next, in order**
 1. Owner binds the contest account and runs the §5 cutover.
@@ -83,6 +93,15 @@ Security and contest constraints that remain in force:
 
 ## 4. Questions and blockers
 
+- **Practice account cleanup:** the practice account still holds 6,959 SGOV from the retired ballast
+  sleeve. `plan` now produces a SGOV SELL plus the compliant 4 x 15% core (3 stocks + 1 ETF), and
+  `risk-check` approved all five (`state/approved.json`; ticket ids are regenerated per plan run). The
+  paper order was blocked by the MCP action classifier (real-world transaction, no explicit
+  authorisation for that specific order), so nothing was placed. It needs the owner's explicit go-ahead
+  before any retry; until then the practice book is still 70% SGOV and the strategy is unchanged.
+- **Extra data keys (optional):** Polygon, Massive and Finnhub are available. Store them outside the repo
+  (never commit) and export them only in the agent sandbox that needs them; the current MCP path is
+  sufficient for live planning, so this is a fallback, not a blocker.
 - **Contest account:** not available yet. Do not trade the contest until the owner provides the ID and
   `account-check --require-contest` passes.
 - **Practice discovery (16 Nov, read-only):** the US paper account in the MCP list is id `1506464`,
@@ -99,6 +118,27 @@ Security and contest constraints that remain in force:
 - **Options/shorts:** keep only if the paper account accepts them and the first live results are not
   negative after 5+ trades.
 - **Credits:** confirm the plan and model IDs on launch night; stop if usage approaches 1,350.
+
+### 4.1 Optional data keys (owner runs these in a terminal)
+
+Keys live outside the repo, `chmod 600`, and are loaded per shell only:
+
+```bash
+mkdir -p ~/.config/ballast && chmod 700 ~/.config/ballast
+cat > ~/.config/ballast/env <<'EOF'
+POLYGON_API_KEY=PASTE_POLYGON_KEY
+FINNHUB_API_KEY=PASTE_FINNHUB_KEY
+MASSIVE_API_KEY=PASTE_MASSIVE_KEY
+EOF
+chmod 600 ~/.config/ballast/env
+set -a; . ~/.config/ballast/env; set +a
+curl -s "https://api.polygon.io/v2/aggs/ticker/SPY/prev?adjusted=true&apiKey=$POLYGON_API_KEY"
+curl -s "https://finnhub.io/api/v1/quote?symbol=AAPL&token=$FINNHUB_API_KEY"
+```
+
+Massive: paste the key the same way and tell me the base URL from its dashboard; I will not guess an
+endpoint. The live desk keeps using MCP (`quote_history_kline`, `quote_market_snapshot`) until a probe
+proves a provider is better; these keys are a fallback for fast bar refresh, not a new dependency.
 
 ## 5. Contest-account cutover (runbook)
 

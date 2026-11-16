@@ -4,8 +4,9 @@
    account the way a small fund desk would: research and strategy, independent risk, execution, reporting.
 2. **The brief and how we read it.** 8 sessions, $100k paper. 75% of marks for design, Qoder usage and docs;
    25% for risk-adjusted return. So: maximise return per unit of risk, and make every decision traceable.
-3. **Strategy.** T-bill ballast + stock dip-buy sleeve (+ pre-holiday SPY). Thesis and invalidation (PLAN.md).
-   How we chose it: 25 variants, 10 years, 502 simulated contests; the first plan failed our own gate (RESEARCH.md).
+3. **Strategy.** Owner limits first: 6 positions, 25% ceiling, 3 stock + 2 plain-ETF dip slots at 15%,
+   idle cash, plus a scored catalyst sleeve (+ pre-holiday SPY). Thesis and invalidation (PLAN.md, PRD §8).
+   How we chose it: 25 variants, 10 years, 2,245 simulated 8-session windows; the first plan failed our own gate (RESEARCH.md).
 4. **Risk design.** The limits table, the four kill switches, separation of duties (MCP permission policies).
 5. **The agent desk.** Diagram: Orchestrator -> Strategist -> Risk Officer -> Executor; the hourly guard runs
    Risk Officer -> Executor only on tickets; git as the shared ledger. Schedules (ET/SGT).

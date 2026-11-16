@@ -1,7 +1,7 @@
 ---
 name: ballast-catalyst
 description: Strategist playbook for Ballast catalyst trades. How to find news, opening-range, earnings and theme setups in liquid US stocks/ETFs/options, write them as scored ideas, and let `ballast ideas` decide (70+ only).
-version: 1.3.0
+version: 1.4.0
 ---
 
 # Catalyst trades (Ballast Active)
@@ -18,16 +18,44 @@ You propose; the score, the Risk Officer and the limits decide. Never pad an ide
   holidays and flows. The desk runs only when `session-info` says `is_session` is true: never on weekends, 26 Nov
   (Thanksgiving) or any NYSE/Nasdaq holiday; 27 Nov is a half day (close 13:00 ET).
 - Liquid names only: price $5+ (no penny stocks), 20-day average dollar volume $50M+. Prefer mega caps and
-  index/sector ETFs. Leveraged ETFs are allowed (smaller cap per trade). No margin beyond cash.
-- Every idea has an entry, a stop and a target. Reward:risk at least 1.5, aim for 2+. Stop 0.5-2 x ATR(10).
+  index/sector ETFs. Leveraged ETFs are allowed **only through this sleeve and only at 2.5:1 or better**.
+  No margin beyond cash.
+- **Owner limits:** at most 6 open positions (core + catalyst), no position above 25% of equity, at most
+  3 single-stock slots, and a mix of stocks and ETFs. A catalyst cannot open a seventh position: first take
+  profit on a winner 6%+, or cut a loser down 3%+ that is running toward its stop.
+- Every idea has an entry, a stop and a target. **Reward:risk at least 2.0, aim for 3.0** (2.5 for options
+  and leveraged ETFs). Stop 0.5-2 x ATR(10). A failed R:R is a hard reject, not an override.
 - Holding: `intraday` (no new entries after 15:10 ET; 12:10 ET on 27 Nov) or `swing` (at most 2 sessions).
   Nothing longer. The 15:20 closing chain is for swing/core decisions, not a new intraday entry.
-- Combined core + catalyst gross <= 98% of equity; keep the 30% cash target and the 5% hard cash floor
-  (SGOV is the cash sleeve). No margin.
+- Combined core + catalyst gross <= 98% of equity; idle money stays in cash (there is no SGOV sleeve).
+  No margin.
 - Options: single-leg calls/puts only, 1-2 day expiry, near the money, only for a strong dated catalyst
   (strength 3). Premium paid is the whole risk (max 1% of equity per trade). Exit at -50% or +100% premium.
 - Shorts: only liquid large caps or inverse ETFs, only with a bearish catalyst and a downtrend.
-- Max 5 ideas per run; 0 is a fine answer when nothing is clean.
+- Max 5 ideas per run; 0 is a fine answer when nothing is clean. If it is 10:00-14:00 ET and nothing you
+  submitted scored 70, say so plainly: `guard` writes `state/attention.json` and the owner may override.
+
+## Owner override (55-69 only)
+- The owner approves one 55-69 idea for that day with
+  `python -m ballast override --idea-id <ID> --note "<why>"`; `--clear` withdraws it.
+- `ideas` applies it to that idea only, marks the ticket `"override": true`, logs it and then deletes the
+  file, so it is good for one scoring run. Hard rejects (penny, liquidity, R:R, no source) are never
+  overridable, and a 54 or below stays rejected.
+- Never write `state/override.json` yourself; that file belongs to the owner.
+
+## The reward:risk model (and why 2:1 is the floor)
+- **R** is the money lost if the stop is hit. Every ticket risks 0.5% of equity, so R = 0.5% of equity,
+  and the stop distance (entry - stop) only decides the size, not the loss.
+- **Floors by setup:** dated hard catalyst (earnings, FDA, FOMC) and trend continuation **2.5:1**;
+  opening-range/momentum with a 1-2 day horizon **2:1**; options and leveraged ETFs **2.5:1** because
+  decay and slippage eat the edge. Anything under 2:1 is not worth the commission and the slot.
+- **Why not 1:1:** at 2:1 you only need to win 34% of trades to break even; at 1.5:1 you need 41%, and a
+  50-60% hit rate is not reliable on an 8-session sample. Aiming for 3:1 on the best dated setups keeps the
+  expectancy positive even at a 40% hit rate.
+- **Sizing:** qty = (0.5% of equity) / (entry - stop), clipped by the 20% position cap (10% leveraged) and
+  the 25% book ceiling. Never widen a stop to fit a bigger size.
+- **Track it:** after 5 trades per setup compute average R = (wins x win-R - losses x loss-R) / trades.
+  Drop a setup whose average R is negative; do not average down or add to a loser.
 
 ## Where ideas come from (by run)
 | Run (ET) | Look for |

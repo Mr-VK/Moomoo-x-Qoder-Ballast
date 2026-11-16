@@ -25,7 +25,7 @@ def test_score_good_long_passes_and_sizes_to_risk():
     tk, rows = catalyst.tickets_from_ideas(CFG, "2026-11-17", [idea()], {"NVDA": df}, 100_000)
     assert len(tk) == 1 and tk[0]["side"] == "BUY"
     assert tk[0]["money_at_risk"] <= 0.005 * 100_000 + 1
-    assert tk[0]["qty"] * 100 <= 0.15 * 100_000
+    assert tk[0]["qty"] * 100 <= CFG.portfolio.max_position_pct * 100_000
 
 
 def test_rejects_penny_bad_rr_and_unsourced():

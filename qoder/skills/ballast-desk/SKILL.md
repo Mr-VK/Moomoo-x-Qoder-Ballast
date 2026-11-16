@@ -1,7 +1,7 @@
 ---
 name: ballast-desk
 description: Operate the Ballast trading desk. How the repo, the state files, the commands and the four agent roles (orchestrator + strategist + risk officer + executor) fit together. Load this first in every Ballast session.
-version: 3.1.0
+version: 3.2.0
 ---
 
 # Ballast desk
@@ -14,13 +14,18 @@ contract is `docs/SPEC.md`; the shared decisions are in `SKILLS.md`; the source 
 Read `SKILLS.md` and `HANDOFF.md` first.
 
 ## The idea in one paragraph
-Two sleeves. **Core (rule-based, backtested):** near the close, buy an 8% slice of up to 10 liquid stocks in a
-long-term uptrend that just had a sharp pullback (RSI(2) under 5), plus one 3x index ETF slot at 15% (RSI(2) under
-10); exit on the bounce above the 5-day average, after 5 sessions, or on a 3-ATR stop. Idle money sits in SGOV,
-with 30% kept as cash. **Catalyst (agent-found, rule-scored):** the Strategist researches news, sentiment,
-fundamentals and opening-range setups; `ballast ideas` scores each 0-100 and only 70+ becomes a ticket, risking
-0.5% of equity to a hard stop, intraday or held 2 sessions at most (skill `ballast-catalyst`). The Risk Officer
-can only shrink or block trades. Kill switches (-2% soft, -3% day, -6% drawdown) stop new risk and flatten.
+Owner limits are hard: **at most 6 open positions, no position above 25% of equity, a mix of stocks and
+ETFs, reward:risk 2:1 (2.5:1 for leveraged), and idle money in cash** (no SGOV sleeve). **Core
+(rule-based):** near the close, buy a 15% slice of up to 3 liquid stocks in a long-term uptrend that just
+had a sharp pullback (RSI(2) under 10), plus up to 2 plain-index ETFs at 15%; exit on the bounce above
+the 5-day average, after 5 sessions, or on a 3-ATR stop. When the book is full the plan first takes
+profit on a winner up 6%+ and otherwise cuts a loser down 3%+ that is running toward its stop, before it
+opens another name. **Catalyst (agent-found, rule-scored):** the Strategist researches news, sentiment,
+fundamentals and opening-range setups; `ballast ideas` scores each 0-100 and only 70+ becomes a ticket
+(owner override can accept 55-69 with a note), risking 0.5% of equity to a hard stop, intraday or held 2
+sessions at most (skill `ballast-catalyst`). If it is 10:00-14:00 ET and nothing has scored 70, `guard`
+writes `state/attention.json` and the dashboard shows ACTION REQUIRED. The Risk Officer can only shrink
+or block trades. Kill switches (-2% soft, -3% day, -6% drawdown) sell every risk position and hold cash.
 
 ## The four roles (3 workers + 1 orchestrator)
 - **Orchestrator** (`ballast-orchestrator`): runs the chains and guard checks, delegates in a fixed order,
@@ -77,6 +82,8 @@ can only shrink or block trades. Kill switches (-2% soft, -3% day, -6% drawdown)
 | `state/exit_tickets.json` | Risk Officer (`guard`) | Executor |
 | `state/catalyst_book.json` | `record-fills` | Risk Officer, Orchestrator |
 | `state/ideas.json` | Strategist | `ideas` (then cleared) |
+| `state/override.json` | owner (`ballast override`) | `ideas` (same day only; consumed once) |
+| `state/attention.json` | Risk Officer (`guard`) | Orchestrator, dashboard (ACTION REQUIRED banner) |
 | `state/fills.json` | Executor | `record-fills` |
 | `state/journal/*.jsonl` | the commands | Orchestrator, judges |
 | `reports/` | Orchestrator (`eod`) | owner, deck |
@@ -86,19 +93,24 @@ One writer per file **per run**: the Strategist refreshes account/snapshot in th
 Officer refreshes the same two files in a guard run. Never write them concurrently.
 
 Formats:
-- `account.json`: `{"as_of": ISO, "cash": 12345.67, "positions": {"SPY": 40, "SGOV": 600}, "prices": {"SPY": 590.1}}`
+- `account.json`: `{"as_of": ISO, "cash": 12345.67, "positions": {"SPY": 40, "QQQ": 20}, "prices": {"SPY": 590.1}}`
   (a list of `{"code": "US.SPY", "qty": 40, "price": 590.1}` also works).
 - `snapshot.json`: `{"SPY": {"last": 590.1, "open": 588, "high": 592, "low": 587.5, "volume": 41000000}, ...}`
 - `fills.json`: `[{"day": "2026-11-17", "symbol": "SPY", "side": "BUY", "qty": 40, "price": 590.15, "order_id": "..."}]`
 - `events.json`: `{"2026-11-19": "NVDA earnings after close (QQQ/XLK risk)"}` (next-session events halve risk)
 
 ## Commands (all print JSON)
-`python -m ballast symbols | check-data | fetch | snapshot | plan | risk-check | guard | record-fills | eod | dashboard | status | session-info | stop | resume | backtest | bind-account | ingest-account | ingest-snapshot | ingest-bars | ingest-calendar | account-check | account | seed-bars`
+`python -m ballast symbols | check-data | fetch | snapshot | plan | risk-check | guard | record-fills | eod | dashboard | status | session-info | stop | resume | ideas | override | book-set-tp | backtest | bind-account | ingest-account | ingest-snapshot | ingest-bars | ingest-calendar | account-check | account | seed-bars`
 
 ## Rules that never bend
 - Paper (SIMULATE) account only. If an MCP call would touch a REAL account, stop and report.
+- Owner limits: **6 positions max, 25% single-position ceiling, at most 3 single-stock slots**, a stock/ETF
+  mix, reward:risk 2:1 (2.5:1 leveraged), and idle money in cash. `plan`, `risk-check` and `catalyst.check`
+  enforce them; an agent never raises them.
 - Only symbols in `config/active.yaml`. Shorts and single-leg options only through catalyst tickets, with
-  the catalyst limits; no margin.
+  the catalyst limits; no margin. Leveraged ETFs only through a scored catalyst at 2.5:1 or better.
+- Confidence is 70+ per trade. A 55-69 idea needs the owner's `ballast override --idea-id ... --note ...`
+  for that day; the override is consumed by one scoring run and logged. Never inflate a score.
 - Never edit `config/active.yaml` during the contest without the owner's written approval in the repo
   (`docs/DECISIONS.md` entry first).
 - If anything is unclear or a file is stale (older than this session), do nothing risky: skip and report.

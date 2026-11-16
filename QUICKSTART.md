@@ -53,11 +53,14 @@ Open `config/active.yaml`. The main knobs:
 | Knob | What it does |
 |---|---|
 | `universe.stocks` | The stock list for the dip-buy core |
-| `dip_sleeves[0].weight` | Slice size per stock (Active: 8%) |
-| `dip_sleeves[0].max_positions` | Maximum open core positions |
-| `portfolio.cash_buffer` | Normal cash target (Active: 30%) |
+| `portfolio.max_positions` | Open positions allowed at once (Active: 6) |
+| `portfolio.max_position_pct` | Single-position ceiling (Active: 25%) |
+| `dip_sleeves[*].weight` | Slice size per slot (Active: 15% for the 3 stock and 2 ETF slots) |
+| `dip_sleeves[*].max_positions` | Slots per sleeve (Active: 3 stocks + 2 ETFs) |
+| `portfolio.use_ballast` | Parking sleeve (Active: false, idle money stays in cash) |
 | `risk.daily_soft_stop` / `daily_kill` / `drawdown_kill` | The three kill levels |
-| `catalyst.min_score` | Minimum score to take a catalyst trade |
+| `catalyst.min_score` | Minimum score to take a catalyst trade (Active: 70) |
+| `catalyst.min_reward_risk` | Reward:risk floor (Active: 2.0; 2.5 for leveraged/options) |
 | `catalyst.risk_per_trade` | Equity risked per catalyst trade |
 | `catalyst.flat_by_et` | No new intraday entries after this time |
 

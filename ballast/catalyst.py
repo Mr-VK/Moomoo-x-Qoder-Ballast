@@ -14,12 +14,14 @@ Idea format (one per object):
 Stop/target/entry are prices of the underlying. For options, sizing uses the premium (max loss = premium paid).
 
 Score (0-100), each part documented so judges and the owner can audit every decision:
-  reward:risk   40  (>=3: 40, >=2.5: 34, >=2: 28, >=1.5: 16; below 1.5 is rejected)
+  reward:risk   40  (>=3: 40, >=2.5: 34, >=2: 28; below 2.0 is rejected, 2.5 for options/leveraged)
   trend         20  (long: close > SMA20 +10, SMA20 > SMA50 +10; short mirrored)
   catalyst      20  (strength 0/1/2/3 -> 0/8/14/20; no source -> 0)
   liquidity     10  (20-day average dollar volume >= $1B: 10, >= $250M: 6, >= min: 2; below min rejected)
   stop sanity   10  (stop distance 0.5-2.0 x ATR(10): 10; 0.3-3.0: 5; else 0)
-Hard rejects: price under min_price (no penny stocks), stop on the wrong side, missing bars, shorts disabled.
+Hard rejects: price under min_price (no penny stocks), stop on the wrong side, missing bars, shorts disabled,
+reward:risk under the owner floor (owner, 17 Nov: at least 2:1, 2.5:1 for leveraged names and options).
+An owner override (`state/override.json`) can accept a 55-69 score, never a hard reject.
 """
 from __future__ import annotations
 
@@ -57,9 +59,11 @@ def score_idea(cfg: Cfg, idea: dict, df: pd.DataFrame | None) -> dict:
         rr = reward / risk
     if min(e, x["close"]) < k.min_price:
         fails.append(f"price under ${k.min_price} (no penny stocks)")
-    parts["reward_risk"] = 40 if rr >= 3 else 34 if rr >= 2.5 else 28 if rr >= 2 else 16 if rr >= 1.5 else 0
-    if rr < 1.5:
-        fails.append(f"reward:risk {rr:.2f} below 1.5")
+    parts["reward_risk"] = 40 if rr >= 3 else 34 if rr >= 2.5 else 28 if rr >= 2 else 0
+    lev = is_leveraged(cfg, idea["symbol"].upper().removeprefix("US.")) or idea.get("instrument") == "option"
+    rr_min = float(k.get("min_reward_risk_leveraged" if lev else "min_reward_risk", 2.0))
+    if rr < rr_min:
+        fails.append(f"reward:risk {rr:.2f} below {rr_min:.1f}")
     up1, up2 = x["close"] > x["sma20"], x["sma20"] > x["sma50"]
     parts["trend"] = (10 * up1 + 10 * up2) if side == "long" else (10 * (not up1) + 10 * (not up2))
     strength = int(idea.get("catalyst_strength", 0)) if idea.get("sources") else 0
@@ -91,25 +95,32 @@ def size_idea(cfg: Cfg, idea: dict, equity: float) -> tuple[int, float]:
     per = abs(e - s)
     q = math.floor(k.risk_per_trade * equity / per) if per > 0 else 0
     cap = k.max_position_leveraged if is_leveraged(cfg, idea["symbol"]) else k.max_position
+    cap = min(float(cap), float(cfg.portfolio.get("max_position_pct", 0.25)))
     q = min(q, math.floor(cap * equity / e))
     return max(q, 0), q * per
 
 
 def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd.DataFrame],
                        equity: float, now_hhmm: str | None = None,
-                       flat_by: str | None = None) -> tuple[list[dict], list[dict]]:
+                       flat_by: str | None = None, override: dict | None = None
+                       ) -> tuple[list[dict], list[dict]]:
     k, taken, scored = cfg.catalyst, [], []
+    ov_min = int(k.get("override_min_score", 55))
     for idea in ideas:
         sym = idea["symbol"].upper().removeprefix("US.")
         sc = score_idea(cfg, idea, bars.get(sym))
         row = {"day": day, "idea_id": idea.get("id"), "symbol": sym, "side": idea.get("side", "long"),
                "instrument": idea.get("instrument", "stock"), **sc}
+        floor = int(k.min_score)
+        if override and idea.get("id") == override.get("idea_id") and sc["score"] >= ov_min:
+            floor = ov_min
+            row["override"] = override.get("note", "owner override")
         if now_hhmm and flat_by and idea.get("horizon", "intraday") == "intraday" and now_hhmm >= flat_by:
             row["decision"] = f"skip: intraday entries are closed after {flat_by} ET"
             scored.append(row)
             continue
-        if sc["fails"] or sc["score"] < k.min_score:
-            row["decision"] = "skip: " + ("; ".join(sc["fails"]) or f"score {sc['score']} < {k.min_score}")
+        if sc["fails"] or sc["score"] < floor:
+            row["decision"] = "skip: " + ("; ".join(sc["fails"]) or f"score {sc['score']} < {floor}")
             scored.append(row)
             continue
         qty, at_risk = size_idea(cfg, idea, equity)
@@ -146,11 +157,15 @@ def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd
 def check(cfg: Cfg, tickets: list[dict], book: dict, equity: float, cash: float, prices: dict[str, float],
           mode: str, opened_today: int, core_gross: float = 0.0,
           max_total_gross: float | None = None, min_cash_reserve: float = 0.0,
-          now_hhmm: str | None = None, flat_by: str | None = None) -> tuple[list[dict], list[dict]]:
+          now_hhmm: str | None = None, flat_by: str | None = None,
+          core_count: int = 0) -> tuple[list[dict], list[dict]]:
     """Independent check of catalyst entries. Can only reject. `core_gross` is the post-trade gross weight of
-    the rule-based book, so the two sleeves cannot add up to a margin-funded portfolio."""
+    the rule-based book, so the two sleeves cannot add up to a margin-funded portfolio. `core_count` is the
+    number of open core positions: every sleeve shares the owner's maximum of 6 positions."""
     k, ok, bad = cfg.catalyst, [], []
     open_n = len(book)
+    cap_pct = float(cfg.portfolio.get("max_position_pct", 0.25))
+    max_pos = int(cfg.portfolio.get("max_positions", 6))
     gross = sum(abs(b["qty"]) * b.get("mark", b["entry"]) * (100 if b.get("instrument") == "option" else 1)
                 for b in book.values()) / equity
     risk_open = sum(b.get("money_at_risk", 0) for b in book.values())
@@ -171,6 +186,10 @@ def check(cfg: Cfg, tickets: list[dict], book: dict, equity: float, cash: float,
             why = f"intraday entries are closed after {flat_by} ET"
         elif open_n + len(ok) >= k.max_open:
             why = f"{k.max_open} catalyst trades already open"
+        elif core_count + open_n + len(ok) >= max_pos:
+            why = f"{max_pos} open positions already (core + catalyst); exit one first"
+        elif value / equity > cap_pct + 0.005:
+            why = f"position {value / equity:.1%} above the {cap_pct:.0%} single-position ceiling"
         elif opened_today + len(ok) >= k.max_new_per_day:
             why = f"{k.max_new_per_day} new catalyst trades today already"
         elif t.get("money_at_risk", 0) > k.risk_per_trade * equity * 1.05 and t.get("instrument") != "option":

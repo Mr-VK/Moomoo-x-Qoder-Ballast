@@ -3,6 +3,13 @@
 > **Update 17 Nov:** the desk is now three workers plus one orchestrator. `docs/PRD.md` is the current spec;
 > `docs/AGENTS.md` is the current roster and schedule. This file is kept as the 15 Nov plan, with the roster and
 > schedule below updated to match.
+>
+> **Update 17 Nov (owner limits, D21):** the sizing in §2 is history. The book is now at most **6 open
+> positions**, no position above **25% of equity**, a **stock/ETF mix** (3 stock slots + 2 plain-ETF slots
+> at 15%), **idle money in cash** (no SGOV sleeve), **reward:risk 2:1** (2.5:1 leveraged), 70+ confidence
+> with a recorded owner override for 55-69, and slot rotation (winner +6% first, else loser -3%) when full.
+> The compliant backtest is Sharpe 0.45; see `docs/PRD.md` §8 and `SKILLS.md` D21. The SGOV numbers below
+> are the original drafts, not the live desk.
 
 Prepared 15 Nov 2026. Separate from Project Alpha: no shared code, strategy, data or accounts.
 

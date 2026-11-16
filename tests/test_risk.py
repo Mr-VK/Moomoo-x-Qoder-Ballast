@@ -41,11 +41,12 @@ def test_check_orders_rules(cfg):
     ok, bad = risk.check_orders(cfg, [t("SPY", "BUY", 10, 500.2)], pos, cash, px, "normal")
     assert ok and not bad
     ok, bad = risk.check_orders(cfg, [t("SPY", "BUY", 100, 500.2)], pos, cash, px, "normal")
-    assert bad and "weight" in bad[0]["rejected"]
+    assert bad and "ceiling" in bad[0]["rejected"]
     ok, bad = risk.check_orders(cfg, [t("QQQ", "BUY", 5, 400.0)], pos, cash, px, "kill_day")
-    assert bad and "SGOV" in bad[0]["rejected"]
+    assert bad and "flat to cash" in bad[0]["rejected"]
     ok, bad = risk.check_orders(cfg, [t("SPY", "SELL", 10, 499.8), t("SGOV", "BUY", 50, 100.05)], pos, cash, px, "kill_dd")
-    assert len(ok) == 2
+    assert len(ok) == 1 and ok[0]["side"] == "SELL", "kill mode sells, never parks in SGOV"
+    assert bad and "flat to cash" in bad[0]["rejected"]
     ok, bad = risk.check_orders(cfg, [t("SPY", "SELL", 11, 499.8)], pos, cash, px, "normal")
     assert bad and "shorting" in bad[0]["rejected"]
     ok, bad = risk.check_orders(cfg, [t("GME", "BUY", 1, 30)], pos, cash, {**px, "GME": 30}, "normal")

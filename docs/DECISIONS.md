@@ -154,3 +154,34 @@ Read the moomoo MCP and Qoder Cloud Agents docs (downloaded on the owner's Mac; 
 - **The Analyst is a separate Forward template with no MCP server and no write tools.** It answers from the repo
   and cites the file each number came from; the system prompt refuses trade requests. The hard guarantee is the
   template: there is no moomoo credential and no order tool to misuse, not just a polite prompt.
+
+## 17 Nov 2026 - Owner position and sizing limits (D21)
+
+**Decision (owner):** the active book is at most **6 open positions**, no position above **25% of equity**,
+a **stock/ETF mix** (at most 3 single-stock slots), **idle money in cash**, **reward:risk at least 2:1**
+(2.5:1 for leveraged ETFs and options), and **70+ confidence** per trade. If nothing has traded in the
+first 30 minutes, the desk flags it for a manual owner override (55-69, one day, logged). When the book
+is full, exit a winner up 6%+ first, otherwise a loser down 3%+ running toward its stop, before opening
+another name.
+
+**Why:** the owner never asked for a 70% SGOV sleeve or 10 x 8% stock slices; those were our own sizing.
+The owner's brief (risk-adjusted return, 4-6 positions, 20-25% per position, balanced ETFs and stocks,
+2:1 to 3:1 reward:risk) is the requirement, so the config has to follow it even where the backtest
+prefers the larger, more diversified book.
+
+**What changed:** `config/active.yaml` (stock_dip 3 x 15% RSI 10, lev_dip off, etf_dip 2 x 15%, SGOV
+sleeve off, max_positions 6, max_position_pct 0.25, rotation 6% / -3%); `strategy.rotation_pick` and the
+plan caps; `risk.check_orders` position count + ceiling; `catalyst` score 70, R:R 2.0/2.5, override floor
+55, position cap 20% (10% leveraged); `live.attention` + `live.set_override` + `guard` attention file;
+`ballast override` CLI; dashboard ACTION REQUIRED banner; 6 new tests in `tests/test_limits.py`.
+
+**Alternatives considered:** (1) keep the 10 x 8% + SGOV book because its 10-year numbers are better
+(Sharpe 0.71 vs 0.45, 66% vs 49% of 8-session windows positive). Rejected: it breaks the owner's limits.
+(2) 4 stocks at 15% + 2 ETFs at 15% (Sharpe 0.20). Worse than 3 + 2. (3) 2 stocks + 2 ETFs + one
+leveraged slot (Sharpe 0.46) but the owner wants leveraged exposure only when the R:R permits, so the
+leveraged slot lives in the catalyst sleeve, not the core. **Chosen: 3 stock + 2 plain-ETF dip slots at
+15%, RSI(2) < 10, no SGOV, no core leverage.** Compliant backtest: Sharpe 0.45, CAGR 4.1%, max DD -18.7%,
+avg gross 42%, 49% of windows positive, p05 -2.85%, drawdown kill in 12.4% (SPY: 63% positive, p05 -4.56%).
+
+**Consequence:** less backtested return than the old book; the 75% of the score that is design, Qoder usage
+and docs is unaffected, and the live catalyst sleeve is where the owner's 2:1-3:1 R:R setups add upside.
