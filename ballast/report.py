@@ -173,16 +173,25 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
     day_start = float(prev[-1]["equity"]) if prev else start
     state = store.read("state.json", {}) or {}
     book = store.read("catalyst_book.json", {}) or {}
+    gbook = store.read("guided.json", {}) or {}
     mr = (state.get("mr") or {})
     positions = []
     for s, q in sorted(acct["positions"].items()):
         p = px.get(s, 0.0)
         mult = 100 if store.is_option(s) else 1
-        b = book.get(s)
+        g, b = gbook.get(s), book.get(s)
         row = {"symbol": s, "qty": q, "price": round(p, 4), "value": round(q * p * mult, 2),
                "weight": round(q * p * mult / eq, 4) if eq else None,
-               "sleeve": "catalyst" if b else (mr.get(s, {}).get("sleeve") or ("ballast" if s == cfg.universe.ballast else "core"))}
-        if b:
+               "sleeve": "guided" if g else "catalyst" if b else
+                         (mr.get(s, {}).get("sleeve") or ("ballast" if s == cfg.universe.ballast else "core"))}
+        if g:
+            ep = float(g["entry"]) if g.get("entry") else None
+            row.update({"entry": round(ep, 4) if ep else None, "stop": g.get("stop"), "target": g.get("target"),
+                        "horizon": f"max {g.get('max_sessions', 10)} sessions", "reason": g.get("note"),
+                        "unrealized": round((p - ep) * q * mult, 2) if ep else None})
+            if ep:
+                row["unrealized_pct"] = round((p / ep - 1) * 100, 2)
+        elif b:
             row.update({"entry": round(b["entry"], 4), "stop": b["stop"], "target": b["target"],
                         "horizon": b.get("horizon"), "unrealized": round((p - b["entry"]) * b["qty"] * mult, 2),
                         "reason": b.get("reason"),
@@ -213,6 +222,10 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
             if role and r.get("ts") and r["ts"] > agents.get(role, {}).get("ts", ""):
                 agents[role] = {"ts": r["ts"], "what": (r.get("thesis") or r.get("verdict") or r.get("decision")
                                                         or r.get("status") or r.get("note") or j)}
+    pv = sum(float(r.get("value") or 0) for r in positions)
+    pcost = sum(float(r["entry"]) * float(r["qty"]) * (100 if store.is_option(r["symbol"]) else 1)
+                for r in positions if r.get("entry"))
+    pun = sum(float(r["unrealized"]) for r in positions if r.get("unrealized") is not None)
     status = {
         "as_of": now.isoformat(timespec="seconds"), "profile": cfg.get("profile_name", "active"),
         "equity": round(eq, 2), "cash": round(acct["cash"], 2), "start_equity": start,
@@ -220,6 +233,10 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         "mode": state.get("mode_today", "normal"), "peak_equity": state.get("peak_equity"),
         "drawdown": round(eq / float(state.get("peak_equity") or eq) - 1, 5),
         "stop_file": store.stop_requested(), "positions": positions,
+        "positions_summary": {"count": len(positions), "value": round(pv, 2),
+                              "cost": round(pcost, 2) if pcost else None, "unrealized": round(pun, 2),
+                              "unrealized_pct": round(pun / pcost * 100, 2) if pcost else None,
+                              "day_pnl": None, "weight": round(pv / eq, 5) if eq else None},
         "owner_override": store.read("override.json", {}) or None,
         "watchlist": _watchlist(cfg, today, {p["symbol"] for p in positions}),
         "trades": rt["closed"][:60], "open_trades": rt["open"], "trade_stats": tradebook.stats(rt["closed"]),
@@ -307,11 +324,12 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 18px 24px}
 <button id="theme" title="Light / dark">&#9681;</button><span class="time" id="countdown"></span></div></header>
 <div class="banner ok" id="banner"></div><main>
 <section><h2>At a glance</h2><div class="tiles" id="tiles"></div></section>
+<section><h2>Positions <span class="muted">(open positions marked live; i = why entered and the plan)</span></h2>
+<div class="muted" id="psum" style="margin-bottom:6px"></div><div class="panel" id="positions"></div></section>
 <section><h2>Equity</h2><div class="panel" id="curve"></div></section>
 <section><h2>Watchlist <span class="muted">(what the desk is watching; i = the trigger for each name)</span></h2>
 <div class="muted" id="wsub" style="margin-bottom:6px"></div><div class="panel" id="watch"></div></section>
 <section><h2>Agents</h2><div class="agents" id="agents"></div></section>
-<section><h2>Positions</h2><div class="panel" id="positions"></div></section>
 <section><h2>Trade history <span class="muted">(closed trades; the i shows why it was opened and why it closed)</span></h2>
 <div class="muted" id="tstats" style="margin-bottom:6px"></div><div class="panel" id="trades"></div>
 <div class="panel" id="pbstats" style="margin-top:8px"></div></section>
@@ -329,6 +347,7 @@ const money = v => Number(v).toLocaleString(undefined, {style:"currency", curren
 const money2 = v => Number(v).toLocaleString(undefined, {style:"currency", currency:"USD", minimumFractionDigits:2});
 const pct = (v, d=2) => (Number(v)*100).toFixed(d) + "%";
 const signed = v => (Number(v) >= 0 ? "+" : "") + pct(v);
+const sgn = v => (Number(v) >= 0 ? "+" : "\u2212") + money2(Math.abs(Number(v)));
 const cls = v => Number(v) > 0 ? "ok" : Number(v) < 0 ? "bad" : "";
 const esc = t => String(t == null ? "" : t);
 function el(tag, c, text) { const e = document.createElement(tag); if (c) e.className = c;
@@ -483,20 +502,29 @@ function agents() {
   });
 }
 function positions() {
-  grid($("positions"), [["Symbol", "symbol"], ["Sleeve", r => r.sleeve || ""], ["Qty", "qty"],
-    ["Price", r => r.price == null ? "" : money2(r.price)],
-    ["Day", r => r.day_pct == null ? "" : num(r.day_pct, 2) + "%"],
+  const rows = S.positions || [], sm = S.positions_summary || {};
+  $("psum").textContent = !rows.length ? "Flat: all cash, nothing open." :
+    rows.length + " open · value " + money2(sm.value || 0) + " (" + pct(sm.weight || 0, 1) + " of equity)" +
+    " · today " + sgn(sm.day_pnl || 0) + " · open P&L " + sgn(sm.unrealized || 0) +
+    (sm.unrealized_pct == null ? "" : " (" + num(sm.unrealized_pct, 2) + "%)") +
+    " · cash " + money2(S.cash);
+  grid($("positions"), [["Symbol", r => twoLines(r.symbol, r.sleeve || "")], ["Qty", "qty"],
+    ["Avg cost", r => r.entry == null ? "\u2014" : money2(r.entry)],
+    ["Last", r => r.price == null ? "" : money2(r.price)],
+    ["Day", r => pair(r.day_pct == null ? null : el("span", "num " + cls(r.day_pct), num(r.day_pct, 2) + "%"),
+                      r.day_pnl == null ? null : el("span", "num " + cls(r.day_pnl), sgn(r.day_pnl)))],
+    ["Value", r => money2(r.value)],
     ["Weight", r => r.weight == null ? "" : pct(r.weight, 1)],
-    ["Entry", r => r.entry == null ? "" : money2(r.entry)], ["Stop", r => r.stop == null ? "" : money2(r.stop)],
-    ["Target", r => r.target == null ? "" : money2(r.target)],
-    ["Unrealized", r => r.unrealized == null ? "" : money2(r.unrealized)],
-    ["Unrl %", r => r.unrealized_pct == null ? "" : num(r.unrealized_pct, 2) + "%"],
-    ["At risk", r => r.at_risk ? money(r.at_risk) : ""]], S.positions,
+    ["Open P&L", r => pair(r.unrealized == null ? null : el("span", "num " + cls(r.unrealized), sgn(r.unrealized)),
+                           r.unrealized_pct == null ? null : el("span", "num " + cls(r.unrealized_pct),
+                                                                  num(r.unrealized_pct, 2) + "%"))],
+    ["Stop / target", r => [r.stop != null ? money2(r.stop) : "", r.target != null ? money2(r.target) : ""]
+      .filter(Boolean).join(" / ") || "\u2014"]], rows,
     r => [["Why entered", r.entry_reason || r.reason || "not recorded"],
           ["Opened", ((r.entry_date || "") + " " + (r.entry_at || "")).trim() + " ET"],
-          ["Playbook / score", [r.playbook, r.score != null ? "score " + r.score : ""].filter(Boolean).join(" · ") || "—"],
-          ["Risk", [r.stop != null ? "stop " + money2(r.stop) : "", r.target != null ? "target " + money2(r.target) : "",
-                    r.horizon ? "horizon " + r.horizon : ""].filter(Boolean).join(" · ") || "—"]]);
+          ["Playbook / score", [r.playbook, r.score != null ? "score " + r.score : ""].filter(Boolean).join(" · ") || "\u2014"],
+          ["Plan", [r.stop != null ? "stop " + money2(r.stop) : "", r.target != null ? "target " + money2(r.target) : "",
+                    r.horizon ? r.horizon : ""].filter(Boolean).join(" · ") || "\u2014"]]);
 }
 function twoLines(a, b, cls2) {
   const d = el("div"), l1 = el("div"), l2 = el("div", cls2 || "muted");

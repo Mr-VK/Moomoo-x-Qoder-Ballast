@@ -78,7 +78,7 @@ def entry_prices() -> dict[str, tuple[float, str]]:
 
 
 def build(live: bool) -> dict:
-    from ballast import config, report
+    from ballast import config, report, store
     from ballast.config import symbols
     cfg = config.load(str(ROOT / "config" / "active.yaml"))
     universe = set(symbols(cfg))
@@ -94,19 +94,21 @@ def build(live: bool) -> dict:
     equity = float(st["cash"])
     marked = 0
     for row in st["positions"]:
+        mult = 100 if store.is_option(row["symbol"]) else 1
         q = quote(row["symbol"], key)
         if not q:
             equity += float(row.get("value") or 0)
             continue
         price, prev = float(q["c"]), float(q.get("pc") or 0)
         row["price"] = round(price, 4)
-        row["value"] = round(row["qty"] * price, 2)
+        row["value"] = round(row["qty"] * price * mult, 2)
         fresh = row["symbol"] in universe and (q.get("t") or 0) and time.time() - float(q["t"]) < 6 * 3600
         row["day_pct"] = round((price / prev - 1) * 100, 2) if prev and fresh else None
-        if row["symbol"] in entries:
+        row["day_pnl"] = round((price - prev) * row["qty"] * mult, 2) if prev and fresh else None
+        if row.get("entry") is None and row["symbol"] in entries:
             row["entry"], row["entry_date"] = entries[row["symbol"]]
         if row.get("entry"):
-            row["unrealized"] = round((price - row["entry"]) * row["qty"], 2)
+            row["unrealized"] = round((price - row["entry"]) * row["qty"] * mult, 2)
             row["unrealized_pct"] = round((price / row["entry"] - 1) * 100, 2)
         equity += row["value"]
         marked += 1
@@ -116,6 +118,17 @@ def build(live: bool) -> dict:
     st["drawdown"] = round(equity / st["peak_equity"] - 1, 6) if st["peak_equity"] else 0
     for row in st["positions"]:
         row["weight"] = round(row["value"] / equity, 4) if equity else None
+    held = st["positions"]
+    value = sum(float(r.get("value") or 0) for r in held)
+    cost = sum(float(r["entry"]) * float(r["qty"]) * (100 if store.is_option(r["symbol"]) else 1)
+               for r in held if r.get("entry"))
+    unreal = sum(float(r["unrealized"]) for r in held if r.get("unrealized") is not None)
+    day = sum(float(r["day_pnl"]) for r in held if r.get("day_pnl") is not None)
+    st["positions_summary"] = {"count": len(held), "value": round(value, 2), "cost": round(cost, 2) if cost else None,
+                               "unrealized": round(unreal, 2),
+                               "unrealized_pct": round(unreal / cost * 100, 2) if cost else None,
+                               "day_pnl": round(day, 2),
+                               "weight": round(value / equity, 5) if equity else None}
     for row in (st.get("watchlist") or {}).get("rows", []):
         q = quote(row["symbol"], key)
         if not q:

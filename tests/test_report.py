@@ -63,3 +63,28 @@ def test_dashboard_has_trade_history_with_rationale(state_dir):
 def test_dashboard_without_status_is_a_noop(state_dir):
     from ballast import report
     assert report.write_dashboard() is None
+
+
+def test_guided_position_carries_entry_stop_and_plan(state_dir, cfg):
+    from ballast import report, store
+    store.write("account.json", {"as_of": "2026-11-17T14:31:00+00:00", "cash": 88_120.0,
+                                 "positions": {"SPY": 16}, "prices": {"SPY": 740.0}})
+    store.write("guided.json", {"SPY": {"qty": 16, "entry": 739.5, "stop": 718.16, "target": 784.77,
+                                        "max_sessions": 10, "status": "open",
+                                        "note": "owner-guided starter: index dip"}})
+    p = report.write_status(cfg)
+    st = json.loads(p.read_text())
+    row = next(r for r in st["positions"] if r["symbol"] == "SPY")
+    assert row["sleeve"] == "guided" and row["entry"] == 739.5
+    assert row["unrealized"] == round((740.0 - 739.5) * 16, 2)
+    assert row["stop"] == 718.16 and row["target"] == 784.77
+    assert st["positions_summary"]["count"] == 1
+
+
+def test_dashboard_positions_sit_under_the_headline_cards(state_dir):
+    from ballast import report
+    report.OUT.mkdir(parents=True, exist_ok=True)
+    (report.OUT / "status.json").write_text(json.dumps(_status()))
+    html = report.write_dashboard().read_text()
+    assert html.index('id="tiles"') < html.index('id="positions"') < html.index('id="curve"')
+    assert "positions_summary" in html and "Flat: all cash" in html
