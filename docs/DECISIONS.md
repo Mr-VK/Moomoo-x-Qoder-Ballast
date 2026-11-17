@@ -293,3 +293,35 @@ thesis is still working, so they get room (to 5 sessions) and the trailing stop 
 shorter window in which the dashboard's trade history can accumulate. A loser cut at the next session is
 often cut on the open of a gap that might have recovered; the stop/target checks still fire first inside the
 same session, so a trade that recovers before the guard run is not cut.
+
+## 17 Nov 2026 - The options half of the book: long premium only, 5-9 DTE, two slots (D27)
+
+**Decision (owner):** "Go with the recommended approach for getting a mix of stock and options trading
+when and where possible. Idea is to gain, not lose money. So play with a risk adjusted return model at
+all times. You can feel free to adjust position sizing if there is a clear winner."
+
+**What we built:** the catalyst sleeve could already score a single-leg option; it now enforces the
+design. (1) **Long premium only** — a ticket buys a call or a put and its maximum loss is the premium;
+short puts/calls are deliberately not supported because a credit trade has no bounded loss in this model.
+(2) **5-9 calendar days to expiry at entry** — a 3-day or 0DTE put is a hard reject (`store.option_expiry`
++ `catalyst.tickets_from_ideas`). (3) **Size** 1% of equity in premium per trade, 1.5% when the score is
+90+ (the owner's "adjust sizing for a clear winner"), at most 2 option positions and 2% of equity in
+premium across the book (`catalyst.check`). (4) **Exits** at -40% / +100% of premium (2.5:1), the
+next-session loser cut and the 2-session cap from D26, and the kill switch. (5) **`failed_rally_put`**
+playbook: RSI(2) 90+ with the close back under the 20-day, or a weak bounce below the 200-day; swing
+only, stop 0.5-2.0 ATR on the underlying, R:R >= 2.5. (6) **`ballast put-scan`** writes
+`state/put_candidates.json` with the liquid failed rallies and their ATR levels; the Strategist picks the
+contract from the option chain (strike within 2% of spot, bid-ask <= ~5%) and writes a normal idea.
+
+**Why not short puts now:** a cash-secured put on a $500 strike ties up $50k of a $100k account (half the
+book in collateral) and can be assigned overnight; on an 8-session contest the premium does not pay for
+that tail. If the owner wants them later, they need their own collateral rule and a separate risk check.
+
+**What changed:** `config/active.yaml` (`catalyst.options` limits, `failed_rally_put`), `ballast/catalyst.py`
+(expiry window, premium stop/target, conviction sizing, option slots and premium cap),
+`ballast/store.py` (`option_expiry`), `ballast/putscan.py` + the `put-scan` CLI, `tests/test_options.py` (5),
+`qoder/skills/ballast-catalyst|risk|desk`, SPEC §6.
+
+**Consequence:** every option trade is now bounded by premium, short-dated but not decaying on arrival, and
+capped at two positions. Long puts still lose their whole premium if the move does not come in two sessions,
+so the put playbook demands a clean failed rally and a source; a marginal chart is a no-trade.

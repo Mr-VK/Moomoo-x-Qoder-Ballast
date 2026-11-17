@@ -27,13 +27,14 @@ An owner override (`state/override.json`) can accept a 55-69 score, never a hard
 """
 from __future__ import annotations
 
+import datetime as dt
 import math
 import uuid
 
 import pandas as pd
 
 from .config import Cfg
-from . import playbooks
+from . import playbooks, store
 
 
 def _ind(df: pd.DataFrame) -> dict:
@@ -87,13 +88,16 @@ def is_leveraged(cfg: Cfg, symbol: str) -> bool:
     return symbol in set(cfg.catalyst.get("leveraged_list") or []) | set(cfg.universe.get("leveraged") or [])
 
 
-def size_idea(cfg: Cfg, idea: dict, equity: float) -> tuple[int, float]:
+def size_idea(cfg: Cfg, idea: dict, equity: float, score: int = 0) -> tuple[int, float]:
     """Quantity and money at risk. Stocks/ETFs: risk_per_trade to the stop, capped by position size.
-    Options: contracts so the premium (the maximum loss) stays under max_premium_per_trade."""
+    Options: contracts so the premium (the maximum loss) stays under the premium cap; a score-90+ setup
+    (owner, 17 Nov: "adjust position sizing if there is a clear winner") may use the higher cap."""
     k = cfg.catalyst
     if idea.get("instrument") == "option":
-        prem = float(idea["option_premium"]) * 100
-        n = math.floor(k.options.max_premium_per_trade * equity / prem) if prem > 0 else 0
+        prem = float(idea.get("option_premium") or 0) * 100
+        cap_key = "max_premium_per_trade_high" if score >= 90 else "max_premium_per_trade"
+        cap = float(k.options.get(cap_key) or k.options.max_premium_per_trade)
+        n = math.floor(cap * equity / prem) if prem > 0 else 0
         return n, n * prem
     e, s = float(idea["entry"]), float(idea["stop"])
     per = abs(e - s)
@@ -135,17 +139,35 @@ def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd
             row["decision"] = "skip: " + ("; ".join(sc["fails"]) or f"score {sc['score']} < {floor}")
             scored.append(row)
             continue
-        qty, at_risk = size_idea(cfg, idea, equity)
+        opt = idea.get("instrument") == "option"
+        if opt:
+            if not k.options.enabled:
+                row["decision"] = "skip: options disabled"
+                scored.append(row)
+                continue
+            exp = store.option_expiry(idea.get("option_symbol") or "")
+            days = (exp - dt.date.fromisoformat(str(day))).days if exp else None
+            lo, hi = int(k.options.get("expiry_days_min", 5)), int(k.options.get("expiry_days_max", 9))
+            if days is None:
+                row["decision"] = "skip: option_symbol is not a moomoo option code"
+                scored.append(row)
+                continue
+            if not lo <= days <= hi:
+                row["decision"] = f"skip: {days} days to expiry, outside {lo}-{hi}"
+                scored.append(row)
+                continue
+            if not float(idea.get("option_premium") or 0):
+                row["decision"] = "skip: no option premium quoted"
+                scored.append(row)
+                continue
+        qty, at_risk = size_idea(cfg, idea, equity, sc["score"])
         if qty <= 0:
             row["decision"] = "skip: size rounds to zero"
             scored.append(row)
             continue
-        opt = idea.get("instrument") == "option"
-        if opt and not k.options.enabled:
-            row["decision"] = "skip: options disabled"
-            scored.append(row)
-            continue
         prem = float(idea.get("option_premium", 0))
+        stop_frac = float(k.options.get("premium_stop", 0.5))
+        target_frac = float(k.options.get("premium_target", 1.0))
         tk = {"id": f"{day}-C-{sym}-{uuid.uuid4().hex[:6]}", "day": day, "sleeve": "catalyst", "action": "open",
               "idea_id": idea.get("id"), "symbol": idea["option_symbol"] if opt else sym, "underlying": sym,
               "instrument": idea.get("instrument", "stock"),
@@ -154,8 +176,8 @@ def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd
               "qty": int(qty), "limit": round(prem if opt else float(idea["entry"]), 2),
               "order_type": "LIMIT", "tif": "DAY", "session": idea.get("session", "regular"),
               "horizon": idea.get("horizon", "intraday"),
-              "stop": round(float(idea.get("option_stop") or prem * 0.5) if opt else float(idea["stop"]), 2),
-              "target": round(float(idea.get("option_target") or prem * 2.0) if opt else float(idea["target"]), 2),
+              "stop": round(float(idea.get("option_stop") or prem * (1 - stop_frac)) if opt else float(idea["stop"]), 2),
+              "target": round(float(idea.get("option_target") or prem * (1 + target_frac)) if opt else float(idea["target"]), 2),
               "underlying_stop": float(idea["stop"]), "underlying_target": float(idea["target"]),
               "money_at_risk": round(at_risk, 2), "score": sc["score"], "reason": idea.get("catalyst", ""),
               "playbook": pb["playbook"], "playbook_rules": pb["rules"], "atr": sc.get("atr"),
@@ -182,6 +204,12 @@ def check(cfg: Cfg, tickets: list[dict], book: dict, equity: float, cash: float,
     gross = sum(abs(b["qty"]) * b.get("mark", b["entry"]) * (100 if b.get("instrument") == "option" else 1)
                 for b in book.values()) / equity
     risk_open = sum(b.get("money_at_risk", 0) for b in book.values())
+    opt_open = sum(1 for b in book.values() if b.get("instrument") == "option")
+    opt_premium = sum(abs(float(b.get("qty") or 0)) * float(b.get("entry") or 0) * 100
+                      for b in book.values() if b.get("instrument") == "option")
+    opt_max = int((k.get("options") or {}).get("max_positions", 2))
+    opt_premium_cap = float((k.get("options") or {}).get("max_total_premium", 0.02)) * equity
+    opt_taken = 0
     total_cap = 1.0 if max_total_gross is None else float(max_total_gross)
     reserve = float(min_cash_reserve) * equity
     budget = cash
@@ -207,8 +235,13 @@ def check(cfg: Cfg, tickets: list[dict], book: dict, equity: float, cash: float,
             why = f"{k.max_new_per_day} new catalyst trades today already"
         elif t.get("money_at_risk", 0) > k.risk_per_trade * equity * 1.05 and t.get("instrument") != "option":
             why = "money at risk above the per-trade limit"
-        elif t.get("instrument") == "option" and value > k.options.max_premium_per_trade * equity * 1.05:
+        elif t.get("instrument") == "option" and value > max(k.options.max_premium_per_trade,
+                                                              k.options.get("max_premium_per_trade_high", 0)) * equity * 1.05:
             why = "option premium above the per-trade limit"
+        elif t.get("instrument") == "option" and opt_open + opt_taken >= opt_max:
+            why = f"{opt_max} option positions already open"
+        elif t.get("instrument") == "option" and opt_premium + value > opt_premium_cap * 1.05:
+            why = f"option premium would exceed {opt_premium_cap / equity:.0%} of equity for the book"
         elif t.get("instrument") != "option" and last and abs(t["limit"] / last - 1) > band:
             why = f"entry {t['limit']} more than {band:.0%} from last {last}"
         elif gross + value / equity > k.max_gross + 0.005:
@@ -228,6 +261,9 @@ def check(cfg: Cfg, tickets: list[dict], book: dict, equity: float, cash: float,
             budget -= value
         gross += value / equity
         risk_open += t.get("money_at_risk", 0)
+        if t.get("instrument") == "option":
+            opt_taken += 1
+            opt_premium += value
         ok.append(t)
     return ok, bad
 

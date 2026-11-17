@@ -142,12 +142,36 @@ def write_backtest(res: dict, folder: Path | None = None) -> list[Path]:
 
 
 def _watchlist(cfg: Cfg, today: str, held: set[str]) -> dict:
-    """The dashboard's watchlist; a missing bars folder must never take the status file down."""
+    """The dashboard's watchlist; a missing bars folder must never take the status file down.
+
+    Failed rallies from `ballast put-scan` join the same table under the `failed_rally_put` playbook, so
+    the owner sees the downside watch in the same place as the dip watch."""
     try:
         from . import watchlist
-        return watchlist.build(cfg, pd.Timestamp(today), positions=held)
+        doc = watchlist.build(cfg, pd.Timestamp(today), positions=held)
     except Exception as e:
         return {"day": today, "rows": [], "error": f"{type(e).__name__}: {e}"}
+    puts = (store.read("put_candidates.json", {}) or {}).get("rows") or []
+    have = {r.get("symbol") for r in doc.get("rows", [])}
+    added = 0
+    for p in puts:
+        if p.get("symbol") in have or len(doc.get("rows", [])) >= 32:
+            continue
+        doc.setdefault("rows", []).append({
+            "symbol": p["symbol"], "theme": "", "theme_watch": "",
+            "sleeve": "put watch", "setup": f"put · failed_rally_put · {p['setup']}",
+            "playbook": "failed_rally_put", "price": p.get("close"), "day_pct": None,
+            "rsi2": p.get("rsi2"), "vs200": p.get("sma200_gap_pct"), "atr_pct": None,
+            "last": p.get("as_of"), "held": p.get("symbol") in held,
+            "status": "armed",
+            "trigger": (f"buy a 5-9 DTE put, strike within 2% of spot; underlying stop "
+                        f"{p['underlying_stop']}, target {p['underlying_target']}"),
+        })
+        added += 1
+    if added:
+        doc["shown"] = int(doc.get("shown") or 0) + added
+        doc["total"] = int(doc.get("total") or 0) + added
+    return doc
 
 
 def write_status(cfg: Cfg, live_mod=None) -> Path | None:

@@ -31,7 +31,9 @@ disagree, the config wins.
 | Catalyst gross | 30% of equity | Rejects above it |
 | Catalyst count | 2 open, 4 new/day | Rejects above it |
 | Catalyst score | >= 70; 55-69 only with an owner override | Below 70 is not a ticket |
-| Option premium | 1% of equity per trade | Rejects above it |
+| Option premium | 1% of equity per trade (1.5% at score 90+) | Rejects above it |
+| Option book | 2 positions, 2% of equity in premium | Rejects the third or the excess |
+| Option expiry | 5-9 days at entry | A 3-day or 0DTE put is rejected |
 | Intraday flat-by | 15:10 ET; 12:10 ET on 27 Nov | No new intraday entries after it |
 | Swing hold | 2 sessions at most | Losers at the next session; winners to a 5-session cap |
 | Day P&L -2% | soft stop | Risk sleeves halved, no new entries for the day |

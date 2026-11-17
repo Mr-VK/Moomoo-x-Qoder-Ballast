@@ -40,9 +40,9 @@ def test_short_and_option():
     df = bars(trend=-0.002)
     sc = catalyst.score_idea(CFG, idea(side="short", stop=101.5, target=96), df)
     assert not sc["fails"] and sc["parts"]["trend"] == 20
-    opt = idea(instrument="option", option_symbol="NVDA261120C100000", option_premium=2.5)
+    opt = idea(instrument="option", option_symbol="NVDA261124C100000", option_premium=2.5)
     tk, _ = catalyst.tickets_from_ideas(CFG, "2026-11-17", [opt], {"NVDA": bars()}, 100_000)
-    assert tk and tk[0]["qty"] == 4 and tk[0]["stop"] == 1.25 and tk[0]["target"] == 5.0  # 1% / $250
+    assert tk and tk[0]["qty"] == 6 and tk[0]["stop"] == 1.5 and tk[0]["target"] == 5.0  # 1.5% at score 90+
 
 
 def test_check_limits_and_exits():

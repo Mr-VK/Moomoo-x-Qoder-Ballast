@@ -29,8 +29,10 @@ You propose; the score, the Risk Officer and the limits decide. Never pad an ide
   a winner may run to 5, a loser is cut at the next session). Nothing longer. The 15:20 closing chain is for swing/core decisions, not a new intraday entry.
 - Combined core + catalyst gross <= 98% of equity; idle money stays in cash (there is no SGOV sleeve).
   No margin.
-- Options: single-leg calls/puts only, 1-2 day expiry, near the money, only for a strong dated catalyst
-  (strength 3). Premium paid is the whole risk (max 1% of equity per trade). Exit at -50% or +100% premium.
+- Options: single-leg long calls/puts only (no short premium), 5-9 days to expiry, strike within 2% of
+  spot. Premium paid is the whole risk: 1% of equity per trade, 1.5% when the score is 90+, at most two
+  option positions and 2% of equity in premium across the book. Exit at -40% or +100% of premium (2.5:1),
+  cut at the next session if the premium is under the entry, hard out at 2 sessions. See "Options" below.
 - Shorts: only liquid large caps or inverse ETFs, only with a bearish catalyst and a downtrend.
 - Max 5 ideas per run; 0 is a fine answer when nothing is clean. If it is 10:00-14:00 ET and nothing you
   submitted scored 70, say so plainly: `guard` writes `state/attention.json` and the owner may override.
@@ -69,12 +71,35 @@ are the only accepted names (`config/active.yaml` -> `playbooks:`):
 | `opening_range_break` | regular, from 09:45 ET | Break of the first 15-minute range on volume with a catalyst. Intraday only, R:R >= 2, stop 0.3-1.2 ATR. Written at the 09:50 run, never earlier. |
 | `gap_fill_fade` | regular, from 09:45 ET | A 1.5%+ gap against the 20-day trend that stalls in the first 30 minutes; fade toward the prior close. Intraday only, R:R >= 2, stop 0.3-1.0 ATR, stop beyond the gap extreme. |
 | `trend_continuation` | pre, regular | Pullback to the 20-day average inside a strong 50/200-day uptrend with a fresh headline. R:R >= 2.5, stop 0.5-2.0 ATR, intraday or swing. Breakeven at +1R, then a 2 ATR trail. |
+| `failed_rally_put` | regular | Long put on a failed rally (RSI(2) 90+ with the close back under the 20-day) or a weak bounce under the 200-day. Swing only, R:R >= 2.5 on the underlying, stop 0.5-2.0 ATR. 5-9 DTE put, premium exits at +100% / -40%, out at 2 sessions. |
 | `pullback_bounce` | regular | The rule-based RSI(2) dip sleeves; not a catalyst playbook, so do not use it on an idea. |
 
 Pick the plan the chart is actually making, not the one you want it to make. A name that fits none of them is
 a no-trade. Pre-market entries are `catalyst_momentum` (or `trend_continuation`) only: the opening-range and
 gap-fade plans need the regular session to be measurable. After-hours entries need a strength-3 dated catalyst.
 A playbook mismatch is a hard reject, like a bad reward:risk: no override.
+
+## Options: long puts and calls (owner, 17 Nov; D27)
+The desk trades options only as **long premium** through a catalyst idea: `"instrument": "option"` plus
+`"option_symbol"` (moomoo code, e.g. `US.NVDA261124C190000`) and `"option_premium"` (per share). Short puts
+and short calls are not supported: the ticket model's maximum loss is the premium, and a credit trade has no
+such bound. If a short put ever looks right, write it up for the owner; do not force it through ideas.
+
+Rules the code enforces (`config/active.yaml` -> `catalyst.options`): 5-9 calendar days to expiry at entry
+(a 3-day or 0DTE put is rejected), premium <= 1% of equity (1.5% at score 90+), at most 2 option positions,
+<= 2% of equity in option premium across the book, and the standard 6-position / 2-catalyst-slot limits.
+The underlying still needs entry, stop and target at R:R >= 2.5; scaling uses the premium.
+
+Run `python -m ballast put-scan` after the pre-market data refresh. It writes `state/put_candidates.json`
+with every liquid name where the rally failed (RSI(2) 90+, close back under the 20-day) or the bounce is
+weak under the 200-day, plus the ATR levels that give 2.5:1 on the underlying. The scanner picks no
+contract: confirm on the option chain (5-9 DTE, strike within 2% of spot), check the bid-ask is not wider
+than ~5%, then write the idea with `playbook: "failed_rally_put"`. A put idea still needs a real reason
+(trend break, failed rally, dated bearish catalyst), a source, and a score of 70+ like any other trade.
+
+Prefer puts for the downside and calls only on a strength-3 dated catalyst inside an uptrend. The contest
+is 8 sessions: respect the 15:10 flat-by for intraday, and remember a long option can lose its whole
+premium in two sessions if the move does not arrive, so the setup has to be clean or it is a no-trade.
 
 ## Where ideas come from (by run)
 | Run (ET) | Look for | Usual playbook |

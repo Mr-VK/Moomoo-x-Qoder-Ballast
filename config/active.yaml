@@ -95,7 +95,7 @@ playbooks:                      # one action plan per setup (owner, 17 Nov): no 
     kind: rule
     sessions: [regular]
     entry: "RSI(2) below 10 inside a 200-day uptrend, SPY above its 200-day average, entered at the plan run"
-    exit: "close back above the 5-day average, 5 sessions, or a 3 ATR(10) stop"
+    exit: "close back above the 5-day average, cut at the next session if losing, 2 sessions if flat, a 5-session winner cap, or a 3 ATR(10) stop"
   - name: catalyst_momentum
     kind: catalyst
     sessions: [pre, regular, post]
@@ -106,7 +106,7 @@ playbooks:                      # one action plan per setup (owner, 17 Nov): no 
     breakeven_at_r: 1.0         # move the stop to the entry once the trade is +1R
     trail_atr: 1.5              # then trail 1.5 ATR(10) behind the high (in front of the low for shorts)
     entry: "dated hard catalyst (earnings, FDA, FOMC) that price and volume confirm, aligned with the 20/50-day trend"
-    exit: "stop, 2R+ target, breakeven at +1R then a 1.5 ATR trail, intraday flat time, or 2 sessions"
+    exit: "stop, 2R+ target, breakeven at +1R then a 1.5 ATR trail, intraday flat time; swing losers cut at the next session, winners run to 5, flat trades out at 2"
   - name: opening_range_break
     kind: catalyst
     sessions: [regular]
@@ -134,7 +134,15 @@ playbooks:                      # one action plan per setup (owner, 17 Nov): no 
     breakeven_at_r: 1.0
     trail_atr: 2.0
     entry: "pullback to the 20-day average inside a strong 50/200-day uptrend, with a fresh headline"
-    exit: "stop, 3R target, breakeven at +1R then a 2 ATR trail, or 2 sessions"
+    exit: "stop, 3R target, breakeven at +1R then a 2 ATR trail; losers cut at the next session, winners to 5, flat trades out at 2"
+  - name: failed_rally_put    # long puts (owner, 17 Nov): a rally that fails is the cleanest short-side setup
+    kind: catalyst
+    sessions: [regular]
+    horizons: [swing]
+    min_reward_risk: 2.5
+    stop_atr: [0.5, 2.0]
+    entry: "RSI(2) 90+ with the close under the 20-day (failed rally), or a close under the 200-day after a weak bounce; buy a 5-9 DTE put within 2% of spot"
+    exit: "premium +100% or -40%, cut at the next session if the premium is under the entry, hard out at 2 sessions"
 
 calendar:                       # pre-holiday overlay: hold from the prior close to the close of these days
   enabled: true
@@ -207,9 +215,16 @@ catalyst:                       # news/event trades, scored 0-100 (ballast/catal
   flat_by_et: "15:10"           # no new intraday entries after this; leaves room before the 15:20 close chain
   flat_by_half_day_et: "12:10"  # same rule on the 27 Nov half day (13:00 close)
   leveraged_list: [TQQQ, SQQQ, SOXL, SOXS, UPRO, SPXU, TNA, TZA, TECL, FAS, LABU, NVDL, TSLL, TSLQ]
-  options:                      # single-leg calls/puts only; experimental, dropped if it loses
+  options:                      # single-leg long calls/puts; experimental, dropped if it loses (D13)
     enabled: true
-    max_premium_per_trade: 0.01 # premium paid = maximum loss, 1% of equity
+    max_premium_per_trade: 0.01     # premium paid = maximum loss, 1% of equity
+    max_premium_per_trade_high: 0.015  # score 90+ (a clear setup) may take 1.5%, still one position
+    max_positions: 2                # option positions open at once (both count in catalyst.max_open)
+    max_total_premium: 0.02         # all option positions together: 2% of equity at risk
+    expiry_days_min: 5              # calendar days to expiry when bought: no weeklies on the edge of decay
+    expiry_days_max: 9
+    premium_stop: 0.40              # long option stop = -40% of premium ...
+    premium_target: 1.00            # ... target +100%, so 2.5:1 before the 1-2 session hold
 
 execution:
   limit_offset_bps: 5           # marketable limit: buy at last +5 bps, sell at last -5 bps

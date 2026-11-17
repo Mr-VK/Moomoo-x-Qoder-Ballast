@@ -17,6 +17,7 @@ The account is a *binding*, not a config value: switching from the practice acco
 """
 from __future__ import annotations
 
+import datetime as dt
 import re
 
 import datetime as dt
@@ -76,6 +77,17 @@ OPTION_RE = re.compile(r"^[A-Z]{1,6}\d{6}[CP]\d{3,}$")
 def is_option(symbol: str) -> bool:
     """moomoo-style option code, e.g. NVDA261120C190000 (underlying, yymmdd, C/P, strike x1000)."""
     return bool(OPTION_RE.match(str(symbol)))
+
+
+def option_expiry(symbol: str) -> dt.date | None:
+    """Expiry date encoded in a moomoo option code, or None for anything that is not one."""
+    m = re.match(r"^[A-Z]{1,6}(\d{6})[CP]\d{3,}$", str(symbol).upper())
+    if not m:
+        return None
+    try:
+        return dt.datetime.strptime(m.group(1), "%y%m%d").date()
+    except ValueError:
+        return None
 
 
 def binding() -> dict:

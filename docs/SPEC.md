@@ -216,8 +216,11 @@ stop. A +10% SPY overlay holds into 25 Nov.
 catalyst text, strength and sources. `ideas` scores 0-100: reward:risk 40, trend 20, catalyst 20,
 liquidity 10, stop sanity 10. Only >= 70 trades; a 55-69 idea needs the owner's one-day override. Risk
 0.5% per trade, 2% open risk, 30% catalyst gross, 2 open, 4 new/day, reward:risk >= 2.0 (2.5 for
-options/leveraged), losers leave at the next session, winners run to a 5-session hard cap, flat trades at 2 sessions, intraday flat by 15:10 (12:10 on 27 Nov). Single-leg options
-use at most 1% of equity as premium; shorts are allowed on liquid large caps.
+options/leveraged), losers leave at the next session, winners run to a 5-session hard cap, flat trades at
+2 sessions, intraday flat by 15:10 (12:10 on 27 Nov). Single-leg **long** options use at most 1% of equity
+as premium (1.5% at score 90+), 5-9 days to expiry, at most two option positions and 2% of equity in
+premium across the book, with a -40% / +100% premium exit (2.5:1); short premium is not supported.
+`put-scan` lists failed rallies for the `failed_rally_put` playbook. Shorts are allowed on liquid large caps.
 
 **Risk:** soft at -2% (half risk, no new entries), daily kill at -3%, drawdown kill at -6% with a
 1-session cool-off; kills sell every risk position and hold cash. 40 orders/day, 3% price band, no

@@ -30,7 +30,7 @@ fundamentals and opening-range setups; `ballast ideas` scores each 0-100 and onl
 (owner override can accept 55-69 with a note), risking 0.5% of equity to a hard stop; swing trades that are not
 winners at the next session are cut, winners run to 5 sessions (skill `ballast-catalyst`). If it is 10:00-14:00 ET and nothing has scored 70, `guard`
 writes `state/attention.json` and the dashboard shows ACTION REQUIRED. The Risk Officer can only shrink
-or block trades. Kill switches (-2% soft, -3% day, -6% drawdown) sell every risk position and hold cash.
+or block trades. Options are long premium only (5-9 DTE, 1% of equity per trade, two slots); `ballast put-scan` lists failed rallies. Kill switches (-2% soft, -3% day, -6% drawdown) sell every risk position and hold cash.
 
 ## Guided book: owner-directed positions (D24)
 The owner may ask for a discretionary starter position (17 Nov: "buy minimally ... 10-20% per position,

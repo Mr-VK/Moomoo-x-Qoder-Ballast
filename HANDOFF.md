@@ -46,6 +46,9 @@ Security and contest constraints that remain in force:
   reward:risk 2.0 (2.5 leveraged/options), attention flag when nothing scores 70 in the first hours.
 - Holding period (D26, owner): a loser is cut at the next session; winners may run to 5 sessions;
   anything else leaves at 2. Applies to dip sleeves, guided, catalyst swings and long options.
+- Options (D27, owner): long premium only through catalyst ideas, 5-9 DTE, 1% of equity premium per trade
+  (1.5% at score 90+), 2 option positions and 2% of equity in premium at most, -40%/+100% exits;
+  `ballast put-scan` lists failed rallies for the `failed_rally_put` playbook; short premium unsupported.
 - Config: Active profile is the default; 15:10/12:10 flat-by; 98% total gross; 5% cash floor; idle money
   in cash (`use_ballast: false`); 40 orders/day; 3% price band.
 - Docs aligned to the Active profile: README, PRD v3, SPEC, QUICKSTART, LAUNCH, PORTING, AGENTS,

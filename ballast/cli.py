@@ -47,6 +47,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("ideas", help="Strategist/Risk: score + size state/ideas.json -> catalyst tickets")
     wl = sub.add_parser("watchlist", help="rebuild state/watchlist.json (what the desk is watching today)")
     wl.add_argument("--limit", type=int, default=24)
+    ps = sub.add_parser("put-scan", help="rebuild state/put_candidates.json (failed rallies and breakdowns)")
+    ps.add_argument("--limit", type=int, default=12)
     ov = sub.add_parser("override", help="Owner: approve a 55-69 idea for today, or --clear")
     ov.add_argument("--idea-id", default="", help="the idea id, or a ticker (NVDA) to cover one idea on that symbol")
     ov.add_argument("--note", default="")
@@ -220,6 +222,13 @@ def main(argv: list[str] | None = None) -> int:
                              ("held", "news", "event", "armed", "near", "watch", "blocked")},
                 "rows": [{k: r.get(k) for k in ("symbol", "rsi2", "vs200", "day_pct", "status", "trigger")}
                          for r in doc.get("rows", [])]})
+    elif a.cmd == "put-scan":
+        from . import putscan
+        day = day or pd.Timestamp.now(tz="America/New_York").tz_localize(None).normalize()
+        bars = live.load_bars(cfg, a.data, day)
+        doc = putscan.scan(cfg, bars, day, a.limit)
+        store.write("put_candidates.json", doc)
+        _print(doc)
     elif a.cmd == "override":
         _print(live.set_override(day, a.idea_id, a.note, a.clear))
     elif a.cmd == "book-set-tp":
