@@ -60,3 +60,23 @@ def test_check_limits_and_exits():
     assert catalyst.exits(CFG, "2026-11-17", book, {"NVDA": 101.0}, "11:00", "normal", "15:45") == []
     closed = catalyst.apply_fill(book, ex[0] | {"action": "close"}, {"qty": ex[0]["qty"], "price": 101.0})
     assert closed == {}
+
+
+def test_two_session_rule_cuts_a_losing_swing_and_lets_a_winner_run():
+    swing = {"qty": 10, "entry": 100.0, "stop": 98.5, "target": 104.0, "horizon": "swing",
+             "instrument": "stock", "playbook": "catalyst_momentum"}
+    book = {"NVDA": dict(swing)}
+    assert catalyst.exits(CFG, "2026-11-17", book, {"NVDA": 99.5}, "11:00", "normal", "15:45", {"NVDA": 0}) == []
+    ex = catalyst.exits(CFG, "2026-11-18", book, {"NVDA": 99.5}, "11:00", "normal", "15:45", {"NVDA": 1})
+    assert ex and "loser at the next session" in ex[0]["reason"]
+    assert catalyst.exits(CFG, "2026-11-18", book, {"NVDA": 101.0}, "11:00", "normal", "15:45", {"NVDA": 1}) == []
+    ex = catalyst.exits(CFG, "2026-11-24", book, {"NVDA": 101.0}, "11:00", "normal", "15:45", {"NVDA": 5})
+    assert ex and "hard cap" in ex[0]["reason"]
+
+
+def test_same_rule_applies_to_a_long_put():
+    put = {"NVDA261120P95000": {"qty": 4, "entry": 2.5, "stop": 1.25, "target": 5.0, "horizon": "swing",
+                                "instrument": "option", "underlying": "NVDA", "playbook": "catalyst_momentum"}}
+    ex = catalyst.exits(CFG, "2026-11-18", put, {"NVDA261120P95000": 2.4}, "11:00", "normal", "15:45",
+                        {"NVDA261120P95000": 1})
+    assert ex and "loser at the next session" in ex[0]["reason"] and ex[0]["qty"] == 4

@@ -67,3 +67,42 @@ def test_growth_core_holds_index_only_in_uptrend(bars):
         up = c.iloc[-1] > c.rolling(200).mean().iloc[-1]
         assert (p.weights.get(sym, 0) > 0) == bool(up)
     assert sum(w for s, w in p.weights.items() if s != "SGOV") <= g.portfolio.max_gross_risk + 1e-6
+
+def _dip_sleeve(cfg, name="stock_dip"):
+    from ballast.config import Cfg
+    return Cfg(next(sl for sl in cfg.get("dip_sleeves") if sl.get("name") == name))
+
+
+def _day_below_sma5(cfg, bars, sleeve):
+    from ballast.indicators import frame
+    sym = next(s for s in (cfg.universe[sleeve.symbols] if isinstance(sleeve.symbols, str) else sleeve.symbols) if s in bars)
+    f = frame(bars[sym])
+    for i in range(300, len(f) - 1):
+        if f["close"].iloc[i] < f["sma5"].iloc[i] and f.index[i] in bars["SPY"].index:
+            return sym, i
+    raise AssertionError("synthetic data has no close below its 5-day average")
+
+
+def test_two_session_rule_cuts_a_loser_at_the_next_session(cfg, bars):
+    from ballast.strategy import dip_sleeves
+    sleeve = _dip_sleeve(cfg)
+    sym, i = _day_below_sma5(cfg, bars, sleeve)
+    day = bars[sym].index[i]
+    close = float(bars[sym]["close"].iloc[i])
+    held = {"sleeve": "stock_dip", "entry_price": close * 1.02, "entry_date": str(bars[sym].index[i - 1].date()),
+            "atr": 1.0}
+    _, book, why = dip_sleeves(cfg, bars, day, {sym: held}, allow_entries=False)
+    assert sym not in book
+    assert "loser on day 1" in why[sym]
+
+
+def test_two_session_rule_lets_a_winner_run_past_the_limit(cfg, bars):
+    from ballast.strategy import dip_sleeves
+    sleeve = _dip_sleeve(cfg)
+    sym, i = _day_below_sma5(cfg, bars, sleeve)
+    day = bars[sym].index[i]
+    close = float(bars[sym]["close"].iloc[i])
+    held = {"sleeve": "stock_dip", "entry_price": close * 0.5, "entry_date": str(bars[sym].index[i - 1].date()),
+            "atr": 1.0}
+    _, book, why = dip_sleeves(cfg, bars, day, {sym: held}, allow_entries=False)
+    assert sym in book and sym not in why

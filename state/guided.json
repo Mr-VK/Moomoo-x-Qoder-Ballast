@@ -6,10 +6,11 @@
     "target": 784.77,
     "atr10": 14.8,
     "opened": "2026-11-17",
-    "max_sessions": 10,
+    "max_sessions": 2,
     "status": "open",
     "ticket": "2026-11-17-G-SPY-1",
-    "note": "owner-guided index starter: SPY 1.4% above its 200-day, RSI(2) 10.0 after a 1.9% down day; 2:1 with a 1.5-ATR stop"
+    "note": "owner-guided index starter: SPY 1.4% above its 200-day, RSI(2) 10.0 after a 1.9% down day; 2:1 with a 1.5-ATR stop",
+    "winner_max_sessions": 5
   },
   "AMZN": {
     "qty": 46,
@@ -18,9 +19,10 @@
     "target": 292.24,
     "atr10": 10.98,
     "opened": "2026-11-17",
-    "max_sessions": 10,
+    "max_sessions": 2,
     "status": "open",
     "ticket": "2026-11-17-G-AMZN-1",
-    "note": "owner-guided Mag7 starter: RSI(2) 8.1 dip inside an uptrend (5.3% above the 200-day); 2:1 with a 1.5-ATR stop"
+    "note": "owner-guided Mag7 starter: RSI(2) 8.1 dip inside an uptrend (5.3% above the 200-day); 2:1 with a 1.5-ATR stop",
+    "winner_max_sessions": 5
   }
 }

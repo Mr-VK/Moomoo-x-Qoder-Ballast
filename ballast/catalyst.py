@@ -299,7 +299,10 @@ def trail_stops(book: dict, prices: dict[str, float]) -> list[dict]:
 
 def exits(cfg: Cfg, day: str, book: dict, prices: dict[str, float], now_hhmm: str, mode: str,
           flat_by: str, sessions_held: dict[str, int] | None = None) -> list[dict]:
-    """Exit tickets: stop, target, intraday flat time, swing time limit, kill switch."""
+    """Exit tickets: stop, target, intraday flat time, loser cut, swing time limit, kill switch.
+
+    Owner's two-session rule (17 Nov): a swing position that is losing at the next session is cut, not held;
+    a winner may run to the winner cap; a flat trade leaves at max_swing_sessions."""
     k, out = cfg.catalyst, []
     for sym, b in book.items():
         opt = b.get("instrument") == "option"
@@ -307,6 +310,9 @@ def exits(cfg: Cfg, day: str, book: dict, prices: dict[str, float], now_hhmm: st
         if px is None:
             continue
         long_ = b["qty"] > 0
+        held = sessions_held.get(sym, 0) if sessions_held else 0
+        entry = float(b.get("entry") or px)
+        winning = (long_ and px > entry) or (not long_ and px < entry)
         why = None
         if mode in ("kill_day", "kill_dd"):
             why = f"kill switch ({mode})"
@@ -316,7 +322,11 @@ def exits(cfg: Cfg, day: str, book: dict, prices: dict[str, float], now_hhmm: st
             why = f"target {b['target']} reached (last {px})"
         elif b.get("horizon", "intraday") == "intraday" and now_hhmm >= flat_by:
             why = f"intraday trade: flat by {flat_by} ET"
-        elif sessions_held and sessions_held.get(sym, 0) >= k.max_swing_sessions:
+        elif held >= 1 and not winning:
+            why = f"loser at the next session (last {px} vs entry {entry})"
+        elif held >= int(k.get("winner_max_sessions", 5)) and winning:
+            why = f"winner held {held} sessions (hard cap)"
+        elif held >= k.max_swing_sessions:
             why = f"held {k.max_swing_sessions} sessions"
         if not why:
             continue

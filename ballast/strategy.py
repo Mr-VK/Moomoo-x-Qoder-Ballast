@@ -183,10 +183,17 @@ def dip_sleeves(cfg: Cfg, bars, day, book: dict, allow_entries: bool = True
                 days = int((f.index[: i + 1] > pd.Timestamp(held["entry_date"])).sum())
                 stop = sl.get("stop_atr")
                 exit_reason = None
+                loser = row["close"] < held["entry_price"] and row["close"] < row[ec]
+                winner = row["close"] > held["entry_price"]
                 if row["close"] > row[ec]:
                     exit_reason = f"recovered above {sl.exit_sma}-day average"
-                elif days >= sl.max_hold_days:
-                    exit_reason = f"time ({days} sessions)"
+                elif days >= 1 and loser:
+                    exit_reason = (f"loser on day {days}: below entry {held['entry_price']:.2f} and below the "
+                                   f"{sl.exit_sma}-day, so it would likely lose again")
+                elif days >= int(sl.get("winner_max_days", 5)) and winner:
+                    exit_reason = f"winner held {days} sessions (hard cap)"
+                elif days >= sl.max_hold_days and not winner:
+                    exit_reason = f"time ({days} sessions, not a winner)"
                 elif stop and row["close"] < held["entry_price"] - stop * held["atr"]:
                     exit_reason = f"stop ({stop} ATR below entry)"
                 if exit_reason:

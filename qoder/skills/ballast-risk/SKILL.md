@@ -33,7 +33,7 @@ disagree, the config wins.
 | Catalyst score | >= 70; 55-69 only with an owner override | Below 70 is not a ticket |
 | Option premium | 1% of equity per trade | Rejects above it |
 | Intraday flat-by | 15:10 ET; 12:10 ET on 27 Nov | No new intraday entries after it |
-| Swing hold | 2 sessions at most | Exit on the next session |
+| Swing hold | 2 sessions at most | Losers at the next session; winners to a 5-session cap |
 | Day P&L -2% | soft stop | Risk sleeves halved, no new entries for the day |
 | Day P&L -3% | daily kill | Sell every risk position, hold cash until the next session |
 | Equity -6% from peak | drawdown kill | Sell every risk position, hold cash, 1-session cool-off |
@@ -79,7 +79,7 @@ The orchestrator starts this run and sends you the message; you own the check, i
 2. If `mode` is `kill_day` or `kill_dd` and `kill_tickets` is not empty: commit and push the kill tickets,
    then tell the orchestrator: "kill tickets ready; send the Executor". You hold no order permission.
 3. If `mode` is `soft`: note it; the next plan is smaller automatically.
-4. If a **guided** position (owner-directed, `state/guided.json`) hits its stop, target or 10-session limit,
+4. If a **guided** position (owner-directed, `state/guided.json`) hits its stop, target, the next-session loser cut or the 5-session winner cap,
    or the day is a kill, `guard` writes an `exit_tickets.json` SELL for it in the same run. Those tickets are
    the only stop a guided position has (moomoo paper has no broker stops). If a catalyst position hits its stop, target or flat-by, `guard` writes `exit_tickets.json`; tell the
    orchestrator the same way. `guard` also trails each catalyst stop by its playbook (`trail_moves`):

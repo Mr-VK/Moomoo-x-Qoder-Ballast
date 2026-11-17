@@ -44,6 +44,8 @@ Security and contest constraints that remain in force:
 - Owner limits (D21): 6 positions total, 25% single-position ceiling, 3 stock + 2 ETF core slots at 15%,
   rotation out of a winner 6%+ or a loser 3%+ when the book is full, catalyst score 70 (override 55-69),
   reward:risk 2.0 (2.5 leveraged/options), attention flag when nothing scores 70 in the first hours.
+- Holding period (D26, owner): a loser is cut at the next session; winners may run to 5 sessions;
+  anything else leaves at 2. Applies to dip sleeves, guided, catalyst swings and long options.
 - Config: Active profile is the default; 15:10/12:10 flat-by; 98% total gross; 5% cash floor; idle money
   in cash (`use_ballast: false`); 40 orders/day; 3% price band.
 - Docs aligned to the Active profile: README, PRD v3, SPEC, QUICKSTART, LAUNCH, PORTING, AGENTS,

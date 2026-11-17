@@ -37,8 +37,12 @@ def exits(cfg: Cfg, day: str, prices: dict[str, float], held: dict[str, float],
             why = f"stop {g['stop']} hit (last {px})"
         elif px >= float(g["target"]):
             why = f"target {g['target']} reached (last {px})"
-        elif sessions_held.get(sym, 0) >= int(g.get("max_sessions", 10)):
-            why = f"held {g.get('max_sessions', 10)} sessions"
+        elif sessions_held.get(sym, 0) >= 1 and px < float(g["entry"]):
+            why = f"loser at the next session (last {px} below entry {g['entry']})"
+        elif sessions_held.get(sym, 0) >= int(g.get("winner_max_sessions", 5)) and px > float(g["entry"]):
+            why = f"winner held {sessions_held.get(sym, 0)} sessions (hard cap)"
+        elif sessions_held.get(sym, 0) >= int(g.get("max_sessions", 2)) and px <= float(g["entry"]):
+            why = f"held {g.get('max_sessions', 2)} sessions without a gain"
         if not why:
             continue
         off = cfg.execution.limit_offset_bps / 1e4 * (4 if "stop" in why or "kill" in why else 1)

@@ -187,7 +187,7 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         if g:
             ep = float(g["entry"]) if g.get("entry") else None
             row.update({"entry": round(ep, 4) if ep else None, "stop": g.get("stop"), "target": g.get("target"),
-                        "horizon": f"max {g.get('max_sessions', 10)} sessions", "reason": g.get("note"),
+                        "horizon": f"max {g.get('max_sessions', 2)} sessions", "reason": g.get("note"),
                         "unrealized": round((p - ep) * q * mult, 2) if ep else None})
             if ep:
                 row["unrealized_pct"] = round((p / ep - 1) * 100, 2)

@@ -264,3 +264,32 @@ Rules: (1) every agent records the outcome of its moomoo calls with `python -m b
 into `state/link.json`; (2) no retry loops on a rejected trading call; (3) the dashboard shows a link pill and a
 red banner while the link is down, so a drop is never silent; (4) scheduled trading stays on the cloud agents'
 vault credential, which is independent of the desktop connector.
+
+## 17 Nov 2026 - Every trade leaves within two sessions unless it is winning (D26)
+
+**Decision (owner):** "Every position that we enter must be exited within the same day or the next day.
+If it's a winner, it's okay to hold, but losers must be cut if the setup is such a way that it would lose
+the next day too." The same limit applies to any option position.
+
+**How:** the exit rule is now the same in all three sleeves. (1) A trade entered today is not judged today;
+(2) at the next session, if it is below its entry and below the 5-day average (dip sleeves) or simply below
+its entry (guided, catalyst, options), it is closed with reason "loser at the next session"; (3) a winner
+may run, up to `winner_max_sessions` 5, then a hard-cap exit; (4) a trade that is neither a winner nor a
+loser leaves at `max_hold_days`/`max_swing_sessions` 2; (5) stops and targets still fire first, and the kill
+switch still overrides everything. The old 5-session (dip) and 10-session (guided) limits are gone.
+
+**What changed:** `ballast/strategy.py` (dip exit block), `ballast/guided.py` (`exits`), `ballast/catalyst.py`
+(`exits`, including swing options), `config/active.yaml` (`max_hold_days: 2`, `winner_max_days: 5`,
+`catalyst.max_swing_sessions: 2`, `catalyst.winner_max_sessions: 5`), `state/guided.json`
+(`max_sessions: 2`, `winner_max_sessions: 5`), `ballast/report.py` (guided horizon text). Tests:
+`tests/test_strategy.py` (2), `tests/test_guided.py` (2), `tests/test_catalyst.py` (2), all on synthetic
+data so a losing next session and a winning run are both exercised.
+
+**Why:** on an 8-session contest, a dead position costs a slot and a day; the dip edge is a 1-3 day bounce,
+so if the bounce did not come by the next session the thesis failed. Winners are the only positions whose
+thesis is still working, so they get room (to 5 sessions) and the trailing stop manages them.
+
+**Consequence:** more round trips and fees ($0.99/order), a lower average hold (was 5-10 sessions), and a
+shorter window in which the dashboard's trade history can accumulate. A loser cut at the next session is
+often cut on the open of a gap that might have recovered; the stop/target checks still fire first inside the
+same session, so a trade that recovers before the guard run is not cut.

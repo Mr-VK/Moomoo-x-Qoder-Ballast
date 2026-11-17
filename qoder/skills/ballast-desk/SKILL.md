@@ -22,12 +22,13 @@ Owner limits are hard: **at most 6 open positions, no position above 25% of equi
 ETFs, reward:risk 2:1 (2.5:1 for leveraged), and idle money in cash** (no SGOV sleeve). **Core
 (rule-based):** near the close, buy a 15% slice of up to 3 liquid stocks in a long-term uptrend that just
 had a sharp pullback (RSI(2) under 10), plus up to 2 plain-index ETFs at 15%; exit on the bounce above
-the 5-day average, after 5 sessions, or on a 3-ATR stop. When the book is full the plan first takes
+the 5-day average, at the next session if it is a loser, after 2 sessions if it is flat, at a 5-session
+hard cap if it is a winner, or on a 3-ATR stop (owner rule, D26). When the book is full the plan first takes
 profit on a winner up 6%+ and otherwise cuts a loser down 3%+ that is running toward its stop, before it
 opens another name. **Catalyst (agent-found, rule-scored):** the Strategist researches news, sentiment,
 fundamentals and opening-range setups; `ballast ideas` scores each 0-100 and only 70+ becomes a ticket
-(owner override can accept 55-69 with a note), risking 0.5% of equity to a hard stop, intraday or held 2
-sessions at most (skill `ballast-catalyst`). If it is 10:00-14:00 ET and nothing has scored 70, `guard`
+(owner override can accept 55-69 with a note), risking 0.5% of equity to a hard stop; swing trades that are not
+winners at the next session are cut, winners run to 5 sessions (skill `ballast-catalyst`). If it is 10:00-14:00 ET and nothing has scored 70, `guard`
 writes `state/attention.json` and the dashboard shows ACTION REQUIRED. The Risk Officer can only shrink
 or block trades. Kill switches (-2% soft, -3% day, -6% drawdown) sell every risk position and hold cash.
 

@@ -207,7 +207,8 @@ The authoritative per-agent list is `docs/AGENTS.md` and `qoder/desk.yaml`. Summ
 **Core (rule-based):** owner limits apply (D21): at most 6 open positions, 25% single-position ceiling,
 at most 3 single-stock slots, idle money in cash. Buy liquid large/mid caps with RSI(2) < 10 while the
 close is above the 200-day average and SPY is above its 200-day average; 3 slots at 15%. Fill 2 plain-ETF
-slots at 15% the same way. Exit above the 5-day average, after 5 sessions, or on a 3-ATR(10) stop. When
+slots at 15% the same way. Exit above the 5-day average, at the next session if it is a loser (below entry and below the 5-day),
+after 2 sessions if it is flat, at a 5-session hard cap if it is a winner, or on a 3-ATR(10) stop (D26). When
 the book is full, take profit on a winner up 6%+ first, else cut a loser down 3%+ running toward its
 stop. A +10% SPY overlay holds into 25 Nov.
 
@@ -215,7 +216,7 @@ stop. A +10% SPY overlay holds into 25 Nov.
 catalyst text, strength and sources. `ideas` scores 0-100: reward:risk 40, trend 20, catalyst 20,
 liquidity 10, stop sanity 10. Only >= 70 trades; a 55-69 idea needs the owner's one-day override. Risk
 0.5% per trade, 2% open risk, 30% catalyst gross, 2 open, 4 new/day, reward:risk >= 2.0 (2.5 for
-options/leveraged), <= 2 swing sessions, intraday flat by 15:10 (12:10 on 27 Nov). Single-leg options
+options/leveraged), losers leave at the next session, winners run to a 5-session hard cap, flat trades at 2 sessions, intraday flat by 15:10 (12:10 on 27 Nov). Single-leg options
 use at most 1% of equity as premium; shorts are allowed on liquid large caps.
 
 **Risk:** soft at -2% (half risk, no new entries), daily kill at -3%, drawdown kill at -6% with a

@@ -68,3 +68,17 @@ def test_record_fills_opens_the_guided_entry(cfg, state_dir):
     last = store.read_log("fills")[-1]
     assert last["sleeve"] == "guided" and last["reason"] == "owner-guided index starter"
     assert guided.open_symbols() == {"SPY"}
+
+
+def test_loser_is_cut_at_the_next_session(cfg, state_dir):
+    put(max_sessions=2, winner_max_sessions=5)
+    assert guided.exits(cfg, "2026-11-17", {"SPY": 735.0}, {"SPY": 16}, {"SPY": 0}) == []
+    ex = guided.exits(cfg, "2026-11-18", {"SPY": 735.0}, {"SPY": 16}, {"SPY": 1})
+    assert len(ex) == 1 and "loser at the next session" in ex[0]["reason"]
+
+
+def test_winner_is_held_inside_the_cap(cfg, state_dir):
+    put(max_sessions=2, winner_max_sessions=5)
+    assert guided.exits(cfg, "2026-11-18", {"SPY": 745.0}, {"SPY": 16}, {"SPY": 1}) == []
+    ex = guided.exits(cfg, "2026-11-24", {"SPY": 745.0}, {"SPY": 16}, {"SPY": 5})
+    assert len(ex) == 1 and "hard cap" in ex[0]["reason"]

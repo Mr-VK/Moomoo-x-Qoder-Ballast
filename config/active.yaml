@@ -61,7 +61,8 @@ dip_sleeves:                    # buy a sharp pullback inside an uptrend, exit o
     weight: 0.15                # 15% slice: inside the 20-25% single-position ceiling
     rsi_entry: 10               # RSI(2) below this (10 beat 5 under the 6-position limit, 17 Nov re-test)
     exit_sma: 5                 # exit when the close is back above the 5-day average
-    max_hold_days: 5
+    max_hold_days: 2          # owner, 17 Nov: out on the next session unless the trade is a winner
+    winner_max_days: 5        # a winner may run, but not past five sessions
     stop_atr: 3.0               # catastrophic stop: close 3 ATR(10) below entry
     require_benchmark_uptrend: true   # no new entries while SPY is below its 200-day average
   - name: lev_dip               # 3x index ETF slot: off in the core; leveraged only via a scored catalyst
@@ -71,7 +72,8 @@ dip_sleeves:                    # buy a sharp pullback inside an uptrend, exit o
     weight: 0.10
     rsi_entry: 10
     exit_sma: 5
-    max_hold_days: 5
+    max_hold_days: 2          # owner, 17 Nov: out on the next session unless the trade is a winner
+    winner_max_days: 5        # a winner may run, but not past five sessions
     stop_atr: 3.0
     require_benchmark_uptrend: true
   - name: etf_dip                # two plain-index ETF slots balance the book against the stock slots
@@ -81,7 +83,8 @@ dip_sleeves:                    # buy a sharp pullback inside an uptrend, exit o
     weight: 0.15
     rsi_entry: 10
     exit_sma: 5
-    max_hold_days: 5
+    max_hold_days: 2          # owner, 17 Nov: out on the next session unless the trade is a winner
+    winner_max_days: 5        # a winner may run, but not past five sessions
     stop_atr: 3.0
     require_benchmark_uptrend: true
 
@@ -199,7 +202,8 @@ catalyst:                       # news/event trades, scored 0-100 (ballast/catal
   min_price: 5                  # no penny stocks (organisers)
   min_dollar_volume: 50000000   # 20-day average dollar volume
   allow_short: true             # large, liquid names only (the liquidity rule)
-  max_swing_sessions: 2         # multi-day holds: at most 2 sessions
+  max_swing_sessions: 2         # owner, 17 Nov: losers leave at the next session; flat trades after 2
+  winner_max_sessions: 5        # a winner may run, but not past five sessions
   flat_by_et: "15:10"           # no new intraday entries after this; leaves room before the 15:20 close chain
   flat_by_half_day_et: "12:10"  # same rule on the 27 Nov half day (13:00 close)
   leveraged_list: [TQQQ, SQQQ, SOXL, SOXS, UPRO, SPXU, TNA, TZA, TECL, FAS, LABU, NVDL, TSLL, TSLQ]
