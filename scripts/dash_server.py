@@ -56,6 +56,24 @@ def quote(sym: str, key: str) -> dict | None:
     return q
 
 
+def broker_marks(max_age_min: float = 30.0) -> dict[str, float]:
+    """The broker's own last price per symbol from the most recent account ingestion.
+
+    Finnhub's free tier is delayed, so a delayed quote must never replace a fresher broker mark: on 17 Nov
+    it showed CRM at the prior close and a $780 equity the account did not have."""
+    p = ROOT / "state" / "account.json"
+    if not p.exists():
+        return {}
+    a = json.loads(p.read_text())
+    try:
+        age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(a["as_of"])).total_seconds()
+    except (KeyError, TypeError, ValueError):
+        return {}
+    if age > max_age_min * 60:
+        return {}
+    return {s: float(v) for s, v in (a.get("prices") or {}).items() if v}
+
+
 def entry_prices() -> dict[str, tuple[float, str]]:
     """Average fill price per symbol from the journal, so progress is measured from the real entry."""
     out: dict[str, tuple[float, str]] = {}
@@ -93,20 +111,31 @@ def build(live: bool) -> dict:
     entries = entry_prices()
     equity = float(st["cash"]) + float(st.get("frozen_cash") or 0)
     marked = 0
+    marks = broker_marks()
+    broker_marked = 0
     for row in st["positions"]:
         mult = 100 if store.is_option(row["symbol"]) else 1
         q = quote(row["symbol"], key)
-        if not q:
+        broker = marks.get(row["symbol"])
+        if broker is not None:
+            price, row["mark_source"] = broker, "broker"
+            broker_marked += 1
+        elif q:
+            price, row["mark_source"] = float(q["c"]), "finnhub"
+        else:
             equity += float(row.get("value") or 0)
             continue
-        price, prev = float(q["c"]), float(q.get("pc") or 0)
+        prev = float(q["pc"]) if q and q.get("pc") else 0.0
         row["price"] = round(price, 4)
         row["value"] = round(row["qty"] * price * mult, 2)
-        fresh = row["symbol"] in universe and (q.get("t") or 0) and time.time() - float(q["t"]) < 6 * 3600
-        row["day_pct"] = round((price / prev - 1) * 100, 2) if prev and fresh else None
-        row["day_pnl"] = round((price - prev) * row["qty"] * mult, 2) if prev and fresh else None
         if row.get("entry") is None and row["symbol"] in entries:
             row["entry"], row["entry_date"] = entries[row["symbol"]]
+        # A position opened today has no overnight P&L: its day base is the fill, not yesterday's close.
+        opened_today = row.get("entry_date") and str(row["entry_date"]) == dt.date.today().isoformat()
+        base = float(row["entry"]) if opened_today and row.get("entry") else (prev or None)
+        row["day_basis"] = "entry" if opened_today and row.get("entry") else "prev close"
+        row["day_pct"] = round((price / base - 1) * 100, 2) if base else None
+        row["day_pnl"] = round((price - base) * row["qty"] * mult, 2) if base else None
         if row.get("entry"):
             row["unrealized"] = round((price - row["entry"]) * row["qty"] * mult, 2)
             row["unrealized_pct"] = round((price / row["entry"] - 1) * 100, 2)
@@ -137,8 +166,9 @@ def build(live: bool) -> dict:
         row["price"] = round(price, 4)
         if prev:
             row["day_pct"] = round((price / prev - 1) * 100, 2)
-    st["live_quotes"] = {"source": "finnhub", "as_of": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
-                         "marked": marked}
+    st["live_quotes"] = {"source": "broker+finnhub" if broker_marked else "finnhub",
+                         "as_of": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+                         "marked": marked, "broker_marked": broker_marked}
     return st
 
 

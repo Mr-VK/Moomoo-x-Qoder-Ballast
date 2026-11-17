@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-17T10:35:54-05:00",
+ "as_of": "2026-11-17T10:45:01-05:00",
  "profile": "active",
  "equity": 100186.08,
  "cash": 17380.51,
@@ -22,7 +22,7 @@
    "entry": 257.29,
    "stop": 242.83,
    "target": 292.24,
-   "horizon": "max 10 sessions",
+   "horizon": "max 2 sessions",
    "reason": "owner-guided Mag7 starter: RSI(2) 8.1 dip inside an uptrend (5.3% above the 200-day); 2:1 with a 1.5-ATR stop",
    "unrealized": 79.58,
    "unrealized_pct": 0.67,
@@ -89,7 +89,7 @@
    "entry": 738.39,
    "stop": 718.16,
    "target": 784.77,
-   "horizon": "max 10 sessions",
+   "horizon": "max 2 sessions",
    "reason": "owner-guided index starter: SPY 1.4% above its 200-day, RSI(2) 10.0 after a 1.9% down day; 2:1 with a 1.5-ATR stop",
    "unrealized": -28.32,
    "unrealized_pct": -0.24,
@@ -116,14 +116,14 @@
   }
  ],
  "link": {
-  "ts": "2026-11-17T15:35:54+00:00",
+  "ts": "2026-11-17T15:45:01+00:00",
   "ok": true,
   "tool": "sim_trade_position_list",
   "error": "",
-  "note": "six positions reconciled after the four core entries",
+  "note": "link re-enabled by owner; six positions re-ingested",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-17T15:35:54+00:00",
-  "account_as_of": "2026-11-17T15:35:38+00:00"
+  "last_ok": "2026-11-17T15:45:01+00:00",
+  "account_as_of": "2026-11-17T15:44:38+00:00"
  },
  "positions_summary": {
   "count": 6,
@@ -1031,8 +1031,8 @@
    "what": "account bind reset: 1506464 -> 5829963"
   },
   "strategist": {
-   "ts": "2026-11-17T15:35:38+00:00",
-   "what": "account ingested: cash $17,380.51, equity $99,794.18, 6 positions"
+   "ts": "2026-11-17T15:44:38+00:00",
+   "what": "account ingested: cash $17,380.51, equity $99,402.21, 6 positions"
   },
   "risk-officer": {
    "ts": "2026-11-17T15:25:56+00:00",
