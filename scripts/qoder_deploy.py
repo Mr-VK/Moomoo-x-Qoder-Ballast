@@ -189,7 +189,13 @@ def main() -> int:
     if args.pause or args.unpause or args.archive:
         verb = "pause" if args.pause else "unpause" if args.unpause else "archive"
         for name, did in st["deployments"].items():
-            api("POST", f"/deployments/{did}/{verb}", {}, apply=args.apply)
+            try:
+                api("POST", f"/deployments/{did}/{verb}", {}, apply=args.apply)
+            except urllib.error.HTTPError as e:
+                if e.code != 409:          # 409 = already in that state; keep going
+                    raise
+                print(f"{verb}: {name} (unchanged)")
+                continue
             print(f"{verb}: {name}")
         return 0
 

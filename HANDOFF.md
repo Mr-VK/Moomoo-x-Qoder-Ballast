@@ -310,3 +310,14 @@ Do not edit another agent's files. If two threads need the same file, the Orches
 - Blocked: cloud calls need `QODER_PAT` in the owner's shell (not stored here).
 - Evidence: `state/moomoo.json`, `state/contest.json` (start $100,000), `state/account.json` (cash 100,000,
   0 positions), `state/journal/notes.jsonl` (bind + ingest rows).
+
+### 2026-11-17T08:10Z orchestrator (desk live)
+- Did: owner ran `qoder_deploy.py --apply --update` (skills, incl. blocked-account guard) and `--unpause`;
+  verified `14 active of 14` deployments. Made `--pause/--unpause/--archive` tolerate HTTP 409 (already in that
+  state) so one already-running deployment no longer aborts the loop. Pulled the Project Alpha guard commits
+  (`state/blocked_accounts.json`, bind/account-check refusal for 1506464); 55 tests pass.
+- Found: the 409 came from a deployment that was already unpaused, not a failure.
+- Next: first scheduled run `ballast-premarket` 08:45 ET today (21:45 SGT), then open 09:50, guard hourly,
+  close 15:20, report 16:10. Optional 1-3 credit smoke: run `ballast-guard` once by hand.
+- Blocked: nothing.
+- Evidence: deployments status check `14 active of 14`; `account-check --require-contest` `ok: true`.
