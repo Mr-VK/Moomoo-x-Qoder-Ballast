@@ -503,11 +503,15 @@ function agents() {
 }
 function positions() {
   const rows = S.positions || [], sm = S.positions_summary || {};
-  $("psum").textContent = !rows.length ? "Flat: all cash, nothing open." :
-    rows.length + " open · value " + money2(sm.value || 0) + " (" + pct(sm.weight || 0, 1) + " of equity)" +
-    " · today " + sgn(sm.day_pnl || 0) + " · open P&L " + sgn(sm.unrealized || 0) +
-    (sm.unrealized_pct == null ? "" : " (" + num(sm.unrealized_pct, 2) + "%)") +
-    " · cash " + money2(S.cash);
+  const work = (S.orders_today || []).filter(o => ["submitted", "working", "queued", "partial_filled"]
+    .includes(String(o.status || "").toLowerCase()));
+  const working = work.length ? " · working: " + work.map(o => o.symbol + " " + o.qty + " @ " + money2(o.limit)).join(", ") : "";
+  const base = !rows.length ? (work.length ? "No open positions yet" : "Flat: all cash, nothing open.")
+    : rows.length + " open · value " + money2(sm.value || 0) + " (" + pct(sm.weight || 0, 1) + " of equity)" +
+      " · today " + sgn(sm.day_pnl || 0) + " · open P&L " + sgn(sm.unrealized || 0) +
+      (sm.unrealized_pct == null ? "" : " (" + num(sm.unrealized_pct, 2) + "%)") +
+      " · cash " + money2(S.cash);
+  $("psum").textContent = base + working;
   grid($("positions"), [["Symbol", r => twoLines(r.symbol, r.sleeve || "")], ["Qty", "qty"],
     ["Avg cost", r => r.entry == null ? "\u2014" : money2(r.entry)],
     ["Last", r => r.price == null ? "" : money2(r.price)],
