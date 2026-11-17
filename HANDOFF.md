@@ -321,3 +321,21 @@ Do not edit another agent's files. If two threads need the same file, the Orches
   close 15:20, report 16:10. Optional 1-3 credit smoke: run `ballast-guard` once by hand.
 - Blocked: nothing.
 - Evidence: deployments status check `14 active of 14`; `account-check --require-contest` `ok: true`.
+
+### 2026-11-17T08:40Z orchestrator (playbooks and trade history)
+- Did: added the owner's per-setup playbook policy (`config/active.yaml` -> `playbooks:`; `ballast/playbooks.py`)
+  with `catalyst_momentum`, `opening_range_break`, `gap_fill_fade`, `trend_continuation` and the rule-based
+  `pullback_bounce`; `ballast ideas` now rejects an idea whose session, horizon, stop band or R:R breaks the
+  plan it names, and the guard moves a catalyst stop to breakeven at +1R then trails it by the plan's ATR.
+  Added the trade history the owner asked for: reasons/playbook/score travel from ticket to fill,
+  `ballast/trades.py` rebuilds FIFO round trips, the dashboard shows every closed trade with an (i) panel
+  (entered, why, playbook/score, exited, why, result, tickets) and a per-playbook P&L table. Plan tickets and
+  the dip-sleeve book carry their playbook too. Catalyst skill 1.5.0, risk 3.1.0, desk 3.3.0; DECISIONS D22.
+- Found: an idea without `playbook` is now a hard reject, so any Strategist run on an old prompt will produce
+  skipped ideas until the new skill is deployed. The trailing stop needed the original 1R stored on the book;
+  without it, the first breakeven move reset the risk to zero and the trail stopped.
+- Next: `qoder_deploy.py --apply --update` (skills 1.5.0 / 3.1.0 / 3.3.0) with the owner's PAT; dashboard is
+  served on 127.0.0.1:8766 by `scripts/dash_server.py` (8765 belongs to Project Alpha's own dashboard).
+- Blocked: nothing.
+- Evidence: 66 tests pass; `/tmp/dash_sample.html` reviewed in the browser (trade detail panel, playbook table);
+  `reports/dashboard.html` regenerated.

@@ -118,9 +118,10 @@ def plan(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dic
     events = store.read("events.json", {}) or {}
     p = build_plan(cfg, bars, day, mode=mode, mr_state=state.get("mr", {}), events=events)
     tickets = make_tickets(cfg, str(day.date()), p.weights, core_positions(cfg, acct), acct["cash"], px, p.reasons,
-                           equity=eq)
+                           equity=eq, playbooks=p.playbooks)
     out = {"day": str(day.date()), "equity": round(eq, 2), "mode": mode, "risk_notes": notes,
            "weights": p.weights, "reasons": p.reasons, "diagnostics": p.diagnostics,
+           "playbooks": p.playbooks,
            "missing_data": missing, "pending_mr_state": p.mr_state,
            "thesis": "Liquid large/mid caps in a 200-day uptrend that just had a sharp RSI(2) pullback tend to "
                      "bounce; up to 6 positions (stocks and ETFs), 25% ceiling each, idle money in cash. "
@@ -245,7 +246,12 @@ def guard(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
                                 "note": "position gone from account: take-profit or manual close"})
             b.pop(sym)
     store.write("catalyst_book.json", b)
+    trail = []
     if (cfg.get("catalyst") or {}).get("enabled") and book():
+        trail = catalyst.trail_stops(b, px)                   # breakeven at +1R, then a per-playbook ATR trail
+        for m in trail:
+            store.log("notes", {"day": str(day.date()), "kind": "trail", **m})
+        store.write("catalyst_book.json", b)
         half = str(day.date()) in set(cfg.execution.get("half_days") or [])
         flat = cfg.catalyst.get("flat_by_half_day_et" if half else "flat_by_et", "15:45")
         held = {s: int(np.busday_count(b["opened"], str(day.date()))) for s, b in book().items()}
@@ -257,7 +263,7 @@ def guard(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
     store.write("attention.json", att or {})
     out = {"day": str(day.date()), "equity": round(eq, 2), "mode": mode, "notes": notes,
            "check": state.get("last_check"), "kill_tickets": kill, "exit_tickets": ex,
-           "catalyst_open": book(), "attention": att}
+           "trail_moves": trail, "catalyst_open": book(), "attention": att}
     return out
 
 

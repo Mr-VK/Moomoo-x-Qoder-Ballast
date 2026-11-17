@@ -212,6 +212,7 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         "drawdown": round(eq / float(state.get("peak_equity") or eq) - 1, 5),
         "stop_file": store.stop_requested(), "positions": positions,
         "trades": rt["closed"][:60], "open_trades": rt["open"], "trade_stats": tradebook.stats(rt["closed"]),
+        "playbook_stats": tradebook.playbook_stats(rt["closed"]),
         "attention": store.read("attention.json", {}) or None,
         "orders_today": todays("orders")[-60:], "fills_today": todays("fills")[-60:],
         "ideas_today": todays("ideas")[-40:], "notes_today": [n for n in notes if n.get("day") == today][-20:],
@@ -282,6 +283,7 @@ padding:0;font:600 11px/20px -apple-system,Segoe UI,Roboto,sans-serif;text-align
 button.info:hover{color:var(--accent)}
 tr.detail td{background:color-mix(in srgb,var(--accent) 7%,var(--card));white-space:normal;overflow-wrap:anywhere}
 table.trades th,table.trades td{white-space:normal;overflow-wrap:anywhere}
+#pbstats table{font-size:12px}#pbstats .pb{overflow-wrap:anywhere}
 .why{display:grid;grid-template-columns:118px 1fr;gap:4px 12px;font-size:12.5px;padding:2px 0}
 .why div{overflow-wrap:anywhere}
 .why b{color:var(--muted);font-weight:600}
@@ -298,7 +300,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 18px 24px}
 <section><h2>Agents</h2><div class="agents" id="agents"></div></section>
 <section><h2>Positions</h2><div class="panel" id="positions"></div></section>
 <section><h2>Trade history <span class="muted">(closed trades; the i shows why it was opened and why it closed)</span></h2>
-<div class="muted" id="tstats" style="margin-bottom:6px"></div><div class="panel" id="trades"></div></section>
+<div class="muted" id="tstats" style="margin-bottom:6px"></div><div class="panel" id="trades"></div>
+<div class="panel" id="pbstats" style="margin-top:8px"></div></section>
 <section><h2>Ideas scored today <span class="muted">(bar marks the entry threshold)</span></h2>
 <div class="panel" id="ideas"></div></section>
 <section><h2>Desk notes</h2><div class="panel" id="notes"></div></section>
@@ -487,6 +490,16 @@ function tradeHistory() {
                 ["Result", r.outcome + " · " + num(r.pnl, 2) + " (" + num(r.ret_pct, 2) + "%) in " + (r.hold || "n/a")],
                 ["Tickets", [r.entry_ticket, r.exit_ticket].filter(Boolean).join(" -> ") || "—"],
                 ["Idea", r.entry_id || "—"]], "trades");
+  const pb = S.playbook_stats || [];
+  if (!pb.length) { $("pbstats").style.display = "none"; } else {
+    $("pbstats").style.display = "";
+    grid($("pbstats"), [["Playbook", r => el("span", "pb", r.playbook)], ["Trades", "closed"],
+      ["Win %", r => Math.round((r.win_rate || 0) * 100) + "%"],
+      ["Avg win / loss", r => twoLines(r.avg_win == null ? "n/a" : money2(r.avg_win),
+                                      r.avg_loss == null ? "n/a" : money2(r.avg_loss))],
+      ["PF", r => r.profit_factor == null ? "n/a" : r.profit_factor],
+      ["Realized", r => el("span", "num " + cls(r.realized), money2(r.realized || 0))]], pb, null, "trades");
+  }
 }
 function ideas() {
   const box = $("ideas"); box.innerHTML = "";

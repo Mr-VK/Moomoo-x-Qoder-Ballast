@@ -60,7 +60,8 @@ def test_reward_risk_floor(cfg):
 
 def test_owner_override_accepts_55_to_69(cfg):
     idea = {"id": "i9", "symbol": "NVDA", "side": "long", "instrument": "stock", "entry": 100.0,
-            "stop": 95.0, "target": 110.0, "catalyst_strength": 2, "sources": ["https://x"]}
+            "stop": 98.5, "target": 104.0, "playbook": "trend_continuation",
+            "catalyst_strength": 2, "sources": ["https://x"]}
     sc = catalyst.score_idea(cfg, idea, flat())
     assert 55 <= sc["score"] < 70, sc
     tk, rows = catalyst.tickets_from_ideas(cfg, "2026-11-17", [idea], {"NVDA": flat()}, 100_000)

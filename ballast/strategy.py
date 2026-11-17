@@ -31,6 +31,7 @@ class Plan:
     reasons: dict[str, str]
     diagnostics: dict = field(default_factory=dict)
     mr_state: dict = field(default_factory=dict)
+    playbooks: dict[str, str] = field(default_factory=dict)
 
 
 def _upto(df: pd.DataFrame, day: pd.Timestamp) -> pd.DataFrame:
@@ -212,7 +213,7 @@ def dip_sleeves(cfg: Cfg, bars, day, book: dict, allow_entries: bool = True
                 continue
             w[s] = w.get(s, 0) + sl.weight
             new_book[s] = {"sleeve": name, "entry_date": str(day.date()), "entry_price": float(row["close"]),
-                           "atr": float(row["atr10"])}
+                           "atr": float(row["atr10"]), "playbook": sl.get("playbook", "pullback_bounce")}
             why[s] = (f"{name} entry: RSI(2) {r2:.1f} < {sl.rsi_entry}, above 200-day average, "
                       f"{cfg.universe.benchmark} in uptrend")
     return w, new_book, why
@@ -293,6 +294,13 @@ def build_plan(cfg: Cfg, bars: dict[str, pd.DataFrame], day: pd.Timestamp, mode:
     diag["regime_notes"], diag["risk_scale"] = notes, k
 
     w: dict[str, float] = {}
+    pb: dict[str, str] = {}
+    for s in picks["symbol"] if len(picks) else []:
+        pb[s] = "trend_continuation"
+    for s in mr_w:
+        pb[s] = (new_mr.get(s) or {}).get("playbook", "pullback_bounce")
+    for s in core_w:
+        pb[s] = "trend_filter"
     for part in (core_w, trend_w, mr_w, cal_w):
         for s, x in part.items():
             w[s] = w.get(s, 0) + x
@@ -315,4 +323,4 @@ def build_plan(cfg: Cfg, bars: dict[str, pd.DataFrame], day: pd.Timestamp, mode:
     w = {s: round(x, 4) for s, x in w.items() if x > 0.0005}
     diag["gross_risk"] = round(sum(x for s, x in w.items() if s != cfg.universe.ballast), 4)
     diag["positions"] = len([s for s in w if s != cfg.universe.ballast])
-    return Plan(day, w, reasons, diag, new_mr)
+    return Plan(day, w, reasons, diag, new_mr, {s: pb[s] for s in w if s in pb})

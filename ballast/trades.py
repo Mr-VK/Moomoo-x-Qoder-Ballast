@@ -145,3 +145,11 @@ def stats(closed: list[dict]) -> dict:
             "profit_factor": round(gw / gl, 2) if gl > 0 else None,
             "expectancy": round((gw - gl) / len(closed), 2) if closed else None,
             "realized": round(gw - gl, 2)}
+
+
+def playbook_stats(closed: list[dict]) -> list[dict]:
+    """One row per setup, so a plan that keeps losing is visible and can be changed or dropped."""
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for t in closed:
+        groups[t.get("playbook") or "unlabeled"].append(t)
+    return [{"playbook": name, **stats(rows)} for name, rows in sorted(groups.items())]

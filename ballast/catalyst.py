@@ -8,10 +8,12 @@ Flow (all files in state/):
 
 Idea format (one per object):
   {"id", "symbol", "side": "long"|"short", "instrument": "stock"|"etf"|"option", "entry", "stop", "target",
-   "horizon": "intraday"|"swing", "catalyst": text, "catalyst_strength": 0-3, "sources": [urls],
-   "session": "regular"|"pre"|"post",
+   "horizon": "intraday"|"swing", "playbook": "<one of config playbooks>", "catalyst": text,
+   "catalyst_strength": 0-3, "sources": [urls], "session": "regular"|"pre"|"post",
    option only: "option_symbol" (moomoo code), "option_premium" (per share), "option_stop", "option_target"}
 Stop/target/entry are prices of the underlying. For options, sizing uses the premium (max loss = premium paid).
+The named playbook (ballast/playbooks.py) sets the session, horizon, stop band and reward:risk floor, and the
+trailing rule the guard applies; a missing or mismatched playbook is a hard reject.
 
 Score (0-100), each part documented so judges and the owner can audit every decision:
   reward:risk   40  (>=3: 40, >=2.5: 34, >=2: 28; below 2.0 is rejected, 2.5 for options/leveraged)
@@ -31,6 +33,7 @@ import uuid
 import pandas as pd
 
 from .config import Cfg
+from . import playbooks
 
 
 def _ind(df: pd.DataFrame) -> dict:
@@ -76,7 +79,8 @@ def score_idea(cfg: Cfg, idea: dict, df: pd.DataFrame | None) -> dict:
     parts["stop_sanity"] = 10 if 0.5 <= m <= 2.0 else 5 if 0.3 <= m <= 3.0 else 0
     score = int(sum(parts.values()))
     return {"score": score, "parts": parts, "fails": fails, "reward_risk": round(rr, 2),
-            "stop_atr": round(m, 2), "adv_musd": round(adv / 1e6, 1), "last_close": round(x["close"], 2)}
+            "stop_atr": round(m, 2), "adv_musd": round(adv / 1e6, 1), "last_close": round(x["close"], 2),
+            "atr": round(x["atr"], 4)}
 
 
 def is_leveraged(cfg: Cfg, symbol: str) -> bool:
@@ -109,8 +113,12 @@ def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd
     for idea in ideas:
         sym = idea["symbol"].upper().removeprefix("US.")
         sc = score_idea(cfg, idea, bars.get(sym))
+        pb = playbooks.check(cfg, idea, sc.get("atr", 0), sc.get("stop_atr", 0),
+                             sc.get("reward_risk", 0), now_hhmm)
+        sc["fails"] = sc["fails"] + pb["fails"]
         row = {"day": day, "idea_id": idea.get("id"), "symbol": sym, "side": idea.get("side", "long"),
-               "instrument": idea.get("instrument", "stock"), **sc}
+               "instrument": idea.get("instrument", "stock"), "playbook": pb["playbook"],
+               "playbook_notes": pb["notes"], **sc}
         floor = int(k.min_score)
         if override and idea.get("id") == override.get("idea_id") and sc["score"] >= ov_min:
             floor = ov_min
@@ -146,7 +154,8 @@ def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd
               "target": round(float(idea.get("option_target") or prem * 2.0) if opt else float(idea["target"]), 2),
               "underlying_stop": float(idea["stop"]), "underlying_target": float(idea["target"]),
               "money_at_risk": round(at_risk, 2), "score": sc["score"], "reason": idea.get("catalyst", ""),
-              "playbook": idea.get("playbook", ""), "sources": idea.get("sources", [])}
+              "playbook": pb["playbook"], "playbook_rules": pb["rules"], "atr": sc.get("atr"),
+              "sources": idea.get("sources", [])}
         tk["est_value"] = round(tk["qty"] * tk["limit"] * (100 if opt else 1), 2)
         row["decision"] = f"take: score {sc['score']}, qty {qty}, risk ${at_risk:,.0f}"
         scored.append(row)
@@ -231,9 +240,11 @@ def apply_fill(book: dict, ticket: dict, fill: dict) -> dict:
             b["qty"] = sign * tot
         else:
             book[sym] = {k: ticket.get(k) for k in ("underlying", "instrument", "horizon", "stop", "target",
-                                                    "money_at_risk", "idea_id", "score", "reason", "playbook")}
+                                                    "money_at_risk", "idea_id", "score", "reason", "playbook",
+                                                    "playbook_rules", "atr")}
             book[sym].update({"qty": sign * q, "entry": px, "opened": fill.get("day") or ticket["day"],
-                              "side": ticket.get("position_side", "long"), "ticket_id": ticket["id"]})
+                              "side": ticket.get("position_side", "long"), "ticket_id": ticket["id"],
+                              "risk": round(abs(float(ticket.get("stop") or px) - px), 4) or None})
     else:
         b = book.get(sym)
         if b:
@@ -243,6 +254,43 @@ def apply_fill(book: dict, ticket: dict, fill: dict) -> dict:
             else:
                 b["qty"] = left if b["qty"] > 0 else -left
     return book
+
+
+def trail_stops(book: dict, prices: dict[str, float]) -> list[dict]:
+    """Move stops with the trade, per playbook: to breakeven at +1R, then `trail_atr` ATR behind the high
+    (in front of the low for shorts). Mutates `book`; returns the moves so the guard can journal them."""
+    out = []
+    for sym, b in book.items():
+        px, rules = prices.get(sym), b.get("playbook_rules") or {}
+        atr, trail = float(b.get("atr") or 0), float(rules.get("trail_atr") or 0)
+        if px is None or atr <= 0 or trail <= 0:
+            continue
+        long_ = b["qty"] > 0
+        entry, stop = float(b["entry"]), float(b["stop"])
+        risk = float(b.get("risk") or 0)                     # the original 1R: a raised stop must not reset it
+        if risk <= 0:
+            risk = (entry - stop) if long_ else (stop - entry)
+        if risk <= 0:
+            continue
+        if long_:
+            hw = max(float(b.get("high_water") or entry), px)
+            b["high_water"] = hw
+            gain = hw - entry
+        else:
+            lw = min(float(b.get("low_water") or entry), px)
+            b["low_water"] = lw
+            gain = entry - lw
+        gate = float(rules.get("breakeven_at_r") or 1.0)
+        new = stop
+        if gain >= gate * risk:
+            new = max(new, entry) if long_ else min(new, entry)
+        if gain >= risk:
+            new = max(new, hw - trail * atr) if long_ else min(new, lw + trail * atr)
+        if (long_ and new > stop) or (not long_ and new < stop):
+            b["stop"] = round(new, 2)
+            out.append({"symbol": sym, "playbook": b.get("playbook"), "old_stop": stop, "new_stop": b["stop"],
+                        "last": px})
+    return out
 
 
 def exits(cfg: Cfg, day: str, book: dict, prices: dict[str, float], now_hhmm: str, mode: str,

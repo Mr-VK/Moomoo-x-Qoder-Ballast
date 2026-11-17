@@ -1,7 +1,7 @@
 ---
 name: ballast-catalyst
 description: Strategist playbook for Ballast catalyst trades. How to find news, opening-range, earnings and theme setups in liquid US stocks/ETFs/options, write them as scored ideas, and let `ballast ideas` decide (70+ only).
-version: 1.4.0
+version: 1.5.0
 ---
 
 # Catalyst trades (Ballast Active)
@@ -55,15 +55,34 @@ You propose; the score, the Risk Officer and the limits decide. Never pad an ide
 - **Sizing:** qty = (0.5% of equity) / (entry - stop), clipped by the 20% position cap (10% leveraged) and
   the 25% book ceiling. Never widen a stop to fit a bigger size.
 - **Track it:** after 5 trades per setup compute average R = (wins x win-R - losses x loss-R) / trades.
-  Drop a setup whose average R is negative; do not average down or add to a loser.
+  Drop a setup whose average R is negative; do not average down or add to a loser. The dashboard's
+  "Playbook" table already sums every closed trade per setup (trades, win %, avg win/loss, PF, realized).
+
+## Playbooks: one action plan per setup (owner rule, 17 Nov)
+Every idea must name a `"playbook"`. `ballast/playbooks.py` rejects the idea if the session, horizon, stop
+distance or reward:risk does not fit that plan, and the guard trails the stop the way the plan says. These
+are the only accepted names (`config/active.yaml` -> `playbooks:`):
+
+| Playbook | Sessions | Plan |
+|---|---|---|
+| `catalyst_momentum` | pre, regular, post (post only at strength 3) | Dated hard catalyst confirmed by price/volume in a 20/50-day uptrend. R:R >= 2.5, stop 0.5-1.5 ATR, intraday or swing. Breakeven at +1R, then a 1.5 ATR trail. |
+| `opening_range_break` | regular, from 09:45 ET | Break of the first 15-minute range on volume with a catalyst. Intraday only, R:R >= 2, stop 0.3-1.2 ATR. Written at the 09:50 run, never earlier. |
+| `gap_fill_fade` | regular, from 09:45 ET | A 1.5%+ gap against the 20-day trend that stalls in the first 30 minutes; fade toward the prior close. Intraday only, R:R >= 2, stop 0.3-1.0 ATR, stop beyond the gap extreme. |
+| `trend_continuation` | pre, regular | Pullback to the 20-day average inside a strong 50/200-day uptrend with a fresh headline. R:R >= 2.5, stop 0.5-2.0 ATR, intraday or swing. Breakeven at +1R, then a 2 ATR trail. |
+| `pullback_bounce` | regular | The rule-based RSI(2) dip sleeves; not a catalyst playbook, so do not use it on an idea. |
+
+Pick the plan the chart is actually making, not the one you want it to make. A name that fits none of them is
+a no-trade. Pre-market entries are `catalyst_momentum` (or `trend_continuation`) only: the opening-range and
+gap-fade plans need the regular session to be measurable. After-hours entries need a strength-3 dated catalyst.
+A playbook mismatch is a hard reject, like a bad reward:risk: no override.
 
 ## Where ideas come from (by run)
-| Run (ET) | Look for |
-|---|---|
-| Pre-market 08:45 | Overnight headlines on the theme radar; earnings gaps; pre-market movers with volume. `session: "pre"` |
-| Opening 09:50 | Opening range (first 15 min high/low) breaks on movers; gap-and-go vs gap-fill; prior-day high/low breaks |
-| Midday 12:30 | Bull/bear flags after a morning trend; sector rotation; news since the open |
-| Closing 15:20 | Swing into next day for a dated catalyst (earnings after the close, Black Friday); `horizon: "swing"` |
+| Run (ET) | Look for | Usual playbook |
+|---|---|---|
+| Pre-market 08:45 | Overnight headlines on the theme radar; earnings gaps; pre-market movers with volume. `session: "pre"` | `catalyst_momentum` |
+| Opening 09:50 | Opening range (first 15 min high/low) breaks on movers; gap-and-go vs gap-fill; prior-day high/low breaks | `opening_range_break`, `gap_fill_fade` |
+| Midday 12:30 | Bull/bear flags after a morning trend; sector rotation; news since the open | `catalyst_momentum`, `trend_continuation` |
+| Closing 15:20 | Swing into next day for a dated catalyst (earnings after the close, Black Friday); `horizon: "swing"` | `catalyst_momentum`, `trend_continuation` |
 
 Theme radar (`config/active.yaml` -> `research.themes` and `research.events`; verify each dated claim on the
 primary source before trading):
@@ -113,6 +132,7 @@ on other names they need a real catalyst to score. Which headline matters beats 
 ```json
 [{"id": "2026-11-17-TSLA-orb", "symbol": "TSLA", "side": "long", "instrument": "stock",
   "entry": 351.2, "stop": 347.6, "target": 358.4, "horizon": "intraday", "session": "regular",
+  "playbook": "opening_range_break",
   "catalyst": "Opening-range break on SpaceX valuation headline, 2x average volume",
   "catalyst_strength": 2, "sources": ["https://..."]}]
 ```

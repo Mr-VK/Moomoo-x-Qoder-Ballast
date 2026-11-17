@@ -12,7 +12,7 @@ from .config import Cfg
 
 def make_tickets(cfg: Cfg, day: str, weights: dict[str, float], positions: dict[str, float], cash: float,
                  prices: dict[str, float], reasons: dict[str, str] | None = None,
-                 equity: float | None = None) -> list[dict]:
+                 equity: float | None = None, playbooks: dict[str, str] | None = None) -> list[dict]:
     p, e = cfg.portfolio, cfg.execution
     if equity is None:
         equity = cash + sum(q * prices.get(s, 0) for s, q in positions.items())
@@ -41,6 +41,7 @@ def make_tickets(cfg: Cfg, day: str, weights: dict[str, float], positions: dict[
                     "qty": int(abs(dq)), "limit": limit, "order_type": "LIMIT", "tif": "DAY",
                     "est_value": round(abs(dq) * px, 2), "target_weight": target_w,
                     "sleeve": "core", "action": "close" if full_exit else "open" if new_open else "rebalance",
+                    "playbook": (playbooks or {}).get(s, ""),
                     "reason": (reasons or {}).get(s) or
                               ("exit: plan target is zero" if full_exit else "rebalance to target weight")})
     return sorted(out, key=lambda t: t["side"] != "SELL")

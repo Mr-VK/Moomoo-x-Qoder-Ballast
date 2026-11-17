@@ -85,6 +85,54 @@ dip_sleeves:                    # buy a sharp pullback inside an uptrend, exit o
     stop_atr: 3.0
     require_benchmark_uptrend: true
 
+playbooks:                      # one action plan per setup (owner, 17 Nov): no single recipe fits every
+                                # stock or ETF. Every catalyst idea must name one of these; `ballast ideas`
+                                # rejects an idea whose session, horizon, stop or reward:risk breaks its plan.
+  - name: pullback_bounce       # the rule-based dip sleeves above (RSI(2) pullback inside an uptrend)
+    kind: rule
+    sessions: [regular]
+    entry: "RSI(2) below 10 inside a 200-day uptrend, SPY above its 200-day average, entered at the plan run"
+    exit: "close back above the 5-day average, 5 sessions, or a 3 ATR(10) stop"
+  - name: catalyst_momentum
+    kind: catalyst
+    sessions: [pre, regular, post]
+    post_strength_min: 3        # after-hours entries only for a strength-3 dated catalyst
+    horizons: [intraday, swing]
+    min_reward_risk: 2.5
+    stop_atr: [0.5, 1.5]
+    breakeven_at_r: 1.0         # move the stop to the entry once the trade is +1R
+    trail_atr: 1.5              # then trail 1.5 ATR(10) behind the high (in front of the low for shorts)
+    entry: "dated hard catalyst (earnings, FDA, FOMC) that price and volume confirm, aligned with the 20/50-day trend"
+    exit: "stop, 2R+ target, breakeven at +1R then a 1.5 ATR trail, intraday flat time, or 2 sessions"
+  - name: opening_range_break
+    kind: catalyst
+    sessions: [regular]
+    entry_after: "09:45"        # only from the 09:50 run: the first 15-minute range must be complete
+    horizons: [intraday]
+    min_reward_risk: 2.0
+    stop_atr: [0.3, 1.2]
+    entry: "break of the first 15-minute range on volume with a catalyst; TSLA takes normal size, other names need the headline"
+    exit: "stop at the other side of the range, 2R target, flat by 15:10 ET"
+  - name: gap_fill_fade
+    kind: catalyst
+    sessions: [regular]
+    entry_after: "09:45"
+    horizons: [intraday]
+    min_reward_risk: 2.0
+    stop_atr: [0.3, 1.0]
+    entry: "gap of 1.5%+ against the 20-day trend that stalls in the first 30 minutes; fade it back toward the prior close"
+    exit: "prior close / 2R target, stop beyond the gap extreme, flat by 15:10 ET"
+  - name: trend_continuation
+    kind: catalyst
+    sessions: [pre, regular]
+    horizons: [intraday, swing]
+    min_reward_risk: 2.5
+    stop_atr: [0.5, 2.0]
+    breakeven_at_r: 1.0
+    trail_atr: 2.0
+    entry: "pullback to the 20-day average inside a strong 50/200-day uptrend, with a fresh headline"
+    exit: "stop, 3R target, breakeven at +1R then a 2 ATR trail, or 2 sessions"
+
 calendar:                       # pre-holiday overlay: hold from the prior close to the close of these days
   enabled: true
   sessions: ["2026-11-25"]      # day before Thanksgiving (US markets closed 26 Nov, half day 27 Nov)

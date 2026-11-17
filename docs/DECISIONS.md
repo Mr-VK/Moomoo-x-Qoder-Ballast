@@ -193,3 +193,29 @@ avg gross 42%, 49% of windows positive, p05 -2.85%, drawdown kill in 12.4% (SPY:
 
 **Consequence:** less backtested return than the old book; the 75% of the score that is design, Qoder usage
 and docs is unaffected, and the live catalyst sleeve is where the owner's 2:1-3:1 R:R setups add upside.
+
+## 17 Nov 2026 - One action plan per setup, and a trade history that explains itself (D22)
+
+**Decision (owner):** the desk may trade intraday in the pre-market, the regular session or after hours, but
+only when the setup maximizes the chance of profit, and a single strategy is not allowed to stand in for all
+of them: each stock or ETF gets an action plan that fits its chart, its news and its session. Every trade must
+be explainable afterwards (why it was entered, when, why it was exited, when) so the owner and the agents can
+retrain on winners and losers alike. Below a 70 confidence score the desk asks the owner instead of trading.
+
+**How:** `config/active.yaml` -> `playbooks:` defines `catalyst_momentum`, `opening_range_break`,
+`gap_fill_fade` and `trend_continuation` (plus the rule-based `pullback_bounce`), each with its own sessions,
+entry window, horizon, reward:risk floor, stop band and trailing rule. `ballast/playbooks.py` checks every
+idea against the plan it names; a mismatch (session, horizon, stop ATR, R:R, after-hours strength, opening
+range before 09:45) is a hard reject like a bad R:R, never an override. The guard trails a catalyst stop to
+breakeven at +1R and then by the plan's ATR distance. Reasons, sleeve, playbook and score travel from the
+ticket onto the fill; `ballast/trades.py` rebuilds every round trip; the dashboard shows each closed trade
+with an (i) panel (entered, why, playbook/score, exited, why, result, tickets) and a per-playbook P&L table.
+
+**Why:** the owner's brief is risk-adjusted return, not activity. Different setups have different edges and
+different invalidation; scoring them under one rule set flatters some and kills others. Holding the reasons
+next to the P&L is the only way to keep the good plans and drop the bad ones on an 8-session sample.
+
+**Consequence:** the Strategist must name a playbook and can no longer send a generic idea; ideas without one
+are logged as skipped, which is visible on the dashboard. Pre-market trading is limited to the plans that can
+be evaluated before the open. The override path (55-69) still exists for score alone, never for a plan
+mismatch.

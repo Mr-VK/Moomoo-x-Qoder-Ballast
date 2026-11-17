@@ -1,7 +1,7 @@
 ---
 name: ballast-desk
 description: Operate the Ballast trading desk. How the repo, the state files, the commands and the four agent roles (orchestrator + strategist + risk officer + executor) fit together. Load this first in every Ballast session.
-version: 3.2.1
+version: 3.3.0
 ---
 
 # Ballast desk
@@ -30,6 +30,15 @@ fundamentals and opening-range setups; `ballast ideas` scores each 0-100 and onl
 sessions at most (skill `ballast-catalyst`). If it is 10:00-14:00 ET and nothing has scored 70, `guard`
 writes `state/attention.json` and the dashboard shows ACTION REQUIRED. The Risk Officer can only shrink
 or block trades. Kill switches (-2% soft, -3% day, -6% drawdown) sell every risk position and hold cash.
+
+## Playbooks: one action plan per setup (owner rule, 17 Nov)
+No single recipe fits every stock or ETF. Every catalyst idea names a playbook from `config/active.yaml`
+(`playbooks:`): `catalyst_momentum`, `opening_range_break`, `gap_fill_fade` or `trend_continuation`; the
+rule-based dip sleeves are `pullback_bounce`. `ballast ideas` rejects an idea whose session, horizon, stop
+band or reward:risk does not fit its plan, and the guard moves the stop to breakeven at +1R and trails it by
+the plan's ATR distance. Pre-market and after-hours entries happen only when the plan allows them (after
+hours only at strength 3). The dashboard's Trade history shows why every trade was entered and exited, and a
+per-playbook P&L table, so a losing setup can be changed or dropped instead of repeated.
 
 ## The four roles (3 workers + 1 orchestrator)
 - **Orchestrator** (`ballast-orchestrator`): runs the chains and guard checks, delegates in a fixed order,

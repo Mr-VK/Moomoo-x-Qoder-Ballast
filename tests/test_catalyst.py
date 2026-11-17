@@ -14,7 +14,8 @@ def bars(price=100.0, n=80, trend=0.002, vol=20e6):
 
 def idea(**k):
     base = {"id": "i1", "symbol": "NVDA", "side": "long", "instrument": "stock", "entry": 100.0, "stop": 98.5,
-            "target": 104.0, "catalyst": "earnings beat", "catalyst_strength": 3, "sources": ["https://x"]}
+            "target": 104.0, "playbook": "catalyst_momentum", "catalyst": "earnings beat",
+            "catalyst_strength": 3, "sources": ["https://x"]}
     return base | k
 
 

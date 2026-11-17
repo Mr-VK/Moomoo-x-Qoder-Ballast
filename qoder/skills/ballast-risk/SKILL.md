@@ -1,7 +1,7 @@
 ---
 name: ballast-risk
 description: Risk Officer playbook for Ballast (risk check and hourly guard). Active-profile limits, kill switches, account checks, how to review a plan, when to veto, and how to write the risk notes judges will read.
-version: 3.0.0
+version: 3.1.0
 ---
 
 # Ballast risk playbook (Active profile)
@@ -26,6 +26,7 @@ disagree, the config wins.
 | Leveraged ETFs | catalyst only, 2.5:1 or better | Not a core slot |
 | Catalyst per trade | 0.5% of equity at risk; 20% position cap (10% for 3x) | Risk-check rejects above it |
 | Catalyst reward:risk | >= 2.0 (>= 2.5 for options/leveraged) | A hard reject in `catalyst.score_idea` |
+| Catalyst playbook | one of the 4 plans in `config/active.yaml` -> `playbooks` | Session, horizon, stop band and R:R are checked; a mismatch is a hard reject |
 | Catalyst open risk | 2% of equity | Rejects above it |
 | Catalyst gross | 30% of equity | Rejects above it |
 | Catalyst count | 2 open, 4 new/day | Rejects above it |
@@ -79,7 +80,9 @@ The orchestrator starts this run and sends you the message; you own the check, i
    then tell the orchestrator: "kill tickets ready; send the Executor". You hold no order permission.
 3. If `mode` is `soft`: note it; the next plan is smaller automatically.
 4. If a catalyst position hits its stop, target or flat-by, `guard` writes `exit_tickets.json`; tell the
-   orchestrator the same way.
+   orchestrator the same way. `guard` also trails each catalyst stop by its playbook (`trail_moves`):
+   breakeven at +1R, then 1.5-2 ATR behind the high (gap fades and opening-range breaks have no trail).
+   Never widen a stop the guard has tightened.
 5. If `guard` writes `state/attention.json` (10:00-14:00 ET, normal mode, no catalyst order or ticket and
    no idea scored 70), say so in your note and hand it to the orchestrator: the owner may approve a 55-69
    idea with `ballast override`. Do not lower the score yourself.
