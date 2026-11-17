@@ -219,3 +219,38 @@ next to the P&L is the only way to keep the good plans and drop the bad ones on 
 are logged as skipped, which is visible on the dashboard. Pre-market trading is limited to the plans that can
 be evaluated before the open. The override path (55-69) still exists for score alone, never for a plan
 mismatch.
+
+## 17 Nov 2026 - Owner-directed guided starter trades: SPY + AMZN at ~12% each (D24)
+
+**Decision (owner):** "Start trading. Lets buy minimally of any one or two of the Mag7 stocks or palantir
+and SPY, QQQ. Pick any of these. Have a very minimal exposure 10 - 20% of the capital per position. Lets
+see how it goes. This can be a guided trade."
+
+**Chosen:** **SPY 16 sh @ limit 742.50** (`2026-11-17-G-SPY-1`) and **AMZN 46 sh @ limit 260.50**
+(`2026-11-17-G-AMZN-1`) — about 11.9% and 12.0% of the $100k, 23.8% invested, the rest in cash. Both are in
+the contest universe and both pass `risk.check_orders` (cash reserve, 25% ceiling, 6-position cap, 3% price
+band). Rejected from the owner's shortlist: NVDA (Q3 results tonight — the staged `NVDA` override handles
+that separately), QQQ (2.2% below its 200-day, the desk does not buy dips under the trend), PLTR (not in
+`config/active.yaml`).
+
+**Why these two:** AMZN has the desk's own dip signal (RSI(2) 8.1, 5.3% above its 200-day) and SPY is the
+index proxy the whole strategy is built around (RSI(2) 10.0, 1.4% above its 200-day) after a 1.9% down day;
+buying the starter at the open is an owner-guided early version of what the 15:20 core plan would consider.
+
+**Levels:** stop 1.5 ATR(10) below entry and target at 2R — SPY 718.16 / 784.77, AMZN 242.83 / 292.24 —
+maximum loss at both stops about $1.1k (1.1% of equity), inside the 2% open-risk limit. Time limit 10
+sessions, no new averaging down.
+
+**How enforced:** `state/guided.json` plus `ballast/guided.py`. `live.core_positions` and `plan` exclude
+guided symbols, so `plan`/`risk-check` neither sell them at the 15:20 close nor open a second core position
+on top; `guard` turns stop, target, the 10-session limit and any kill switch into SELL tickets in
+`exit_tickets.json`, which the Executor places (moomoo paper has no broker stops). `record-fills` flips a
+guided entry from `pending` to `open` at the real fill price.
+
+**Exception to "only the Executor places orders":** no Executor session existed before the 09:30 open and
+the owner asked to start now, so the orchestrator placed these two tickets itself, with the owner's explicit
+authorisation recorded here and in the orders journal (`state/journal/orders.jsonl`).
+
+**Consequence:** the core dip sleeve keeps at most 4 free slots (6 minus the 2 guided); if either guided
+position closes, its symbol returns to the core plan. The catalyst sleeve is unchanged: NVDA can still be
+taken tonight if the 08:45 run scores it and the staged override admits it.

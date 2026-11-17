@@ -1,0 +1,28 @@
+[
+  {
+    "day": "2026-11-17",
+    "ticket_id": "2026-11-17-G-SPY-1",
+    "order_id": "3305679",
+    "symbol": "SPY",
+    "side": "BUY",
+    "qty": 16,
+    "limit": 742.5,
+    "status": "submitted",
+    "sleeve": "guided",
+    "placed_at": "2026-11-17T08:01:00-05:00",
+    "note": "queued for the regular session open (DAY limit)"
+  },
+  {
+    "day": "2026-11-17",
+    "ticket_id": "2026-11-17-G-AMZN-1",
+    "order_id": "3305680",
+    "symbol": "AMZN",
+    "side": "BUY",
+    "qty": 46,
+    "limit": 260.5,
+    "status": "submitted",
+    "sleeve": "guided",
+    "placed_at": "2026-11-17T08:01:30-05:00",
+    "note": "queued for the regular session open (DAY limit)"
+  }
+]

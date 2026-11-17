@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from . import catalyst, data, risk, store
+from . import catalyst, data, guided, risk, store
 from .config import Cfg, symbols
 from .orders import make_tickets
 from .strategy import build_plan
@@ -60,13 +60,14 @@ def book() -> dict:
 
 
 def core_positions(cfg: Cfg, acct: dict) -> dict[str, float]:
-    """Account positions that belong to the rule-based sleeves: catalyst trades and anything outside the core
-    universe (options, shorts, other tickers) are left alone by plan/risk-check/kill tickets of the core."""
+    """Account positions that belong to the rule-based sleeves: catalyst and guided trades, and anything
+    outside the core universe (options, shorts, other tickers) are left alone by plan/risk-check/kill
+    tickets of the core."""
     uni = set(symbols(cfg))
-    b = book()
+    b, g = book(), guided.book()
     out = {}
     for s, q in acct["positions"].items():
-        q = q - max(0, (b.get(s) or {}).get("qty", 0))
+        q = q - max(0, (b.get(s) or {}).get("qty", 0)) - max(0, int((g.get(s) or {}).get("qty") or 0))
         if s in uni and q > 0:
             out[s] = q
     return out
@@ -117,10 +118,12 @@ def plan(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dic
     mode, state, notes = current_mode(cfg, day, eq)
     events = store.read("events.json", {}) or {}
     p = build_plan(cfg, bars, day, mode=mode, mr_state=state.get("mr", {}), events=events)
-    tickets = make_tickets(cfg, str(day.date()), p.weights, core_positions(cfg, acct), acct["cash"], px, p.reasons,
+    gt = guided.book()
+    weights = {s: w for s, w in p.weights.items() if s not in gt}   # the guided book owns these symbols
+    tickets = make_tickets(cfg, str(day.date()), weights, core_positions(cfg, acct), acct["cash"], px, p.reasons,
                            equity=eq, playbooks=p.playbooks)
     out = {"day": str(day.date()), "equity": round(eq, 2), "mode": mode, "risk_notes": notes,
-           "weights": p.weights, "reasons": p.reasons, "diagnostics": p.diagnostics,
+           "weights": weights, "reasons": p.reasons, "diagnostics": p.diagnostics,
            "playbooks": p.playbooks,
            "missing_data": missing, "pending_mr_state": p.mr_state,
            "thesis": "Liquid large/mid caps in a 200-day uptrend that just had a sharp RSI(2) pullback tend to "
@@ -258,12 +261,20 @@ def guard(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
         ex = catalyst.exits(cfg, str(day.date()), book(), px, now_et_hhmm(), mode, flat, held)
         for t in ex:
             store.log("orders", {"day": t["day"], "status": "approved", **t})
+    gb = guided.reconcile(str(day.date()), acct["positions"])
+    gex = []
+    if gb:
+        gheld = {s: int(np.busday_count(g["opened"], str(day.date()))) for s, g in gb.items() if g.get("opened")}
+        gex = guided.exits(cfg, str(day.date()), px, acct["positions"], gheld, mode)
+        for t in gex:
+            store.log("orders", {"day": t["day"], "status": "approved", **t})
+        ex += gex
     store.write("exit_tickets.json", ex)
     att = attention(cfg, day, mode)
     store.write("attention.json", att or {})
     out = {"day": str(day.date()), "equity": round(eq, 2), "mode": mode, "notes": notes,
            "check": state.get("last_check"), "kill_tickets": kill, "exit_tickets": ex,
-           "trail_moves": trail, "catalyst_open": book(), "attention": att}
+           "trail_moves": trail, "catalyst_open": book(), "guided_open": gb, "attention": att}
     return out
 
 
@@ -302,7 +313,7 @@ def record_fills(cfg: Cfg) -> dict:
     history can explain every entry and exit without re-reading the plan."""
     fills = store.read("fills.json", []) or []
     by_id = {r["id"]: r for r in store.read_log("orders") if r.get("id")}
-    b = book()
+    b, gb = book(), guided.book()
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     for f in fills:
         f["symbol"] = store.clean_symbol(f["symbol"])
@@ -318,9 +329,12 @@ def record_fills(cfg: Cfg) -> dict:
         store.log("fills", f)
         if t and t.get("sleeve") == "catalyst" and int(f.get("qty") or 0) > 0:
             b = catalyst.apply_fill(b, t, f)
+        if t and t.get("sleeve") == "guided":
+            gb = guided.apply_fill(gb, f)
     store.write("catalyst_book.json", b)
+    store.write("guided.json", gb)
     store.write("fills.json", [])
-    return {"recorded": len(fills), "catalyst_open": b}
+    return {"recorded": len(fills), "catalyst_open": b, "guided_open": gb}
 
 
 def set_tp(symbol: str, order_id: str) -> dict:

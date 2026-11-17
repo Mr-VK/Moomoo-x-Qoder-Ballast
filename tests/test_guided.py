@@ -1,0 +1,70 @@
+"""Owner-guided sleeve: its own stop/target/time exits, invisible to the rule-based plan."""
+import numpy as np
+
+from ballast import guided, live, store
+
+
+def put(**over):
+    g = {"qty": 16, "entry": 740.0, "stop": 718.0, "target": 785.0, "atr10": 14.8,
+         "opened": "2026-11-17", "max_sessions": 10, "status": "open", "ticket": "2026-11-17-G-SPY-1"}
+    g.update(over)
+    store.write("guided.json", {"SPY": g})
+
+
+def test_stop_hit_becomes_a_sell(cfg, state_dir):
+    put()
+    ex = guided.exits(cfg, "2026-11-17", {"SPY": 710.0}, {"SPY": 16}, {"SPY": 0})
+    assert len(ex) == 1 and ex[0]["side"] == "SELL" and ex[0]["qty"] == 16
+    assert "stop" in ex[0]["reason"] and ex[0]["sleeve"] == "guided"
+
+
+def test_target_reached_closes_it(cfg, state_dir):
+    put()
+    ex = guided.exits(cfg, "2026-11-17", {"SPY": 790.0}, {"SPY": 16}, {"SPY": 1})
+    assert len(ex) == 1 and "target" in ex[0]["reason"]
+
+
+def test_time_limit_and_kill(cfg, state_dir):
+    put()
+    assert "held 10 sessions" in guided.exits(cfg, "2026-11-27", {"SPY": 740.0}, {"SPY": 16}, {"SPY": 10})[0]["reason"]
+    kill = guided.exits(cfg, "2026-11-17", {"SPY": 740.0}, {"SPY": 16}, {"SPY": 0}, mode="kill_day")
+    assert len(kill) == 1 and "kill switch" in kill[0]["reason"]
+
+
+def test_pending_entry_is_inert_and_sells_cannot_exceed_the_position(cfg, state_dir):
+    put(status="pending")
+    assert guided.exits(cfg, "2026-11-17", {"SPY": 700.0}, {"SPY": 16}, {"SPY": 0}) == []
+    put()
+    ex = guided.exits(cfg, "2026-11-17", {"SPY": 700.0}, {"SPY": 6}, {"SPY": 0})
+    assert ex[0]["qty"] == 6
+
+
+def test_core_positions_leave_the_guided_book_alone(cfg, state_dir):
+    put()
+    acct = {"cash": 76000.0, "positions": {"SPY": 16, "MSFT": 10}, "prices": {"SPY": 740.0, "MSFT": 520.0}}
+    hold = live.core_positions(cfg, acct)
+    assert "SPY" not in hold and hold["MSFT"] == 10
+
+
+def test_reconcile_drops_a_closed_position_only(state_dir):
+    put()
+    store.write("guided.json", {"SPY": {**guided.book()["SPY"]},
+                                "AMZN": {**guided.book()["SPY"], "ticket": "2026-11-17-G-AMZN-1", "qty": 46}})
+    b = guided.reconcile("2026-11-17", {"AMZN": 46})
+    assert list(b) == ["AMZN"]
+    fills = [r for r in store.read_log("fills") if r.get("symbol") == "SPY"]
+    assert fills and fills[-1]["side"] == "CLOSE" and fills[-1]["sleeve"] == "guided"
+
+
+def test_record_fills_opens_the_guided_entry(cfg, state_dir):
+    put(status="pending")
+    store.log("orders", {"id": "2026-11-17-G-SPY-1", "sleeve": "guided", "playbook": "owner_guided",
+                         "reason": "owner-guided index starter", "stop": 718.16, "target": 784.77})
+    store.write("fills.json", [{"day": "2026-11-17", "symbol": "US.SPY", "side": "BUY", "qty": 16, "price": 742.2,
+                                "order_id": "3305679", "ticket_id": "2026-11-17-G-SPY-1"}])
+    live.record_fills(cfg)
+    g = guided.book()["SPY"]
+    assert g["status"] == "open" and g["entry"] == 742.2 and g["qty"] == 16
+    last = store.read_log("fills")[-1]
+    assert last["sleeve"] == "guided" and last["reason"] == "owner-guided index starter"
+    assert guided.open_symbols() == {"SPY"}
