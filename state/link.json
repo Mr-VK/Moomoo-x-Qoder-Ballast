@@ -1,0 +1,10 @@
+{
+  "ts": "2026-11-17T15:35:54+00:00",
+  "ok": true,
+  "tool": "sim_trade_position_list",
+  "error": "",
+  "note": "six positions reconciled after the four core entries",
+  "since": "2026-11-17T15:26:24+00:00",
+  "last_ok": "2026-11-17T15:35:54+00:00",
+  "account_as_of": "2026-11-17T15:35:38+00:00"
+}

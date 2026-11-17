@@ -91,7 +91,7 @@ def build(live: bool) -> dict:
     if not key:
         return st
     entries = entry_prices()
-    equity = float(st["cash"])
+    equity = float(st["cash"]) + float(st.get("frozen_cash") or 0)
     marked = 0
     for row in st["positions"]:
         mult = 100 if store.is_option(row["symbol"]) else 1

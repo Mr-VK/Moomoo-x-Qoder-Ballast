@@ -51,8 +51,10 @@ def prices_now(cfg: Cfg, bars: dict[str, pd.DataFrame], acct: dict) -> dict[str,
 
 
 def equity_of(acct: dict, px: dict[str, float]) -> float:
-    return acct["cash"] + sum(q * px.get(s, 0) * (100 if store.is_option(s) else 1)
-                              for s, q in acct["positions"].items())
+    """Available cash + cash frozen against working orders + marked positions. The broker counts frozen cash
+    as an asset, so leaving it out would read as a large fake loss whenever a limit order is still working."""
+    return (acct["cash"] + float(acct.get("frozen_cash") or 0)
+            + sum(q * px.get(s, 0) * (100 if store.is_option(s) else 1) for s, q in acct["positions"].items()))
 
 
 def book() -> dict:

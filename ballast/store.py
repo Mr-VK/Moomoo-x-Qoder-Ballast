@@ -154,6 +154,7 @@ def account() -> dict:
     meta = {k: raw[k] for k in ("account_id", "market", "account_type", "title", "currency", "contest", "source")
             if raw.get(k) is not None}
     return {"as_of": raw.get("as_of"), "cash": float(raw["cash"]), "positions": positions,
+            "frozen_cash": float(raw.get("frozen_cash") or 0),
             "prices": {clean_symbol(k): float(v) for k, v in prices.items()},
             "equity": float(raw["equity"]) if raw.get("equity") else None,
             "start_equity": float(raw["start_equity"]) if raw.get("start_equity") else None,

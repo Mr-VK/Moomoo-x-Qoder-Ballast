@@ -96,3 +96,9 @@ def test_blocked_account_cannot_be_bound_or_pass_check(cfg, state_dir):
         live.bind_account(cfg, "111")
     store.write("moomoo.json", {"account_id": "111", "market": 100, "account_type": 1, "contest": True})
     assert any("blocked" in p for p in live.account_check(cfg)["problems"])
+
+
+def test_equity_counts_cash_frozen_against_working_orders():
+    from ballast import live
+    acct = {"cash": 17_380.28, "frozen_cash": 29_222.51, "positions": {"CRM": 75}, "prices": {"CRM": 197.63}}
+    assert round(live.equity_of(acct, {"CRM": 197.63}), 2) == round(17_380.28 + 29_222.51 + 75 * 197.63, 2)

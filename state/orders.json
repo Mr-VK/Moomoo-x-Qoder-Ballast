@@ -7,10 +7,12 @@
     "side": "BUY",
     "qty": 16,
     "limit": 742.5,
-    "status": "submitted",
+    "status": "filled",
+    "filled_qty": 16,
+    "avg_fill": 738.39,
     "sleeve": "guided",
     "placed_at": "2026-11-17T07:23:40-05:00",
-    "note": "queued for the regular session open (DAY limit)"
+    "note": "filled at the open, 738.39 vs 742.50 limit (fill price read from the position list; the order-detail API was unavailable)"
   },
   {
     "day": "2026-11-17",
@@ -20,9 +22,71 @@
     "side": "BUY",
     "qty": 46,
     "limit": 260.5,
-    "status": "submitted",
+    "status": "filled",
+    "filled_qty": 46,
+    "avg_fill": 257.29,
     "sleeve": "guided",
     "placed_at": "2026-11-17T07:23:46-05:00",
-    "note": "queued for the regular session open (DAY limit)"
+    "note": "filled at the open, 257.29 vs 260.50 limit (fill price read from the position list; the order-detail API was unavailable)"
+  },
+  {
+    "day": "2026-11-17",
+    "ticket_id": "2026-11-17-CRM-95e8dd",
+    "order_id": "3306185",
+    "symbol": "CRM",
+    "side": "BUY",
+    "qty": 75,
+    "limit": 199.91,
+    "status": "filled",
+    "filled_qty": 75,
+    "avg_fill": 197.771,
+    "sleeve": "core",
+    "placed_at": "2026-11-17T10:31:00-05:00",
+    "note": "core stock_dip slot; owner approved the four-ticket set at 10:26 ET; filled 197.771, better than the limit"
+  },
+  {
+    "day": "2026-11-17",
+    "ticket_id": "2026-11-17-XLY-dca085",
+    "order_id": "3306197",
+    "symbol": "XLY",
+    "side": "BUY",
+    "qty": 126,
+    "limit": 118.41,
+    "status": "filled",
+    "filled_qty": 126,
+    "avg_fill": 118.34,
+    "sleeve": "core",
+    "placed_at": "2026-11-17T10:33:00-05:00",
+    "note": "core etf_dip slot; risk-check had queued it fifth and rejected it on reserve only, so it was placed as the fourth of an equal-value set and the 5% reserve holds (cash 17.4%)"
+  },
+  {
+    "day": "2026-11-17",
+    "ticket_id": "2026-11-17-DE-528cb9",
+    "order_id": "3306189",
+    "symbol": "DE",
+    "side": "BUY",
+    "qty": 22,
+    "limit": 653.31,
+    "status": "filled",
+    "sleeve": "core",
+    "placed_at": "2026-11-17T10:32:00-05:00",
+    "note": "filled after the first read (position list at 10:37 ET shows the fill)",
+    "filled_qty": 22,
+    "avg_fill": 653.3
+  },
+  {
+    "day": "2026-11-17",
+    "ticket_id": "2026-11-17-DIA-24f1bf",
+    "order_id": "3306193",
+    "symbol": "DIA",
+    "side": "BUY",
+    "qty": 29,
+    "limit": 511.99,
+    "status": "filled",
+    "sleeve": "core",
+    "placed_at": "2026-11-17T10:32:30-05:00",
+    "note": "filled after the first read (position list at 10:37 ET shows the fill)",
+    "filled_qty": 29,
+    "avg_fill": 511.99
   }
 ]

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "2026-11-17-XLY-dca085",
+    "day": "2026-11-17",
+    "symbol": "XLY",
+    "side": "BUY",
+    "qty": 126,
+    "limit": 118.41,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "est_value": 14912.73,
+    "target_weight": 0.15,
+    "sleeve": "core",
+    "action": "open",
+    "playbook": "pullback_bounce",
+    "reason": "etf_dip entry: RSI(2) 4.9 < 10, above 200-day average, SPY in uptrend",
+    "rejected": "cash after trade would be below the 5% reserve"
+  }
+]

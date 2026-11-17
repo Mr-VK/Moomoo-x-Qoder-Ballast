@@ -1,0 +1,78 @@
+{
+  "day": "2026-11-17",
+  "equity": 100049.28,
+  "mode": "normal",
+  "risk_notes": [],
+  "weights": {
+    "CRM": 0.15,
+    "DE": 0.15,
+    "EMR": 0.15,
+    "XLY": 0.15,
+    "DIA": 0.15
+  },
+  "reasons": {
+    "CRM": "stock_dip entry: RSI(2) 2.1 < 10, above 200-day average, SPY in uptrend",
+    "DE": "stock_dip entry: RSI(2) 3.2 < 10, above 200-day average, SPY in uptrend",
+    "EMR": "stock_dip entry: RSI(2) 3.8 < 10, above 200-day average, SPY in uptrend",
+    "XLY": "etf_dip entry: RSI(2) 4.9 < 10, above 200-day average, SPY in uptrend",
+    "DIA": "etf_dip entry: RSI(2) 5.0 < 10, above 200-day average, SPY in uptrend"
+  },
+  "diagnostics": {
+    "mode": "normal",
+    "trend_candidates": [],
+    "unscaled_portfolio_vol": 0.0,
+    "regime_notes": [
+      "event next session (NVDA results after the 17 Nov close (nvidia.com IR, 28 Oct); FOMC minutes 2pm ET (federalreserve.gov)): risk x1.0"
+    ],
+    "risk_scale": 1.0,
+    "gross_risk": 0.75,
+    "positions": 5
+  },
+  "playbooks": {
+    "CRM": "pullback_bounce",
+    "DE": "pullback_bounce",
+    "EMR": "pullback_bounce",
+    "XLY": "pullback_bounce",
+    "DIA": "pullback_bounce"
+  },
+  "missing_data": [],
+  "pending_mr_state": {
+    "CRM": {
+      "sleeve": "stock_dip",
+      "entry_date": "2026-11-17",
+      "entry_price": 199.81500244140625,
+      "atr": 8.154499816894532,
+      "playbook": "pullback_bounce"
+    },
+    "DE": {
+      "sleeve": "stock_dip",
+      "entry_date": "2026-11-17",
+      "entry_price": 652.97998046875,
+      "atr": 19.60838623046875,
+      "playbook": "pullback_bounce"
+    },
+    "EMR": {
+      "sleeve": "stock_dip",
+      "entry_date": "2026-11-17",
+      "entry_price": 161.24000549316406,
+      "atr": 5.537682169153044,
+      "playbook": "pullback_bounce"
+    },
+    "XLY": {
+      "sleeve": "etf_dip",
+      "entry_date": "2026-11-17",
+      "entry_price": 118.3550033569336,
+      "atr": 2.740491485595703,
+      "playbook": "pullback_bounce"
+    },
+    "DIA": {
+      "sleeve": "etf_dip",
+      "entry_date": "2026-11-17",
+      "entry_price": 511.7349853515625,
+      "atr": 9.206005859375,
+      "playbook": "pullback_bounce"
+    }
+  },
+  "thesis": "Liquid large/mid caps in a 200-day uptrend that just had a sharp RSI(2) pullback tend to bounce; up to 6 positions (stocks and ETFs), 25% ceiling each, idle money in cash. No new entries while SPY is below its 200-day average.",
+  "invalidation": "Per trade: 3 ATR(10) stop or 5-session time exit. Sleeve: SPY below its 200-day average."
+}

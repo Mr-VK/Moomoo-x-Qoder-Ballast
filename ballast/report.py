@@ -210,6 +210,10 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
             row.setdefault("entry_reason", o.get("entry_reason"))
             row.setdefault("playbook", o.get("playbook"))
             row.setdefault("entry_at", o.get("entry_at"))
+        if o and o.get("entry") and row["sleeve"] not in ("guided", "catalyst"):
+            row["entry"], row["entry_date"] = o["entry"], o.get("entry_day")
+            row["unrealized"] = round((row["price"] - o["entry"]) * row["qty"], 2)
+            row["unrealized_pct"] = round((row["price"] / o["entry"] - 1) * 100, 2)
         row.setdefault("entry_reason", row.get("reason"))
     todays = lambda j: [r for r in store.read_log(j) if r.get("day") == today]
     notes = store.read_log("notes")
@@ -228,7 +232,8 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
     pun = sum(float(r["unrealized"]) for r in positions if r.get("unrealized") is not None)
     status = {
         "as_of": now.isoformat(timespec="seconds"), "profile": cfg.get("profile_name", "active"),
-        "equity": round(eq, 2), "cash": round(acct["cash"], 2), "start_equity": start,
+        "equity": round(eq, 2), "cash": round(acct["cash"], 2),
+        "frozen_cash": round(float(acct.get("frozen_cash") or 0), 2) or None, "start_equity": start,
         "contest_return": round(eq / start - 1, 5), "day_pnl": round(eq / day_start - 1, 5),
         "mode": state.get("mode_today", "normal"), "peak_equity": state.get("peak_equity"),
         "drawdown": round(eq / float(state.get("peak_equity") or eq) - 1, 5),
