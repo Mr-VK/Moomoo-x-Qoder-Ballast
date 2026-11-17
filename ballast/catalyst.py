@@ -110,6 +110,8 @@ def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd
                        ) -> tuple[list[dict], list[dict]]:
     k, taken, scored = cfg.catalyst, [], []
     ov_min = int(k.get("override_min_score", 55))
+    ov_id = str((override or {}).get("idea_id") or "")
+    ov_used = False                      # a ticker-style override covers one idea only
     for idea in ideas:
         sym = idea["symbol"].upper().removeprefix("US.")
         sc = score_idea(cfg, idea, bars.get(sym))
@@ -120,9 +122,11 @@ def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd
                "instrument": idea.get("instrument", "stock"), "playbook": pb["playbook"],
                "playbook_notes": pb["notes"], **sc}
         floor = int(k.min_score)
-        if override and idea.get("id") == override.get("idea_id") and sc["score"] >= ov_min:
+        by_symbol = ov_id.upper() == sym and not ov_used
+        if override and (idea.get("id") == ov_id or by_symbol) and sc["score"] >= ov_min:
             floor = ov_min
             row["override"] = override.get("note", "owner override")
+            ov_used = ov_used or by_symbol
         if now_hhmm and flat_by and idea.get("horizon", "intraday") == "intraday" and now_hhmm >= flat_by:
             row["decision"] = f"skip: intraday entries are closed after {flat_by} ET"
             scored.append(row)

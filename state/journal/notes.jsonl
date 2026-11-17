@@ -1,3 +1,4 @@
 {"ts": "2026-11-17T07:50:53+00:00", "role": "owner", "note": "account bind reset: 1506464 -> 5829963", "archive": "/Users/karthik/Documents/Qoder/2026-11-16/9ec217b0/Ballast/state/archive/bind_1506464_20261117T075053Z"}
 {"ts": "2026-11-17T07:50:53+00:00", "role": "owner", "note": "account bound: 5829963 (Moomoo x Qoder AI Paper Trading Agent Challenge), contest=True, start=$100,000.00"}
 {"ts": "2026-11-17T07:50:57+00:00", "role": "strategist", "note": "account ingested: cash $100,000.00, equity $100,000.00, 0 positions"}
+{"ts": "2026-11-17T11:54:26+00:00", "day": "2026-11-17", "kind": "override", "idea_id": "NVDA", "note": "owner exception 17 Nov: NVDA pre-position through tonight's Q3 print", "at": "2026-11-17T11:54:26+00:00"}

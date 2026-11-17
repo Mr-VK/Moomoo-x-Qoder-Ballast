@@ -48,7 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     wl = sub.add_parser("watchlist", help="rebuild state/watchlist.json (what the desk is watching today)")
     wl.add_argument("--limit", type=int, default=24)
     ov = sub.add_parser("override", help="Owner: approve a 55-69 idea for today, or --clear")
-    ov.add_argument("--idea-id", default="")
+    ov.add_argument("--idea-id", default="", help="the idea id, or a ticker (NVDA) to cover one idea on that symbol")
     ov.add_argument("--note", default="")
     ov.add_argument("--clear", action="store_true")
     tp = sub.add_parser("book-set-tp", help="Executor: remember the resting take-profit order of a catalyst trade")

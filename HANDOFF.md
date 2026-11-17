@@ -10,6 +10,7 @@ cutover and daily runbooks are in §5-§6. If you are an agent, append a note in
 
 | Date | Owner input | Status |
 |---|---|---|
+| 17 Nov | "Have the Strategist surface NVDA as a pre-position idea for tonight's earnings so we can go with the override for that with an exception" | Staged before the 08:45 run: `state/watchlist_notes.json` directs a `2026-11-17-NVDA-preposition` idea (catalyst_momentum, swing); `state/override.json` is keyed to **NVDA** for one scoring run, so the first NVDA idea scoring 55-69 (never a hard reject) becomes a ticket; `override --idea-id` now accepts a ticker |
 | 17 Nov | Two paper accounts now sit on the owner's moomoo login. The **old practice account belongs to Project Alpha: do not touch it.** The **new account is for the Qoder contest**, connected separately through the MCP. | Old account `1506464` added to `state/blocked_accounts.json`: `bind-account` refuses it and `account-check` fails while it is bound, so every trading step stops until the new account is bound (§5). The five 16 Nov practice trades (EMR, GM, ITT, XLY, SGOV exit) stay in Alpha's account; Ballast will not manage or close them |
 | 17 Nov | "Please go ahead with the trades proposed above to exit SGOV and enter the others. Its approved" — explicit authorisation for the five-ticket paper set. | Executed 16 Nov 12:44 ET: SGOV 6,959 @ 100.571; EMR 921 @ 161.64; GM 1,765 @ 84.20; ITT 724 @ 207.62; XLY 1,261 @ 118.31. Fills journaled, account re-ingested, EOD written |
 | 17 Nov | Massive key now in `~/AlphaTrading/.env`; asked which history tier it is on and whether the cloud agents are set up. | Probed: **Basic** (499 daily bars, ~2 years, delayed). Cloud agents not deployed: needs `QODER_PAT` + `QODER_GITHUB_TOKEN` |
@@ -321,6 +322,21 @@ Do not edit another agent's files. If two threads need the same file, the Orches
   close 15:20, report 16:10. Optional 1-3 credit smoke: run `ballast-guard` once by hand.
 - Blocked: nothing.
 - Evidence: deployments status check `14 active of 14`; `account-check --require-contest` `ok: true`.
+
+### 2026-11-17T11:55Z orchestrator (NVDA earnings exception staged)
+- Did: owner asked for an NVDA pre-position idea through tonight's Q3 print and pre-approved the sub-70
+  exception. Staged `state/override.json` (`idea_id: NVDA`) and a `state/watchlist_notes.json` directive that
+  names the idea id `2026-11-17-NVDA-preposition`, playbook `catalyst_momentum`, swing horizon. Extended
+  `ballast override --idea-id` to accept a ticker: it covers the **first** idea on that symbol scoring 55-69,
+  so the override survives a different id from the Strategist. Dashboard shows the staged override.
+- Found: NVDA closes 16 Nov at 159.17, ATR10 12.54 (7.9% - earnings week), RSI2 7.7, 21.9% below its 200-day,
+  20-day dollar volume $38B. A 0.5%-equity risk ($500) sizes 80 sh at a 0.5-ATR stop (152.90) or 40 sh at a
+  1-ATR stop (146.63); a through-the-print gap can exceed the stop, so the 1-ATR / 40-shape is the sane
+  earnings size even though both pass the rules.
+- Next: 08:45 premarket run should submit the idea; if the strategy skips it or it lands under 55, re-stage
+  before the 09:50 open run (an intraday-session catalyst_momentum entry is still valid; the override is
+  one-run-only).
+- Blocked: nothing.
 
 ### 2026-11-17T11:45Z orchestrator (watchlist on the dashboard)
 - Did: owner asked to see what the desk is watching. Added `ballast/watchlist.py` + `ballast watchlist`

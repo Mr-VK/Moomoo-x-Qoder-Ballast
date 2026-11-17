@@ -220,6 +220,7 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         "mode": state.get("mode_today", "normal"), "peak_equity": state.get("peak_equity"),
         "drawdown": round(eq / float(state.get("peak_equity") or eq) - 1, 5),
         "stop_file": store.stop_requested(), "positions": positions,
+        "owner_override": store.read("override.json", {}) or None,
         "watchlist": _watchlist(cfg, today, {p["symbol"] for p in positions}),
         "trades": rt["closed"][:60], "open_trades": rt["open"], "trade_stats": tradebook.stats(rt["closed"]),
         "playbook_stats": tradebook.playbook_stats(rt["closed"]),
@@ -448,7 +449,8 @@ function watchView() {
     (w.shown || 0) + " of " + (w.total || 0) + " names · levels from the " + (w.basis || "last") + " close · " +
     (b.symbol || "SPY") + " " + (b.vs200 == null ? "n/a" : num(b.vs200, 1) + "%") + " vs its 200-day" +
     (b.above200 ? " (dip entries allowed)" : b.above200 === false ? " (dip entries paused)" : "") +
-    ((w.events || []).length ? " · ahead: " + w.events.map(e => e.date.slice(5) + " " + e.event).join(" | ") : "");
+    ((w.events || []).length ? " · ahead: " + w.events.map(e => e.date.slice(5) + " " + e.event).join(" | ") : "") +
+    (S.owner_override ? " · owner override staged for " + S.owner_override.idea_id + " (one scoring run)" : "");
   const tone = {armed: "ok", near: "warn", held: "ok", event: "warn", blocked: "", news: "", watch: ""};
   const px = v => Number(v).toFixed(2);
   const pair = (a, b) => a == null && b == null ? "" : twoLines(a, b);

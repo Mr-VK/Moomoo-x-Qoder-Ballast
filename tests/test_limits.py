@@ -86,3 +86,18 @@ def test_override_file_and_attention(cfg, state_dir, monkeypatch):
     assert live.attention(cfg, day, "normal") is None
     store.log("ideas", {"day": "2026-11-17", "score": 75, "decision": "take"})
     assert live.attention(cfg, day, "normal") is None
+
+
+def test_override_by_ticker_covers_one_idea(cfg):
+    idea = {"id": "2026-11-17-NVDA-preposition", "symbol": "NVDA", "side": "long", "instrument": "stock",
+            "entry": 100.0, "stop": 98.5, "target": 104.0, "playbook": "trend_continuation",
+            "catalyst_strength": 2, "sources": ["https://x"]}
+    ov = {"idea_id": "NVDA", "note": "owner: earnings pre-position"}
+    tk, rows = catalyst.tickets_from_ideas(cfg, "2026-11-17", [idea], {"NVDA": flat()}, 100_000, override=ov)
+    assert len(tk) == 1 and rows[0]["override"] == "owner: earnings pre-position"
+    twin = idea | {"id": "2026-11-17-NVDA-other"}
+    tk, _ = catalyst.tickets_from_ideas(cfg, "2026-11-17", [idea, twin], {"NVDA": flat()}, 100_000, override=ov)
+    assert len(tk) == 1, "a ticker override covers the first idea on that symbol only"
+    tk, _ = catalyst.tickets_from_ideas(cfg, "2026-11-17", [idea], {"NVDA": flat()}, 100_000,
+                                        override={"idea_id": "AMD", "note": "other"})
+    assert not tk, "another ticker does not match"
