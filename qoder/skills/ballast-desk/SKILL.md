@@ -1,7 +1,7 @@
 ---
 name: ballast-desk
 description: Operate the Ballast trading desk. How the repo, the state files, the commands and the four agent roles (orchestrator + strategist + risk officer + executor) fit together. Load this first in every Ballast session.
-version: 3.4.0
+version: 3.5.0
 ---
 
 # Ballast desk
@@ -107,6 +107,7 @@ section shows every name the desk can act on with its status (`armed`, `near`, `
 | `state/exit_tickets.json` | Risk Officer (`guard`) | Executor |
 | `state/catalyst_book.json` | `record-fills` | Risk Officer, Orchestrator |
 | `state/guided.json` | owner/orchestrator (D24), `record-fills` | `plan`, `guard` |
+| `state/link.json` | any agent after a moomoo call (`link-check`) | dashboard (link pill + banner) |
 | `state/ideas.json` | Strategist | `ideas` (then cleared) |
 | `state/override.json` | owner (`ballast override`) | `ideas` (same day only; consumed once) |
 | `state/attention.json` | Risk Officer (`guard`) | Orchestrator, dashboard (ACTION REQUIRED banner) |
