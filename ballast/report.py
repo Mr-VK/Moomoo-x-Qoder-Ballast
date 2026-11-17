@@ -141,6 +141,15 @@ def write_backtest(res: dict, folder: Path | None = None) -> list[Path]:
     return [folder / "summary.json", folder / "backtest.html", folder / "curve.csv"]
 
 
+def _watchlist(cfg: Cfg, today: str, held: set[str]) -> dict:
+    """The dashboard's watchlist; a missing bars folder must never take the status file down."""
+    try:
+        from . import watchlist
+        return watchlist.build(cfg, pd.Timestamp(today), positions=held)
+    except Exception as e:
+        return {"day": today, "rows": [], "error": f"{type(e).__name__}: {e}"}
+
+
 def write_status(cfg: Cfg, live_mod=None) -> Path | None:
     """reports/status.json: one file the monitoring dashboard reads (refreshed after every agent step)."""
     import datetime as dt
@@ -211,6 +220,7 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         "mode": state.get("mode_today", "normal"), "peak_equity": state.get("peak_equity"),
         "drawdown": round(eq / float(state.get("peak_equity") or eq) - 1, 5),
         "stop_file": store.stop_requested(), "positions": positions,
+        "watchlist": _watchlist(cfg, today, {p["symbol"] for p in positions}),
         "trades": rt["closed"][:60], "open_trades": rt["open"], "trade_stats": tradebook.stats(rt["closed"]),
         "playbook_stats": tradebook.playbook_stats(rt["closed"]),
         "attention": store.read("attention.json", {}) or None,
@@ -248,7 +258,7 @@ padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line);pos
 .hdr-right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;
 padding:6px 10px;font:inherit;cursor:pointer}button:hover{border-color:var(--accent)}
-.pill{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:var(--chip)}
+.pill{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:var(--chip);white-space:nowrap}
 .pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
 .muted{color:var(--muted)}.time{font-size:12px;color:var(--muted)}
 .banner{margin:14px 18px 0;padding:8px 12px;border-radius:8px;font-size:13px;border:1px solid var(--line)}
@@ -277,7 +287,7 @@ th{color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}
 .score i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px}
 .score b{position:absolute;top:-2px;bottom:-2px;left:70%;width:2px;background:var(--warn)}
 .note{padding:6px 0;border-bottom:1px solid var(--line)}.note:last-child{border-bottom:0}
-.num.ok{color:var(--ok)}.num.bad{color:var(--bad)}
+.num.ok{color:var(--ok)}.num.bad{color:var(--bad)}.num{white-space:nowrap}
 button.info{border:0;background:var(--chip);color:var(--muted);border-radius:50%;width:20px;height:20px;
 padding:0;font:600 11px/20px -apple-system,Segoe UI,Roboto,sans-serif;text-align:center;cursor:pointer}
 button.info:hover{color:var(--accent)}
@@ -297,6 +307,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 18px 24px}
 <div class="banner ok" id="banner"></div><main>
 <section><h2>At a glance</h2><div class="tiles" id="tiles"></div></section>
 <section><h2>Equity</h2><div class="panel" id="curve"></div></section>
+<section><h2>Watchlist <span class="muted">(what the desk is watching; i = the trigger for each name)</span></h2>
+<div class="muted" id="wsub" style="margin-bottom:6px"></div><div class="panel" id="watch"></div></section>
 <section><h2>Agents</h2><div class="agents" id="agents"></div></section>
 <section><h2>Positions</h2><div class="panel" id="positions"></div></section>
 <section><h2>Trade history <span class="muted">(closed trades; the i shows why it was opened and why it closed)</span></h2>
@@ -430,6 +442,29 @@ function curve() {
     '<text x="' + (W-P) + '" y="' + (H-1) + '" font-size="11" text-anchor="end" fill="var(--muted)">' +
     esc(rows[rows.length-1].day) + '</text></svg>';
 }
+function watchView() {
+  const w = S.watchlist || {}, rows = w.rows || [], b = w.benchmark || {}, sub = $("wsub");
+  sub.textContent = w.error ? "watchlist unavailable: " + w.error :
+    (w.shown || 0) + " of " + (w.total || 0) + " names · levels from the " + (w.basis || "last") + " close · " +
+    (b.symbol || "SPY") + " " + (b.vs200 == null ? "n/a" : num(b.vs200, 1) + "%") + " vs its 200-day" +
+    (b.above200 ? " (dip entries allowed)" : b.above200 === false ? " (dip entries paused)" : "") +
+    ((w.events || []).length ? " · ahead: " + w.events.map(e => e.date.slice(5) + " " + e.event).join(" | ") : "");
+  const tone = {armed: "ok", near: "warn", held: "ok", event: "warn", blocked: "", news: "", watch: ""};
+  const px = v => Number(v).toFixed(2);
+  const pair = (a, b) => a == null && b == null ? "" : twoLines(a, b);
+  grid($("watch"), [["Symbol", "symbol"],
+    ["Theme / sleeve", r => twoLines(r.theme || r.sleeve || "",
+                                     [r.theme ? r.sleeve : "", r.playbook].filter(Boolean).join(" · "))],
+    ["Day / last", r => pair(r.day_pct == null ? null : el("span", "num " + cls(r.day_pct), num(r.day_pct, 2) + "%"),
+                             r.price == null ? null : px(r.price))],
+    ["RSI2 / 200d", r => pair(r.rsi2 == null ? null : String(r.rsi2),
+                              r.vs200 == null ? null : el("span", "num " + cls(r.vs200), num(r.vs200, 1) + "%"))],
+    ["Status", r => el("span", "pill " + (tone[r.status] || ""), r.status)]], rows,
+    r => [["Setup", r.setup || "—"], ["Trigger", r.trigger || "—"], ["Theme", r.theme_watch || "—"],
+          ["Data", (r.last ? "last bar " + r.last : "no bars") +
+           (r.atr_pct == null ? "" : " · ATR " + r.atr_pct + "% of price") + (r.held ? " · in the book" : "")]],
+    "trades");
+}
 function agents() {
   const box = $("agents"); box.innerHTML = "";
   const roles = [["orchestrator", "Orchestrator"], ["strategist", "Strategist"],
@@ -541,7 +576,7 @@ function tape() {
     ["Price", r => r.price == null ? "" : money2(r.price)], ["Ticket", r => r.ticket_id || r.order_id || ""]],
     S.fills_today);
 }
-function render() { header(); freshness(); tiles(); curve(); agents(); positions(); tradeHistory(); ideas(); notes(); tape(); }
+function render() { header(); freshness(); tiles(); curve(); watchView(); agents(); positions(); tradeHistory(); ideas(); notes(); tape(); }
 let next = Date.now() + REFRESH_MIN * MIN;
 function tick() { const left = Math.max(0, next - Date.now());
   $("countdown").textContent = "auto refresh in " + Math.ceil(left / MIN) + " min";

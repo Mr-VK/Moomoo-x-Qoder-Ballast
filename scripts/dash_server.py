@@ -116,6 +116,14 @@ def build(live: bool) -> dict:
     st["drawdown"] = round(equity / st["peak_equity"] - 1, 6) if st["peak_equity"] else 0
     for row in st["positions"]:
         row["weight"] = round(row["value"] / equity, 4) if equity else None
+    for row in (st.get("watchlist") or {}).get("rows", []):
+        q = quote(row["symbol"], key)
+        if not q:
+            continue
+        price, prev = float(q["c"]), float(q.get("pc") or 0)
+        row["price"] = round(price, 4)
+        if prev:
+            row["day_pct"] = round((price / prev - 1) * 100, 2)
     st["live_quotes"] = {"source": "finnhub", "as_of": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
                          "marked": marked}
     return st

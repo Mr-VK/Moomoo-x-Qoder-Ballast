@@ -1,7 +1,7 @@
 ---
 name: ballast-catalyst
 description: Strategist playbook for Ballast catalyst trades. How to find news, opening-range, earnings and theme setups in liquid US stocks/ETFs/options, write them as scored ideas, and let `ballast ideas` decide (70+ only).
-version: 1.5.0
+version: 1.6.0
 ---
 
 # Catalyst trades (Ballast Active)
@@ -123,7 +123,13 @@ on other names they need a real catalyst to score. Which headline matters beats 
      `quote_owner_plate`, `quote_ipo_list_us`, option IV from `quote_option_chain` / `quote_option_volatility`.
    `quote_top_ten_brokers` is HK-only and does not apply. Do not use another trader's copied trades as an
    idea: see `docs/SOURCES.md` (no leaderboard API; the copy button is app-only and outside our audit trail).
-3. For candidates, use the existing daily bars in `data/bars/` first. If a name is missing, pull
+3. After ingesting bars, run `python -m ballast watchlist`: it prints (and writes `state/watchlist.json`)
+   every rule-sleeve and theme name with RSI(2), distance to the 200-day and a status (`armed` = a dip the
+   next plan can buy, `near`, `blocked` below the 200-day, `event` = a dated catalyst within two sessions).
+   Names a headline put on your radar go in `state/watchlist_notes.json` as
+   `{"day": "2026-11-17", "notes": [{"symbol": "NVDA", "why": "Q3 earnings after the close",
+   "playbook": "catalyst_momentum"}]}` so the owner sees them on the dashboard; yesterday's file is ignored.
+   For candidates, use the existing daily bars in `data/bars/` first. If a name is missing, pull
    `quote_history_kline` from MCP and write it with `python -m ballast ingest-bars --symbol <SYM> --raw <file>`.
    For today's price, use `quote_cur_kline` (ktype 1 = 1-minute bars for the opening range) or
    `quote_market_snapshot`, then write `state/snapshot.json` with `python -m ballast ingest-snapshot --raw <file>`.

@@ -322,6 +322,19 @@ Do not edit another agent's files. If two threads need the same file, the Orches
 - Blocked: nothing.
 - Evidence: deployments status check `14 active of 14`; `account-check --require-contest` `ok: true`.
 
+### 2026-11-17T11:45Z orchestrator (watchlist on the dashboard)
+- Did: owner asked to see what the desk is watching. Added `ballast/watchlist.py` + `ballast watchlist`
+  (`state/watchlist.json`): every rule-sleeve and theme name with RSI(2), distance to the 200-day, day move,
+  ATR% and one status — `held`, `news` (Strategist's `state/watchlist_notes.json`, today only), `event`
+  (dated catalyst within two sessions), `armed` (RSI2 under the sleeve threshold inside the 200-day uptrend,
+  SPY gate checked), `near`, `watch`, `blocked` (below the 200-day) — plus the exact trigger text. Sorted
+  held/news/event/armed first, capped at 24 of 163. The dashboard renders it under Equity with an (i) panel
+  per name and live Finnhub prices from `scripts/dash_server.py`. Tests: `tests/test_watchlist.py` (6), 72 pass.
+- Found: this morning's bars put EMR, GM, ITT, XLY and DE armed (RSI2 6.4-8.5 above their 200-day) and NVDA
+  in `event` for tonight's Q3 — the 08:45 plan run is the first that can act on them.
+- Next: deploy the updated skills (catalyst 1.6.0, desk 3.3.1) before the pre-market run.
+- Blocked: nothing.
+
 ### 2026-11-17T08:40Z orchestrator (playbooks and trade history)
 - Did: added the owner's per-setup playbook policy (`config/active.yaml` -> `playbooks:`; `ballast/playbooks.py`)
   with `catalyst_momentum`, `opening_range_break`, `gap_fill_fade`, `trend_continuation` and the rule-based

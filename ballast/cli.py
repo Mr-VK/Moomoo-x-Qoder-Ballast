@@ -45,6 +45,8 @@ def main(argv: list[str] | None = None) -> int:
     fe.add_argument("--years", type=int, default=10)
     fe.add_argument("--symbols", nargs="*", help="only these (e.g. catalyst idea tickers)")
     sub.add_parser("ideas", help="Strategist/Risk: score + size state/ideas.json -> catalyst tickets")
+    wl = sub.add_parser("watchlist", help="rebuild state/watchlist.json (what the desk is watching today)")
+    wl.add_argument("--limit", type=int, default=24)
     ov = sub.add_parser("override", help="Owner: approve a 55-69 idea for today, or --clear")
     ov.add_argument("--idea-id", default="")
     ov.add_argument("--note", default="")
@@ -201,6 +203,16 @@ def main(argv: list[str] | None = None) -> int:
         _print({"fetched": len(got), "missing": [s for s in want if s not in got]})
     elif a.cmd == "ideas":
         _print(live.ideas(cfg, a.data, day))
+    elif a.cmd == "watchlist":
+        from . import watchlist
+        doc = watchlist.build(cfg, day, a.data, limit=a.limit)
+        store.write("watchlist.json", doc)
+        _print({"day": doc["day"], "basis": doc.get("basis"), "benchmark": doc.get("benchmark"),
+                "events": doc.get("events"), "shown": doc.get("shown"), "total": doc.get("total"),
+                "statuses": {k: sum(1 for r in doc.get("rows", []) if r["status"] == k) for k in
+                             ("held", "news", "event", "armed", "near", "watch", "blocked")},
+                "rows": [{k: r.get(k) for k in ("symbol", "rsi2", "vs200", "day_pct", "status", "trigger")}
+                         for r in doc.get("rows", [])]})
     elif a.cmd == "override":
         _print(live.set_override(day, a.idea_id, a.note, a.clear))
     elif a.cmd == "book-set-tp":

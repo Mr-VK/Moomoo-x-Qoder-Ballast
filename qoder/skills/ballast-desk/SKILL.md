@@ -1,7 +1,7 @@
 ---
 name: ballast-desk
 description: Operate the Ballast trading desk. How the repo, the state files, the commands and the four agent roles (orchestrator + strategist + risk officer + executor) fit together. Load this first in every Ballast session.
-version: 3.3.0
+version: 3.3.1
 ---
 
 # Ballast desk
@@ -38,7 +38,9 @@ rule-based dip sleeves are `pullback_bounce`. `ballast ideas` rejects an idea wh
 band or reward:risk does not fit its plan, and the guard moves the stop to breakeven at +1R and trails it by
 the plan's ATR distance. Pre-market and after-hours entries happen only when the plan allows them (after
 hours only at strength 3). The dashboard's Trade history shows why every trade was entered and exited, and a
-per-playbook P&L table, so a losing setup can be changed or dropped instead of repeated.
+per-playbook P&L table, so a losing setup can be changed or dropped instead of repeated. Its Watchlist
+section shows every name the desk can act on with its status (`armed`, `near`, `watch`, `blocked`, `held`,
+`news`, `event`), RSI(2) and distance to the 200-day, plus the exact trigger; the (i) panel explains it.
 
 ## The four roles (3 workers + 1 orchestrator)
 - **Orchestrator** (`ballast-orchestrator`): runs the chains and guard checks, delegates in a fixed order,
@@ -113,7 +115,7 @@ Formats:
 - `events.json`: `{"2026-11-19": "NVDA earnings after close (QQQ/XLK risk)"}` (next-session events halve risk)
 
 ## Commands (all print JSON)
-`python -m ballast symbols | check-data | fetch | snapshot | plan | risk-check | guard | record-fills | eod | dashboard | status | session-info | stop | resume | ideas | override | book-set-tp | backtest | bind-account | ingest-account | ingest-snapshot | ingest-bars | ingest-calendar | account-check | account | seed-bars`
+`python -m ballast symbols | check-data | fetch | snapshot | plan | risk-check | guard | record-fills | eod | dashboard | status | session-info | stop | resume | ideas | watchlist | override | book-set-tp | backtest | bind-account | ingest-account | ingest-snapshot | ingest-bars | ingest-calendar | account-check | account | seed-bars`
 
 ## Rules that never bend
 - Paper (SIMULATE) account only. If an MCP call would touch a REAL account, stop and report.
