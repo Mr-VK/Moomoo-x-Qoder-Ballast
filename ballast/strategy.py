@@ -143,6 +143,7 @@ def _hold_or_exit(sl, held: dict, row, ec: str, days: int) -> tuple[dict, str | 
         if hw >= entry + float(sl.get("trail_from_atr", 1.0)) * atr:
             stop = max(stop, hw - float(sl.get("trail_atr", 1.0)) * atr)
     p["stop_price"] = round(stop, 4)
+    p["low_water"] = round(min(float(p.get("low_water") or entry), close), 4)
     if atr > 0 and not p.get("scaled") and close >= entry + float(sl.get("scale_out_at_atr", 1.5)) * atr:
         p["scaled"] = True                     # bank half by sizing the runner at scale_out_frac
         return p, None
@@ -150,6 +151,9 @@ def _hold_or_exit(sl, held: dict, row, ec: str, days: int) -> tuple[dict, str | 
     loser = close < entry and close < float(row[ec])
     if close < stop:
         return p, f"stop {stop:.2f} hit (last {close:.2f})"
+    if (atr > 0 and p["low_water"] <= entry - 0.1 * atr and entry <= close < entry + 0.5 * atr):
+        return p, (f"recovered to breakeven ({close:.2f} vs entry {entry:.2f}) after trading under it: "
+                   f"bank the small gain instead of waiting for the target")
     if close > float(row[ec]):
         return p, f"recovered above {sl.exit_sma}-day average"
     if days >= 1 and loser:

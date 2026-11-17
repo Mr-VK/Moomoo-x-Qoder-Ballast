@@ -2,8 +2,8 @@
   "SPY": {
     "qty": 16,
     "entry": 738.39,
-    "stop": 718.16,
-    "target": 784.77,
+    "stop": 723.59,
+    "target": 760.59,
     "atr10": 14.8,
     "opened": "2026-11-17",
     "max_sessions": 2,
@@ -15,8 +15,8 @@
   "AMZN": {
     "qty": 46,
     "entry": 257.29,
-    "stop": 242.83,
-    "target": 292.24,
+    "stop": 246.31,
+    "target": 273.76,
     "atr10": 10.98,
     "opened": "2026-11-17",
     "max_sessions": 2,

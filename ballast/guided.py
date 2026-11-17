@@ -54,6 +54,10 @@ def exits(cfg: Cfg, day: str, prices: dict[str, float], held: dict[str, float],
         if hw != pos.get("high_water"):
             pos["high_water"] = round(hw, 4)
             changed = True
+        lw = min(float(pos.get("low_water") or entry), float(px))
+        if lw != pos.get("low_water"):
+            pos["low_water"] = round(lw, 4)
+            changed = True
         if atr > 0:
             new = stop
             if hw >= entry + float(g_cfg.get("breakeven_at_atr", 0.5)) * atr:
@@ -85,6 +89,10 @@ def exits(cfg: Cfg, day: str, prices: dict[str, float], held: dict[str, float],
             pos["scaled"] = True
             changed = True
             why = f"bank half at +{float(g_cfg.get('target_atr', 1.5)):.1f} ATR (last {px})"
+        elif (atr > 0 and pos["low_water"] <= entry - 0.1 * atr
+              and entry <= px < entry + float(g_cfg.get("breakeven_at_atr", 0.5)) * atr):
+            why = (f"back to breakeven ({px} vs entry {entry}) after trading under it: bank the small gain "
+                   f"instead of waiting for the target")
         elif sessions_held.get(sym, 0) >= 1 and px < entry and below_sma:
             why = f"loser at the next session (last {px} below entry {entry} and the {g_cfg.get('exit_sma', 5)}-day)"
         elif sessions_held.get(sym, 0) >= int(pos.get("winner_max_sessions", 5)) and px > entry:

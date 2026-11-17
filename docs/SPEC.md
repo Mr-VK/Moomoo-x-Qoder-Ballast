@@ -213,8 +213,9 @@ close is above the 200-day average and SPY is above its 200-day average; 3 slots
 slots at 15% the same way. Location gate (D28): the close must sit at least `min_cushion_atr` 1.0 ATR above
 the 200-day, and the stop is `max(entry - stop_atr*ATR, sma200 - stop_beyond_sma_atr*ATR)` so it never
 lands inside the line. Profit ladder: stop to breakeven at +0.5 ATR of high-water, trail 1.0 ATR from
-+1.0 ATR, bank 50% at +1.5 ATR and run the rest at half weight. At most 2 new core entries per session,
-and none on a session where the book cut a position. Exit above the 5-day average, at the next session if it
++1.0 ATR, bank 50% at +1.5 ATR and run the rest at half weight. A trade that has been 0.1 ATR under its entry
+and comes back into `[entry, entry + 0.5 ATR)` is sold with the small gain (D29). At most 2 new core entries
+per session, and none on a session where the book cut a position. Exit above the 5-day average, at the next session if it
 is a loser (below entry and below the 5-day), after 2 sessions if it is flat, at a 5-session hard cap if it
 is a winner, or on the stop (D26).
 When the book is full, take profit on a winner up 6%+ first, else cut a loser down 3%+ running toward its

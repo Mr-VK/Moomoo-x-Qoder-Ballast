@@ -10,6 +10,7 @@ cutover and daily runbooks are in §5-§6. If you are an agent, append a note in
 
 | Date | Owner input | Status |
 |---|---|---|
+| 18 Nov | "Tighten guided levels, Wait for CRM to rebound to 197+ and watch for crossing above our buy price and then we can cut. There are some chance of little rebound of 2%. So lets watch every position likewise, if it turns out positive and is running up, we can hold, otherwise we will cut the positions with minimal profit." | D29: breakeven-band exit coded (low-water mark, 0.1 ATR under, band up to +0.5 ATR); guided levels moved to AMZN 246.31/273.76 and SPY 723.59/760.59 and logged. CRM not sold: waiting for the rebound to the entry. DIA/XLY trim not executed (owner chose to watch) |
 | 18 Nov | "We should maintain a good risk to reward ratio... but we may not exactly hit it all the time at 2:1 or 2.5:1. So we got to take profit when it matters. Its an 8.5 day competition and we are on day 1... A short on salesforce would have been worthwhile looking at 9% down now... Profitable returns are key no matter what. If we got to act fast, we got to do it. We should not do high frequency trading though... Design it to be a winner." Approved the four proposed fixes. | D28 built and tested: 1.0-ATR cushion above the 200-day on every new long, stop under the line, breakeven +0.5 / bank 50% +1.5 / trail 1.0 ATR, 2 new core entries per session and none after a cut, `us_large_beta` 35% bucket. 107 tests pass. Nothing traded; no orders placed |
 | 17 Nov | "Start trading. Lets buy minimally of any one or two of the Mag7 stocks or palantir and SPY, QQQ. Pick any of these. Have a very minimal exposure 10 - 20% of the capital per position. Lets see how it goes. This can be a guided trade" | D24: placed **SPY 16 @ 742.50** (`3305679`) and **AMZN 46 @ 260.50** (`3305680`) as DAY limit buys for the open, ~12% each; stops 718.16/242.83 (1.5 ATR10), targets 784.77/292.24 (2R), 10-session limit, enforced by `guard` from `state/guided.json` |
 | 17 Nov | "Have the Strategist surface NVDA as a pre-position idea for tonight's earnings so we can go with the override for that with an exception" | Staged before the 08:45 run: `state/watchlist_notes.json` directs a `2026-11-17-NVDA-preposition` idea (catalyst_momentum, swing); `state/override.json` is keyed to **NVDA** for one scoring run, so the first NVDA idea scoring 55-69 (never a hard reject) becomes a ticket; `override --idea-id` now accepts a ticker |
@@ -418,3 +419,17 @@ Do not edit another agent's files. If two threads need the same file, the Orches
   `risk.check_orders(occupied=...)` and `live.risk_check`.
 - Evidence: 110 tests pass (`tests/test_protection.py` adds 14, `tests/test_limits.py` 1); a temp-state replay
   of today's plan now holds CRM, approves the DIA/XLY trim and rejects BUY EMR with "6 open positions already".
+
+### 2026-11-18T03:05Z orchestrator (breakeven-band exit, D29)
+- Did: owner asked to bank small gains when an underwater trade comes back to the buy price. Added a low-water
+  mark to every book entry and to `state/guided.json`; when a trade has been 0.1 ATR under its entry and comes
+  back into `[entry, entry + 0.5 ATR)`, `_hold_or_exit` (core, at plan time) and `guided.exits` (every guard
+  run) sell it with reason "... bank the small gain". Above +0.5 ATR the ladder owns it and it runs. Owner
+  also approved the guided ladder: SPY stop 723.59 / target 760.59, AMZN stop 246.31 / target 273.76, written
+  to `state/guided.json` with a `levels` journal note.
+- Found: CRM is 7.8% under its entry and below its 200-day; under D29 plus the D26 next-session loser cut it
+  leaves on the first close back at/above 199.82, or at the next-session cut if it stays under. The
+  correlation trim (DIA 18, XLY 78) was proposed but the owner chose to watch instead, so the bucket is still
+  53.8%.
+- Next: 15:25 ET closing plan re-runs D29 over every core name; no orders until the owner approves the tickets.
+- Evidence: 112 tests pass; `state/guided.json` carries the new levels.

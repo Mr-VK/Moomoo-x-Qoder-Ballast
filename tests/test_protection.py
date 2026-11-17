@@ -124,6 +124,27 @@ def test_guided_stop_goes_to_breakeven(cfg, state_dir):
     assert guided.book()["SPY"]["stop"] == 740.0
 
 
+def test_a_recovery_to_breakeven_banks_the_small_gain():
+    from ballast.strategy import _hold_or_exit
+    sl = sleeve(CFG)
+    held = {"entry_price": 100.0, "atr": 4.0, "stop_price": 96.0, "low_water": 94.0}
+    keep, why = _hold_or_exit(sl, held, row(100.5), "sma5", days=1)
+    assert "breakeven" in why and "bank the small gain" in why
+    keep, why = _hold_or_exit(sl, held, row(102.1), "sma5", days=1)      # running again: let it run
+    assert why is None and keep["stop_price"] == 100.0
+    keep, why = _hold_or_exit(sl, {"entry_price": 100.0, "atr": 4.0, "stop_price": 96.0}, row(100.5), "sma5", 1)
+    assert why is None, "never under the entry means nothing to bank"
+
+
+def test_guided_banks_a_breakeven_recovery(cfg, state_dir):
+    store.write("guided.json", {"SPY": {"qty": 16, "entry": 740.0, "stop": 700.0, "target": 785.0, "atr10": 14.8,
+                                       "opened": "2026-11-17", "max_sessions": 10, "status": "open",
+                                       "low_water": 715.0}})
+    ex = guided.exits(cfg, "2026-11-17", {"SPY": 741.0}, {"SPY": 16}, {"SPY": 0})
+    assert len(ex) == 1 and "breakeven" in ex[0]["reason"] and ex[0]["qty"] == 16
+    assert guided.exits(cfg, "2026-11-17", {"SPY": 748.0}, {"SPY": 16}, {"SPY": 0}) == []   # +0.5 ATR: hold
+
+
 def mini(closes):
     idx = pd.bdate_range("2026-11-03", periods=len(closes))
     c = pd.Series(closes, dtype=float, index=idx)

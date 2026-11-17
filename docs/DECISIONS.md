@@ -378,3 +378,28 @@ have admitted AMZN, XLY and DE (three names, 45% gross) and skipped CRM, SPY and
 rung had fired by 10:15 ET (+0.5 ATR is 262.78, +1.5 ATR is 273.76), so the +$120 was still unrealized that
 morning - what changes from here is that the target is 1.5 ATR (273.76) instead of 2.2 sigma (292.24) and
 breakeven arms at 262.78, so a move of that size becomes a decision instead of a wait.
+
+## 18 Nov 2026 - If a trade that went under comes back to breakeven, take the small gain (D29)
+
+**Decision (owner):** "Wait for CRM to rebound to 197+ and watch for crossing above our buy price and then we
+can cut. There are some chance of little rebound of 2%. So lets watch every position likewise, if it turns out
+positive and is running up, we can hold, otherwise we will cut the positions with minimal profit."
+
+**How:** each open trade now records a low-water mark (the lowest close since entry). When it has traded at
+least 0.1 ATR below its entry and the price comes back into the band `[entry, entry + 0.5 ATR)`, the desk
+exits and books the small gain instead of waiting for the target. Above +0.5 ATR the trade is "running", the
+ladder has armed and the runner is left alone. Core positions are judged on closes at plan time,
+`_hold_or_exit` in `ballast/strategy.py`; guided positions are judged every guard run on the live price,
+`ballast/guided.py`. The stop always wins, and a scaled runner is not affected.
+
+**Why:** day 1 left six names under water and the only outcomes were "wait for a 2.2-sigma target" or "cut at
+the next session". A retest of the entry is the last cheap exit a failed setup offers; taking +0.2% there is
+worth more than a coin flip between +0.3% and -3%.
+
+**Consequence:** more small wins and a lower average win, so the hit rate has to carry the expectancy; a name
+that recovers and then runs 3% will have been sold near entry (that is the owner's call, made explicitly).
+The low-water mark is stored next to the high-water mark in the book and in `state/guided.json`.
+
+**Also this entry:** the owner approved the guided ladder on the two open positions, so AMZN moved to stop
+246.31 / target 273.76 and SPY to stop 723.59 / target 760.59, logged as a `levels` note in
+`state/journal/notes.jsonl`.
