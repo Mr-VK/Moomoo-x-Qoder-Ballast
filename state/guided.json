@@ -23,6 +23,7 @@
     "status": "open",
     "ticket": "2026-11-17-G-AMZN-1",
     "note": "owner-guided Mag7 starter: RSI(2) 8.1 dip inside an uptrend (5.3% above the 200-day); 2:1 with a 1.5-ATR stop",
-    "winner_max_sessions": 5
+    "winner_max_sessions": 5,
+    "hold_through": "2026-11-19"
   }
 }

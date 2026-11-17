@@ -200,3 +200,15 @@ def test_correlation_cap_counts_overlapping_names():
     assert out["SPY"] + out["DIA"] + out["XLY"] <= 0.35 - 0.12 + 1e-9
     assert out["NVDA"] == pytest.approx(0.20)                       # a different bet is untouched
     assert notes and "us_large_beta" in notes[0]
+
+
+def test_a_dated_event_holds_a_position_through_the_breakeven_band(cfg, state_dir):
+    store.write("guided.json", {"AMZN": {"qty": 46, "entry": 257.29, "stop": 246.31, "target": 273.76,
+                                         "atr10": 10.98, "opened": "2026-11-17", "max_sessions": 2,
+                                         "status": "open", "low_water": 256.0, "hold_through": "2026-11-19"}})
+    assert guided.exits(cfg, "2026-11-18", {"AMZN": 258.0}, {"AMZN": 46}, {"AMZN": 1}) == []
+    ex = guided.exits(cfg, "2026-11-20", {"AMZN": 258.0}, {"AMZN": 46}, {"AMZN": 3})
+    assert len(ex) == 1 and "breakeven" in ex[0]["reason"]
+    assert guided.exits(cfg, "2026-11-18", {"AMZN": 250.0}, {"AMZN": 46}, {"AMZN": 1}) == []
+    ex = guided.exits(cfg, "2026-11-18", {"AMZN": 245.0}, {"AMZN": 46}, {"AMZN": 1})
+    assert len(ex) == 1 and "stop" in ex[0]["reason"]       # the stop is never held back

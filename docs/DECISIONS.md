@@ -403,3 +403,20 @@ The low-water mark is stored next to the high-water mark in the book and in `sta
 **Also this entry:** the owner approved the guided ladder on the two open positions, so AMZN moved to stop
 246.31 / target 273.76 and SPY to stop 723.59 / target 760.59, logged as a `levels` note in
 `state/journal/notes.jsonl`.
+
+## 18 Nov 2026 - A dated event can hold a guided position through the small-gain exits (D30)
+
+**Decision (owner):** "Watch Amazon with NVDA earnings and Anthropic IPO, it could move with that." The owner
+also asked to keep taking small profits elsewhere: "exit when it turns profitable or hold if starts to run higher."
+
+**How:** a guided position may carry `hold_through: YYYY-MM-DD`. Until that date the breakeven band, the
+next-session loser cut and the session caps do not fire; the **stop, the target, the bank-half and the kill
+switch still do**. AMZN carries `hold_through: 2026-11-19` for the Anthropic pricing (18 Nov) and first trading
+day (19 Nov); its stop stays at 246.31.
+
+**Why:** the D29 band would otherwise sell AMZN at +0.1% on the eve of a dated event the owner wants exposure to.
+This is a deliberate, dated exception rather than a hole in the exit rules: it expires by itself and cannot be
+applied silently to other names.
+
+**Consequence:** AMZN can sit through a poor session without the loser cut; the stop (3.4% below) is the only
+protection until 19 Nov. Core positions do not support `hold_through`.

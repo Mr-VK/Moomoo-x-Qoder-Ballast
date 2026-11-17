@@ -23,3 +23,4 @@
 {"ts": "2026-11-17T15:35:45+00:00", "role": "orchestrator", "day": "2026-11-17", "note": "opening chain: two guided fills at the open (SPY 738.39, AMZN 257.29) plus four owner-approved core entries (CRM 197.771, DE 653.30, DIA 511.99, XLY 118.34); EMR dropped to keep 3 stocks / 3 ETFs"}
 {"ts": "2026-11-17T15:44:38+00:00", "role": "strategist", "note": "account ingested: cash $17,380.51, equity $99,402.21, 6 positions"}
 {"ts": "2026-11-17T16:40:53+00:00", "kind": "levels", "sleeve": "guided", "day": "2026-11-17", "note": "owner approved the 18 Nov ladder: stop 1 ATR, target 1.5 ATR for SPY and AMZN"}
+{"ts": "2026-11-17T18:38:40+00:00", "kind": "hold_through", "sleeve": "guided", "day": "2026-11-17", "symbol": "AMZN", "until": "2026-11-19", "note": "owner: hold AMZN through NVDA earnings and the Anthropic IPO (prices 18 Nov, trades 19 Nov); stop 246.31 still fires, the time/breakeven exits wait"}
