@@ -94,7 +94,9 @@ def redact(body):
 
 def model_of(desk: dict, tier: str):
     m = desk["models"][tier]
-    return {"id": m["id"], "effort": m["effort"]} if m.get("effort") else m["id"]
+    if m.get("effort") and m["id"] != "auto":     # the API rejects effort on the auto router
+        return {"id": m["id"], "effort": m["effort"]}
+    return m["id"]
 
 
 def environment_body() -> dict:
@@ -129,6 +131,26 @@ def template_body(desk: dict, env_id: str) -> dict:
     if token:
         body["github_repositories"]["ballast"]["authorization_token"] = token
     return body
+
+
+def save(st: dict, apply: bool) -> None:
+    if not apply:
+        return
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(st, indent=2))
+
+
+def find_environment(name: str) -> str | None:
+    """Reuse the environment a previous failed run already created instead of making a duplicate."""
+    try:
+        res = api("GET", "/environments", apply=True)
+    except Exception:
+        return None
+    items = res.get("data") or res.get("environments") or (res if isinstance(res, list) else [])
+    for e in items:
+        if isinstance(e, dict) and e.get("name") == name:
+            return e.get("id")
+    return None
 
 
 def ask(session_id: str, question: str, apply: bool) -> None:
@@ -166,13 +188,20 @@ def main() -> int:
                 args.question, True)
         return 0
 
-    st["environment_id"] = api("POST", "/environments", environment_body(), apply=args.apply)["id"]
-    st["template_id"] = api("POST", "/templates", template_body(desk, st["environment_id"]), apply=args.apply)["id"]
-    st["identity_id"] = api("POST", "/identities",
-                            {"external_id": "ballast-owner", "name": "Ballast owner"}, apply=args.apply)["id"]
+    if args.apply and not st.get("environment_id"):
+        st["environment_id"] = find_environment("ballast-analyst")
+    if not st.get("environment_id"):
+        st["environment_id"] = api("POST", "/environments", environment_body(), apply=args.apply)["id"]
+        save(st, args.apply)
+    if not st.get("template_id"):
+        st["template_id"] = api("POST", "/templates", template_body(desk, st["environment_id"]),
+                                apply=args.apply)["id"]
+        save(st, args.apply)
+    if not st.get("identity_id"):
+        st["identity_id"] = api("POST", "/identities",
+                                {"external_id": "ballast-owner", "name": "Ballast owner"}, apply=args.apply)["id"]
+        save(st, args.apply)
     if args.apply:
-        STATE.parent.mkdir(parents=True, exist_ok=True)
-        STATE.write_text(json.dumps(st, indent=2))
         print(f"saved {STATE}")
         print(f"agent card: {BASE}/templates/{st['template_id']}/a2a/agent-card.json"
               f"?identity_id={st['identity_id']}")

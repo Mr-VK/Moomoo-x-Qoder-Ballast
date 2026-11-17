@@ -36,3 +36,10 @@ def test_dry_run_redacts_the_github_token(monkeypatch):
     body = fwd.template_body(DESK, "env_1")
     assert body["github_repositories"]["ballast"]["authorization_token"] == "github_pat_SECRET"
     assert "github_pat_SECRET" not in json.dumps(fwd.redact(body))
+
+
+def test_model_never_sends_effort_to_the_auto_router():
+    assert fwd.model_of(DESK, "standard") == "auto"
+    assert fwd.model_of(DESK, "cheap") == "auto"
+    desk = DESK | {"models": {"standard": {"id": "sonus", "effort": "high"}}}
+    assert fwd.model_of(desk, "standard") == {"id": "sonus", "effort": "high"}
