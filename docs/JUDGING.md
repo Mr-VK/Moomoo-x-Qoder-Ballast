@@ -27,7 +27,7 @@ PRD has the full requirements, and `docs/SPEC.md` has the acceptance tests. The 
 | Automation | 9 scheduled + 5 manual = 14 deployments, explicit contest dates, 26 Nov skipped, 27 Nov half day | Done (script); Contest (run) |
 | Permissions as a control | `sim_trade_input/modify/cancel_order` only for the Executor; live `trading_order_*` disabled everywhere; tested | Done (test); Launch (console screenshot) |
 | Skills | 5 skills: desk, risk, moomoo, report, catalyst | Done |
-| Forward/A2A Analyst | Read-only Q&A, cites status/journal/PRD, refuses order requests | Script + tests ready; create on launch night |
+| Forward/A2A Analyst | Read-only Q&A, cites status/journal/PRD, refuses order requests | **Created 17 Nov**: template `tmpl_557015631c344a28784da2a1`, identity `idn_99b0e38c786705e65c3af3b7`, env `env_00vrmr58yf37ltjxge3j` (`qoder/analyst.json`) |
 | Visible Qoder use | Build/iterate in the Qoder IDE; keep session logs; generate the deck in Qoder | Contest / After |
 
 ## Strategy and risk design (30%)

@@ -323,6 +323,18 @@ Do not edit another agent's files. If two threads need the same file, the Orches
 - Blocked: nothing.
 - Evidence: deployments status check `14 active of 14`; `account-check --require-contest` `ok: true`.
 
+### 2026-11-17T12:15Z orchestrator (Forward Analyst created)
+- Did: owner ran `scripts/qoder_forward.py --apply --test`. Created the Forward environment
+  `env_00vrmr58yf37ltjxge3j`, template `tmpl_557015631c344a28784da2a1` and identity
+  `idn_99b0e38c786705e65c3af3b7` (saved in `qoder/analyst.json`); agent card
+  `/forward/templates/<tmpl>/a2a/agent-card.json?identity_id=<idn>`. Fixed the first-run 400
+  (`model.effort` sent to the auto router), made ids save per step, and made a retry reuse the
+  environment by name; `tests/test_forward.py` covers the model shape.
+- Found: the agent card and sessions need the PAT, so the test answer has to be read in the Qoder console
+  (Forward) or by re-running `--test`, which now takes the reuse path and stays under the 5-credit cap.
+- Next: desk unchanged; 08:45 premarket run, NVDA override staged.
+- Blocked: nothing.
+
 ### 2026-11-17T11:55Z orchestrator (NVDA earnings exception staged)
 - Did: owner asked for an NVDA pre-position idea through tonight's Q3 print and pre-approved the sub-70
   exception. Staged `state/override.json` (`idea_id: NVDA`) and a `state/watchlist_notes.json` directive that
