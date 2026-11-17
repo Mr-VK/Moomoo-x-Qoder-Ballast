@@ -1,307 +1,32 @@
 {
- "as_of": "2026-11-16T13:50:03-05:00",
+ "as_of": "2026-11-17T02:51:23-05:00",
  "profile": "active",
- "equity": 995209.38,
- "cash": 399466.23,
- "start_equity": 999996.24,
- "contest_return": -0.00479,
- "day_pnl": -0.00479,
+ "equity": 100000.0,
+ "cash": 100000.0,
+ "start_equity": 100000.0,
+ "contest_return": 0.0,
+ "day_pnl": 0.0,
  "mode": "normal",
- "peak_equity": 1000087.465,
- "drawdown": -0.00488,
+ "peak_equity": 100000.0,
+ "drawdown": 0.0,
  "stop_file": false,
- "positions": [
-  {
-   "symbol": "EMR",
-   "qty": 921,
-   "price": 161.835,
-   "value": 149050.04,
-   "weight": 0.1498,
-   "sleeve": "stock_dip",
-   "entry": 162.69000244140625,
-   "entry_date": "2026-11-16",
-   "unrealized": -787.46,
-   "at_risk": 0.0
-  },
-  {
-   "symbol": "GDHG",
-   "qty": 100,
-   "price": 2.77,
-   "value": 277.0,
-   "weight": 0.0003,
-   "sleeve": "core",
-   "at_risk": 0.0
-  },
-  {
-   "symbol": "GM",
-   "qty": 1765,
-   "price": 84.25,
-   "value": 148701.25,
-   "weight": 0.1494,
-   "sleeve": "stock_dip",
-   "entry": 84.94999694824219,
-   "entry_date": "2026-11-16",
-   "unrealized": -1235.49,
-   "at_risk": 0.0
-  },
-  {
-   "symbol": "ITT",
-   "qty": 724,
-   "price": 207.62,
-   "value": 150316.88,
-   "weight": 0.151,
-   "sleeve": "stock_dip",
-   "entry": 206.9199981689453,
-   "entry_date": "2026-11-16",
-   "unrealized": 506.8,
-   "at_risk": 0.0
-  },
-  {
-   "symbol": "QQQ",
-   "qty": -1,
-   "price": 660.68,
-   "value": -660.68,
-   "weight": -0.0007,
-   "sleeve": "core",
-   "at_risk": 0.0
-  },
-  {
-   "symbol": "TSLA",
-   "qty": -3,
-   "price": 376.75,
-   "value": -1130.25,
-   "weight": -0.0011,
-   "sleeve": "core",
-   "at_risk": 0.0
-  },
-  {
-   "symbol": "XLY",
-   "qty": 1261,
-   "price": 118.31,
-   "value": 149188.91,
-   "weight": 0.1499,
-   "sleeve": "etf_dip",
-   "entry": 118.88990020751953,
-   "entry_date": "2026-11-16",
-   "unrealized": -731.25,
-   "at_risk": 0.0
-  }
- ],
+ "positions": [],
  "attention": null,
- "orders_today": [
-  {
-   "ts": "2026-11-16T16:44:54+00:00",
-   "day": "2026-11-16",
-   "status": "approved",
-   "id": "2026-11-16-SGOV-cd568e",
-   "symbol": "SGOV",
-   "side": "BUY",
-   "qty": 6959,
-   "limit": 100.63,
-   "order_type": "LIMIT",
-   "tif": "DAY",
-   "est_value": 699901.4,
-   "target_weight": 0.7,
-   "reason": "ballast: T-bills hold everything not at risk"
-  },
-  {
-   "ts": "2026-11-16T17:14:48+00:00",
-   "day": "2026-11-16",
-   "status": "approved",
-   "id": "2026-11-16-SGOV-56e676",
-   "symbol": "SGOV",
-   "side": "SELL",
-   "qty": 6959,
-   "limit": 100.53,
-   "order_type": "LIMIT",
-   "tif": "DAY",
-   "est_value": 699908.38,
-   "target_weight": 0.0,
-   "reason": "rebalance"
-  },
-  {
-   "ts": "2026-11-16T17:22:34+00:00",
-   "day": "2026-11-16",
-   "status": "approved",
-   "id": "2026-11-16-SGOV-f2835b",
-   "symbol": "SGOV",
-   "side": "SELL",
-   "qty": 6959,
-   "limit": 100.53,
-   "order_type": "LIMIT",
-   "tif": "DAY",
-   "est_value": 699908.38,
-   "target_weight": 0.0,
-   "reason": "rebalance"
-  },
-  {
-   "ts": "2026-11-16T17:22:34+00:00",
-   "day": "2026-11-16",
-   "status": "approved",
-   "id": "2026-11-16-EMR-19a74e",
-   "symbol": "EMR",
-   "side": "BUY",
-   "qty": 921,
-   "limit": 162.77,
-   "order_type": "LIMIT",
-   "tif": "DAY",
-   "est_value": 149837.49,
-   "target_weight": 0.15,
-   "reason": "stock_dip entry: RSI(2) 6.4 < 10, above 200-day average, SPY in uptrend"
-  },
-  {
-   "ts": "2026-11-16T17:22:34+00:00",
-   "day": "2026-11-16",
-   "status": "approved",
-   "id": "2026-11-16-GM-b1ab64",
-   "symbol": "GM",
-   "side": "BUY",
-   "qty": 1765,
-   "limit": 84.99,
-   "order_type": "LIMIT",
-   "tif": "DAY",
-   "est_value": 149936.74,
-   "target_weight": 0.15,
-   "reason": "stock_dip entry: RSI(2) 7.3 < 10, above 200-day average, SPY in uptrend"
-  },
-  {
-   "ts": "2026-11-16T17:22:34+00:00",
-   "day": "2026-11-16",
-   "status": "approved",
-   "id": "2026-11-16-ITT-2d506d",
-   "symbol": "ITT",
-   "side": "BUY",
-   "qty": 724,
-   "limit": 207.02,
-   "order_type": "LIMIT",
-   "tif": "DAY",
-   "est_value": 149810.08,
-   "target_weight": 0.15,
-   "reason": "stock_dip entry: RSI(2) 8.0 < 10, above 200-day average, SPY in uptrend"
-  },
-  {
-   "ts": "2026-11-16T17:22:34+00:00",
-   "day": "2026-11-16",
-   "status": "approved",
-   "id": "2026-11-16-XLY-872f13",
-   "symbol": "XLY",
-   "side": "BUY",
-   "qty": 1261,
-   "limit": 118.95,
-   "order_type": "LIMIT",
-   "tif": "DAY",
-   "est_value": 149920.16,
-   "target_weight": 0.15,
-   "reason": "etf_dip entry: RSI(2) 8.1 < 10, above 200-day average, SPY in uptrend"
-  }
- ],
- "fills_today": [
-  {
-   "ts": "2026-11-16T16:46:01+00:00",
-   "day": "2026-11-16",
-   "symbol": "SGOV",
-   "side": "BUY",
-   "qty": 6959,
-   "price": 100.576,
-   "order_id": "3304126",
-   "ticket_id": "2026-11-16-SGOV-cd568e"
-  },
-  {
-   "ts": "2026-11-16T17:45:49+00:00",
-   "day": "2026-11-16",
-   "symbol": "SGOV",
-   "side": "SELL",
-   "qty": 6959,
-   "price": 100.571,
-   "ticket_id": "2026-11-16-SGOV-f2835b",
-   "order_id": "3304291"
-  },
-  {
-   "ts": "2026-11-16T17:45:49+00:00",
-   "day": "2026-11-16",
-   "symbol": "EMR",
-   "side": "BUY",
-   "qty": 921,
-   "price": 161.64,
-   "ticket_id": "2026-11-16-EMR-19a74e",
-   "order_id": "3304292"
-  },
-  {
-   "ts": "2026-11-16T17:45:49+00:00",
-   "day": "2026-11-16",
-   "symbol": "GM",
-   "side": "BUY",
-   "qty": 1765,
-   "price": 84.2,
-   "ticket_id": "2026-11-16-GM-b1ab64",
-   "order_id": "3304293"
-  },
-  {
-   "ts": "2026-11-16T17:45:49+00:00",
-   "day": "2026-11-16",
-   "symbol": "ITT",
-   "side": "BUY",
-   "qty": 724,
-   "price": 207.62,
-   "ticket_id": "2026-11-16-ITT-2d506d",
-   "order_id": "3304294"
-  },
-  {
-   "ts": "2026-11-16T17:45:49+00:00",
-   "day": "2026-11-16",
-   "symbol": "XLY",
-   "side": "BUY",
-   "qty": 1261,
-   "price": 118.31,
-   "ticket_id": "2026-11-16-XLY-872f13",
-   "order_id": "3304295"
-  }
- ],
+ "orders_today": [],
+ "fills_today": [],
  "ideas_today": [],
- "notes_today": [
-  {
-   "day": "2026-11-16",
-   "role": "strategist",
-   "thesis": "Discovery on the bound US paper account 1506464 (market 100, account_type 1, contest false). All read-only MCP paths work: sim_trade_account_list, sim_trade_cash_info, sim_trade_position_list, sim_trade_history_order_list, sim_trade_max_buy_sell, quote_market_state, quote_cur_kline, quote_market_snapshot, quote_trading_days, news_search. Snapshot tools returned data with no subscription error. Trading-days feed confirms 26 Nov absent (closed) and 27 Nov MORNING at 12600s (13:00 ET close). No order was placed.",
-   "invalidation": "Binding is a practice account (account_type 1, contest false) so it cannot serve as the contest account. The account is not desk-clean: orders today include non-Ballast activity (SGOV BUY 6,959 order 3304126 at 11:45 ET, GDHG BUY 100 order 3304282 and its resting SELL 7.50 order 3304296, and OD|-tagged short scalps SPY 1 closed, QQQ -1 and TSLA -3 still open with resting take-profit limits), so no plan may assume the desk owns the whole book.",
-   "changes": "Wrote state/calendar.json from the MCP trading-days payload; ingested a fresh account (cash 399,466.23, GM 1765, EMR 921, XLY 1261, ITT 724, GDHG 100, TSLA -3, QQQ -1, equity 990,282.91 computed as cash + qty x price); raw payloads in raw/ (gitignored). Flag: MCP total_asset 994,985.50 exceeds cash+mv 990,347.22 by ~4.6k, so the desk keeps using balance + position prices. GDHG is SUSPENDED and down 57% from cost. No orders placed."
-  }
- ],
+ "notes_today": [],
  "agents": {
   "owner": {
-   "ts": "2026-11-16T16:44:36+00:00",
-   "what": "account bound: 1506464 (US Margin Account [Paper Trading]), contest=False, start=$999,996.24"
+   "ts": "2026-11-17T07:50:53+00:00",
+   "what": "account bind reset: 1506464 -> 5829963"
   },
   "strategist": {
-   "ts": "2026-11-16T18:36:31+00:00",
-   "what": "account ingested: cash $399,466.23, equity $990,282.91, 7 positions"
-  },
-  "executor": {
-   "ts": "2026-11-16T17:45:49+00:00",
-   "what": "fills"
-  },
-  "orchestrator": {
-   "ts": "2026-11-16T17:46:09+00:00",
-   "what": "equity"
+   "ts": "2026-11-17T07:50:57+00:00",
+   "what": "account ingested: cash $100,000.00, equity $100,000.00, 0 positions"
   }
  },
- "equity_curve": [
-  {
-   "day": "2026-11-16",
-   "equity": 999995.24,
-   "benchmark": 745.6799926757812
-  },
-  {
-   "day": "2026-11-16",
-   "equity": 999995.24,
-   "benchmark": 745.6799926757812
-  },
-  {
-   "day": "2026-11-16",
-   "equity": 1000087.46,
-   "benchmark": 745.6799926757812
-  }
- ],
+ "equity_curve": [],
  "limits": {
   "daily_soft_stop": -0.02,
   "daily_kill": -0.03,

@@ -1,40 +1,9 @@
 {
-  "peak_equity": 1000087.465,
-  "day": "2026-11-16",
-  "day_start_equity": 999996.24,
+  "peak_equity": 100000.0,
+  "day": null,
+  "day_start_equity": 100000.0,
   "mode_today": "normal",
   "kill_dd_until": null,
-  "mr": {
-    "EMR": {
-      "sleeve": "stock_dip",
-      "entry_date": "2026-11-16",
-      "entry_price": 162.69000244140625,
-      "atr": 5.8537458767526145
-    },
-    "GM": {
-      "sleeve": "stock_dip",
-      "entry_date": "2026-11-16",
-      "entry_price": 84.94999694824219,
-      "atr": 2.8230003356933593
-    },
-    "ITT": {
-      "sleeve": "stock_dip",
-      "entry_date": "2026-11-16",
-      "entry_price": 206.9199981689453,
-      "atr": 9.357000732421875
-    },
-    "XLY": {
-      "sleeve": "etf_dip",
-      "entry_date": "2026-11-16",
-      "entry_price": 118.88990020751953,
-      "atr": 2.7675010681152346
-    }
-  },
-  "history": [],
-  "last_check": {
-    "equity": 1000087.46,
-    "drawdown": 0.0,
-    "day_pnl": 9e-05,
-    "mode": "normal"
-  }
+  "mr": {},
+  "history": []
 }
