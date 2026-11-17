@@ -1,7 +1,7 @@
 ---
 name: ballast-desk
 description: Operate the Ballast trading desk. How the repo, the state files, the commands and the four agent roles (orchestrator + strategist + risk officer + executor) fit together. Load this first in every Ballast session.
-version: 3.3.1
+version: 3.4.0
 ---
 
 # Ballast desk
@@ -30,6 +30,16 @@ fundamentals and opening-range setups; `ballast ideas` scores each 0-100 and onl
 sessions at most (skill `ballast-catalyst`). If it is 10:00-14:00 ET and nothing has scored 70, `guard`
 writes `state/attention.json` and the dashboard shows ACTION REQUIRED. The Risk Officer can only shrink
 or block trades. Kill switches (-2% soft, -3% day, -6% drawdown) sell every risk position and hold cash.
+
+## Guided book: owner-directed positions (D24)
+The owner may ask for a discretionary starter position (17 Nov: "buy minimally ... 10-20% per position,
+guided"). Those live in `state/guided.json` (`qty`, `entry`, `stop`, `target`, `atr10`, `opened`,
+`max_sessions`, `status` pending/open, `ticket`, `note`), sized inside the 25% ceiling and counted in the
+6-position limit. `plan` excludes any guided symbol, so the rule sleeves neither sell it at the close nor
+open a second core position on top; `guard` writes the exit ticket when the stop, a 2R target, the session
+limit or a kill switch is hit. A guided entry starts `pending` and `record-fills` flips it to `open` at the
+real fill price. Never add a guided name to `approved.json` without an owner instruction recorded in
+`docs/DECISIONS.md`.
 
 ## Playbooks: one action plan per setup (owner rule, 17 Nov)
 No single recipe fits every stock or ETF. Every catalyst idea names a playbook from `config/active.yaml`
@@ -96,6 +106,7 @@ section shows every name the desk can act on with its status (`armed`, `near`, `
 | `state/kill_tickets.json` | Risk Officer (`guard`) | Executor |
 | `state/exit_tickets.json` | Risk Officer (`guard`) | Executor |
 | `state/catalyst_book.json` | `record-fills` | Risk Officer, Orchestrator |
+| `state/guided.json` | owner/orchestrator (D24), `record-fills` | `plan`, `guard` |
 | `state/ideas.json` | Strategist | `ideas` (then cleared) |
 | `state/override.json` | owner (`ballast override`) | `ideas` (same day only; consumed once) |
 | `state/attention.json` | Risk Officer (`guard`) | Orchestrator, dashboard (ACTION REQUIRED banner) |

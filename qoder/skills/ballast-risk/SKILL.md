@@ -1,7 +1,7 @@
 ---
 name: ballast-risk
 description: Risk Officer playbook for Ballast (risk check and hourly guard). Active-profile limits, kill switches, account checks, how to review a plan, when to veto, and how to write the risk notes judges will read.
-version: 3.1.0
+version: 3.2.0
 ---
 
 # Ballast risk playbook (Active profile)
@@ -79,7 +79,9 @@ The orchestrator starts this run and sends you the message; you own the check, i
 2. If `mode` is `kill_day` or `kill_dd` and `kill_tickets` is not empty: commit and push the kill tickets,
    then tell the orchestrator: "kill tickets ready; send the Executor". You hold no order permission.
 3. If `mode` is `soft`: note it; the next plan is smaller automatically.
-4. If a catalyst position hits its stop, target or flat-by, `guard` writes `exit_tickets.json`; tell the
+4. If a **guided** position (owner-directed, `state/guided.json`) hits its stop, target or 10-session limit,
+   or the day is a kill, `guard` writes an `exit_tickets.json` SELL for it in the same run. Those tickets are
+   the only stop a guided position has (moomoo paper has no broker stops). If a catalyst position hits its stop, target or flat-by, `guard` writes `exit_tickets.json`; tell the
    orchestrator the same way. `guard` also trails each catalyst stop by its playbook (`trail_moves`):
    breakeven at +1R, then 1.5-2 ATR behind the high (gap fades and opening-range breaks have no trail).
    Never widen a stop the guard has tightened.
