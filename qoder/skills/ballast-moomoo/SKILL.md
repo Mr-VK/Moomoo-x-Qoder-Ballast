@@ -1,7 +1,7 @@
 ---
 name: ballast-moomoo
 description: Use the moomoo MCP (https://mcp.moomoo.com/mcp) for Ballast. Exact sim_trade_* and quote_* calls to read the paper account, get bars and quotes, and place approved orders; rate limits, errors and safety rules.
-version: 2.2.0
+version: 2.2.1
 ---
 
 # moomoo MCP for Ballast
@@ -19,6 +19,9 @@ disabled for every Ballast agent; if one ever appears callable, do not call it a
   `account_type` 1 (practice) for experiments. The discovery run **proposes** the account; the owner binds it
   with `python -m ballast bind-account ...`, which writes `state/moomoo.json` and freezes `state/contest.json`.
   Never assume a binding exists; run `python -m ballast account-check` first.
+  Once bound, every `sim_trade_*` call takes `acc_id` and `market` from `state/moomoo.json` — read that file,
+  do not re-scan `sim_trade_account_list` at order time (a practice and a contest account can both be
+  market-100; the binding is the choice).
 - **Two paper accounts exist on the owner's login (17 Nov).** The old practice account belongs to Project Alpha
   and is listed in `state/blocked_accounts.json`: never read, order, modify or cancel on it, even if
   `sim_trade_account_list` shows it. Ballast trades only the new contest account the owner binds. Before every

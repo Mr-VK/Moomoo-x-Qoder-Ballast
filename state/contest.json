@@ -1,10 +1,10 @@
 {
-  "start_equity": 999996.24,
-  "start_at": "2026-11-16T16:44:36+00:00",
-  "account_id": "1506464",
+  "start_equity": 100000.0,
+  "start_at": "2026-11-17T07:50:53+00:00",
+  "account_id": "5829963",
   "market": 100,
-  "account_type": 1,
-  "title": "US Margin Account [Paper Trading]",
-  "contest": false,
+  "account_type": 2,
+  "title": "Moomoo x Qoder AI Paper Trading Agent Challenge",
+  "contest": true,
   "source": "owner"
 }

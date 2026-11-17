@@ -296,3 +296,17 @@ Do not edit another agent's files. If two threads need the same file, the Orches
 - Why: owner is waiting for the contest account details before going live.
 - Next: on the contest account id/title, run `bind-account --contest`, `account-check --require-contest`, then `--unpause`. If unpause happens after a cron slot, trigger `ballast-premarket` by hand once so the day starts from a fresh state.
 - Evidence: 14/14 deployments `status: paused`; local dashboard on 127.0.0.1:8765 stopped.
+
+### 2026-11-17T07:51Z orchestrator (contest account bound)
+- Did: found the challenge account in `sim_trade_account_list` — `5829963`, "Moomoo x Qoder AI Paper Trading
+  Agent Challenge", `market_id` 100, `account_type` 2 — verified $100,000 cash / no positions, bound it with
+  `bind-account --contest` (practice account `1506464` state archived to `archive/bind_1506464_*`), ingested the
+  cash/position payloads, `account-check --require-contest` `ok: true`, regenerated `reports/status.json` and the
+  dashboard. Made `state/moomoo.json` the single source of `acc_id` in the moomoo skill (2.2.1).
+- Found: both market-100 paper accounts now exist (1 = practice, 2 = contest), so an agent that re-scans the
+  account list could pick the wrong one; the binding is the only choice the agents use.
+- Next: `qoder_deploy.py --apply --update` (skill 2.2.1) then `--apply --unpause`; first cron is
+  `ballast-premarket` 08:45 ET today.
+- Blocked: cloud calls need `QODER_PAT` in the owner's shell (not stored here).
+- Evidence: `state/moomoo.json`, `state/contest.json` (start $100,000), `state/account.json` (cash 100,000,
+  0 positions), `state/journal/notes.jsonl` (bind + ingest rows).
