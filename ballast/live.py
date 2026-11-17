@@ -240,7 +240,9 @@ def guard(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
         have = acct["positions"].get(sym, 0)
         if (b[sym]["qty"] > 0 and have <= 0) or (b[sym]["qty"] < 0 and have >= 0):
             store.log("fills", {"day": str(day.date()), "symbol": sym, "side": "CLOSE", "qty": abs(b[sym]["qty"]),
-                                "price": px.get(sym), "note": "position gone from account: take-profit or manual close"})
+                                "price": px.get(sym), "sleeve": "catalyst",
+                                "reason": "catalyst exit filled outside the desk (take-profit or manual close)",
+                                "note": "position gone from account: take-profit or manual close"})
             b.pop(sym)
     store.write("catalyst_book.json", b)
     if (cfg.get("catalyst") or {}).get("enabled") and book():
@@ -290,13 +292,24 @@ def ideas(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
 
 
 def record_fills(cfg: Cfg) -> dict:
+    """Journal the Executor's fills with the reason that caused each one, so the dashboard and the trade
+    history can explain every entry and exit without re-reading the plan."""
     fills = store.read("fills.json", []) or []
     by_id = {r["id"]: r for r in store.read_log("orders") if r.get("id")}
     b = book()
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     for f in fills:
         f["symbol"] = store.clean_symbol(f["symbol"])
-        store.log("fills", f)
         t = by_id.get(f.get("ticket_id"))
+        if not f.get("ts"):                                  # the Executor writes the day; time it now
+            f["ts"] = now
+        if t:
+            for k in ("sleeve", "action", "reason", "score", "idea_id", "playbook", "horizon",
+                      "position_side", "underlying", "stop", "target"):
+                if t.get(k) is not None:
+                    f.setdefault(k, t[k])
+        f.setdefault("sleeve", "core")
+        store.log("fills", f)
         if t and t.get("sleeve") == "catalyst" and int(f.get("qty") or 0) > 0:
             b = catalyst.apply_fill(b, t, f)
     store.write("catalyst_book.json", b)

@@ -24,7 +24,7 @@ padding:6px 10px;font:inherit;cursor:pointer}button:hover{border-color:var(--acc
 .banner.warn{background:color-mix(in srgb,var(--warn) 12%,var(--card));color:var(--warn)}
 .banner.bad{background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad)}
 main{padding:14px 18px 28px;max-width:1100px;margin:0 auto}
-h2{font-size:15px;margin:22px 0 8px}
+h2{font-size:15px;margin:22px 0 8px;scroll-margin-top:70px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .tile .k{font-size:12px;color:var(--muted)}.tile .v{font-size:20px;font-weight:650;margin-top:2px}
@@ -45,6 +45,15 @@ th{color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}
 .score i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px}
 .score b{position:absolute;top:-2px;bottom:-2px;left:70%;width:2px;background:var(--warn)}
 .note{padding:6px 0;border-bottom:1px solid var(--line)}.note:last-child{border-bottom:0}
+.num.ok{color:var(--ok)}.num.bad{color:var(--bad)}
+button.info{border:0;background:var(--chip);color:var(--muted);border-radius:50%;width:20px;height:20px;
+padding:0;font:600 11px/20px -apple-system,Segoe UI,Roboto,sans-serif;text-align:center;cursor:pointer}
+button.info:hover{color:var(--accent)}
+tr.detail td{background:color-mix(in srgb,var(--accent) 7%,var(--card));white-space:normal;overflow-wrap:anywhere}
+table.trades th,table.trades td{white-space:normal;overflow-wrap:anywhere}
+.why{display:grid;grid-template-columns:118px 1fr;gap:4px 12px;font-size:12.5px;padding:2px 0}
+.why div{overflow-wrap:anywhere}
+.why b{color:var(--muted);font-weight:600}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:0 18px 24px}
 @media(max-width:520px){.tile .v{font-size:17px}th,td{padding:5px}}
 </style></head><body>
@@ -57,6 +66,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 18px 24px}
 <section><h2>Equity</h2><div class="panel" id="curve"></div></section>
 <section><h2>Agents</h2><div class="agents" id="agents"></div></section>
 <section><h2>Positions</h2><div class="panel" id="positions"></div></section>
+<section><h2>Trade history <span class="muted">(closed trades; the i shows why it was opened and why it closed)</span></h2>
+<div class="muted" id="tstats" style="margin-bottom:6px"></div><div class="panel" id="trades"></div></section>
 <section><h2>Ideas scored today <span class="muted">(bar marks the entry threshold)</span></h2>
 <div class="panel" id="ideas"></div></section>
 <section><h2>Desk notes</h2><div class="panel" id="notes"></div></section>
@@ -75,6 +86,34 @@ const cls = v => Number(v) > 0 ? "ok" : Number(v) < 0 ? "bad" : "";
 const esc = t => String(t == null ? "" : t);
 function el(tag, c, text) { const e = document.createElement(tag); if (c) e.className = c;
   if (text != null) e.textContent = esc(text); return e; }
+function grid(box, cols, rows, detail, cls) {
+  box.innerHTML = ""; if (!rows || !rows.length) { box.appendChild(el("p", "muted", "None.")); return; }
+  const t = el("table"), hr = el("tr"); if (cls) t.className = cls;
+  cols.forEach(c => hr.appendChild(el("th", null, c[0])));
+  t.appendChild(hr);
+  rows.forEach(r => {
+    const tr = el("tr"); let btn = null;
+    cols.forEach((c, i) => {
+      const v = typeof c[1] === "function" ? c[1](r) : r[c[1]], td = el("td");
+      if (v && v.nodeType) td.appendChild(v); else td.textContent = v == null ? "" : esc(v);
+      if (detail && i === 0) {
+        btn = el("button", "info", "i"); btn.title = "Why this trade";
+        td.appendChild(document.createTextNode(" ")); td.appendChild(btn);
+      }
+      tr.appendChild(td);
+    });
+    t.appendChild(tr);
+    if (!detail) return;
+    const dr = el("tr", "detail"); dr.style.display = "none";
+    const dd = el("td"); dd.colSpan = cols.length;
+    const w = el("div", "why");
+    detail(r).forEach(([k, v]) => { w.appendChild(el("b", null, k)); w.appendChild(el("div", null, v)); });
+    dd.appendChild(w); dr.appendChild(dd); t.appendChild(dr);
+    btn.onclick = () => { dr.style.display = dr.style.display === "none" ? "" : "none"; };
+  });
+  box.appendChild(t);
+}
+function num(v, d) { return (Number(v) >= 0 ? "+" : "") + Number(v).toFixed(d); }
 function table(box, cols, rows) {
   box.innerHTML = ""; if (!rows || !rows.length) { box.appendChild(el("p", "muted", "None.")); return; }
   const t = el("table"), hr = el("tr");
@@ -132,6 +171,11 @@ function tiles() {
   add("Peak equity", money(S.peak_equity), "manual stop: " + (S.stop_file ? "SET" : "no"));
   add("Catalyst at risk", money(catRisk), "to stops, open trades",
       catRisk > 200 ? "warn" : "");
+  const ts = S.trade_stats || {};
+  add("Trades", (ts.closed || 0) + " closed",
+      ts.closed ? "win " + Math.round((ts.win_rate || 0) * 100) + "% | PF " +
+        (ts.profit_factor == null ? "n/a" : ts.profit_factor) : "none yet",
+      ts.realized > 0 ? "ok" : ts.realized < 0 ? "bad" : "");
 }
 function curve() {
   const box = $("curve"), rows = S.equity_curve || [];
@@ -168,15 +212,50 @@ function agents() {
   });
 }
 function positions() {
-  table($("positions"), [["Symbol", "symbol"], ["Sleeve", r => r.sleeve || ""], ["Qty", "qty"],
+  grid($("positions"), [["Symbol", "symbol"], ["Sleeve", r => r.sleeve || ""], ["Qty", "qty"],
     ["Price", r => r.price == null ? "" : money2(r.price)],
-    ["Day", r => r.day_pct == null ? "" : (r.day_pct > 0 ? "+" : "") + r.day_pct.toFixed(2) + "%"],
+    ["Day", r => r.day_pct == null ? "" : num(r.day_pct, 2) + "%"],
     ["Weight", r => r.weight == null ? "" : pct(r.weight, 1)],
     ["Entry", r => r.entry == null ? "" : money2(r.entry)], ["Stop", r => r.stop == null ? "" : money2(r.stop)],
     ["Target", r => r.target == null ? "" : money2(r.target)],
     ["Unrealized", r => r.unrealized == null ? "" : money2(r.unrealized)],
-    ["Unrl %", r => r.unrealized_pct == null ? "" : (r.unrealized_pct > 0 ? "+" : "") + r.unrealized_pct.toFixed(2) + "%"],
-    ["At risk", r => r.at_risk ? money(r.at_risk) : ""]], S.positions);
+    ["Unrl %", r => r.unrealized_pct == null ? "" : num(r.unrealized_pct, 2) + "%"],
+    ["At risk", r => r.at_risk ? money(r.at_risk) : ""]], S.positions,
+    r => [["Why entered", r.entry_reason || r.reason || "not recorded"],
+          ["Opened", ((r.entry_date || "") + " " + (r.entry_at || "")).trim() + " ET"],
+          ["Playbook / score", [r.playbook, r.score != null ? "score " + r.score : ""].filter(Boolean).join(" · ") || "—"],
+          ["Risk", [r.stop != null ? "stop " + money2(r.stop) : "", r.target != null ? "target " + money2(r.target) : "",
+                    r.horizon ? "horizon " + r.horizon : ""].filter(Boolean).join(" · ") || "—"]]);
+}
+function twoLines(a, b, cls2) {
+  const d = el("div"), l1 = el("div"), l2 = el("div", cls2 || "muted");
+  if (a && a.nodeType) l1.appendChild(a); else l1.textContent = a == null ? "" : a;
+  if (b && b.nodeType) l2.appendChild(b); else l2.textContent = b == null ? "" : b;
+  d.appendChild(l1); if (b != null && b !== "") d.appendChild(l2);
+  return d;
+}
+function tradeHistory() {
+  const st = S.trade_stats || {}, rows = S.trades || [];
+  $("tstats").textContent = !rows.length ? "" :
+    rows.length + " closed · win " + Math.round((st.win_rate || 0) * 100) + "% · avg win " +
+    (st.avg_win == null ? "n/a" : money2(st.avg_win)) + " · avg loss " +
+    (st.avg_loss == null ? "n/a" : money2(st.avg_loss)) + " · profit factor " +
+    (st.profit_factor == null ? "n/a" : st.profit_factor) + " · realized " + money2(st.realized || 0);
+  grid($("trades"), [["Symbol", "symbol"], ["Side", r => twoLines(r.side, r.sleeve || "")], ["Qty", "qty"],
+    ["Entry", r => twoLines((r.entry_day || "").slice(5) + " " + (r.entry_at || ""), money2(r.entry))],
+    ["Exit", r => twoLines((r.exit_day || "").slice(5) + " " + (r.exit_at || ""), money2(r.exit))],
+    ["P&L", r => twoLines(el("span", "num " + cls(r.pnl), num(r.pnl, 2)), num(r.ret_pct, 2) + "%",
+                        "num " + cls(r.pnl))]],
+    rows, r => [["Entered", (r.entry_day || "") + " " + (r.entry_at || "") + " ET · " + r.side + " " + r.qty +
+                 " @ " + money2(r.entry) + " (" + (r.sleeve || "core") + ")"],
+                ["Why entered", r.entry_reason || "not recorded"],
+                ["Playbook / score", [r.playbook, r.score != null ? "score " + r.score : ""].filter(Boolean).join(" · ") || "—"],
+                ["Exited", (r.exit_day || "") + " " + (r.exit_at || "") + " ET @ " + money2(r.exit)],
+                ["Held", r.hold || "n/a"],
+                ["Why exited", r.exit_reason || "not recorded"],
+                ["Result", r.outcome + " · " + num(r.pnl, 2) + " (" + num(r.ret_pct, 2) + "%) in " + (r.hold || "n/a")],
+                ["Tickets", [r.entry_ticket, r.exit_ticket].filter(Boolean).join(" -> ") || "—"],
+                ["Idea", r.entry_id || "—"]], "trades");
 }
 function ideas() {
   const box = $("ideas"); box.innerHTML = "";
@@ -218,7 +297,7 @@ function tape() {
     ["Price", r => r.price == null ? "" : money2(r.price)], ["Ticket", r => r.ticket_id || r.order_id || ""]],
     S.fills_today);
 }
-function render() { header(); freshness(); tiles(); curve(); agents(); positions(); ideas(); notes(); tape(); }
+function render() { header(); freshness(); tiles(); curve(); agents(); positions(); tradeHistory(); ideas(); notes(); tape(); }
 let next = Date.now() + REFRESH_MIN * MIN;
 function tick() { const left = Math.max(0, next - Date.now());
   $("countdown").textContent = "auto refresh in " + Math.ceil(left / MIN) + " min";

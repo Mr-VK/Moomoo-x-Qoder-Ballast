@@ -315,4 +315,4 @@ def build_plan(cfg: Cfg, bars: dict[str, pd.DataFrame], day: pd.Timestamp, mode:
     w = {s: round(x, 4) for s, x in w.items() if x > 0.0005}
     diag["gross_risk"] = round(sum(x for s, x in w.items() if s != cfg.universe.ballast), 4)
     diag["positions"] = len([s for s in w if s != cfg.universe.ballast])
-    return Plan(day, w, {s: reasons.get(s, "") for s in w}, diag, new_mr)
+    return Plan(day, w, reasons, diag, new_mr)

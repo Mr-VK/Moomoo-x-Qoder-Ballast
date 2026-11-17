@@ -40,7 +40,9 @@ def make_tickets(cfg: Cfg, day: str, weights: dict[str, float], positions: dict[
         out.append({"id": f"{day}-{s}-{uuid.uuid4().hex[:6]}", "day": day, "symbol": s, "side": side,
                     "qty": int(abs(dq)), "limit": limit, "order_type": "LIMIT", "tif": "DAY",
                     "est_value": round(abs(dq) * px, 2), "target_weight": target_w,
-                    "reason": (reasons or {}).get(s, "rebalance")})
+                    "sleeve": "core", "action": "close" if full_exit else "open" if new_open else "rebalance",
+                    "reason": (reasons or {}).get(s) or
+                              ("exit: plan target is zero" if full_exit else "rebalance to target weight")})
     return sorted(out, key=lambda t: t["side"] != "SELL")
 
 

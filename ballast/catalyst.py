@@ -146,7 +146,7 @@ def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd
               "target": round(float(idea.get("option_target") or prem * 2.0) if opt else float(idea["target"]), 2),
               "underlying_stop": float(idea["stop"]), "underlying_target": float(idea["target"]),
               "money_at_risk": round(at_risk, 2), "score": sc["score"], "reason": idea.get("catalyst", ""),
-              "sources": idea.get("sources", [])}
+              "playbook": idea.get("playbook", ""), "sources": idea.get("sources", [])}
         tk["est_value"] = round(tk["qty"] * tk["limit"] * (100 if opt else 1), 2)
         row["decision"] = f"take: score {sc['score']}, qty {qty}, risk ${at_risk:,.0f}"
         scored.append(row)
@@ -231,7 +231,7 @@ def apply_fill(book: dict, ticket: dict, fill: dict) -> dict:
             b["qty"] = sign * tot
         else:
             book[sym] = {k: ticket.get(k) for k in ("underlying", "instrument", "horizon", "stop", "target",
-                                                    "money_at_risk", "idea_id", "score", "reason")}
+                                                    "money_at_risk", "idea_id", "score", "reason", "playbook")}
             book[sym].update({"qty": sign * q, "entry": px, "opened": fill.get("day") or ticket["day"],
                               "side": ticket.get("position_side", "long"), "ticket_id": ticket["id"]})
     else:

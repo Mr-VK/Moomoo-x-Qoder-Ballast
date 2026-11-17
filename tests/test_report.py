@@ -42,6 +42,24 @@ def test_dashboard_escapes_script_breakout(state_dir):
     assert "\\u003c/script>" in html
 
 
+def test_dashboard_has_trade_history_with_rationale(state_dir):
+    from ballast import report
+    st = _status(trades=[{"symbol": "AAPL", "side": "long", "sleeve": "core", "qty": 10,
+                          "entry": 100.0, "entry_day": "2026-11-17", "entry_at": "09:31",
+                          "exit": 110.0, "exit_day": "2026-11-17", "exit_at": "15:20", "hold": "5h 49m",
+                          "pnl": 100.0, "ret_pct": 10.0, "outcome": "win",
+                          "entry_reason": "stock_dip entry: RSI(2) 4.0", "exit_reason": "recovered above 5-day",
+                          "playbook": "pullback_bounce", "score": 0}],
+                 trade_stats={"closed": 1, "wins": 1, "losses": 0, "win_rate": 1.0,
+                              "avg_win": 100.0, "avg_loss": None, "profit_factor": None,
+                              "expectancy": 100.0, "realized": 100.0})
+    report.OUT.mkdir(parents=True, exist_ok=True)
+    (report.OUT / "status.json").write_text(json.dumps(st))
+    html = report.write_dashboard().read_text()
+    assert "Trade history" in html and "Why entered" in html and "Why exited" in html
+    assert "function tradeHistory" in html and "trade_stats" in html
+
+
 def test_dashboard_without_status_is_a_noop(state_dir):
     from ballast import report
     assert report.write_dashboard() is None
