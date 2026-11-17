@@ -86,3 +86,13 @@ def test_backtest_runs(cfg, bars, state_dir):
     res = backtest.run(cfg, bars)
     assert res["summary"]["days"] > 200 and res["contest_windows"]["sessions"] == 8
     assert res["curve"]["gross_risk"].max() <= cfg.portfolio.max_gross_risk + cfg.calendar.extra_weight + 0.03
+
+
+def test_blocked_account_cannot_be_bound_or_pass_check(cfg, state_dir):
+    import pytest
+    from ballast import live, store
+    store.write("blocked_accounts.json", {"accounts": {"111": "Alpha's account"}})
+    with pytest.raises(ValueError):
+        live.bind_account(cfg, "111")
+    store.write("moomoo.json", {"account_id": "111", "market": 100, "account_type": 1, "contest": True})
+    assert any("blocked" in p for p in live.account_check(cfg)["problems"])

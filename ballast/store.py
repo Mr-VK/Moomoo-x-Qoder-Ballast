@@ -83,6 +83,12 @@ def binding() -> dict:
     return read("moomoo.json", {}) or {}
 
 
+def blocked_accounts() -> dict:
+    """Paper accounts Ballast must never bind or trade (e.g. the practice account Project Alpha uses).
+    `state/blocked_accounts.json`: {"accounts": {"<id>": "<why>"}}."""
+    return {str(k): v for k, v in (read("blocked_accounts.json", {}) or {}).get("accounts", {}).items()}
+
+
 def contest_snapshot() -> dict:
     return read("contest.json", {}) or {}
 

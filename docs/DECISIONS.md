@@ -2,6 +2,14 @@
 
 Newest first. Change a decision by adding a new entry; never edit history.
 
+## 2026-11-17: the old practice account is Project Alpha's; Ballast is blocked from it
+The owner now has two paper accounts on one moomoo login: the old one stays with Project Alpha, the new one is
+for the contest (connected separately through the MCP). Qoder.
+- `state/blocked_accounts.json` lists the old account. `bind-account` refuses a blocked id and `account-check`
+  fails while one is bound or ingested, so no trading step can run against Alpha's account.
+- The 16 Nov practice trades stay in Alpha's account; Ballast does not manage or close them.
+- The contest starts clean when the new account is bound (HANDOFF §5).
+
 ## 2026-11-17: three workers plus one orchestrator; sources documented; copy trading is out
 Owner: "I don't think we need 6 agents. Stick to 3 agents and an orchestrator." Also asked for the source list
 and whether moomoo's leaderboard copy button can be a strategy.

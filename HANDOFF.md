@@ -10,6 +10,7 @@ cutover and daily runbooks are in §5-§6. If you are an agent, append a note in
 
 | Date | Owner input | Status |
 |---|---|---|
+| 17 Nov | Two paper accounts now sit on the owner's moomoo login. The **old practice account belongs to Project Alpha: do not touch it.** The **new account is for the Qoder contest**, connected separately through the MCP. | Old account `1506464` added to `state/blocked_accounts.json`: `bind-account` refuses it and `account-check` fails while it is bound, so every trading step stops until the new account is bound (§5). The five 16 Nov practice trades (EMR, GM, ITT, XLY, SGOV exit) stay in Alpha's account; Ballast will not manage or close them |
 | 17 Nov | "Please go ahead with the trades proposed above to exit SGOV and enter the others. Its approved" — explicit authorisation for the five-ticket paper set. | Executed 16 Nov 12:44 ET: SGOV 6,959 @ 100.571; EMR 921 @ 161.64; GM 1,765 @ 84.20; ITT 724 @ 207.62; XLY 1,261 @ 118.31. Fills journaled, account re-ingested, EOD written |
 | 17 Nov | Massive key now in `~/AlphaTrading/.env`; asked which history tier it is on and whether the cloud agents are set up. | Probed: **Basic** (499 daily bars, ~2 years, delayed). Cloud agents not deployed: needs `QODER_PAT` + `QODER_GITHUB_TOKEN` |
 | 17 Nov | Owner rules: max **4-6 open positions**; no position above **20-25% of equity**; balance **ETFs and stocks**; leveraged ETFs/options only when the reward:risk permits; when the book is full, exit a winning trade (option 1) or a loser running toward its stop (option 2) before opening another; **70% confidence** minimum per trade, and if nothing traded in the first 30 minutes the desk must flag it for a **manual override**; reward:risk at least **2:1 to 3:1**. Owner called the 70% SGOV sleeve a blunder: it was our own config choice and it is now removed. | Implemented as D21: `config/active.yaml`, `plan` rotation, `risk-check` ceilings, `catalyst` score/R:R gates, `override`/`attention`; skills and docs realigned |
@@ -181,7 +182,8 @@ for bar refresh and news.
 Run this after the owner provides the contest account. It archives the practice journal and starts a
 clean contest journal; it does not change any strategy or prompt.
 
-1. Ask MCP for the paper account list and confirm: US market (`market=100`), type 1 or 2, title contains
+1. Ask MCP for the paper account list. Ignore any account in `state/blocked_accounts.json` (Alpha's practice
+   account). Confirm the new contest account: US market (`market=100`), type 1 or 2, title contains
    "paper", and the starting equity. Never use a live account.
 2. Bind it (this archives the old state under `state/archive/`):
    ```bash

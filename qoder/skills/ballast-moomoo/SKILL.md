@@ -19,6 +19,11 @@ disabled for every Ballast agent; if one ever appears callable, do not call it a
   `account_type` 1 (practice) for experiments. The discovery run **proposes** the account; the owner binds it
   with `python -m ballast bind-account ...`, which writes `state/moomoo.json` and freezes `state/contest.json`.
   Never assume a binding exists; run `python -m ballast account-check` first.
+- **Two paper accounts exist on the owner's login (17 Nov).** The old practice account belongs to Project Alpha
+  and is listed in `state/blocked_accounts.json`: never read, order, modify or cancel on it, even if
+  `sim_trade_account_list` shows it. Ballast trades only the new contest account the owner binds. Before every
+  order, the `acc_id` you pass must equal `account_id` in `state/moomoo.json`; if it does not, or
+  `account-check` fails, place nothing and report it.
 - **Shorts:** the Active profile allows shorts through catalyst tickets only (liquid large caps or inverse
   ETFs with a bearish catalyst). The Executor sells short with `order_side: 2` when the ticket says
   `position_side: "short"`. If the paper account rejects it, record the error and move on.

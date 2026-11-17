@@ -341,6 +341,9 @@ def bind_account(cfg: Cfg, account_id: str, market: int = 100, account_type: int
                  source: str = "owner") -> dict:
     """Bind the paper account used by every order path. Switching to a different account archives the old state
     and starts a clean contest journal, so the practice experiments never leak into the contest report."""
+    blocked = store.blocked_accounts()
+    if str(account_id) in blocked:
+        raise ValueError(f"account {account_id} is blocked for Ballast: {blocked[str(account_id)]}")
     old = store.binding()
     switched = bool(old.get("account_id")) and str(old["account_id"]) != str(account_id)
     do_reset = reset or switched
@@ -443,6 +446,11 @@ def account_check(cfg: Cfg, require_contest: bool = False) -> dict:
     problems = []
     if not b:
         problems.append("no state/moomoo.json binding: run bind-account")
+    blocked = store.blocked_accounts()
+    if b and str(b.get("account_id")) in blocked:
+        problems.append(f"bound account {b['account_id']} is blocked for Ballast: {blocked[str(b['account_id'])]}")
+    if a and str(a.get("account_id")) in blocked:
+        problems.append(f"account snapshot is from blocked account {a['account_id']}")
     if require_contest and not b.get("contest"):
         problems.append("the bound account is not marked contest=true")
     if b and int(b.get("market") or 0) != 100:
