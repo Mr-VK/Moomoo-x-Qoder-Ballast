@@ -80,6 +80,11 @@ def main(argv: list[str] | None = None) -> int:
     ic.add_argument("--raw", required=True)
     ac = sub.add_parser("account-check", help="verify the binding and latest account snapshot")
     ac.add_argument("--require-contest", action="store_true")
+    lk = sub.add_parser("link-check", help="record whether the moomoo MCP link answered (dashboard pill)")
+    lk.add_argument("--fail", action="store_true", help="the last call failed")
+    lk.add_argument("--tool", default="", help="the MCP tool that was called")
+    lk.add_argument("--error", default="", help="the error text")
+    lk.add_argument("--note", default="", help="free-text context")
     sub.add_parser("account", help="show the binding, contest start and latest account snapshot")
     sb = sub.add_parser("seed-bars", help="install the shipped recent-bar seed into data/bars")
     sb.add_argument("--target", default=None)
@@ -156,6 +161,8 @@ def main(argv: list[str] | None = None) -> int:
         _print(res)
         if not res["ok"]:
             return 1
+    elif a.cmd == "link-check":
+        _print(live.link_check(not a.fail, a.tool, a.error, a.note))
     elif a.cmd == "account":
         try:
             acct = store.account()
@@ -223,7 +230,7 @@ def main(argv: list[str] | None = None) -> int:
         store.write("snapshot.json", snap)
         _print({"day": str(today.date()), "symbols": len(snap), "missing": [s for s in symbols(cfg) if s not in snap]})
     if a.cmd in ("plan", "risk-check", "guard", "record-fills", "eod", "ideas", "book-set-tp", "status", "stop",
-                 "resume"):
+                 "resume", "link-check", "ingest-account"):
         try:
             report.write_status(cfg)               # reports/status.json for the monitoring dashboard
         except Exception as e:                     # never let monitoring break a trading step

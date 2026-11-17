@@ -1,7 +1,7 @@
 ---
 name: ballast-moomoo
 description: Use the moomoo MCP (https://mcp.moomoo.com/mcp) for Ballast. Exact sim_trade_* and quote_* calls to read the paper account, get bars and quotes, and place approved orders; rate limits, errors and safety rules.
-version: 2.2.1
+version: 2.3.0
 ---
 
 # moomoo MCP for Ballast
@@ -121,3 +121,15 @@ calls you would make and stop. Check the file's `day` is today (ET). Then, **sel
   catalyst tickets marked `session` pre/post, LIMIT only.
 - No new intraday catalyst entry after 15:10 ET (12:10 on 27 Nov). Exits, kills and take-profit orders can
   still be placed; the flat-by rule blocks entries, not risk reduction.
+
+## Link health: record every moomoo call (D25, 17 Nov)
+The desktop connector tears the **whole** server down when one trading-plane call is rejected; quotes then fail
+too. So treat every moomoo touch as a health probe and record it:
+- Success: `python -m ballast link-check --ok --tool <tool>` (writes `state/link.json`; the dashboard shows a
+  green "moomoo ok 2m" pill).
+- Failure (e.g. `-32603`, or "needs-auth"): do **not** retry in a loop. Run once
+  `python -m ballast link-check --fail --tool <tool> --error "<text>"`, stop calling trading tools, and report
+  it. The dashboard turns the pill red and raises a banner; the owner re-authorizes.
+- Never call account/trade tools speculatively when quotes are working: one rejected call costs the whole link.
+- The cloud agents carry a separate vault credential, so the desktop drop does not stop scheduled runs; it only
+  blinds the manual session.

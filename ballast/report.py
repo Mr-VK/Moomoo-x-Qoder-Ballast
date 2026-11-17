@@ -233,6 +233,7 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         "mode": state.get("mode_today", "normal"), "peak_equity": state.get("peak_equity"),
         "drawdown": round(eq / float(state.get("peak_equity") or eq) - 1, 5),
         "stop_file": store.stop_requested(), "positions": positions,
+        "link": store.read("link.json", {}) or None,
         "positions_summary": {"count": len(positions), "value": round(pv, 2),
                               "cost": round(pcost, 2) if pcost else None, "unrealized": round(pun, 2),
                               "unrealized_pct": round(pun / pcost * 100, 2) if pcost else None,
@@ -319,7 +320,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 18px 24px}
 @media(max-width:520px){.tile .v{font-size:17px}th,td{padding:5px}}
 </style></head><body>
 <header><div><span class="brand"><strong>Ballast</strong></span><span class="sub" id="profile"></span></div>
-<div class="hdr-right"><span class="pill" id="fresh"></span><span class="pill" id="mode"></span>
+<div class="hdr-right"><span class="pill" id="fresh"></span><span class="pill" id="link"></span><span class="pill" id="mode"></span>
 <span class="time" id="asof"></span><button id="refresh">Refresh now</button>
 <button id="theme" title="Light / dark">&#9681;</button><span class="time" id="countdown"></span></div></header>
 <div class="banner ok" id="banner"></div><main>
@@ -406,15 +407,23 @@ const etTime = ts => !ts ? "" : new Date(ts).toLocaleTimeString("en-US", {timeZo
   hour:"2-digit", minute:"2-digit", second:"2-digit"});
 function freshness() {
   const m = ageMin(), open = marketOpen(new Date()), b = $("banner"), f = $("fresh");
+  const L = S.link || {}, lm = L.ts ? (Date.now() - new Date(L.ts)) / MIN : null;
   let kind = "ok", text;
   if (S.stop_file) { kind = "bad"; text = "MANUAL STOP is set. The next guard run flattens risk and blocks new entries."; }
   else if (S.attention && S.attention.detail) { kind = "warn"; text = "ACTION REQUIRED: " + S.attention.detail; }
   else if (!open) { kind = "warn"; text = "Market is closed (ET). Last update " + ago(m) + "."; }
+  else if (L.ok === false) { kind = "bad"; text = "moomoo link DOWN" +
+    (L.last_ok ? " since " + ago((Date.now() - new Date(L.last_ok)) / MIN) : "") +
+    (L.error ? " (" + L.error + ")" : "") + ": the agents cannot read the account. Re-authorize the moomoo connector."; }
   else if (m > 30) { kind = "bad"; text = "STALE: last update " + ago(m) + " during market hours. Check the agents."; }
   else if (m > 15) { kind = "warn"; text = "Aging: last update " + ago(m) + "."; }
   else { text = "Live: updated " + ago(m) + "."; }
   b.className = "banner " + kind; b.textContent = text;
   f.className = "pill " + kind; f.textContent = S.stop_file ? "STOP" : !open ? "closed" : m > 30 ? "stale" : "fresh";
+  const lp = $("link");
+  if (!lm) { lp.className = "pill warn"; lp.textContent = "moomoo: unknown"; }
+  else if (L.ok === false) { lp.className = "pill bad"; lp.textContent = "moomoo DOWN"; }
+  else { lp.className = "pill " + (lm <= 75 ? "ok" : "warn"); lp.textContent = "moomoo ok " + ago(lm); }
 }
 function header() {
   const mode = S.mode || "normal";

@@ -254,3 +254,13 @@ authorisation recorded here and in the orders journal (`state/journal/orders.jso
 **Consequence:** the core dip sleeve keeps at most 4 free slots (6 minus the 2 guided); if either guided
 position closes, its symbol returns to the core plan. The catalyst sleeve is unchanged: NVDA can still be
 taken tonight if the 08:45 run scores it and the staged override admits it.
+
+## D25 - The moomoo link is health-checked and visible (Approved 17 Nov)
+The desktop moomoo connector drops whenever a trading-plane call is rejected (`-32603`): the Qoder runtime marks
+the whole server `needs-auth` and quote calls fail with it. Evidence in the connector log: drops at 09:16, 14:42
+and 14:46 UTC, each immediately after an account call; a re-authorization restores it for minutes, not hours.
+
+Rules: (1) every agent records the outcome of its moomoo calls with `python -m ballast link-check --ok|--fail`
+into `state/link.json`; (2) no retry loops on a rejected trading call; (3) the dashboard shows a link pill and a
+red banner while the link is down, so a drop is never silent; (4) scheduled trading stays on the cloud agents'
+vault credential, which is independent of the desktop connector.

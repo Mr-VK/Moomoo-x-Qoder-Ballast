@@ -421,6 +421,23 @@ def _load_json(path: str | Path):
     return json.loads(Path(path).read_text())
 
 
+def link_check(ok: bool, tool: str = "", error: str = "", note: str = "") -> dict:
+    """Record the health of the moomoo MCP link. In the desktop app one rejected trading call takes the whole
+    connector down, so every agent that touches moomoo writes the result here and the dashboard shows it."""
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    prev = store.read("link.json", {}) or {}
+    rec = {"ts": now, "ok": bool(ok), "tool": tool, "error": error, "note": note,
+           "since": prev.get("since") if prev.get("ok") == ok else now,
+           "last_ok": now if ok else prev.get("last_ok")}
+    if ok:
+        rec["account_as_of"] = (store.read("account.json", {}) or {}).get("as_of")
+    store.write("link.json", rec)
+    if not ok:
+        store.log("notes", {"role": "risk-officer",
+                            "note": f"moomoo link down: {tool or 'call'} {error}".strip()})
+    return rec
+
+
 def ingest_account(cfg: Cfg, cash_file: str | Path, positions_file: str | Path | None = None,
                    snapshot_file: str | Path | None = None) -> dict:
     """Turn raw MCP cash/positions payloads into state/account.json. This is the only account snapshot the engine
