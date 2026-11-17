@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))          # run from anywhere: the package sits next to scripts/
 ENV_FILE = Path.home() / "AlphaTrading" / ".env"
 OUT = ROOT / "reports"
+LIVE = OUT / "live"            # served copy; keeps the tracked reports/status.json untouched so pulls stay clean
 _cache: dict[str, tuple[float, dict]] = {}
 
 
@@ -81,6 +82,7 @@ def build(live: bool) -> dict:
     from ballast.config import symbols
     cfg = config.load(str(ROOT / "config" / "active.yaml"))
     universe = set(symbols(cfg))
+    report.OUT = LIVE
     p = report.write_status(cfg)
     st = json.loads(Path(p).read_text())
     if not live:
@@ -137,7 +139,7 @@ class Handler(BaseHTTPRequestHandler):
             if path in ("/", "/dashboard.html"):
                 from ballast import report
                 report.write_dashboard(build(self.server.live))
-                self._send((OUT / "dashboard.html").read_bytes(), "text/html; charset=utf-8")
+                self._send((LIVE / "dashboard.html").read_bytes(), "text/html; charset=utf-8")
             elif path == "/status.json":
                 self._send(json.dumps(build(self.server.live), default=str).encode(),
                            "application/json; charset=utf-8")

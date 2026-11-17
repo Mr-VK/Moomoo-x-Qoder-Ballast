@@ -7,3 +7,5 @@ data/
 raw/
 qoder/deployed.json
 state/*.tmp
+reports/live/
+state/dash_server.log
