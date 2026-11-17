@@ -348,6 +348,7 @@ const money2 = v => Number(v).toLocaleString(undefined, {style:"currency", curre
 const pct = (v, d=2) => (Number(v)*100).toFixed(d) + "%";
 const signed = v => (Number(v) >= 0 ? "+" : "") + pct(v);
 const sgn = v => (Number(v) >= 0 ? "+" : "\u2212") + money2(Math.abs(Number(v)));
+const pair = (a, b) => a == null && b == null ? "" : twoLines(a, b);
 const cls = v => Number(v) > 0 ? "ok" : Number(v) < 0 ? "bad" : "";
 const esc = t => String(t == null ? "" : t);
 function el(tag, c, text) { const e = document.createElement(tag); if (c) e.className = c;
@@ -472,7 +473,6 @@ function watchView() {
     (S.owner_override ? " · owner override staged for " + S.owner_override.idea_id + " (one scoring run)" : "");
   const tone = {armed: "ok", near: "warn", held: "ok", event: "warn", blocked: "", news: "", watch: ""};
   const px = v => Number(v).toFixed(2);
-  const pair = (a, b) => a == null && b == null ? "" : twoLines(a, b);
   grid($("watch"), [["Symbol", "symbol"],
     ["Theme / sleeve", r => twoLines(r.theme || r.sleeve || "",
                                      [r.theme ? r.sleeve : "", r.playbook].filter(Boolean).join(" · "))],
