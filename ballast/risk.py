@@ -99,7 +99,8 @@ def gross_of(cfg: Cfg, positions: dict[str, float], prices: dict[str, float], eq
 
 def check_orders(cfg: Cfg, tickets: list[dict], positions: dict[str, float], cash: float,
                  prices: dict[str, float], mode: str, orders_today: int = 0,
-                 equity: float | None = None) -> tuple[list[dict], list[dict]]:
+                 equity: float | None = None, occupied: dict[str, float] | None = None
+                 ) -> tuple[list[dict], list[dict]]:
     r, u, p = cfg.risk, cfg.universe, cfg.portfolio
     allowed = {u.ballast, *u.risk_assets, *(u.get("stocks") or []), *(u.get("leveraged") or [])}
     if equity is None:
@@ -108,6 +109,7 @@ def check_orders(cfg: Cfg, tickets: list[dict], positions: dict[str, float], cas
     cap_pct = float(p.get("max_position_pct", 0.25))
     max_pos = int(p.get("max_positions", 6))
     pos = dict(positions)
+    occupied = dict(positions if occupied is None else occupied)     # every sleeve: guided and catalyst fill slots too
     approved, rejected = [], []
     budget = cash
 
@@ -129,6 +131,8 @@ def check_orders(cfg: Cfg, tickets: list[dict], positions: dict[str, float], cas
             if q > pos.get(s, 0):
                 reject(t, "sell exceeds position (no shorting)"); continue
             pos[s] = pos.get(s, 0) - q
+            if pos[s] <= 0:
+                occupied.pop(s, None)
             budget += q * t["limit"]
             approved.append(t); continue
         # BUY
@@ -139,7 +143,7 @@ def check_orders(cfg: Cfg, tickets: list[dict], positions: dict[str, float], cas
             reject(t, "not enough cash after sells"); continue
         if s != u.ballast and budget - cost < reserve - 1e-6:
             reject(t, f"cash after trade would be below the {p.get('min_cash_reserve', 0):.0%} reserve"); continue
-        open_now = sum(1 for x, qty in pos.items() if qty)
+        open_now = sum(1 for qty in occupied.values() if qty)
         if pos.get(s, 0) == 0 and open_now >= max_pos:
             reject(t, f"{max_pos} open positions already; exit one before opening {s}"); continue
         new_w = (pos.get(s, 0) + q) * last / equity if equity else 1
@@ -153,6 +157,7 @@ def check_orders(cfg: Cfg, tickets: list[dict], positions: dict[str, float], cas
         if s != u.ballast and gross > cap + 0.005:
             reject(t, f"post-trade gross risk {gross:.1%} above {cap:.1%}"); continue
         pos[s] = pos.get(s, 0) + q
+        occupied[s] = pos[s]
         budget -= cost
         approved.append(t)
     return approved, rejected

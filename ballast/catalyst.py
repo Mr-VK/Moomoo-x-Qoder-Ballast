@@ -31,6 +31,7 @@ import datetime as dt
 import math
 import uuid
 
+import numpy as np
 import pandas as pd
 
 from .config import Cfg
@@ -41,7 +42,9 @@ def _ind(df: pd.DataFrame) -> dict:
     c = df["close"]
     tr = pd.concat([df["high"] - df["low"], (df["high"] - c.shift()).abs(), (df["low"] - c.shift()).abs()], axis=1).max(axis=1)
     return {"close": float(c.iloc[-1]), "sma20": float(c.rolling(20).mean().iloc[-1]),
-            "sma50": float(c.rolling(50).mean().iloc[-1]), "atr": float(tr.rolling(10).mean().iloc[-1]),
+            "sma50": float(c.rolling(50).mean().iloc[-1]),
+            "sma200": float(c.rolling(200).mean().iloc[-1]) if len(c) >= 200 else float("nan"),
+            "atr": float(tr.rolling(10).mean().iloc[-1]),
             "adv": float((c * df["volume"]).rolling(20).mean().iloc[-1])}
 
 
@@ -70,6 +73,15 @@ def score_idea(cfg: Cfg, idea: dict, df: pd.DataFrame | None) -> dict:
         fails.append(f"reward:risk {rr:.2f} below {rr_min:.1f}")
     up1, up2 = x["close"] > x["sma20"], x["sma20"] > x["sma50"]
     parts["trend"] = (10 * up1 + 10 * up2) if side == "long" else (10 * (not up1) + 10 * (not up2))
+    if side == "long" and x["atr"] > 0 and np.isfinite(x["sma200"]):
+        cushion = (e - x["sma200"]) / x["atr"]
+        need = float(k.get("long_min_cushion_atr", 1.0))
+        if cushion < need:
+            fails.append(f"entry only {cushion:.2f} ATR above the 200-day (needs {need:.1f}): no room if the "
+                         f"200-day gives way")
+        cap = float(k.get("long_stop_beyond_sma_atr", 0.25))
+        if risk > (e - x["sma200"]) + cap * x["atr"]:
+            fails.append(f"stop sits more than {cap:.2f} ATR below the 200-day: the thesis dies before the stop")
     strength = int(idea.get("catalyst_strength", 0)) if idea.get("sources") else 0
     parts["catalyst"] = [0, 8, 14, 20][max(0, min(3, strength))]
     adv = x["adv"]

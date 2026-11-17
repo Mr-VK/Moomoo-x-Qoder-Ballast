@@ -104,7 +104,10 @@ Hard constraints:
 | `portfolio.max_gross_risk` | Core risk-asset gross cap | 0.95 |
 | `portfolio.max_total_gross` | Core + catalyst hard gross cap | 0.98 |
 | `portfolio.use_ballast` | Parking sleeve; false means idle money stays in cash | false |
-| `dip_sleeves` | Core rules: symbols, max positions, weight, RSI, exit, hold, ATR stop | stock 3 x 15%; ETF 2 x 15%; lev off |
+| `portfolio.max_new_core_entries` | New core positions a single plan may open | 2 |
+| `portfolio.correlation_buckets` | Groups that move together, capped as one bet (`name`, `symbols`, `max_weight`) | `us_large_beta` 0.35 |
+| `dip_sleeves` | Core rules: symbols, max positions, weight, RSI, exit, hold, ATR stop, cushion gate, profit ladder | stock 3 x 15%; ETF 2 x 15%; lev off |
+| `guided` | Owner-directed positions: `stop_atr` 1.0, `target_atr` 1.5, bank/breakeven/trail ladder, `exit_sma` 5 | enabled |
 | `calendar` | Pre-holiday overlay | SPY +10% into 2026-11-25 |
 | `risk` | Kills, order cap, price band | -2% / -3% / -6%, 40, 3% |
 | `catalyst` | Score, reward:risk, override floor, risk, gross, count, flat-by, options | >=70, 2.0/2.5, 55, 0.5%, 30%, 2/4, 15:10/12:10, 1% |
@@ -207,10 +210,16 @@ The authoritative per-agent list is `docs/AGENTS.md` and `qoder/desk.yaml`. Summ
 **Core (rule-based):** owner limits apply (D21): at most 6 open positions, 25% single-position ceiling,
 at most 3 single-stock slots, idle money in cash. Buy liquid large/mid caps with RSI(2) < 10 while the
 close is above the 200-day average and SPY is above its 200-day average; 3 slots at 15%. Fill 2 plain-ETF
-slots at 15% the same way. Exit above the 5-day average, at the next session if it is a loser (below entry and below the 5-day),
-after 2 sessions if it is flat, at a 5-session hard cap if it is a winner, or on a 3-ATR(10) stop (D26). When
-the book is full, take profit on a winner up 6%+ first, else cut a loser down 3%+ running toward its
-stop. A +10% SPY overlay holds into 25 Nov.
+slots at 15% the same way. Location gate (D28): the close must sit at least `min_cushion_atr` 1.0 ATR above
+the 200-day, and the stop is `max(entry - stop_atr*ATR, sma200 - stop_beyond_sma_atr*ATR)` so it never
+lands inside the line. Profit ladder: stop to breakeven at +0.5 ATR of high-water, trail 1.0 ATR from
++1.0 ATR, bank 50% at +1.5 ATR and run the rest at half weight. At most 2 new core entries per session,
+and none on a session where the book cut a position. Exit above the 5-day average, at the next session if it
+is a loser (below entry and below the 5-day), after 2 sessions if it is flat, at a 5-session hard cap if it
+is a winner, or on the stop (D26).
+When the book is full, take profit on a winner up 6%+ first, else cut a loser down 3%+ running toward its
+stop. A +10% SPY overlay holds into 25 Nov. `us_large_beta` (SPY, DIA, QQQ, XLY, AMZN) is capped at 35% of
+equity including guided and catalyst stock exposure; the plan scales members down, never up.
 
 **Catalyst (agent-found, rule-scored):** the Strategist writes ideas with entry, stop, target, horizon,
 catalyst text, strength and sources. `ideas` scores 0-100: reward:risk 40, trend 20, catalyst 20,
@@ -221,6 +230,10 @@ options/leveraged), losers leave at the next session, winners run to a 5-session
 as premium (1.5% at score 90+), 5-9 days to expiry, at most two option positions and 2% of equity in
 premium across the book, with a -40% / +100% premium exit (2.5:1); short premium is not supported.
 `put-scan` lists failed rallies for the `failed_rally_put` playbook. Shorts are allowed on liquid large caps.
+A **long** idea must clear the D28 location gate: entry at least `long_min_cushion_atr` 1.0 ATR above the
+200-day, and a stop no more than `long_stop_beyond_sma_atr` 0.25 ATR under it; either failure is a hard
+reject. The 2:1 floor (2.5 options/leveraged) therefore applies to setups whose target is reachable in the
+stated horizon; a swing target that would need 2+ sigma in two sessions fails the playbook check instead.
 
 **Risk:** soft at -2% (half risk, no new entries), daily kill at -3%, drawdown kill at -6% with a
 1-session cool-off; kills sell every risk position and hold cash. 40 orders/day, 3% price band, no

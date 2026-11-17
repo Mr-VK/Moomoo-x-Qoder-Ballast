@@ -1,7 +1,7 @@
 ---
 name: ballast-catalyst
 description: Strategist playbook for Ballast catalyst trades. How to find news, opening-range, earnings and theme setups in liquid US stocks/ETFs/options, write them as scored ideas, and let `ballast ideas` decide (70+ only).
-version: 1.6.0
+version: 1.7.0
 ---
 
 # Catalyst trades (Ballast Active)
@@ -25,6 +25,15 @@ You propose; the score, the Risk Officer and the limits decide. Never pad an ide
   profit on a winner 6%+, or cut a loser down 3%+ that is running toward its stop.
 - Every idea has an entry, a stop and a target. **Reward:risk at least 2.0, aim for 3.0** (2.5 for options
   and leveraged ETFs). Stop 0.5-2 x ATR(10). A failed R:R is a hard reject, not an override.
+- **Location gate (D28, longs):** the entry must sit at least 1.0 ATR above the 200-day and the stop no more
+  than 0.25 ATR below it. Below that there is no room between the trade and the line the thesis needs to
+  hold, and `score_idea` rejects it. On 17 Nov, CRM entered 0.05 ATR above its 200-day and broke it that
+  morning; SPY (0.59) and DIA (0.78) were the same bet.
+- **Reachable targets:** the 2:1 floor only means something if the target can be hit inside the stated
+  horizon. If 2R needs more than ~2 sigma in the horizon, say so and either widen the stop or pick a nearer
+  target with the playbook's bank/trail exit - a target that never fills is not a plan.
+- Catalyst **stock** exposure counts inside the `us_large_beta` bucket (SPY, DIA, QQQ, XLY, AMZN <= 35% of
+  equity, guided included), so a long in one of those competes with the core book for the same risk.
 - Holding: `intraday` (no new entries after 15:10 ET; 12:10 ET on 27 Nov) or `swing` (2 sessions at most,
   a winner may run to 5, a loser is cut at the next session). Nothing longer. The 15:20 closing chain is for swing/core decisions, not a new intraday entry.
 - Combined core + catalyst gross <= 98% of equity; idle money stays in cash (there is no SGOV sleeve).

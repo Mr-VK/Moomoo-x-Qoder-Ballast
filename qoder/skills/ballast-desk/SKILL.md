@@ -1,7 +1,7 @@
 ---
 name: ballast-desk
 description: Operate the Ballast trading desk. How the repo, the state files, the commands and the four agent roles (orchestrator + strategist + risk officer + executor) fit together. Load this first in every Ballast session.
-version: 3.5.0
+version: 3.6.0
 ---
 
 # Ballast desk
@@ -23,7 +23,11 @@ ETFs, reward:risk 2:1 (2.5:1 for leveraged), and idle money in cash** (no SGOV s
 (rule-based):** near the close, buy a 15% slice of up to 3 liquid stocks in a long-term uptrend that just
 had a sharp pullback (RSI(2) under 10), plus up to 2 plain-index ETFs at 15%; exit on the bounce above
 the 5-day average, at the next session if it is a loser, after 2 sessions if it is flat, at a 5-session
-hard cap if it is a winner, or on a 3-ATR stop (owner rule, D26). When the book is full the plan first takes
+hard cap if it is a winner, or on the stop (owner rule, D26). A new long also needs **1.0 ATR of room above
+its 200-day**, with the stop placed just under that line (D28); profit is banked in pieces (breakeven at
++0.5 ATR, 50% out at +1.5 ATR, 1.0 ATR trail) and at most 2 new core entries are staged per session, never on
+a session where the book cut a position. SPY, DIA, QQQ, XLY and AMZN are one `us_large_beta` bet capped at
+35% of equity (D28). When the book is full the plan first takes
 profit on a winner up 6%+ and otherwise cuts a loser down 3%+ that is running toward its stop, before it
 opens another name. **Catalyst (agent-found, rule-scored):** the Strategist researches news, sentiment,
 fundamentals and opening-range setups; `ballast ideas` scores each 0-100 and only 70+ becomes a ticket
@@ -37,8 +41,10 @@ The owner may ask for a discretionary starter position (17 Nov: "buy minimally .
 guided"). Those live in `state/guided.json` (`qty`, `entry`, `stop`, `target`, `atr10`, `opened`,
 `max_sessions`, `status` pending/open, `ticket`, `note`), sized inside the 25% ceiling and counted in the
 6-position limit. `plan` excludes any guided symbol, so the rule sleeves neither sell it at the close nor
-open a second core position on top; `guard` writes the exit ticket when the stop, a 2R target, the session
-limit or a kill switch is hit. A guided entry starts `pending` and `record-fills` flips it to `open` at the
+open a second core position on top; `guard` writes the exit ticket when the stop, the target, the session
+limit or a kill switch is hit. From D28 a guided position is managed by the `guided:` block: stop 1 ATR,
+target 1.5 ATR, stop to breakeven at +0.5 ATR, half banked at +1.5 ATR, the
+runner trailing 1.0 ATR. A guided entry starts `pending` and `record-fills` flips it to `open` at the
 real fill price. Never add a guided name to `approved.json` without an owner instruction recorded in
 `docs/DECISIONS.md`.
 

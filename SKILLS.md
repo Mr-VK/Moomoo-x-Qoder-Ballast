@@ -88,17 +88,19 @@ Statuses: **Approved** (owner or contest rule), **Build default** (implemented; 
 | D24 | 17 Nov | **Owner-directed guided starter trades.** Owner: "start trading ... buy minimally of any one or two of the Mag7 stocks or Palantir and SPY, QQQ ... 10-20% of the capital per position ... guided." Desk picked **SPY 16 sh** and **AMZN 46 sh** (~12% each, 23.8% total), DAY limit buys for the 17 Nov open; each gets a 1.5-ATR(10) stop, a 2R target and a 10-session limit. `state/guided.json` + `ballast/guided.py`: the core plan ignores guided symbols, `guard` turns stop/target/time/kill into exit tickets. NVDA skipped (reports tonight), QQQ skipped (below its 200-day), PLTR not in the contest universe | Approved (owner) | `state/guided.json`, `state/approved.json`, `ballast/guided.py`, `ballast/live.py`, `tests/test_guided.py` |
 | D26 | 17 Nov | **Every trade leaves within two sessions unless it is winning (owner).** A trade entered today is not judged today; at the next session a position under its entry is closed as "loser at the next session" (dip sleeves also need the close under the 5-day average); a winner may run to a 5-session hard cap; anything else leaves at 2 sessions. Same rule for stocks, ETFs, catalyst swings and long puts/calls. Old 5-session dip and 10-session guided limits retired | Approved (owner) | `config/active.yaml`, `ballast/strategy.py`, `ballast/guided.py`, `ballast/catalyst.py`, `state/guided.json`, `tests/test_strategy.py`, `tests/test_guided.py`, `tests/test_catalyst.py` |
 | D27 | 17 Nov | **Options: long premium only, 5-9 DTE, two slots (owner: mix stocks and options, risk-adjusted).** Buys calls/puts as catalyst tickets; max loss = premium. 1% of equity premium per trade, 1.5% at score 90+, max 2 option positions and 2% of equity in premium; -40%/+100% exits (2.5:1) plus the D26 next-session loser cut. `failed_rally_put` playbook and `ballast put-scan` for failed rallies; short premium not supported | Approved (owner) | `config/active.yaml`, `ballast/catalyst.py`, `ballast/putscan.py`, `ballast/store.py`, `tests/test_options.py` |
+| D28 | 18 Nov | **Enter with room above the 200-day, bank profit in pieces, stage entries, cap the correlated bet (owner: "take profit when it matters... design it to be a winner").** (1) A new core/guided/catalyst long needs the close at least 1.0 ATR above its 200-day and the stop sits at `max(entry - stop_atr*ATR, sma200 - 0.25*ATR)`, never inside the line. (2) Every long: breakeven at +0.5 ATR of high-water, 1.0 ATR trail from +1.0 ATR, bank 50% at +1.5 ATR; guided = 1 ATR stop / 1.5 ATR target on the same ladder. The 2:1 floor stays for intraday catalyst and options, not as a paper claim on swing longs. (3) At most 2 new core entries per session, and none on a session where the book cut a position. (4) `us_large_beta` bucket (SPY, DIA, QQQ, XLY, AMZN) capped at 35% of equity including guided/catalyst stock exposure | Approved (owner) | `config/active.yaml`, `ballast/strategy.py`, `ballast/guided.py`, `ballast/catalyst.py`, `ballast/live.py`, `tests/test_protection.py` |
 
 ## 5. Current build state
 
 - **Done:** account binding, MCP payload normalizers, `bind-account` / `ingest-*` / `account-check` /
   `seed-bars` CLI, combined gross + cash reserve, flat-by enforcement, kill mode sells everything and
   holds cash, owner limits (D21) enforced in `plan`, `risk-check` and `catalyst.check`, slot rotation,
-  reward:risk floor, owner override + attention flag, docs and 5 skills aligned, all 104 moomoo tools
+  reward:risk floor, owner override + attention flag, the 200-day cushion gate, profit ladder, staged
+  entries, cut latch and correlation bucket (D28), docs and 5 skills aligned, all 104 moomoo tools
   configured, self-contained dashboard + public status mirror workflow, Forward/A2A Analyst script,
   seed archive (164 symbols, 3 MB), live MCP payload verification, end-to-end dry run on the practice
   paper account, compliant 10-year backtest (Sharpe 0.45, 49% of 8-session windows positive, p05 -2.8%,
-  drawdown kill in 12%), 54 tests pass.
+  drawdown kill in 12%), 107 tests pass.
 - **In progress:** none code-side. The remaining work needs the contest account or owner tokens.
 - **Not started:** deploy the desk, create the Analyst, enable the mirror, 1-share smoke order,
   contest-account cutover, final deck and post-mortem.

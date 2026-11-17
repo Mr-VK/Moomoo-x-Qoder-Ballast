@@ -325,3 +325,56 @@ that tail. If the owner wants them later, they need their own collateral rule an
 **Consequence:** every option trade is now bounded by premium, short-dated but not decaying on arrival, and
 capped at two positions. Long puts still lose their whole premium if the move does not come in two sessions,
 so the put playbook demands a clean failed rally and a source; a marginal chart is a no-trade.
+
+## 18 Nov 2026 - Enter with room above the 200-day, bank profit in pieces, stage entries, cap the correlated bet (D28)
+
+**Decision (owner):** "We should maintain a good risk to reward ratio... but we may not exactly hit it all the
+time at 2:1 or 2.5:1. So we got to take profit when it matters. Its an 8.5 day competition and we are on day 1,
+so we got to get it right... Profitable returns are key no matter what. If we got to act fast, we got to do it.
+We should not do high frequency trading though... Design it to be a winner."
+
+**Why:** day 1 showed four gaps. (1) All six entries were made within a few minutes and all six were the same
+trade: one US-large-beta bet (SPY/DIA/XLY moved within 0.2 points intraday). (2) CRM entered 0.05 ATR above
+its 200-day - no cushion - and broke the line the same morning. Replayed on the 16 Nov bars, the new gate
+blocks CRM (0.05 ATR), SPY (0.59) and DIA (0.78) and keeps AMZN (1.15), XLY (1.18) and DE (2.16).
+(3) AMZN sat +$120 unrealized at 10:15 ET with no rule that could take any of it; the only exits were the
+1.5-ATR stop and a 2R target 13.6% away (2.2 sigma), i.e. almost never. (4) A 2:1 reward floor set with a
+3-ATR stop demands targets that two sessions cannot reach, so the floor was being satisfied on paper only.
+
+**What we built** (`config/active.yaml`, `ballast/strategy.py`, `ballast/guided.py`, `ballast/catalyst.py`,
+`ballast/live.py`, `tests/test_protection.py`):
+
+1. **Location gate.** A new core, guided or catalyst long entry needs the close at least `min_cushion_atr`
+   1.0 ATR above the 200-day (`long_min_cushion_atr` for catalyst). A core entry that fails it is skipped with
+   a plain-language reason in the plan (`entry skipped: only 0.4 ATR above the 200-day, needs 1.0`).
+2. **Stop under the 200-day, not in it.** The stop is `max(entry - stop_atr*ATR, sma200 - 0.25*ATR)`: never
+   tighter than the line the setup is leaning on. Catalyst rejects any idea whose stop lands more than 0.25 ATR
+   under the 200-day, because the thesis dies before the stop does.
+3. **Profit mechanics on every long** (core sleeves and the guided block): stop to breakeven at
+   `breakeven_at_atr` +0.5 ATR of high-water, trail `trail_atr` 1.0 ATR behind the high from +1.0 ATR, and bank
+   `scale_out_frac` 50% at `scale_out_at_atr` +1.5 ATR (the runner is re-sized to half and keeps the two-session
+   rule). Guided trades: stop 1 ATR, target 1.5 ATR, the same bank/breakeven/trail ladder. The 2:1 family still
+   governs intraday catalyst and option tickets; it is no longer pretended on multi-session swing longs whose
+   target is 2.2 sigma away.
+4. **Staged entries.** At most `max_new_core_entries` 2 new core positions per session; the rest wait for the
+   next session. No new entries at all on a session in which the book cut a position (a "cut latch", so the desk
+   does not replace a broken trade with another in the same tape).
+5. **Correlation cap.** `correlation_buckets`: `us_large_beta` = SPY, DIA, QQQ, XLY, AMZN, max 35% of equity
+   including guided and catalyst stock exposure; the plan scales bucket members down, never up, and says so in
+   `state/plan.json`.
+6. **Two defects found while replaying today's tape** (`strategy._hold_or_exit`, `live._prune_book`,
+   `risk.check_orders`): (a) the high-water mark was seeded from the daily high even on the day of entry, so a
+   print that happened *before* the fill (CRM 211 at the open, filled at 199.82) armed the trail and produced a
+   phantom "stop 202.85 hit" exit - the day's high now only counts once the position has been held overnight;
+   (b) an entry approved in an earlier session but never filled stayed in the book with a fake entry price, so
+   the plan kept treating it as held (EMR) - it is now dropped with a note and re-scored; (c) `check_orders`
+   counted only core positions against the six-position cap, so a seventh name (EMR) passed risk-check while
+   two guided positions were open - the cap now counts every sleeve.
+
+**Consequence:** the desk trades fewer, better-located names and takes money off on the way up; some winners
+will be trimmed just before they run (the runner keeps half, so the cost is bounded). A cut session will feel
+slow - that is the point. The six 17 Nov entries stay in the journal as they were filled; replayed on the same bars, the D28 gate would
+have admitted AMZN, XLY and DE (three names, 45% gross) and skipped CRM, SPY and DIA. For AMZN, neither new
+rung had fired by 10:15 ET (+0.5 ATR is 262.78, +1.5 ATR is 273.76), so the +$120 was still unrealized that
+morning - what changes from here is that the target is 1.5 ATR (273.76) instead of 2.2 sigma (292.24) and
+breakeven arms at 262.78, so a move of that size becomes a decision instead of a wait.

@@ -101,3 +101,15 @@ def test_override_by_ticker_covers_one_idea(cfg):
     tk, _ = catalyst.tickets_from_ideas(cfg, "2026-11-17", [idea], {"NVDA": flat()}, 100_000,
                                         override={"idea_id": "AMD", "note": "other"})
     assert not tk, "another ticker does not match"
+
+
+def test_guided_positions_fill_the_six_position_slots(cfg):
+    held_all = {"SPY": 16, "AMZN": 46, "CRM": 75, "DE": 22, "DIA": 29, "XLY": 126}
+    core = {s: q for s, q in held_all.items() if s not in ("SPY", "AMZN")}
+    px = {s: 100.0 for s in held_all} | {"EMR": 100.0}
+    ok, bad = risk.check_orders(cfg, [t("EMR", "BUY", 100, 100.0)], core, 50_000, px, "normal",
+                                equity=100_000, occupied=held_all)
+    assert not ok and "6 open positions" in bad[0]["rejected"]
+    ok, bad = risk.check_orders(cfg, [t("XLY", "SELL", 126, 100.0), t("EMR", "BUY", 100, 100.0)],
+                                core, 50_000, px, "normal", equity=100_000, occupied=held_all)
+    assert len(ok) == 2, "closing a name frees its slot"

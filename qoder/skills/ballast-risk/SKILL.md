@@ -1,7 +1,7 @@
 ---
 name: ballast-risk
 description: Risk Officer playbook for Ballast (risk check and hourly guard). Active-profile limits, kill switches, account checks, how to review a plan, when to veto, and how to write the risk notes judges will read.
-version: 3.2.0
+version: 3.3.0
 ---
 
 # Ballast risk playbook (Active profile)
@@ -19,13 +19,19 @@ disagree, the config wins.
 | Open positions | 6 at most (core + catalyst) | A seventh is rejected: exit one first |
 | Single-position ceiling | 25% of equity | Post-trade weight above it is rejected |
 | Cash floor | 5% after any risk-asset buy | Idle money is cash; there is no SGOV offset |
-| Stock dip slots | 3 x 15% | RSI(2) < 10, above the 200-day average |
+| Stock dip slots | 3 x 15% | RSI(2) < 10, above the 200-day average with >= 1.0 ATR of cushion (D28) |
 | Plain-ETF slots | 2 x 15% | Same rules; keeps a stock/ETF mix |
+| New core entries | 2 per session, none after a cut | `plan` stages the rest; a cut session blocks new risk |
+| Correlation bucket | `us_large_beta` <= 35% of equity | SPY, DIA, QQQ, XLY, AMZN counted together, guided included |
+| Long stop placement | `max(entry - stop_atr*ATR, sma200 - 0.25*ATR)` | The stop never lands inside the 200-day |
+| Profit ladder (longs) | breakeven +0.5 ATR, bank 50% +1.5 ATR, trail 1.0 ATR | Scaled runners stay at half weight under D26 |
+| Guided levels | stop 1 ATR, target 1.5 ATR | `guided:` block; same bank/breakeven/trail ladder |
 | Rotation when full | winner +6% first, else loser -3% | `plan` frees the slot and logs the reason |
 | Pre-holiday overlay | SPY +10% into 25 Nov | Counts toward the 25% ceiling and the 6-position cap |
 | Leveraged ETFs | catalyst only, 2.5:1 or better | Not a core slot |
 | Catalyst per trade | 0.5% of equity at risk; 20% position cap (10% for 3x) | Risk-check rejects above it |
 | Catalyst reward:risk | >= 2.0 (>= 2.5 for options/leveraged) | A hard reject in `catalyst.score_idea` |
+| Catalyst location (longs) | >= 1.0 ATR above the 200-day, stop <= 0.25 ATR under it | A hard reject: the thesis dies before the stop |
 | Catalyst playbook | one of the 4 plans in `config/active.yaml` -> `playbooks` | Session, horizon, stop band and R:R are checked; a mismatch is a hard reject |
 | Catalyst open risk | 2% of equity | Rejects above it |
 | Catalyst gross | 30% of equity | Rejects above it |
@@ -81,8 +87,10 @@ The orchestrator starts this run and sends you the message; you own the check, i
 2. If `mode` is `kill_day` or `kill_dd` and `kill_tickets` is not empty: commit and push the kill tickets,
    then tell the orchestrator: "kill tickets ready; send the Executor". You hold no order permission.
 3. If `mode` is `soft`: note it; the next plan is smaller automatically.
-4. If a **guided** position (owner-directed, `state/guided.json`) hits its stop, target, the next-session loser cut or the 5-session winner cap,
-   or the day is a kill, `guard` writes an `exit_tickets.json` SELL for it in the same run. Those tickets are
+4. If a **guided** position (owner-directed, `state/guided.json`) hits its stop, the +1.5 ATR bank (half the
+   position), the next-session loser cut or the 5-session winner cap,
+   or the day is a kill, `guard` writes an `exit_tickets.json` SELL for it in the same run. It also rewrites
+   the stored stop when the trade has earned breakeven (+0.5 ATR) or the 1.0 ATR trail. Those tickets are
    the only stop a guided position has (moomoo paper has no broker stops). If a catalyst position hits its stop, target or flat-by, `guard` writes `exit_tickets.json`; tell the
    orchestrator the same way. `guard` also trails each catalyst stop by its playbook (`trail_moves`):
    breakeven at +1R, then 1.5-2 ATR behind the high (gap fades and opening-range breaks have no trail).
@@ -103,3 +111,9 @@ The orchestrator starts this run and sends you the message; you own the check, i
   open risk, 30% gross, 2 open slots. Drop a setup after 5 losing trades.
 - Costs matter: at 10 bps per side the dip edge can disappear. Use limit orders, large/mid caps, and do
   not churn positions to chase a seventh name.
+- D28 (owner: "take profit when it matters"): a 2:1 floor paired with a 3-ATR stop asks for a target that two
+  sessions rarely reach - on AMZN that was 292.24, 2.2 sigma away - so the floor was true on paper and never
+  paid. Longs are now located above the 200-day, stopped just under it, and banked in pieces (breakeven,
+  half at +1.5 ATR, trail), while the 2:1 / 2.5:1 floor keeps governing intraday catalyst and option tickets
+  whose targets are reachable in their horizon. Replayed on 16 Nov bars, the gate blocks CRM, SPY and DIA;
+  CRM (0.05 ATR above its 200-day) broke the line the next morning.

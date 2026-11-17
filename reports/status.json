@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-17T10:54:31-05:00",
+ "as_of": "2026-11-17T11:32:51-05:00",
  "profile": "active",
  "equity": 100186.08,
  "cash": 17380.51,
@@ -8,8 +8,8 @@
  "contest_return": 0.00186,
  "day_pnl": 0.00186,
  "mode": "normal",
- "peak_equity": 100049.27941650391,
- "drawdown": 0.00137,
+ "peak_equity": 100186.07916809082,
+ "drawdown": 0.0,
  "stop_file": false,
  "positions": [
   {
@@ -1016,6 +1016,61 @@
    "playbook": "pullback_bounce",
    "reason": "etf_dip entry: RSI(2) 4.9 < 10, above 200-day average, SPY in uptrend",
    "note": "owner approved the four-ticket set at 10:26 ET"
+  },
+  {
+   "ts": "2026-11-17T16:32:51+00:00",
+   "day": "2026-11-17",
+   "status": "approved",
+   "id": "2026-11-17-DIA-a31500",
+   "symbol": "DIA",
+   "side": "SELL",
+   "qty": 18,
+   "limit": 511.48,
+   "order_type": "LIMIT",
+   "tif": "DAY",
+   "est_value": 9211.23,
+   "target_weight": 0.05671590497748211,
+   "sleeve": "core",
+   "action": "rebalance",
+   "playbook": "pullback_bounce",
+   "reason": "rebalance to target weight"
+  },
+  {
+   "ts": "2026-11-17T16:32:51+00:00",
+   "day": "2026-11-17",
+   "status": "approved",
+   "id": "2026-11-17-XLY-00de5a",
+   "symbol": "XLY",
+   "side": "SELL",
+   "qty": 78,
+   "limit": 118.3,
+   "order_type": "LIMIT",
+   "tif": "DAY",
+   "est_value": 9231.69,
+   "target_weight": 0.05671590497748211,
+   "sleeve": "core",
+   "action": "rebalance",
+   "playbook": "pullback_bounce",
+   "reason": "rebalance to target weight"
+  },
+  {
+   "ts": "2026-11-17T16:32:51+00:00",
+   "day": "2026-11-17",
+   "status": "rejected",
+   "id": "2026-11-17-EMR-959374",
+   "symbol": "EMR",
+   "side": "BUY",
+   "qty": 93,
+   "limit": 161.32,
+   "order_type": "LIMIT",
+   "tif": "DAY",
+   "est_value": 14995.32,
+   "target_weight": 0.15,
+   "sleeve": "core",
+   "action": "open",
+   "playbook": "pullback_bounce",
+   "reason": "rebalance to target weight",
+   "rejected": "6 open positions already; exit one before opening EMR"
   }
  ],
  "fills_today": [
@@ -1135,8 +1190,8 @@
    "what": "account bind reset: 1506464 -> 5829963"
   },
   "strategist": {
-   "ts": "2026-11-17T15:44:38+00:00",
-   "what": "account ingested: cash $17,380.51, equity $99,402.21, 6 positions"
+   "ts": "2026-11-17T16:32:50+00:00",
+   "what": "decisions"
   },
   "risk-officer": {
    "ts": "2026-11-17T15:25:56+00:00",
@@ -1147,8 +1202,8 @@
    "what": "opening chain: two guided fills at the open (SPY 738.39, AMZN 257.29) plus four owner-approved core entries (CRM 197.771, DE 653.30, DIA 511.99, XLY 118.34); EMR dropped to keep 3 stocks / 3 ETFs"
   },
   "executor": {
-   "ts": "2026-11-17T15:35:45+00:00",
-   "what": "fills"
+   "ts": "2026-11-17T16:32:51+00:00",
+   "what": "approved"
   }
  },
  "equity_curve": [],

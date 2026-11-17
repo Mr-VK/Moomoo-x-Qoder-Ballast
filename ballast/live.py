@@ -23,7 +23,7 @@ import pandas as pd
 from . import catalyst, data, guided, risk, store
 from .config import Cfg, symbols
 from .orders import make_tickets
-from .strategy import build_plan
+from .strategy import build_plan, correlation_cap
 
 ET = ZoneInfo("America/New_York")
 
@@ -106,6 +106,20 @@ def load_bars(cfg: Cfg, folder: str | Path, day: pd.Timestamp) -> dict[str, pd.D
     return data.apply_snapshot(bars, snap, day) if snap else bars
 
 
+def _prune_book(mr: dict, positions: dict, day: pd.Timestamp, notes: list[str]) -> dict:
+    """An entry planned on a previous session but never filled is not a position: drop it from the book so
+    the plan neither holds it nor re-emits its price as an exit level."""
+    held = {store.clean_symbol(s) for s, q in positions.items() if int(q or 0)}
+    stale = sorted(s for s, v in mr.items()
+                   if s not in held and str(v.get("entry_date", "")) < str(day.date()))
+    for s in stale:
+        mr.pop(s, None)
+    if stale:
+        notes.append("planned on an earlier session but never filled, so dropped from the book: "
+                     + ", ".join(stale))
+    return mr
+
+
 def plan(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dict:
     day = (day or today_et()).normalize()
     bars = load_bars(cfg, bars_dir, day)
@@ -119,19 +133,28 @@ def plan(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dic
     eq = equity_of(acct, px)
     mode, state, notes = current_mode(cfg, day, eq)
     events = store.read("events.json", {}) or {}
-    p = build_plan(cfg, bars, day, mode=mode, mr_state=state.get("mr", {}), events=events)
+    mr = _prune_book(dict(state.get("mr") or {}), acct.get("positions") or {}, day, notes)
+    p = build_plan(cfg, bars, day, mode=mode, mr_state=mr, events=events)
     gt = guided.book()
     weights = {s: w for s, w in p.weights.items() if s not in gt}   # the guided book owns these symbols
+    others = {s: int(g.get("qty") or 0) * px[s] / eq for s, g in gt.items() if px.get(s)}
+    for s, b in book().items():
+        if b.get("instrument") != "option" and px.get(s):
+            others[s] = others.get(s, 0.0) + abs(int(b["qty"])) * px[s] / eq
+    cap_notes: list[str] = []
+    weights = correlation_cap(cfg, weights, others, cap_notes)     # overlapping names share one ceiling
     tickets = make_tickets(cfg, str(day.date()), weights, core_positions(cfg, acct), acct["cash"], px, p.reasons,
                            equity=eq, playbooks=p.playbooks)
-    out = {"day": str(day.date()), "equity": round(eq, 2), "mode": mode, "risk_notes": notes,
+    out = {"day": str(day.date()), "equity": round(eq, 2), "mode": mode, "risk_notes": notes + cap_notes,
            "weights": weights, "reasons": p.reasons, "diagnostics": p.diagnostics,
            "playbooks": p.playbooks,
            "missing_data": missing, "pending_mr_state": p.mr_state,
            "thesis": "Liquid large/mid caps in a 200-day uptrend that just had a sharp RSI(2) pullback tend to "
                      "bounce; up to 6 positions (stocks and ETFs), 25% ceiling each, idle money in cash. "
                      "No new entries while SPY is below its 200-day average.",
-           "invalidation": "Per trade: 3 ATR(10) stop or 5-session time exit. Sleeve: SPY below its 200-day average."}
+           "invalidation": ("Per trade: stop just under the 200-day (or 3 ATR below entry), half banked at "
+                            "+1.5 ATR, the runner trailed 1 ATR behind the high, the next-session loser cut, "
+                            "2 sessions if flat, a 5-session winner cap. Sleeve: SPY below its 200-day average.")}
     store.write("plan.json", out)
     store.write("tickets.json", tickets)
     store.log("decisions", {k: out[k] for k in ("day", "equity", "mode", "weights", "reasons", "risk_notes")}
@@ -150,7 +173,8 @@ def risk_check(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) 
     placed_today = len([r for r in store.read_log("orders") if r.get("day") == str(day.date())
                         and r.get("status") == "approved"])
     core = core_positions(cfg, acct)
-    ok, bad = risk.check_orders(cfg, tickets, core, acct["cash"], px, mode, placed_today, equity=eq)
+    ok, bad = risk.check_orders(cfg, tickets, core, acct["cash"], px, mode, placed_today, equity=eq,
+                                occupied=acct["positions"])
     core_after = dict(core)
     for t in ok:
         sign = 1 if t["side"] == "BUY" else -1
@@ -168,7 +192,8 @@ def risk_check(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) 
                                    max_total_gross=cfg.portfolio.get("max_total_gross", 0.98),
                                    min_cash_reserve=cfg.portfolio.get("min_cash_reserve", 0.0),
                                    now_hhmm=now_et_hhmm(), flat_by=flat_by(cfg, day),
-                                   core_count=len(core_after))
+                                   core_count=len(core_after) + sum(1 for s, q in acct["positions"].items()
+                                                                    if q and s not in core))
         ok, bad = ok + cok, bad + cbad
         store.write("catalyst_tickets.json", [])
     store.write("approved.json", ok)
@@ -267,7 +292,7 @@ def guard(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
     gex = []
     if gb:
         gheld = {s: int(np.busday_count(g["opened"], str(day.date()))) for s, g in gb.items() if g.get("opened")}
-        gex = guided.exits(cfg, str(day.date()), px, acct["positions"], gheld, mode)
+        gex = guided.exits(cfg, str(day.date()), px, acct["positions"], gheld, mode, bars)
         for t in gex:
             store.log("orders", {"day": t["day"], "status": "approved", **t})
         ex += gex

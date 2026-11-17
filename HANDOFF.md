@@ -10,6 +10,7 @@ cutover and daily runbooks are in §5-§6. If you are an agent, append a note in
 
 | Date | Owner input | Status |
 |---|---|---|
+| 18 Nov | "We should maintain a good risk to reward ratio... but we may not exactly hit it all the time at 2:1 or 2.5:1. So we got to take profit when it matters. Its an 8.5 day competition and we are on day 1... A short on salesforce would have been worthwhile looking at 9% down now... Profitable returns are key no matter what. If we got to act fast, we got to do it. We should not do high frequency trading though... Design it to be a winner." Approved the four proposed fixes. | D28 built and tested: 1.0-ATR cushion above the 200-day on every new long, stop under the line, breakeven +0.5 / bank 50% +1.5 / trail 1.0 ATR, 2 new core entries per session and none after a cut, `us_large_beta` 35% bucket. 107 tests pass. Nothing traded; no orders placed |
 | 17 Nov | "Start trading. Lets buy minimally of any one or two of the Mag7 stocks or palantir and SPY, QQQ. Pick any of these. Have a very minimal exposure 10 - 20% of the capital per position. Lets see how it goes. This can be a guided trade" | D24: placed **SPY 16 @ 742.50** (`3305679`) and **AMZN 46 @ 260.50** (`3305680`) as DAY limit buys for the open, ~12% each; stops 718.16/242.83 (1.5 ATR10), targets 784.77/292.24 (2R), 10-session limit, enforced by `guard` from `state/guided.json` |
 | 17 Nov | "Have the Strategist surface NVDA as a pre-position idea for tonight's earnings so we can go with the override for that with an exception" | Staged before the 08:45 run: `state/watchlist_notes.json` directs a `2026-11-17-NVDA-preposition` idea (catalyst_momentum, swing); `state/override.json` is keyed to **NVDA** for one scoring run, so the first NVDA idea scoring 55-69 (never a hard reject) becomes a ticket; `override --idea-id` now accepts a ticker |
 | 17 Nov | Two paper accounts now sit on the owner's moomoo login. The **old practice account belongs to Project Alpha: do not touch it.** The **new account is for the Qoder contest**, connected separately through the MCP. | Old account `1506464` added to `state/blocked_accounts.json`: `bind-account` refuses it and `account-check` fails while it is bound, so every trading step stops until the new account is bound (§5). The five 16 Nov practice trades (EMR, GM, ITT, XLY, SGOV exit) stay in Alpha's account; Ballast will not manage or close them |
@@ -49,6 +50,11 @@ Security and contest constraints that remain in force:
 - Options (D27, owner): long premium only through catalyst ideas, 5-9 DTE, 1% of equity premium per trade
   (1.5% at score 90+), 2 option positions and 2% of equity in premium at most, -40%/+100% exits;
   `ballast put-scan` lists failed rallies for the `failed_rally_put` playbook; short premium unsupported.
+- Protection (D28, owner): every new long needs 1.0 ATR of cushion above its 200-day and a stop at
+  `max(entry - stop_atr*ATR, sma200 - 0.25*ATR)`; every long ladder is breakeven +0.5 ATR / bank 50% +1.5 ATR
+  / trail 1.0 ATR; at most 2 new core entries per session and none on a cut session; `us_large_beta` capped
+  at 35% of equity including guided/catalyst stock exposure. Replayed on 16 Nov bars this blocks CRM, SPY
+  and DIA and keeps AMZN, XLY and DE.
 - Config: Active profile is the default; 15:10/12:10 flat-by; 98% total gross; 5% cash floor; idle money
   in cash (`use_ballast: false`); 40 orders/day; 3% price band.
 - Docs aligned to the Active profile: README, PRD v3, SPEC, QUICKSTART, LAUNCH, PORTING, AGENTS,
@@ -386,3 +392,29 @@ Do not edit another agent's files. If two threads need the same file, the Orches
 - Blocked: nothing.
 - Evidence: 66 tests pass; `/tmp/dash_sample.html` reviewed in the browser (trade detail panel, playbook table);
   `reports/dashboard.html` regenerated.
+
+### 2026-11-18T02:10Z orchestrator (D28 protection, profit ladder, staging, correlation cap)
+- Did: owner approved the four fixes from the "profit when it matters" thread. (1) Location gate + stop cap:
+  `strategy._stop_price` and the dip-sleeve candidate filter need 1.0 ATR of cushion above the 200-day;
+  `catalyst.score_idea` hard-rejects a long that fails the cushion or whose stop sits >0.25 ATR under the
+  line. (2) Profit ladder on core and guided longs: breakeven at +0.5 ATR of high-water, 50% banked at
+  +1.5 ATR (runner re-sized to half weight, still under D26), 1.0 ATR trail from +1.0 ATR; guided levels are
+  now 1 ATR stop / 1.5 ATR target via the new `guided:` config block. (3) `max_new_core_entries: 2` per plan
+  plus a cut latch that blocks new entries on a session where the book cut a position. (4)
+  `portfolio.correlation_buckets` -> `us_large_beta` (SPY, DIA, QQQ, XLY, AMZN) capped at 35% of equity
+  including guided and catalyst stock exposure; `live.plan` applies it and writes the note to `risk_notes`.
+  Docs: DECISIONS D28, SKILLS D28 row + build state, SPEC 5.1 and 6, skills updated.
+- Found: replayed on the 16 Nov close, three of the six contest entries fail the cushion gate - CRM 0.05 ATR,
+  SPY 0.59, DIA 0.78 - and CRM is the one that broke its 200-day the next morning. AMZN (1.15), XLY (1.18)
+  and DE (2.16) pass. The new AMZN levels would be stop 241.94 (+0.25 ATR under the 200-day is loose) and
+  target 273.76 (1.5 ATR), not 292.24; breakeven arms at 262.78.
+- Next: owner approval is still required for any order (a CRM short, banking AMZN, trimming the flanks).
+  Deploy the three skills once the owner runs `qoder_deploy.py`.
+- Blocked: nothing code-side.
+- Found (live replay): three defects the D28 replay exposed - the trail was armed by a same-day high that
+  printed before the fill (CRM was being sold on a "stop 202.85 hit" that never existed), an approved-but-unfilled
+  entry (EMR) stayed in the book as if held, and `check_orders` counted only core positions against the six-name
+  cap (EMR as a 7th name passed risk-check). Fixed in `strategy._hold_or_exit`, `live._prune_book`,
+  `risk.check_orders(occupied=...)` and `live.risk_check`.
+- Evidence: 110 tests pass (`tests/test_protection.py` adds 14, `tests/test_limits.py` 1); a temp-state replay
+  of today's plan now holds CRM, approves the DIA/XLY trim and rejects BUY EMR with "6 open positions already".

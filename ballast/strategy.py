@@ -115,6 +115,77 @@ def _exit_col(f: pd.DataFrame, n: int) -> str:
     return col
 
 
+def _stop_price(sl, entry: float, atr: float, sma200: float) -> float:
+    """The tighter of the ATR stop and just under the 200-day.
+
+    A long is only in play while it holds the 200-day, so a stop far below that line lets the thesis die without
+    the trade ending (CRM was bought 0.2% above its 200-day with the stop 11% lower, 17 Nov)."""
+    atr_stop = entry - float(sl.get("stop_atr", 3.0)) * atr
+    if atr <= 0 or not np.isfinite(sma200) or sma200 > entry:   # already invalid, or no 200-day to lean on
+        return round(atr_stop, 4)
+    return round(max(atr_stop, sma200 - float(sl.get("stop_beyond_sma_atr", 0.25)) * atr), 4)
+
+
+def _hold_or_exit(sl, held: dict, row, ec: str, days: int) -> tuple[dict, str | None]:
+    """Keep an open dip position up to date (bank half at the target, stop to breakeven, trail the runner) or
+    name the exit. The owner's rule (18 Nov): take the profit when it is there; a 2R target is not reachable
+    inside a two-session hold, so the plan exits in pieces instead of waiting for it."""
+    p = dict(held)
+    entry, atr, close = float(p["entry_price"]), float(p.get("atr") or 0), float(row["close"])
+    stop = float(p.get("stop_price") or _stop_price(sl, entry, atr, float(row["sma200"])))
+    hw = max(float(p.get("high_water") or entry), close)
+    if days >= 1:                                          # today's high predates a same-day entry
+        hw = max(hw, float(row["high"]))
+    p["high_water"] = round(hw, 4)
+    if atr > 0:
+        if hw >= entry + float(sl.get("breakeven_at_atr", 0.5)) * atr:
+            stop = max(stop, entry)
+        if hw >= entry + float(sl.get("trail_from_atr", 1.0)) * atr:
+            stop = max(stop, hw - float(sl.get("trail_atr", 1.0)) * atr)
+    p["stop_price"] = round(stop, 4)
+    if atr > 0 and not p.get("scaled") and close >= entry + float(sl.get("scale_out_at_atr", 1.5)) * atr:
+        p["scaled"] = True                     # bank half by sizing the runner at scale_out_frac
+        return p, None
+    winner = close > entry
+    loser = close < entry and close < float(row[ec])
+    if close < stop:
+        return p, f"stop {stop:.2f} hit (last {close:.2f})"
+    if close > float(row[ec]):
+        return p, f"recovered above {sl.exit_sma}-day average"
+    if days >= 1 and loser:
+        return p, (f"loser on day {days}: below entry {entry:.2f} and below the "
+                   f"{sl.exit_sma}-day, so it would likely lose again")
+    if days >= int(sl.get("winner_max_days", 5)) and winner:
+        return p, f"winner held {days} sessions (hard cap)"
+    if days >= sl.max_hold_days and not winner:
+        return p, f"time ({days} sessions, not a winner)"
+    return p, None
+
+
+def correlation_cap(cfg: Cfg, weights: dict[str, float], others: dict[str, float] | None = None,
+                    notes: list[str] | None = None) -> dict[str, float]:
+    """One economic bet, one ceiling. Six positions bought in one session were really one long-US-beta trade
+    (SPY, DIA and XLY moved within 0.2 points of each other on 17 Nov), so overlapping names are counted
+    together. `others` is the weight the plan does not manage (guided and catalyst positions)."""
+    out = dict(weights)
+    held = {s: float(v) for s, v in (others or {}).items()}
+    for b in cfg.portfolio.get("correlation_buckets") or []:
+        cap = float(b.get("max_weight") or 1.0)
+        syms = list(b.get("symbols") or [])
+        mine = [s for s in syms if out.get(s, 0) > 0]
+        have = sum(held.get(s, 0.0) for s in syms)
+        if not mine or have + sum(out[s] for s in mine) <= cap + 1e-9:
+            continue
+        room = max(cap - have, 0.0)
+        scale = min(room / sum(out[s] for s in mine), 1.0)
+        for s in mine:
+            out[s] *= scale
+        if notes is not None:
+            notes.append(f"{b.get('name', 'bucket')} cap {cap:.0%}: {', '.join(syms)} counted as one bet, "
+                         f"plan cut to {sum(out[s] for s in mine):.0%} (already held {have:.0%})")
+    return out
+
+
 def benchmark_uptrend(cfg: Cfg, bars, day) -> bool:
     b = cfg.universe.benchmark
     if b not in bars or day not in bars[b].index:
@@ -155,24 +226,27 @@ def dip_sleeves(cfg: Cfg, bars, day, book: dict, allow_entries: bool = True
 
     Thesis: liquid stocks and ETFs in a long-term uptrend tend to recover after a sharp 1-3 day pullback
     (short-horizon mean reversion; Connors RSI(2) studies, and our own 10-year test). Invalidation per trade:
-    the ATR stop or the time limit. Invalidation of the sleeve: SPY below its 200-day average (no new entries).
+    the stop just under the 200-day, or the time limit. Invalidation of the sleeve: SPY below its 200-day.
+
+    Owner rules (18 Nov): a long needs 1 ATR of air above the 200-day, entries are staged two per session and
+    only while the book has no open loser, and half of a winner is banked at +1.5 ATR instead of waiting for a
+    target a two-session hold cannot reach.
     """
     w, new_book, why = {}, {}, {}
     spy_up = benchmark_uptrend(cfg, bars, day)
-    for sl in cfg.get("dip_sleeves") or []:
-        sl = Cfg(sl)
-        if not sl.get("enabled", True):
-            continue
+    sleeves = [Cfg(sl) for sl in (cfg.get("dip_sleeves") or []) if sl.get("enabled", True)]
+    cands: dict[str, list] = {sl.name: [] for sl in sleeves}
+    cuts: list[str] = []
+    for sl in sleeves:                                   # pass 1: exits and holds, for every sleeve
         name = sl.name
         syms = [s for s in _symbols(cfg, sl.symbols) if s in bars]
         held_here = {s: v for s, v in book.items() if v.get("sleeve", name) == name and s in syms}
-        cands = []
         for s in syms:
             df = bars[s]
             if day not in df.index or df.index.get_loc(day) < 210:
                 if s in held_here:
                     new_book[s] = held_here[s]
-                    w[s] = w.get(s, 0) + sl.weight
+                    w[s] = w.get(s, 0) + _sleeve_weight(sl, held_here[s])
                 continue
             f = ind.frame(df)
             ec = _exit_col(f, sl.exit_sma)
@@ -181,49 +255,64 @@ def dip_sleeves(cfg: Cfg, bars, day, book: dict, allow_entries: bool = True
             held = held_here.get(s)
             if held:
                 days = int((f.index[: i + 1] > pd.Timestamp(held["entry_date"])).sum())
-                stop = sl.get("stop_atr")
-                exit_reason = None
-                loser = row["close"] < held["entry_price"] and row["close"] < row[ec]
-                winner = row["close"] > held["entry_price"]
-                if row["close"] > row[ec]:
-                    exit_reason = f"recovered above {sl.exit_sma}-day average"
-                elif days >= 1 and loser:
-                    exit_reason = (f"loser on day {days}: below entry {held['entry_price']:.2f} and below the "
-                                   f"{sl.exit_sma}-day, so it would likely lose again")
-                elif days >= int(sl.get("winner_max_days", 5)) and winner:
-                    exit_reason = f"winner held {days} sessions (hard cap)"
-                elif days >= sl.max_hold_days and not winner:
-                    exit_reason = f"time ({days} sessions, not a winner)"
-                elif stop and row["close"] < held["entry_price"] - stop * held["atr"]:
-                    exit_reason = f"stop ({stop} ATR below entry)"
-                if exit_reason:
-                    why[s] = f"{name} exit: {exit_reason}"
+                keep, txt = _hold_or_exit(sl, held, row, ec, days)
+                if txt:
+                    why[s] = f"{name} exit: {txt}"
+                    if "stop " in txt or "loser on day" in txt:
+                        cuts.append(s)
                 else:
-                    w[s] = w.get(s, 0) + sl.weight
-                    new_book[s] = held
+                    new_book[s] = keep
+                    w[s] = w.get(s, 0) + _sleeve_weight(sl, keep)
                 continue
-            up = row["close"] > row["sma200"]
-            if up and row["rsi2"] < sl.rsi_entry and (spy_up or not sl.get("require_benchmark_uptrend", True)):
-                cands.append((row["rsi2"], s, row))
-        free = int(sl.max_positions) - sum(1 for s in new_book if new_book[s].get("sleeve") == name)
-        if free <= 0 and cands:
-            rot = rotation_pick(cfg, held_here, bars, day)
-            if rot:
-                old, txt = rot
-                new_book.pop(old, None)
-                w.pop(old, None)
-                why[old] = f"{name} rotate out: {txt}"
-                free += 1
-        for r2, s, row in sorted(cands, key=lambda x: x[0])[:max(free, 0)]:
-            if not allow_entries:
-                why[s] = f"{name} entry skipped (risk mode)"
+            atr, sma200 = float(row["atr10"]), float(row["sma200"])
+            cushion = (float(row["close"]) - sma200) / atr if atr > 0 else -99.0
+            ready = (float(row["close"]) > sma200 and float(row["rsi2"]) < sl.rsi_entry
+                     and (spy_up or not sl.get("require_benchmark_uptrend", True)))
+            if ready and cushion < float(sl.get("min_cushion_atr", 1.0)):
+                why[s] = (f"{name} entry skipped: only {cushion:.1f} ATR above the 200-day, "
+                          f"needs {sl.get('min_cushion_atr', 1.0):.1f} so the stop lands under the line")
                 continue
-            w[s] = w.get(s, 0) + sl.weight
-            new_book[s] = {"sleeve": name, "entry_date": str(day.date()), "entry_price": float(row["close"]),
-                           "atr": float(row["atr10"]), "playbook": sl.get("playbook", "pullback_bounce")}
-            why[s] = (f"{name} entry: RSI(2) {r2:.1f} < {sl.rsi_entry}, above 200-day average, "
-                      f"{cfg.universe.benchmark} in uptrend")
+            if ready:
+                cands[name].append((float(row["rsi2"]), s, row))
+    if allow_entries:                                    # pass 2: staged entries
+        budget = int(cfg.portfolio.get("max_new_core_entries", 2))
+        for sl in sleeves:
+            name = sl.name
+            free = int(sl.max_positions) - sum(1 for s in new_book if new_book[s].get("sleeve") == name)
+            if free <= 0 and cands[name]:
+                rot = rotation_pick(cfg, {s: v for s, v in new_book.items() if v.get("sleeve") == name}, bars, day)
+                if rot:
+                    old, txt = rot
+                    new_book.pop(old, None)
+                    w.pop(old, None)
+                    why[old] = f"{name} rotate out: {txt}"
+                    free += 1
+            for r2, s, row in sorted(cands[name], key=lambda x: x[0])[:max(free, 0)]:
+                if cuts:
+                    why[s] = (f"{name} entry skipped: the book cut {cuts[0]} today; no new risk in the "
+                              f"same session")
+                    continue
+                if budget <= 0:
+                    why[s] = (f"{name} entry skipped (staged: at most "
+                              f"{cfg.portfolio.get('max_new_core_entries', 2)} new core entries per session)")
+                    continue
+                atr, entry = float(row["atr10"]), float(row["close"])
+                w[s] = w.get(s, 0) + _sleeve_weight(sl, {})
+                new_book[s] = {"sleeve": name, "entry_date": str(day.date()), "entry_price": entry,
+                               "atr": atr, "stop_price": _stop_price(sl, entry, atr, float(row["sma200"])),
+                               "high_water": entry, "playbook": sl.get("playbook", "pullback_bounce")}
+                why[s] = (f"{name} entry: RSI(2) {r2:.1f} < {sl.rsi_entry}, "
+                          f"{(entry - float(row['sma200'])) / atr:.1f} ATR above the 200-day, "
+                          f"{cfg.universe.benchmark} in uptrend")
+                budget -= 1
     return w, new_book, why
+
+
+def _sleeve_weight(sl, held: dict) -> float:
+    """Half the sleeve after the first scale-out; the runner keeps its tighter stop."""
+    if held.get("scaled"):
+        return float(sl.weight) * float(sl.get("scale_out_frac", 0.5))
+    return float(sl.weight)
 
 
 def core_sleeve(cfg: Cfg, bars, day) -> tuple[dict[str, float], dict[str, str]]:
