@@ -372,7 +372,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 18px 24px}
 </main><footer>Paper trading only. Not investment advice. Source: reports/status.json.</footer>
 <script>
 let S = /*DATA*/;
-const MIN = 60000, REFRESH_MIN = 15;
+const MIN = 60000, REFRESH_MIN = 1;
 const $ = id => document.getElementById(id);
 const money = v => Number(v).toLocaleString(undefined, {style:"currency", currency:"USD", maximumFractionDigits:0});
 const money2 = v => Number(v).toLocaleString(undefined, {style:"currency", currency:"USD", minimumFractionDigits:2});

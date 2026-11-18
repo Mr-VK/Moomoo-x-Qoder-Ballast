@@ -5,7 +5,7 @@ Every request rebuilds reports/status.json from state/ (the desk's own writer), 
 quotes for the held symbols, and recomputes equity and P&L. Nothing is written back with live prices, so
 the desk's state stays MCP-authoritative.
 
-  .venv/bin/python scripts/dash_server.py            # http://127.0.0.1:8765
+  .venv/bin/python scripts/dash_server.py            # http://127.0.0.1:8766
   .venv/bin/python scripts/dash_server.py --port 9000 --no-live
 """
 from __future__ import annotations
@@ -18,8 +18,10 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))          # run from anywhere: the package sits next to scripts/
@@ -110,12 +112,21 @@ def build(live: bool) -> dict:
         return st
     entries = entry_prices()
     equity = float(st["cash"]) + float(st.get("frozen_cash") or 0)
+    # Today's baseline is the same cash marked at the same source: the logged equity came from broker
+    # marks, so a flat book read as -0.60% against Finnhub's closes.
+    day_base = equity
+    midnight = dt.datetime.now(ZoneInfo("America/New_York")).replace(hour=0, minute=0, second=0, microsecond=0)
     marked = 0
     marks = broker_marks()
     broker_marked = 0
+    rows = st["positions"] + (st.get("watchlist") or {}).get("rows", [])[:12]
+    # One quote per symbol, fetched side by side: serially this took 10s a page load.
+    wanted = list(dict.fromkeys(r["symbol"] for r in rows))
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        qs = dict(zip(wanted, pool.map(lambda s: quote(s, key), wanted)))
     for row in st["positions"]:
         mult = 100 if store.is_option(row["symbol"]) else 1
-        q = quote(row["symbol"], key)
+        q = qs.get(row["symbol"])
         broker = marks.get(row["symbol"])
         if broker is not None:
             price, row["mark_source"] = broker, "broker"
@@ -124,6 +135,7 @@ def build(live: bool) -> dict:
             price, row["mark_source"] = float(q["c"]), "finnhub"
         else:
             equity += float(row.get("value") or 0)
+            day_base += float(row.get("value") or 0)
             continue
         prev = float(q["pc"]) if q and q.get("pc") else 0.0
         row["price"] = round(price, 4)
@@ -132,16 +144,24 @@ def build(live: bool) -> dict:
             row["entry"], row["entry_date"] = entries[row["symbol"]]
         # A position opened today has no overnight P&L: its day base is the fill, not yesterday's close.
         opened_today = row.get("entry_date") and str(row["entry_date"]) == dt.date.today().isoformat()
+        # Before the session's first print the quote is yesterday's close: its move belongs to that
+        # session, so the day column stays empty rather than repeating it under today's date.
+        today_print = bool(q) and float(q.get("t") or 0) >= midnight.timestamp()
         base = float(row["entry"]) if opened_today and row.get("entry") else (prev or None)
         row["day_basis"] = "entry" if opened_today and row.get("entry") else "prev close"
-        row["day_pct"] = round((price / base - 1) * 100, 2) if base else None
-        row["day_pnl"] = round((price - base) * row["qty"] * mult, 2) if base else None
+        row["day_pct"] = round((price / base - 1) * 100, 2) if base and (today_print or opened_today) else None
+        row["day_pnl"] = round((price - base) * row["qty"] * mult, 2) if base and (today_print or opened_today) else None
+        if row["day_pct"] is None:
+            row["day_basis"] = "no session yet"
+        # The day baseline has to come from the same source as the mark, or a flat book reads as a loss.
+        day_base += row["qty"] * (base if (base and (today_print or opened_today)) else price) * mult
         if row.get("entry"):
             row["unrealized"] = round((price - row["entry"]) * row["qty"] * mult, 2)
             row["unrealized_pct"] = round((price / row["entry"] - 1) * 100, 2)
         equity += row["value"]
         marked += 1
     st["equity"] = round(equity, 2)
+    st["day_pnl"] = round(equity / day_base - 1, 6) if day_base else 0
     st["contest_return"] = round(equity / float(st["start_equity"]) - 1, 6)
     st["peak_equity"] = round(max(float(st.get("peak_equity") or 0), equity), 2)
     st["drawdown"] = round(equity / st["peak_equity"] - 1, 6) if st["peak_equity"] else 0
@@ -158,8 +178,8 @@ def build(live: bool) -> dict:
                                "unrealized_pct": round(unreal / cost * 100, 2) if cost else None,
                                "day_pnl": round(day, 2),
                                "weight": round(value / equity, 5) if equity else None}
-    for row in (st.get("watchlist") or {}).get("rows", []):
-        q = quote(row["symbol"], key)
+    for row in (st.get("watchlist") or {}).get("rows", [])[:12]:
+        q = qs.get(row["symbol"])
         if not q:
             continue
         price, prev = float(q["c"]), float(q.get("pc") or 0)
@@ -204,7 +224,7 @@ class Handler(BaseHTTPRequestHandler):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--port", type=int, default=8766)   # 8765 is Project Alpha's dashboard
     ap.add_argument("--no-live", action="store_true")
     a = ap.parse_args()
     srv = ThreadingHTTPServer((a.host, a.port), Handler)

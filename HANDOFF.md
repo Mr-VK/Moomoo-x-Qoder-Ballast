@@ -434,3 +434,16 @@ Do not edit another agent's files. If two threads need the same file, the Orches
   53.8%.
 - Next: 15:25 ET closing plan re-runs D29 over every core name; no orders until the owner approves the tickets.
 - Evidence: 112 tests pass; `state/guided.json` carries the new levels.
+
+### 2026-11-18T12:35Z orchestrator (live dashboard: stale page, slow build, wrong day)
+- Did: owner reported the dashboard showing old data. It was opened from disk, where the page's own reload is
+  disabled unless served over HTTP, and nothing was listening. `scripts/dash_server.py` now runs on
+  127.0.0.1:8766 (8765 is Project Alpha's) and rebuilds `status.json` per request. Quotes are fetched side by
+  side - a page load went from 10.5s to 0.7s - and the page refreshes every minute instead of every 15.
+- Fixed while in there: the "Today P&L" tile compared a broker-marked equity (17 Nov) against Finnhub closes,
+  so a flat book showed -0.60%. The day baseline now comes from the same source as the mark, and before the
+  session's first print the per-name day column reads "no session yet" rather than repeating yesterday's move.
+- Found: at 07:30 ET Finnhub's newest print is the 17 Nov close, so the page is correct but static until
+  09:30; pre-open "live" means "marked at yesterday's close".
+- Evidence: browser screenshot of http://127.0.0.1:8766 (Today P&L +0.00%, Day column empty, avg costs from
+  the corrected book), no console errors, status.json 200 in 1.2s cold / 0.03s warm.
