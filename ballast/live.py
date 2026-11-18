@@ -335,12 +335,32 @@ def ideas(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
             "override": bool(ov), "scored": scored, "tickets": taken, "flat_by_et": flat_by(cfg, day)}
 
 
+def _book_entry_from_fill(mr: dict, f: dict) -> bool:
+    """The plan books the price it saw, but the broker fills at the limit or better, and breakeven, the
+    recovery band and the dashboard P&L all key off the entry. CRM filled 2.04 under the plan price on
+    17 Nov, so the desk kept calling a winning position a loser."""
+    sym, px = f.get("symbol"), float(f.get("price") or 0)
+    v = mr.get(sym)
+    if not v or px <= 0 or not str(f.get("side") or "").upper().startswith("B"):
+        return False
+    old = float(v.get("entry_price") or 0)
+    if abs(old - px) < 0.005:
+        return False
+    v["entry_price"] = px
+    store.log("notes", {"day": str(f.get("day") or ""), "kind": "entry_price_corrected", "symbol": sym,
+                        "plan_price": old, "fill_price": px,
+                        "note": "the book takes the traded price; breakeven and the recovery band key off it"})
+    return True
+
+
 def record_fills(cfg: Cfg) -> dict:
     """Journal the Executor's fills with the reason that caused each one, so the dashboard and the trade
     history can explain every entry and exit without re-reading the plan."""
     fills = store.read("fills.json", []) or []
     by_id = {r["id"]: r for r in store.read_log("orders") if r.get("id")}
+    st = store.read("state.json", {}) or {}
     b, gb = book(), guided.book()
+    priced = False
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     for f in fills:
         f["symbol"] = store.clean_symbol(f["symbol"])
@@ -354,10 +374,13 @@ def record_fills(cfg: Cfg) -> dict:
                     f.setdefault(k, t[k])
         f.setdefault("sleeve", "core")
         store.log("fills", f)
+        priced |= _book_entry_from_fill(st.setdefault("mr", {}), f)
         if t and t.get("sleeve") == "catalyst" and int(f.get("qty") or 0) > 0:
             b = catalyst.apply_fill(b, t, f)
         if t and t.get("sleeve") == "guided":
             gb = guided.apply_fill(gb, f)
+    if priced:
+        store.write("state.json", st)
     store.write("catalyst_book.json", b)
     store.write("guided.json", gb)
     store.write("fills.json", [])

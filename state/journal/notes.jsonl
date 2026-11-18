@@ -24,3 +24,9 @@
 {"ts": "2026-11-17T15:44:38+00:00", "role": "strategist", "note": "account ingested: cash $17,380.51, equity $99,402.21, 6 positions"}
 {"ts": "2026-11-17T16:40:53+00:00", "kind": "levels", "sleeve": "guided", "day": "2026-11-17", "note": "owner approved the 18 Nov ladder: stop 1 ATR, target 1.5 ATR for SPY and AMZN"}
 {"ts": "2026-11-17T18:38:40+00:00", "kind": "hold_through", "sleeve": "guided", "day": "2026-11-17", "symbol": "AMZN", "until": "2026-11-19", "note": "owner: hold AMZN through NVDA earnings and the Anthropic IPO (prices 18 Nov, trades 19 Nov); stop 246.31 still fires, the time/breakeven exits wait"}
+{"ts": "2026-11-17T18:40:28+00:00", "role": "risk-officer", "note": "moomoo link down: call"}
+{"ts": "2026-11-17T18:44:56+00:00", "day": "2026-11-17", "kind": "entry_price_corrected", "symbol": "CRM", "plan_price": 199.81500244140625, "fill_price": 197.771, "note": "the book takes the traded price; breakeven and the recovery band key off it"}
+{"ts": "2026-11-17T18:45:59+00:00", "day": "2026-11-17", "kind": "entry_price_corrected", "symbol": "DE", "plan_price": 652.97998046875, "fill_price": 653.3, "note": "the book takes the traded price; breakeven and the recovery band key off it"}
+{"ts": "2026-11-17T18:45:59+00:00", "day": "2026-11-17", "kind": "entry_price_corrected", "symbol": "DIA", "plan_price": 511.7349853515625, "fill_price": 511.99, "note": "the book takes the traded price; breakeven and the recovery band key off it"}
+{"ts": "2026-11-17T18:45:59+00:00", "day": "2026-11-17", "kind": "entry_price_corrected", "symbol": "XLY", "plan_price": 118.3550033569336, "fill_price": 118.34, "note": "the book takes the traded price; breakeven and the recovery band key off it"}
+{"ts": "2026-11-17T19:04:05+00:00", "day": "2026-11-17", "kind": "book_pruned", "symbol": "EMR", "note": "the 17 Nov EMR ticket was approved but never filled, so it is not a position; removed from the book so the plan stops sizing and re-buying it"}

@@ -212,3 +212,15 @@ def test_a_dated_event_holds_a_position_through_the_breakeven_band(cfg, state_di
     assert guided.exits(cfg, "2026-11-18", {"AMZN": 250.0}, {"AMZN": 46}, {"AMZN": 1}) == []
     ex = guided.exits(cfg, "2026-11-18", {"AMZN": 245.0}, {"AMZN": 46}, {"AMZN": 1})
     assert len(ex) == 1 and "stop" in ex[0]["reason"]       # the stop is never held back
+
+
+def test_a_better_fill_becomes_the_book_entry(cfg, state_dir):
+    from ballast import live
+    store.write("state.json", {"mr": {"CRM": {"sleeve": "stock_dip", "entry_date": "2026-11-17",
+                                              "entry_price": 199.815, "atr": 8.15}}})
+    store.write("fills.json", [{"ticket_id": "t1", "day": "2026-11-17", "symbol": "US.CRM", "side": "BUY",
+                                "qty": 75, "price": 197.771}])
+    store.log("orders", {"id": "t1", "sleeve": "core", "side": "BUY", "symbol": "CRM", "qty": 75})
+    live.record_fills(cfg)
+    assert store.read("state.json")["mr"]["CRM"]["entry_price"] == 197.771
+    assert any(r.get("kind") == "entry_price_corrected" for r in store.read_log("notes"))
