@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "id": "2026-11-18-MRK-8355d1",
+    "day": "2026-11-18",
+    "symbol": "MRK",
+    "side": "BUY",
+    "qty": 106,
+    "limit": 139.25,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "est_value": 14753.61,
+    "target_weight": 0.15,
+    "sleeve": "core",
+    "action": "open",
+    "playbook": "pullback_bounce",
+    "reason": "stock_dip entry: RSI(2) 1.9 < 10, 3.0 ATR above the 200-day, SPY in uptrend",
+    "rejected": "risk-officer veto: a new 15% healthcare position opened into a live sector policy de-rating (Warren 'Break Up Big Pharma' bill naming UNH/CVS/CI, CMS CRUSH drug-pricing rule; UNH -8.3% on 2.6x volume, XLV -1.4%, MRK -2.9% today). The RSI(2) sleeve is blind to sector policy risk and the Strategist flagged it; a 3-ATR stop 7.9% below entry does not protect a headline gap in this sector."
+  }
+]

@@ -12,6 +12,18 @@
    "playbook": "failed_rally_put",
    "idea_id": "2026-11-18-QQQ-gap",
    "why": "the 656 gap-fill test was met at 653.80 but QQQ reclaimed 657.21 by late morning, so the break did not hold and the failed-rally put is off. RSI(2) 10.5 with price 3.6% under its 200-day: no setup either way."
+  },
+  {
+   "symbol": "DIS",
+   "playbook": "catalyst_momentum",
+   "idea_id": "2026-11-18-DIS-earnings",
+   "why": "FY26 Q4 beat this morning (adj EPS 1.77 vs 1.68, revenue 25.95B vs 25.16B, +16% y/y; Experiences +15%; segment op income +43%) and seven PT hikes (135-141). Gapped 1.3% and trended to 122.01, its 52-week closing high, on ~1.4x normal volume pace while SPY/DIA are red: relative strength on a hard catalyst. Idea written and scored 90 -> ticket BUY 132 @122.05, stop 118.31 (1.2 ATR), target 131.40."
+  },
+  {
+   "symbol": "UNH",
+   "playbook": "failed_rally_put",
+   "idea_id": "",
+   "why": "Healthcare is the epicentre today: Warren's 'Break Up Big Pharma' bill (UNH/CVS/CI named) plus the CMS CRUSH fraud rule. UNH -8.3% (2.6x volume pace), ELV -5.6%, CVS -2.8%, MRK -2.9%. Too late to chase a day-one collapse (RSI(2) single digits); the failed_rally_put wants a weak bounce back toward the 20-day that stalls. No trade today; re-screen tomorrow."
   }
  ]
 }

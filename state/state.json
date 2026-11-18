@@ -8,18 +8,28 @@
     "AMGN": {
       "sleeve": "stock_dip",
       "entry_date": "2026-11-18",
-      "entry_price": 446.9,
+      "entry_price": 446.774,
       "atr": 11.727993774414063,
       "stop_price": 411.72,
-      "high_water": 446.9,
+      "high_water": 447.17,
+      "playbook": "pullback_bounce",
+      "low_water": 446.9
+    },
+    "ACN": {
+      "sleeve": "stock_dip",
+      "entry_date": "2026-11-18",
+      "entry_price": 231.783,
+      "atr": 8.192992797851584,
+      "stop_price": 207.151,
+      "high_water": 231.73,
       "playbook": "pullback_bounce"
     }
   },
   "history": [],
   "last_check": {
-    "equity": 99200.42,
-    "drawdown": -0.00984,
-    "day_pnl": -0.008,
+    "equity": 99181.04,
+    "drawdown": -0.01003,
+    "day_pnl": -0.00819,
     "mode": "normal"
   }
 }
