@@ -3,15 +3,15 @@
  "notes": [
   {
    "symbol": "NVDA",
-   "playbook": "failed_rally_put / continuation_call",
-   "idea_id": "2026-11-18-NVDA-gap",
-   "why": "closed 155.46 and gaped +4.8% after the print (162.95, range to 163.86), so the crowd's puts are upside down. Put only if it fades back under 158 (the gap fill); call only if it clears 165 on volume. Neither has happened, so the desk is not in."
+   "playbook": "failed_rally_put",
+   "idea_id": "2026-11-18-NVDA-reversal",
+   "why": "gaped to 159.70 and gave all of it back to 152.62 on 126M shares, 25% under its 200-day. The gap fill happened, but RSI(2) is 2.8: a put here would chase a move that is already stretched down, and the desk's failed_rally_put wants a weak bounce into resistance (RSI(2) 60+), not a collapse. Watch for a bounce back toward 158-160 that stalls; no trade today."
   },
   {
    "symbol": "QQQ",
    "playbook": "failed_rally_put",
    "idea_id": "2026-11-18-QQQ-gap",
-   "why": "gaped to 665.93 after the print, +1.4%. Put only if it loses 656 (the gap fill) and cannot reclaim it in the first hour. A gap-up is not a failed rally."
+   "why": "the 656 gap-fill test was met at 653.80 but QQQ reclaimed 657.21 by late morning, so the break did not hold and the failed-rally put is off. RSI(2) 10.5 with price 3.6% under its 200-day: no setup either way."
   }
  ]
 }

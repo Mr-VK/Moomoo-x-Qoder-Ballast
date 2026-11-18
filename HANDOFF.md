@@ -447,3 +447,19 @@ Do not edit another agent's files. If two threads need the same file, the Orches
   09:30; pre-open "live" means "marked at yesterday's close".
 - Evidence: browser screenshot of http://127.0.0.1:8766 (Today P&L +0.00%, Day column empty, avg costs from
   the corrected book), no console errors, status.json 200 in 1.2s cold / 0.03s warm.
+
+### 2026-11-18T15:55Z orchestrator (the cuts landed; the cloud desk did not)
+- Did: on the owner's "Cut all three at market", cancelled the two resting sells above the market and sold
+  CRM 75 @ 189.225, DIA 29 @ 502.33, DE 22 @ 648.245 — -$1,032.30 realised. Then bought AMGN 17 @ 446.90 at
+  market (owner: "enter with real-time market price"), stop 411.72, -0.6% at risk, half the plan's 33 shares.
+  The ACN ticket was refused twice by the auto-mode guard as a duplicate of itself and never reached the
+  broker; the order list has no ACN order. Book: SPY 16 + AMGN 17, cash $79.9k, equity $99.2k.
+- Fixed: `portfolio.entries_after_cut` (default off here) so a cut no longer suppresses every entry that
+  session; refused tickets now show their reason in the dashboard's orders table.
+- Fixed: broker marks used to win for up to 30 minutes after an ingestion, so a 3-minute-old account read
+  outranked a 24-second-old print and the page sat still. Each symbol now takes the newer of the two prints.
+- Found: **no cloud chain has committed since 17 Nov 13:39 ET** (`origin/main` newest `27762dd`). Today's
+  08:45, 09:50 and 10:15 runs did not complete, which is why the CRM/DIA stops were never submitted. The
+  desk must be run by hand from this thread until the deployments are checked in the console.
+- Evidence: raw order rows for 3308593/3308597/3308599, fills journaled, account ingested at 10:47,
+  115 tests pass, `status.json` showing AMGN finnhub-marked at the live print.

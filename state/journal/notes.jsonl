@@ -30,3 +30,8 @@
 {"ts": "2026-11-17T18:45:59+00:00", "day": "2026-11-17", "kind": "entry_price_corrected", "symbol": "DIA", "plan_price": 511.7349853515625, "fill_price": 511.99, "note": "the book takes the traded price; breakeven and the recovery band key off it"}
 {"ts": "2026-11-17T18:45:59+00:00", "day": "2026-11-17", "kind": "entry_price_corrected", "symbol": "XLY", "plan_price": 118.3550033569336, "fill_price": 118.34, "note": "the book takes the traded price; breakeven and the recovery band key off it"}
 {"ts": "2026-11-17T19:04:05+00:00", "day": "2026-11-17", "kind": "book_pruned", "symbol": "EMR", "note": "the 17 Nov EMR ticket was approved but never filled, so it is not a position; removed from the book so the plan stops sizing and re-buying it"}
+{"ts": "2026-11-18T15:28:06+00:00", "role": "strategist", "note": "account ingested: cash $44,513.56, equity $99,089.73, 4 positions"}
+{"ts": "2026-11-18T15:39:42+00:00", "role": "strategist", "note": "account ingested: cash $87,533.40, equity $99,223.32, 1 positions"}
+{"ts": "2026-11-18T15:47:04+00:00", "day": "2026-11-18", "kind": "entry_price_corrected", "symbol": "AMGN", "plan_price": 448.2699890136719, "fill_price": 446.9, "note": "the book takes the traded price; breakeven and the recovery band key off it"}
+{"ts": "2026-11-18T15:47:45+00:00", "role": "strategist", "note": "account ingested: cash $79,935.11, equity $99,181.39, 2 positions"}
+{"ts": "2026-11-18T15:48:55+00:00", "day": "2026-11-18", "kind": "session", "note": "cut CRM/DIA/DE at market on the owner's call (-$1,032 realised); bought AMGN 17 at market 446.90 half-size; ACN blocked by a false duplicate guard and left out"}
