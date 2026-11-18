@@ -88,5 +88,21 @@
     "note": "filled after the first read (position list at 10:37 ET shows the fill)",
     "filled_qty": 29,
     "avg_fill": 511.99
+  },
+  {
+    "day": "2026-11-18",
+    "ticket_id": "2026-11-18-GX-SPY-5494b2",
+    "order_id": "3308810",
+    "symbol": "SPY",
+    "side": "SELL",
+    "qty": 16,
+    "limit": 727.14,
+    "status": "filled",
+    "filled_qty": 16,
+    "avg_fill": 727.815,
+    "sleeve": "guided",
+    "action": "close",
+    "placed_at": "2026-11-18T11:21:55-05:00",
+    "note": "exit ticket: guided next-session loser cut; sell 16 SPY at 727.14 limit (last 727.60 at placement)"
   }
 ]
