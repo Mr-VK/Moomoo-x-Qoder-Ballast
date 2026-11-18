@@ -24,7 +24,6 @@
 {"ts": "2026-11-17T15:44:38+00:00", "role": "strategist", "note": "account ingested: cash $17,380.51, equity $99,402.21, 6 positions"}
 {"ts": "2026-11-17T16:40:53+00:00", "kind": "levels", "sleeve": "guided", "day": "2026-11-17", "note": "owner approved the 18 Nov ladder: stop 1 ATR, target 1.5 ATR for SPY and AMZN"}
 {"ts": "2026-11-17T18:38:40+00:00", "kind": "hold_through", "sleeve": "guided", "day": "2026-11-17", "symbol": "AMZN", "until": "2026-11-19", "note": "owner: hold AMZN through NVDA earnings and the Anthropic IPO (prices 18 Nov, trades 19 Nov); stop 246.31 still fires, the time/breakeven exits wait"}
-<<<<<<< HEAD
 {"ts": "2026-11-17T18:40:28+00:00", "role": "risk-officer", "note": "moomoo link down: call"}
 {"ts": "2026-11-17T18:44:56+00:00", "day": "2026-11-17", "kind": "entry_price_corrected", "symbol": "CRM", "plan_price": 199.81500244140625, "fill_price": 197.771, "note": "the book takes the traded price; breakeven and the recovery band key off it"}
 {"ts": "2026-11-17T18:45:59+00:00", "day": "2026-11-17", "kind": "entry_price_corrected", "symbol": "DE", "plan_price": 652.97998046875, "fill_price": 653.3, "note": "the book takes the traded price; breakeven and the recovery band key off it"}
@@ -36,12 +35,6 @@
 {"ts": "2026-11-18T15:47:04+00:00", "day": "2026-11-18", "kind": "entry_price_corrected", "symbol": "AMGN", "plan_price": 448.2699890136719, "fill_price": 446.9, "note": "the book takes the traded price; breakeven and the recovery band key off it"}
 {"ts": "2026-11-18T15:47:45+00:00", "role": "strategist", "note": "account ingested: cash $79,935.11, equity $99,181.39, 2 positions"}
 {"ts": "2026-11-18T15:48:55+00:00", "day": "2026-11-18", "kind": "session", "note": "cut CRM/DIA/DE at market on the owner's call (-$1,032 realised); bought AMGN 17 at market 446.90 half-size; ACN blocked by a false duplicate guard and left out"}
-=======
-{"ts": "2026-11-18T16:20:37+00:00", "role": "strategist", "note": "account ingested: cash $79,935.11, equity $99,156.26, 2 positions"}
-{"ts": "2026-11-18T16:20:37+00:00", "role": "strategist", "note": "snapshot ingested: 163 symbols"}
-{"ts": "2026-11-18T16:21:16+00:00", "role": "risk-officer", "day": "2026-11-18", "kind": "guard", "verdict": "no_kill", "note": "guard: equity 99,156.26 (day -0.84%, dd -0.89%) mode normal, no kill tickets. exit ticket 2026-11-18-GX-SPY-5494b2: SELL 16 SPY @ 727.14 limit - guided next-session loser cut (last 727.50 vs entry 738.39, stop 723.59 not hit). Snapshot 11:20 ET fresh (163 syms, BRK-B invalid). Data gaps: no state/journal record of the 18 Nov sells of CRM/DE/DIA/XLY or the AMGN 17-share buy; data/bars is absent in this sandbox (guard priced from snapshot)."}
-{"ts": "2026-11-18T16:23:49+00:00", "role": "strategist", "note": "account ingested: cash $91,579.15, equity $99,172.45, 1 positions"}
->>>>>>> 2a2182d15260d7e335addede72ebce5f7501e9e0
 {"ts": "2026-11-18T16:20:37+00:00", "role": "strategist", "note": "account ingested: cash $79,935.11, equity $99,156.26, 2 positions"}
 {"ts": "2026-11-18T16:20:37+00:00", "role": "strategist", "note": "snapshot ingested: 163 symbols"}
 {"ts": "2026-11-18T16:21:16+00:00", "role": "risk-officer", "day": "2026-11-18", "kind": "guard", "verdict": "no_kill", "note": "guard: equity 99,156.26 (day -0.84%, dd -0.89%) mode normal, no kill tickets. exit ticket 2026-11-18-GX-SPY-5494b2: SELL 16 SPY @ 727.14 limit - guided next-session loser cut (last 727.50 vs entry 738.39, stop 723.59 not hit). Snapshot 11:20 ET fresh (163 syms, BRK-B invalid). Data gaps: no state/journal record of the 18 Nov sells of CRM/DE/DIA/XLY or the AMGN 17-share buy; data/bars is absent in this sandbox (guard priced from snapshot)."}

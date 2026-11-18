@@ -435,7 +435,6 @@ Do not edit another agent's files. If two threads need the same file, the Orches
 - Next: 15:25 ET closing plan re-runs D29 over every core name; no orders until the owner approves the tickets.
 - Evidence: 112 tests pass; `state/guided.json` carries the new levels.
 
-<<<<<<< HEAD
 ### 2026-11-18T12:35Z orchestrator (live dashboard: stale page, slow build, wrong day)
 - Did: owner reported the dashboard showing old data. It was opened from disk, where the page's own reload is
   disabled unless served over HTTP, and nothing was listening. `scripts/dash_server.py` now runs on
@@ -464,22 +463,6 @@ Do not edit another agent's files. If two threads need the same file, the Orches
   desk must be run by hand from this thread until the deployments are checked in the console.
 - Evidence: raw order rows for 3308593/3308597/3308599, fills journaled, account ingested at 10:47,
   115 tests pass, `status.json` showing AMGN finnhub-marked at the live print.
-=======
-### 2026-11-18T16:30Z orchestrator (guard run 11:15 ET)
-- Did: guard chain — Risk Officer refreshed account/snapshot (16:20:37Z) and ran `guard`; Executor placed the one
-  guided exit ticket (SELL 16 SPY LIMIT 727.14, order 3308810, filled 727.815, 11:21:53 ET) then `record-fills`
-  + `ingest-account`. No kill tickets. Equity 99,172.45, cash 91,579.15, book {AMGN 17}.
-- Found: **today's broker history is missing from the journal** — 3308593 CRM sell 75 @189.225, 3308597 DIA sell 29
-  @502.33, 3308599 DE sell 22 @648.245, 3308335 XLY sell 126 @119, 3308350 AMZN sell 46 @264, 3308632 AMGN buy 17
-  @446.90 (10:15-10:25 ET) were placed before this task and never written to `state/journal/fills.jsonl`, so the
-  trade history still shows AMZN/CRM/XLY/DE/DIA as open lots. `state/state.json` `mr` book is likewise stale
-  (CRM/DE/EMR/XLY/DIA). `data/bars` is absent in this sandbox — `check-data`/`plan` need `seed-bars` first.
-  BRK-B is rejected by the MCP quote tools as invalid_symbol.
-- Next: a `record-fills` backfill pass over those six orders (owner of the earlier run, or the Strategist on the
-  next pre-market/plan run); seed bars before any plan.
-- Blocked: nothing for the guard chain; the missing fills block accurate trade-history reporting.
-- Evidence: `state/exit_tickets.json`, `state/orders.json`, `state/account.json`, `reports/dashboard.html`; commit be21683.
->>>>>>> 2a2182d15260d7e335addede72ebce5f7501e9e0
 
 ### 2026-11-18T16:30Z orchestrator (guard run 11:15 ET)
 - Did: guard chain — Risk Officer refreshed account/snapshot (16:20:37Z) and ran `guard`; Executor placed the one
