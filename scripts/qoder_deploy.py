@@ -149,8 +149,12 @@ def environment_body() -> dict:
              "git config --global user.email 'ballast-desk@users.noreply.github.com'\n")
     return {"name": "ballast", "description": "Ballast contest desk (Python 3.12, pandas, yfinance)",
             "metadata": {"project": "ballast"},
-            # networking defaults to "limited" (no git clone, no pip), so it must be explicit
-            "config": {"type": "cloud", "networking": {"type": "unrestricted"},
+            # networking defaults to "limited" (no git clone, no pip), so it must be explicit. The type alone
+            # was not enough: the 17 Nov environment came back with allow_package_managers and
+            # allow_mcp_servers false, so pip never installed and every moomoo call had nowhere to go.
+            "config": {"type": "cloud",
+                       "networking": {"type": "unrestricted", "allow_package_managers": True,
+                                      "allow_mcp_servers": True},
                        "packages": {"pip": pip}, "setup_script": setup}}
 
 
@@ -176,6 +180,9 @@ def main() -> int:
     g.add_argument("--pause", action="store_true")
     g.add_argument("--unpause", action="store_true")
     g.add_argument("--archive", action="store_true")
+    ap.add_argument("--rebuild-env", action="store_true",
+                    help="new environment and re-post the deployments on it (needed after a networking or "
+                         "package policy change: environment_id is otherwise reused as-is)")
     args = ap.parse_args()
     desk = yaml.safe_load((ROOT / "qoder" / "desk.yaml").read_text())
     st = json.loads(STATE.read_text()) if STATE.exists() else {}
@@ -199,7 +206,10 @@ def main() -> int:
             print(f"{verb}: {name}")
         return 0
 
-    if not st.get("environment_id"):
+    if args.rebuild_env:
+        st["environment_id"] = api("POST", "/environments", environment_body(), apply=args.apply)["id"]
+        save()
+    elif not st.get("environment_id"):
         st["environment_id"] = api("POST", "/environments", environment_body(), apply=args.apply)["id"]
         save()
 
