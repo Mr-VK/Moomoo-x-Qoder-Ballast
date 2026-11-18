@@ -1,19 +1,19 @@
 [
   {
-    "id": "2026-11-18-MRK-8355d1",
+    "id": "2026-11-18-MRK-286ac4",
     "day": "2026-11-18",
     "symbol": "MRK",
     "side": "BUY",
-    "qty": 106,
-    "limit": 139.25,
+    "qty": 107,
+    "limit": 138.21,
     "order_type": "LIMIT",
     "tif": "DAY",
-    "est_value": 14753.61,
+    "est_value": 14781.52,
     "target_weight": 0.15,
     "sleeve": "core",
     "action": "open",
     "playbook": "pullback_bounce",
-    "reason": "stock_dip entry: RSI(2) 1.9 < 10, 3.0 ATR above the 200-day, SPY in uptrend",
-    "rejected": "risk-officer veto: a new 15% healthcare position opened into a live sector policy de-rating (Warren 'Break Up Big Pharma' bill naming UNH/CVS/CI, CMS CRUSH drug-pricing rule; UNH -8.3% on 2.6x volume, XLV -1.4%, MRK -2.9% today). The RSI(2) sleeve is blind to sector policy risk and the Strategist flagged it; a 3-ATR stop 7.9% below entry does not protect a headline gap in this sector."
+    "reason": "stock_dip entry: RSI(2) 1.6 < 10, 2.6 ATR above the 200-day, SPY in uptrend",
+    "rejected": "risk-officer veto (owner limit D21.3, at most 3 single-stock slots): MRK would be the 4th single stock. The book already holds ACN 64 (core), AMGN 33 (core) and DIS 132 (catalyst) = the owner's 3 stock slots, so there is no free stock slot and no rotation was staged. portfolio.max_stock_positions: 3 (config/active.yaml:36, docs/SPEC.md:101) is a documented limit that no code path enforces: risk.check_orders only checks max_positions 6, and strategy.dip_sleeves counts free slots inside the stock_dip sleeve only (ACN + AMGN = 2 of 3), so it never sees the catalyst stock DIS. Secondary, the 12:15 ET veto stands: MRK is the same healthcare name opened into the live sector policy de-rating (Warren 'Break Up Big Pharma' bill naming UNH/CVS/CI, CMS CRUSH drug-pricing rule; UNH -8.3% on 2.6x volume). Not shrunken to fit: a 4th stock slot at any size breaks the owner limit, and no limit was raised."
   }
 ]

@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-18T20:16:16+00:00",
+  "ts": "2026-11-18T20:36:37+00:00",
   "ok": true,
-  "tool": "quote_market_snapshot",
+  "tool": "sim_trade_history_order_list",
   "error": "",
-  "note": "guard refresh 15:16 ET",
+  "note": "read today's orders; XLF filled 263 @ 56.505",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-18T20:16:16+00:00",
-  "account_as_of": "2026-11-18T20:15:59+00:00"
+  "last_ok": "2026-11-18T20:36:37+00:00",
+  "account_as_of": "2026-11-18T20:36:33+00:00"
 }

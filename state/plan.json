@@ -1,20 +1,24 @@
 {
   "day": "2026-11-18",
-  "equity": 99181.04,
+  "equity": 99143.63,
   "mode": "normal",
   "risk_notes": [],
   "weights": {
+    "ACN": 0.15,
     "AMGN": 0.15,
     "MRK": 0.15,
-    "ACN": 0.15
+    "XLF": 0.15
   },
   "reasons": {
-    "JPM": "stock_dip entry skipped: only 0.6 ATR above the 200-day, needs 1.0 so the stop lands under the line",
-    "LMT": "stock_dip entry skipped: only 0.7 ATR above the 200-day, needs 1.0 so the stop lands under the line",
-    "BMY": "stock_dip entry skipped: only 0.4 ATR above the 200-day, needs 1.0 so the stop lands under the line",
-    "MRK": "stock_dip entry: RSI(2) 1.9 < 10, 3.0 ATR above the 200-day, SPY in uptrend",
-    "ACN": "stock_dip entry: RSI(2) 2.6 < 10, 5.4 ATR above the 200-day, SPY in uptrend",
-    "XLF": "etf_dip entry skipped (staged: at most 2 new core entries per session)",
+    "JPM": "stock_dip entry skipped: only 0.2 ATR above the 200-day, needs 1.0 so the stop lands under the line",
+    "LMT": "stock_dip entry skipped: only 0.8 ATR above the 200-day, needs 1.0 so the stop lands under the line",
+    "USB": "stock_dip entry skipped: only 0.7 ATR above the 200-day, needs 1.0 so the stop lands under the line",
+    "BMY": "stock_dip entry skipped: only 0.2 ATR above the 200-day, needs 1.0 so the stop lands under the line",
+    "GM": "stock_dip entry skipped: only 0.6 ATR above the 200-day, needs 1.0 so the stop lands under the line",
+    "LECO": "stock_dip entry skipped: only 0.5 ATR above the 200-day, needs 1.0 so the stop lands under the line",
+    "SPY": "etf_dip entry skipped: only 0.0 ATR above the 200-day, needs 1.0 so the stop lands under the line",
+    "MRK": "stock_dip entry: RSI(2) 1.6 < 10, 2.6 ATR above the 200-day, SPY in uptrend",
+    "XLF": "etf_dip entry: RSI(2) 5.6 < 10, 2.8 ATR above the 200-day, SPY in uptrend",
     "XLV": "etf_dip entry skipped (staged: at most 2 new core entries per session)"
   },
   "diagnostics": {
@@ -25,42 +29,53 @@
       "event next session (Anthropic first trading day; WSM Q3 earnings pre-market; healthcare policy overhang (Warren break-up bill, CMS CRUSH rule)): risk x1.0"
     ],
     "risk_scale": 1.0,
-    "gross_risk": 0.45,
-    "positions": 3
+    "gross_risk": 0.6,
+    "positions": 4
   },
   "playbooks": {
+    "ACN": "pullback_bounce",
     "AMGN": "pullback_bounce",
     "MRK": "pullback_bounce",
-    "ACN": "pullback_bounce"
+    "XLF": "pullback_bounce"
   },
   "missing_data": [],
   "pending_mr_state": {
+    "ACN": {
+      "sleeve": "stock_dip",
+      "entry_date": "2026-11-18",
+      "entry_price": 231.783,
+      "atr": 8.192992797851584,
+      "stop_price": 207.151,
+      "high_water": 231.73,
+      "playbook": "pullback_bounce",
+      "low_water": 230.28
+    },
     "AMGN": {
       "sleeve": "stock_dip",
       "entry_date": "2026-11-18",
-      "entry_price": 446.9,
+      "entry_price": 446.774,
       "atr": 11.727993774414063,
       "stop_price": 411.72,
       "high_water": 447.17,
       "playbook": "pullback_bounce",
-      "low_water": 446.9
+      "low_water": 444.56
     },
     "MRK": {
       "sleeve": "stock_dip",
       "entry_date": "2026-11-18",
-      "entry_price": 139.185,
-      "atr": 3.6699981689453125,
-      "stop_price": 128.175,
-      "high_water": 139.185,
+      "entry_price": 138.145,
+      "atr": 3.8970281689453117,
+      "stop_price": 127.0711,
+      "high_water": 138.145,
       "playbook": "pullback_bounce"
     },
-    "ACN": {
-      "sleeve": "stock_dip",
+    "XLF": {
+      "sleeve": "etf_dip",
       "entry_date": "2026-11-18",
-      "entry_price": 231.73,
-      "atr": 8.192992797851584,
-      "stop_price": 207.151,
-      "high_water": 231.73,
+      "entry_price": 56.48,
+      "atr": 0.9999999847412105,
+      "stop_price": 53.48,
+      "high_water": 56.48,
       "playbook": "pullback_bounce"
     }
   },
