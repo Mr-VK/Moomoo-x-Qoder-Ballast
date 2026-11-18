@@ -1,63 +1,63 @@
 {
- "as_of": "2026-11-18T13:17:01-05:00",
+ "as_of": "2026-11-18T14:17:07-05:00",
  "profile": "active",
- "equity": 99179.67,
+ "equity": 99071.47,
  "cash": 53499.23,
  "frozen_cash": null,
  "start_equity": 100000.0,
- "contest_return": -0.0082,
- "day_pnl": -0.0082,
+ "contest_return": -0.00929,
+ "day_pnl": -0.00929,
  "mode": "normal",
  "peak_equity": 100186.07916809082,
- "drawdown": -0.01005,
+ "drawdown": -0.01113,
  "stop_file": false,
  "positions": [
   {
    "symbol": "ACN",
    "qty": 64,
-   "price": 230.825,
-   "value": 14772.8,
-   "weight": 0.1489,
+   "price": 230.39,
+   "value": 14744.96,
+   "weight": 0.1488,
    "sleeve": "stock_dip",
    "entry": 231.783,
    "entry_date": "2026-11-18",
    "stop": 207.151,
    "at_risk": 1576.45,
-   "unrealized": -61.31,
+   "unrealized": -89.15,
    "entry_reason": "stock_dip entry: RSI(2) 2.6 < 10, 5.4 ATR above the 200-day, SPY in uptrend",
    "playbook": "pullback_bounce",
    "entry_at": "12:47",
-   "unrealized_pct": -0.41
+   "unrealized_pct": -0.6
   },
   {
    "symbol": "AMGN",
    "qty": 33,
-   "price": 446.815,
-   "value": 14744.9,
-   "weight": 0.1487,
+   "price": 443.0,
+   "value": 14619.0,
+   "weight": 0.1476,
    "sleeve": "stock_dip",
    "entry": 446.774,
    "entry_date": "2026-11-18",
    "stop": 411.72,
    "at_risk": 1156.78,
-   "unrealized": 1.35,
+   "unrealized": -124.54,
    "entry_reason": "rebalance to target weight",
    "playbook": "pullback_bounce",
    "entry_at": "12:47",
-   "unrealized_pct": 0.01
+   "unrealized_pct": -0.84
   },
   {
    "symbol": "DIS",
    "qty": 132,
-   "price": 122.445,
-   "value": 16162.74,
-   "weight": 0.163,
+   "price": 122.79,
+   "value": 16208.28,
+   "weight": 0.1636,
    "sleeve": "catalyst",
    "entry": 121.92,
    "stop": 118.31,
    "target": 131.4,
    "horizon": "swing",
-   "unrealized": 69.3,
+   "unrealized": 114.84,
    "reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
    "at_risk": 476.52,
    "entry_reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
@@ -66,23 +66,23 @@
   }
  ],
  "link": {
-  "ts": "2026-11-18T18:16:21+00:00",
+  "ts": "2026-11-18T19:17:07+00:00",
   "ok": true,
   "tool": "quote_market_snapshot",
   "error": "",
-  "note": "guard 13:15 ET: 164-symbol snapshot + account refresh ok",
+  "note": "",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-18T18:16:21+00:00",
-  "account_as_of": "2026-11-18T18:16:14+00:00"
+  "last_ok": "2026-11-18T19:17:07+00:00",
+  "account_as_of": "2026-11-18T19:17:05+00:00"
  },
  "positions_summary": {
   "count": 3,
-  "value": 45680.44,
+  "value": 45572.24,
   "cost": 45671.09,
-  "unrealized": 9.34,
-  "unrealized_pct": 0.02,
+  "unrealized": -98.85,
+  "unrealized_pct": -0.22,
   "day_pnl": null,
-  "weight": 0.46058
+  "weight": 0.45999
  },
  "owner_override": {
   "day": "2026-11-17",
@@ -454,8 +454,8 @@
    "entry_reason": "stock_dip entry: RSI(2) 1.1 < 10, 5.8 ATR above the 200-day, SPY in uptrend",
    "score": null,
    "playbook": "pullback_bounce",
-   "mark": 446.815,
-   "unrealized": -1.44
+   "mark": 443.0,
+   "unrealized": -66.3
   },
   {
    "symbol": "AMGN",
@@ -468,8 +468,8 @@
    "entry_reason": "rebalance to target weight",
    "score": null,
    "playbook": "pullback_bounce",
-   "mark": 446.815,
-   "unrealized": 0.66
+   "mark": 443.0,
+   "unrealized": -60.38
   },
   {
    "symbol": "ACN",
@@ -482,8 +482,8 @@
    "entry_reason": "stock_dip entry: RSI(2) 2.6 < 10, 5.4 ATR above the 200-day, SPY in uptrend",
    "score": null,
    "playbook": "pullback_bounce",
-   "mark": 230.825,
-   "unrealized": -61.31
+   "mark": 230.39,
+   "unrealized": -89.15
   },
   {
    "symbol": "DIS",
@@ -496,8 +496,8 @@
    "entry_reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
    "score": 90,
    "playbook": "catalyst_momentum",
-   "mark": 122.445,
-   "unrealized": 69.3
+   "mark": 122.79,
+   "unrealized": 114.84
   }
  ],
  "trade_stats": {
@@ -975,8 +975,8 @@
    "what": "account bind reset: 1506464 -> 5829963"
   },
   "strategist": {
-   "ts": "2026-11-18T18:16:15+00:00",
-   "what": "snapshot ingested: 164 symbols"
+   "ts": "2026-11-18T19:17:05+00:00",
+   "what": "account ingested: cash $53,499.23, equity $99,091.06, 3 positions"
   },
   "risk-officer": {
    "ts": "2026-11-18T18:16:52+00:00",

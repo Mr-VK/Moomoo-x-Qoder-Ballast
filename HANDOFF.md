@@ -478,3 +478,26 @@ Do not edit another agent's files. If two threads need the same file, the Orches
   next pre-market/plan run); seed bars before any plan.
 - Blocked: nothing for the guard chain; the missing fills block accurate trade-history reporting.
 - Evidence: `state/exit_tickets.json`, `state/orders.json`, `state/account.json`, `reports/dashboard.html`; commit be21683.
+
+### 2026-11-18T19:17Z risk-officer (guard run 14:15 ET)
+- Did: refreshed `state/account.json` and `state/snapshot.json` read-only from paper account 5829963 (cash_info,
+  position_list, 164-symbol market snapshot at 14:16 ET), recorded the link as ok, ran `python -m ballast guard`.
+  `guard` wrote `exit_tickets.json []`, `kill_tickets.json []`, `attention.json {}`. **No orders placed.**
+- Found: broker book ACN 64, AMGN 33, DIS 132; cash 53,499.23, equity 99,071.47 (guard mark, DIS 122.79 /
+  AMGN 443.00 / ACN 230.39). Day P&L -0.93% (soft stop -2% clear), drawdown -1.11% from peak 100,186.08 (-6%
+  clear), mode normal — no kill switch. DIS catalyst long 132 @121.92: last 122.79, stop 118.31 and target
+  131.40 both intact, +1R breakeven 125.53 not reached, no trail move (high_water 122.79). Core stops intact:
+  ACN 207.151, AMGN 411.72. DIS's 132 shares show `qty_avbl 0` because the resting take-profit 3309014 holds
+  them — expected, not an exit. `attention.json` stays empty because the book has an open catalyst position
+  and fills today.
+- Found (broker vs journal): they agree this time. `state/journal/fills.jsonl` now carries the 10:15-10:25 ET
+  CRM/DIA/DE sells, the AMGN buy 17 @446.90 and the later 16 @446.774 (33 total), ACN 64 and DIS 132, so the
+  book at 14:16 ET matches the broker exactly — the gap flagged in the 11:15 ET note has been backfilled.
+  `data/` does not exist in this checkout (bars absent), so `guard` priced from the snapshot only.
+- Next: orchestrator commits this working tree. The 15:20 ET closing chain plans off this refresh; the
+  Strategist must `seed-bars` first (`data/` is missing, so `check-data` and `plan` cannot run yet).
+- Blocked: nothing for the guard — no exit/kill tickets, so the Executor has no work from this run.
+- Evidence: `raw/cash_20261118_1416.json`, `raw/positions_20261118_1416.json`,
+  `raw/quotes_20261118_1416_full.json` (gitignored); `state/account.json` as_of 19:17:05Z;
+  `state/snapshot.json` 164 symbols, `_day` 2026-11-18; `state/journal/notes.jsonl` risk-officer guard row;
+  `account-check` ok:true.
