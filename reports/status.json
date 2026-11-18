@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-17T11:32:51-05:00",
+ "as_of": "2026-11-17T14:03:49-05:00",
  "profile": "active",
  "equity": 100186.08,
  "cash": 17380.51,
@@ -20,8 +20,8 @@
    "weight": 0.1189,
    "sleeve": "guided",
    "entry": 257.29,
-   "stop": 242.83,
-   "target": 292.24,
+   "stop": 246.31,
+   "target": 273.76,
    "entry_date": "2026-11-17",
    "horizon": "max 2 sessions",
    "reason": "owner-guided Mag7 starter: RSI(2) 8.1 dip inside an uptrend (5.3% above the 200-day); 2:1 with a 1.5-ATR stop",
@@ -88,8 +88,8 @@
    "weight": 0.1176,
    "sleeve": "guided",
    "entry": 738.39,
-   "stop": 718.16,
-   "target": 784.77,
+   "stop": 723.59,
+   "target": 760.59,
    "entry_date": "2026-11-17",
    "horizon": "max 2 sessions",
    "reason": "owner-guided index starter: SPY 1.4% above its 200-day, RSI(2) 10.0 after a 1.9% down day; 2:1 with a 1.5-ATR stop",
@@ -118,13 +118,13 @@
   }
  ],
  "link": {
-  "ts": "2026-11-17T15:45:01+00:00",
+  "ts": "2026-11-17T18:53:56+00:00",
   "ok": true,
-  "tool": "sim_trade_position_list",
+  "tool": "sim_trade_input_order",
   "error": "",
-  "note": "link re-enabled by owner; six positions re-ingested",
-  "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-17T15:45:01+00:00",
+  "note": "re-authorised; CRM sell 75 @198.44 DAY placed as order 3306831, working",
+  "since": "2026-11-17T18:53:56+00:00",
+  "last_ok": "2026-11-17T18:53:56+00:00",
   "account_as_of": "2026-11-17T15:44:38+00:00"
  },
  "positions_summary": {
@@ -1018,59 +1018,21 @@
    "note": "owner approved the four-ticket set at 10:26 ET"
   },
   {
-   "ts": "2026-11-17T16:32:51+00:00",
+   "ts": "2026-11-17T18:52:50+00:00",
    "day": "2026-11-17",
-   "status": "approved",
-   "id": "2026-11-17-DIA-a31500",
-   "symbol": "DIA",
+   "status": "placed",
+   "id": "2026-11-17-CRM-s1",
+   "order_id": "3306831",
+   "symbol": "CRM",
    "side": "SELL",
-   "qty": 18,
-   "limit": 511.48,
+   "qty": 75,
+   "limit": 198.44,
    "order_type": "LIMIT",
    "tif": "DAY",
-   "est_value": 9211.23,
-   "target_weight": 0.05671590497748211,
    "sleeve": "core",
-   "action": "rebalance",
-   "playbook": "pullback_bounce",
-   "reason": "rebalance to target weight"
-  },
-  {
-   "ts": "2026-11-17T16:32:51+00:00",
-   "day": "2026-11-17",
-   "status": "approved",
-   "id": "2026-11-17-XLY-00de5a",
-   "symbol": "XLY",
-   "side": "SELL",
-   "qty": 78,
-   "limit": 118.3,
-   "order_type": "LIMIT",
-   "tif": "DAY",
-   "est_value": 9231.69,
-   "target_weight": 0.05671590497748211,
-   "sleeve": "core",
-   "action": "rebalance",
-   "playbook": "pullback_bounce",
-   "reason": "rebalance to target weight"
-  },
-  {
-   "ts": "2026-11-17T16:32:51+00:00",
-   "day": "2026-11-17",
-   "status": "rejected",
-   "id": "2026-11-17-EMR-959374",
-   "symbol": "EMR",
-   "side": "BUY",
-   "qty": 93,
-   "limit": 161.32,
-   "order_type": "LIMIT",
-   "tif": "DAY",
-   "est_value": 14995.32,
-   "target_weight": 0.15,
-   "sleeve": "core",
-   "action": "open",
-   "playbook": "pullback_bounce",
-   "reason": "rebalance to target weight",
-   "rejected": "6 open positions already; exit one before opening EMR"
+   "action": "close",
+   "reason": "owner: close CRM at a profit before the close; 198.44 banks about $50 against the 197.771 fill",
+   "note": "owner approved 'Sell 75 @ 198.44 DAY' after the first attempt was blocked pre-submission by the auto-mode classifier; rests above the market and expires at today's close"
   }
  ],
  "fills_today": [
@@ -1182,6 +1144,58 @@
    "role": "orchestrator",
    "day": "2026-11-17",
    "note": "opening chain: two guided fills at the open (SPY 738.39, AMZN 257.29) plus four owner-approved core entries (CRM 197.771, DE 653.30, DIA 511.99, XLY 118.34); EMR dropped to keep 3 stocks / 3 ETFs"
+  },
+  {
+   "ts": "2026-11-17T16:40:53+00:00",
+   "kind": "levels",
+   "sleeve": "guided",
+   "day": "2026-11-17",
+   "note": "owner approved the 18 Nov ladder: stop 1 ATR, target 1.5 ATR for SPY and AMZN"
+  },
+  {
+   "ts": "2026-11-17T18:38:40+00:00",
+   "kind": "hold_through",
+   "sleeve": "guided",
+   "day": "2026-11-17",
+   "symbol": "AMZN",
+   "until": "2026-11-19",
+   "note": "owner: hold AMZN through NVDA earnings and the Anthropic IPO (prices 18 Nov, trades 19 Nov); stop 246.31 still fires, the time/breakeven exits wait"
+  },
+  {
+   "ts": "2026-11-17T18:44:56+00:00",
+   "day": "2026-11-17",
+   "kind": "entry_price_corrected",
+   "symbol": "CRM",
+   "plan_price": 199.81500244140625,
+   "fill_price": 197.771,
+   "note": "the book takes the traded price; breakeven and the recovery band key off it"
+  },
+  {
+   "ts": "2026-11-17T18:45:59+00:00",
+   "day": "2026-11-17",
+   "kind": "entry_price_corrected",
+   "symbol": "DE",
+   "plan_price": 652.97998046875,
+   "fill_price": 653.3,
+   "note": "the book takes the traded price; breakeven and the recovery band key off it"
+  },
+  {
+   "ts": "2026-11-17T18:45:59+00:00",
+   "day": "2026-11-17",
+   "kind": "entry_price_corrected",
+   "symbol": "DIA",
+   "plan_price": 511.7349853515625,
+   "fill_price": 511.99,
+   "note": "the book takes the traded price; breakeven and the recovery band key off it"
+  },
+  {
+   "ts": "2026-11-17T18:45:59+00:00",
+   "day": "2026-11-17",
+   "kind": "entry_price_corrected",
+   "symbol": "XLY",
+   "plan_price": 118.3550033569336,
+   "fill_price": 118.34,
+   "note": "the book takes the traded price; breakeven and the recovery band key off it"
   }
  ],
  "agents": {
@@ -1190,20 +1204,20 @@
    "what": "account bind reset: 1506464 -> 5829963"
   },
   "strategist": {
-   "ts": "2026-11-17T16:32:50+00:00",
+   "ts": "2026-11-17T19:03:49+00:00",
    "what": "decisions"
   },
   "risk-officer": {
-   "ts": "2026-11-17T15:25:56+00:00",
-   "what": "moomoo link down: connector gateway 409 connection_authorization_required"
+   "ts": "2026-11-17T18:40:28+00:00",
+   "what": "moomoo link down: call"
   },
   "orchestrator": {
    "ts": "2026-11-17T15:35:45+00:00",
    "what": "opening chain: two guided fills at the open (SPY 738.39, AMZN 257.29) plus four owner-approved core entries (CRM 197.771, DE 653.30, DIA 511.99, XLY 118.34); EMR dropped to keep 3 stocks / 3 ETFs"
   },
   "executor": {
-   "ts": "2026-11-17T16:32:51+00:00",
-   "what": "approved"
+   "ts": "2026-11-17T18:52:50+00:00",
+   "what": "placed"
   }
  },
  "equity_curve": [],

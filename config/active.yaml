@@ -166,7 +166,7 @@ playbooks:                      # one action plan per setup (owner, 17 Nov): no 
     min_reward_risk: 2.5
     stop_atr: [0.5, 2.0]
     entry: "RSI(2) 90+ with the close under the 20-day (failed rally), or a close under the 200-day after a weak bounce; buy a 5-9 DTE put within 2% of spot"
-    exit: "premium +100% or -40%, cut at the next session if the premium is under the entry, hard out at 2 sessions"
+    exit: "premium +60% or -40%, cut at the next session if the premium is under the entry, hard out at 2 sessions"
 
 calendar:                       # pre-holiday overlay: hold from the prior close to the close of these days
   enabled: true
@@ -250,7 +250,7 @@ catalyst:                       # news/event trades, scored 0-100 (ballast/catal
     expiry_days_min: 5              # calendar days to expiry when bought: no weeklies on the edge of decay
     expiry_days_max: 9
     premium_stop: 0.40              # long option stop = -40% of premium ...
-    premium_target: 1.00            # ... target +100%, so 2.5:1 before the 1-2 session hold
+    premium_target: 0.60            # ... target +60% (owner, 18 Nov: bank the 4-5% underlying move), 1.5:1
 
 execution:
   limit_offset_bps: 5           # marketable limit: buy at last +5 bps, sell at last -5 bps

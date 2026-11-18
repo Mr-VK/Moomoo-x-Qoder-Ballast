@@ -40,10 +40,10 @@ def test_premium_sizing_and_the_high_score_bump():
     assert tk[0]["qty"] == 6                                      # 1.5% of 100k / $250
 
 
-def test_premium_stop_and_target_are_two_point_five_to_one():
+def test_premium_stop_and_target_follow_the_owner_ratio():
     tk, _ = tickets(idea())
     t = tk[0]
-    assert t["stop"] == 1.5 and t["target"] == 5.0                 # -40% / +100% of 2.50
+    assert t["stop"] == 1.5 and t["target"] == 4.0                 # -40% / +60% of 2.50
 
 
 def test_option_slots_and_total_premium_are_capped():

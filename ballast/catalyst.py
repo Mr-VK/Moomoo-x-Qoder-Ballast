@@ -179,7 +179,7 @@ def tickets_from_ideas(cfg: Cfg, day: str, ideas: list[dict], bars: dict[str, pd
             continue
         prem = float(idea.get("option_premium", 0))
         stop_frac = float(k.options.get("premium_stop", 0.5))
-        target_frac = float(k.options.get("premium_target", 1.0))
+        target_frac = float(k.options.get("premium_target", 0.6))
         tk = {"id": f"{day}-C-{sym}-{uuid.uuid4().hex[:6]}", "day": day, "sleeve": "catalyst", "action": "open",
               "idea_id": idea.get("id"), "symbol": idea["option_symbol"] if opt else sym, "underlying": sym,
               "instrument": idea.get("instrument", "stock"),

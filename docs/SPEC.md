@@ -229,7 +229,7 @@ liquidity 10, stop sanity 10. Only >= 70 trades; a 55-69 idea needs the owner's 
 options/leveraged), losers leave at the next session, winners run to a 5-session hard cap, flat trades at
 2 sessions, intraday flat by 15:10 (12:10 on 27 Nov). Single-leg **long** options use at most 1% of equity
 as premium (1.5% at score 90+), 5-9 days to expiry, at most two option positions and 2% of equity in
-premium across the book, with a -40% / +100% premium exit (2.5:1); short premium is not supported.
+premium across the book, with a -40% / +60% premium exit (1.5:1, owner 18 Nov: bank the 4-5% underlying move); short premium is not supported.
 `put-scan` lists failed rallies for the `failed_rally_put` playbook. Shorts are allowed on liquid large caps.
 A **long** idea must clear the D28 location gate: entry at least `long_min_cushion_atr` 1.0 ATR above the
 200-day, and a stop no more than `long_stop_beyond_sma_atr` 0.25 ATR under it; either failure is a hard

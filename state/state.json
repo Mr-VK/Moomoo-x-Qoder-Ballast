@@ -1,5 +1,5 @@
 {
-  "peak_equity": 100049.27941650391,
+  "peak_equity": 100186.07916809082,
   "day": "2026-11-17",
   "day_start_equity": 100000.0,
   "mode_today": "normal",
@@ -8,44 +8,37 @@
     "CRM": {
       "sleeve": "stock_dip",
       "entry_date": "2026-11-17",
-      "entry_price": 199.81500244140625,
+      "entry_price": 197.771,
       "atr": 8.154499816894532,
       "playbook": "pullback_bounce"
     },
     "DE": {
       "sleeve": "stock_dip",
       "entry_date": "2026-11-17",
-      "entry_price": 652.97998046875,
+      "entry_price": 653.3,
       "atr": 19.60838623046875,
-      "playbook": "pullback_bounce"
-    },
-    "EMR": {
-      "sleeve": "stock_dip",
-      "entry_date": "2026-11-17",
-      "entry_price": 161.24000549316406,
-      "atr": 5.537682169153044,
       "playbook": "pullback_bounce"
     },
     "XLY": {
       "sleeve": "etf_dip",
       "entry_date": "2026-11-17",
-      "entry_price": 118.3550033569336,
+      "entry_price": 118.34,
       "atr": 2.740491485595703,
       "playbook": "pullback_bounce"
     },
     "DIA": {
       "sleeve": "etf_dip",
       "entry_date": "2026-11-17",
-      "entry_price": 511.7349853515625,
+      "entry_price": 511.99,
       "atr": 9.206005859375,
       "playbook": "pullback_bounce"
     }
   },
   "history": [],
   "last_check": {
-    "equity": 100049.28,
+    "equity": 100186.08,
     "drawdown": 0.0,
-    "day_pnl": 0.00049,
+    "day_pnl": 0.00186,
     "mode": "normal"
   }
 }

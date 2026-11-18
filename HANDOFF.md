@@ -50,7 +50,7 @@ Security and contest constraints that remain in force:
 - Holding period (D26, owner): a loser is cut at the next session; winners may run to 5 sessions;
   anything else leaves at 2. Applies to dip sleeves, guided, catalyst swings and long options.
 - Options (D27, owner): long premium only through catalyst ideas, 5-9 DTE, 1% of equity premium per trade
-  (1.5% at score 90+), 2 option positions and 2% of equity in premium at most, -40%/+100% exits;
+  (1.5% at score 90+), 2 option positions and 2% of equity in premium at most, -40%/+60% exits (D31);
   `ballast put-scan` lists failed rallies for the `failed_rally_put` playbook; short premium unsupported.
 - Protection (D28, owner): every new long needs 1.0 ATR of cushion above its 200-day and a stop at
   `max(entry - stop_atr*ATR, sma200 - 0.25*ATR)`; every long ladder is breakeven +0.5 ATR / bank 50% +1.5 ATR

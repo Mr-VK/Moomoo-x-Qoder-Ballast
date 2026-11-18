@@ -420,3 +420,24 @@ applied silently to other names.
 
 **Consequence:** AMZN can sit through a poor session without the loser cut; the stop (3.4% below) is the only
 protection until 19 Nov. Core positions do not support `hold_through`.
+
+## 18 Nov 2026 - Options take +60% and are entered only on a named setup (D31)
+
+**Decision (owner):** "Don't randomly jump into trades, set a goal and go in. Not all at once. Only when the
+setup is meaningful... it would definitely get us at least a 4-5% gain on one position... cut it max at 15%...
+our returns should also be distributed and not coming from a single overtraded position." Asked to choose
+between a +15% premium target with a -10% stop and a +60% target with the existing -40% stop, the owner chose
+**+60% / -40%** (1.5:1): the option gains roughly 60% when the underlying moves 4-5%.
+
+**How:** `catalyst.options.premium_target` 1.00 -> 0.60 (config, `ballast/catalyst.py` default, the
+`failed_rally_put` exit text and the tests). Everything else stands: 5-9 DTE, one leg, premium = maximum loss,
+1% of equity per trade (1.5% at score 90+), two option slots, 2% of equity in premium at most.
+
+**Why:** a +15% target against a -40% stop needs a 73% hit rate to break even; +60% needs 40%, which is
+plausible for a setup that has to clear the 70-point gate first. The owner also asked that gains be spread
+across positions, which the two-slot, 1%-per-ticket sizing already does.
+
+**Watch, not trade:** NVDA gaped +4.8% after its 17 Nov print (162.95 vs a 155.46 close) while sitting ~20%
+under its 20-day. The crowd's NVDA/QQQ/SPY puts are on the wrong side of that gap. The desk's entry needs a
+completed failed rally (RSI(2) 90+ with the close back under the 20-day) or a breakdown after a weak bounce;
+a gap-up day 1 is neither, so no option was opened on 18 Nov.

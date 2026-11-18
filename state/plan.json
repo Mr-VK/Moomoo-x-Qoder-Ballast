@@ -1,21 +1,22 @@
 {
   "day": "2026-11-17",
-  "equity": 100049.28,
+  "equity": 100186.08,
   "mode": "normal",
-  "risk_notes": [],
+  "risk_notes": [
+    "us_large_beta cap 35%: SPY, DIA, QQQ, XLY, AMZN counted as one bet, plan cut to 11% (already held 24%)"
+  ],
   "weights": {
     "CRM": 0.15,
     "DE": 0.15,
     "EMR": 0.15,
-    "XLY": 0.15,
-    "DIA": 0.15
+    "DIA": 0.05671590497748211,
+    "XLY": 0.05671590497748211
   },
   "reasons": {
-    "CRM": "stock_dip entry: RSI(2) 2.1 < 10, above 200-day average, SPY in uptrend",
-    "DE": "stock_dip entry: RSI(2) 3.2 < 10, above 200-day average, SPY in uptrend",
-    "EMR": "stock_dip entry: RSI(2) 3.8 < 10, above 200-day average, SPY in uptrend",
-    "XLY": "etf_dip entry: RSI(2) 4.9 < 10, above 200-day average, SPY in uptrend",
-    "DIA": "etf_dip entry: RSI(2) 5.0 < 10, above 200-day average, SPY in uptrend"
+    "WFC": "stock_dip entry skipped: only 0.8 ATR above the 200-day, needs 1.0 so the stop lands under the line",
+    "LOW": "stock_dip entry skipped: only 0.5 ATR above the 200-day, needs 1.0 so the stop lands under the line",
+    "ITT": "stock_dip entry skipped: only 0.6 ATR above the 200-day, needs 1.0 so the stop lands under the line",
+    "SPY": "etf_dip entry skipped: only 0.5 ATR above the 200-day, needs 1.0 so the stop lands under the line"
   },
   "diagnostics": {
     "mode": "normal",
@@ -32,47 +33,62 @@
     "CRM": "pullback_bounce",
     "DE": "pullback_bounce",
     "EMR": "pullback_bounce",
-    "XLY": "pullback_bounce",
-    "DIA": "pullback_bounce"
+    "DIA": "pullback_bounce",
+    "XLY": "pullback_bounce"
   },
   "missing_data": [],
   "pending_mr_state": {
     "CRM": {
       "sleeve": "stock_dip",
       "entry_date": "2026-11-17",
-      "entry_price": 199.81500244140625,
+      "entry_price": 197.771,
       "atr": 8.154499816894532,
-      "playbook": "pullback_bounce"
+      "playbook": "pullback_bounce",
+      "high_water": 199.815,
+      "stop_price": 195.3371,
+      "low_water": 197.771
     },
     "DE": {
       "sleeve": "stock_dip",
       "entry_date": "2026-11-17",
-      "entry_price": 652.97998046875,
+      "entry_price": 653.3,
       "atr": 19.60838623046875,
-      "playbook": "pullback_bounce"
+      "playbook": "pullback_bounce",
+      "high_water": 653.3,
+      "stop_price": 606.7899,
+      "low_water": 652.98
     },
     "EMR": {
       "sleeve": "stock_dip",
       "entry_date": "2026-11-17",
       "entry_price": 161.24000549316406,
       "atr": 5.537682169153044,
-      "playbook": "pullback_bounce"
-    },
-    "XLY": {
-      "sleeve": "etf_dip",
-      "entry_date": "2026-11-17",
-      "entry_price": 118.3550033569336,
-      "atr": 2.740491485595703,
-      "playbook": "pullback_bounce"
+      "playbook": "pullback_bounce",
+      "high_water": 161.24,
+      "stop_price": 145.6218,
+      "low_water": 161.24
     },
     "DIA": {
       "sleeve": "etf_dip",
       "entry_date": "2026-11-17",
-      "entry_price": 511.7349853515625,
+      "entry_price": 511.99,
       "atr": 9.206005859375,
-      "playbook": "pullback_bounce"
+      "playbook": "pullback_bounce",
+      "high_water": 511.99,
+      "stop_price": 503.0394,
+      "low_water": 511.735
+    },
+    "XLY": {
+      "sleeve": "etf_dip",
+      "entry_date": "2026-11-17",
+      "entry_price": 118.34,
+      "atr": 2.740491485595703,
+      "playbook": "pullback_bounce",
+      "high_water": 118.355,
+      "stop_price": 114.3773,
+      "low_water": 118.34
     }
   },
   "thesis": "Liquid large/mid caps in a 200-day uptrend that just had a sharp RSI(2) pullback tend to bounce; up to 6 positions (stocks and ETFs), 25% ceiling each, idle money in cash. No new entries while SPY is below its 200-day average.",
-  "invalidation": "Per trade: 3 ATR(10) stop or 5-session time exit. Sleeve: SPY below its 200-day average."
+  "invalidation": "Per trade: stop just under the 200-day (or 3 ATR below entry), half banked at +1.5 ATR, the runner trailed 1 ATR behind the high, the next-session loser cut, 2 sessions if flat, a 5-session winner cap. Sleeve: SPY below its 200-day average."
 }

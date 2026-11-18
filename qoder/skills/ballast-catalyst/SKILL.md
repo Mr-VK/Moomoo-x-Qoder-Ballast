@@ -40,7 +40,7 @@ You propose; the score, the Risk Officer and the limits decide. Never pad an ide
   No margin.
 - Options: single-leg long calls/puts only (no short premium), 5-9 days to expiry, strike within 2% of
   spot. Premium paid is the whole risk: 1% of equity per trade, 1.5% when the score is 90+, at most two
-  option positions and 2% of equity in premium across the book. Exit at -40% or +100% of premium (2.5:1),
+  option positions and 2% of equity in premium across the book. Exit at -40% or +60% of premium (1.5:1, D31),
   cut at the next session if the premium is under the entry, hard out at 2 sessions. See "Options" below.
 - Shorts: only liquid large caps or inverse ETFs, only with a bearish catalyst and a downtrend.
 - Max 5 ideas per run; 0 is a fine answer when nothing is clean. If it is 10:00-14:00 ET and nothing you
@@ -80,7 +80,7 @@ are the only accepted names (`config/active.yaml` -> `playbooks:`):
 | `opening_range_break` | regular, from 09:45 ET | Break of the first 15-minute range on volume with a catalyst. Intraday only, R:R >= 2, stop 0.3-1.2 ATR. Written at the 09:50 run, never earlier. |
 | `gap_fill_fade` | regular, from 09:45 ET | A 1.5%+ gap against the 20-day trend that stalls in the first 30 minutes; fade toward the prior close. Intraday only, R:R >= 2, stop 0.3-1.0 ATR, stop beyond the gap extreme. |
 | `trend_continuation` | pre, regular | Pullback to the 20-day average inside a strong 50/200-day uptrend with a fresh headline. R:R >= 2.5, stop 0.5-2.0 ATR, intraday or swing. Breakeven at +1R, then a 2 ATR trail. |
-| `failed_rally_put` | regular | Long put on a failed rally (RSI(2) 90+ with the close back under the 20-day) or a weak bounce under the 200-day. Swing only, R:R >= 2.5 on the underlying, stop 0.5-2.0 ATR. 5-9 DTE put, premium exits at +100% / -40%, out at 2 sessions. |
+| `failed_rally_put` | regular | Long put on a failed rally (RSI(2) 90+ with the close back under the 20-day) or a weak bounce under the 200-day. Swing only, R:R >= 2.5 on the underlying, stop 0.5-2.0 ATR. 5-9 DTE put, premium exits at +60% / -40%, out at 2 sessions. |
 | `pullback_bounce` | regular | The rule-based RSI(2) dip sleeves; not a catalyst playbook, so do not use it on an idea. |
 
 Pick the plan the chart is actually making, not the one you want it to make. A name that fits none of them is
