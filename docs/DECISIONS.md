@@ -441,3 +441,21 @@ across positions, which the two-slot, 1%-per-ticket sizing already does.
 under its 20-day. The crowd's NVDA/QQQ/SPY puts are on the wrong side of that gap. The desk's entry needs a
 completed failed rally (RSI(2) 90+ with the close back under the 20-day) or a breakdown after a weak bounce;
 a gap-up day 1 is neither, so no option was opened on 18 Nov.
+
+## 18 Nov 2026 - A quote snapshot only counts for the session it was taken (D32)
+
+**What happened:** the 17 Nov late-session snapshot (`state/snapshot.json`, taken 23:19, 164 names) stayed in
+the file overnight. `apply_snapshot` stamps a snapshot onto whatever day it is asked about, so every run on the
+18th read those ticks as an 18 Nov bar. The put scan offered NKE as a weak bounce at 39.21 with RSI(2) 90; NKE
+had in fact closed at 35.85 on 66m shares, 3.5x normal volume, and the trade was already over. The same path
+feeds `plan`, `risk_check`, `guard`, `eod` and the dashboard's mark price, so the desk could have sized an
+entry, marked a book, or fired a kill on prices that never traded.
+
+**Fix:** the snapshot file carries `_day`; `live.snapshot_for(day)` returns it only when `_day` is that session,
+and every consumer goes through it (bars, marks, ideas, dashboard). A file without `_day` is treated as stale,
+never as today.
+
+**Why this matters more than it looks:** the desk's whole edge depends on its levels being real. A phantom bar
+does not fail loudly - it produces a plausible number, a stop off that number, and a decision. The 17 Nov bars
+were also missing from the folder entirely; they are now backfilled from yfinance, and the four held names
+checked against the broker (SPY, CRM, XLY, DIA) tie out to the last print to the cent.

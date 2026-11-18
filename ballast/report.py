@@ -186,10 +186,10 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
     now = dt.datetime.now(ZoneInfo("America/New_York"))
     today = now.date().isoformat()
     px = dict(acct.get("prices", {}))
-    for s, q in (store.read("snapshot.json", {}) or {}).items():
-        v = q.get("last") if isinstance(q, dict) else q
+    for s, q in L.snapshot_for(pd.Timestamp(today)).items():
+        v = q.get("last")
         if v:
-            px[store.clean_symbol(s)] = float(v)
+            px[s] = float(v)
     eq = L.equity_of(acct, px)
     start = store.start_equity(cfg)
     eq_rows = store.read_log("equity")

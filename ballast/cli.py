@@ -236,7 +236,7 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "snapshot":
         today = day or pd.Timestamp.now(tz="America/New_York").tz_localize(None).normalize()
         snap = data.snapshot_yfinance(symbols(cfg), today)
-        store.write("snapshot.json", snap)
+        store.write("snapshot.json", {"_day": str(today.date()), **snap})
         _print({"day": str(today.date()), "symbols": len(snap), "missing": [s for s in symbols(cfg) if s not in snap]})
     if a.cmd in ("plan", "risk-check", "guard", "record-fills", "eod", "ideas", "book-set-tp", "status", "stop",
                  "resume", "link-check", "ingest-account"):

@@ -56,7 +56,7 @@ def test_guard_kill_flattens_to_cash(cfg, bars, state_dir, tmp_path):
     qty = int(20_000 / spy)
     # equity -4% on the day -> daily kill (Active: soft -2%, kill -3%)
     store.write("account.json", {"cash": 76_000, "positions": {"SPY": qty}})
-    store.write("snapshot.json", {"SPY": {"last": spy}})
+    store.write("snapshot.json", {"_day": "2026-11-17", "SPY": {"last": spy}})
     g = live.guard(cfg, bars_dir, day)
     assert g["mode"] == "kill_day"
     sides = {(t["symbol"], t["side"]) for t in g["kill_tickets"]}
@@ -67,7 +67,7 @@ def test_stop_file_forces_kill(cfg, bars, state_dir, tmp_path):
     bars_dir = tmp_path / "bars"
     _write_bars(bars_dir, bars, "2026-11-16")
     store.write("account.json", {"cash": 100_000, "positions": {}})
-    store.write("snapshot.json", {"SPY": {"last": float(bars["SPY"]["close"].iloc[-1])}})
+    store.write("snapshot.json", {"_day": "2026-11-17", "SPY": {"last": float(bars["SPY"]["close"].iloc[-1])}})
     store.write("STOP", {"on": True})
     out = live.plan(cfg, bars_dir, pd.Timestamp("2026-11-17"))
     assert out["mode"] == "kill_day" and out["weights"] == {}
@@ -96,6 +96,22 @@ def test_blocked_account_cannot_be_bound_or_pass_check(cfg, state_dir):
         live.bind_account(cfg, "111")
     store.write("moomoo.json", {"account_id": "111", "market": 100, "account_type": 1, "contest": True})
     assert any("blocked" in p for p in live.account_check(cfg)["problems"])
+
+
+def test_a_snapshot_only_counts_for_the_session_it_was_taken(cfg, bars, state_dir, tmp_path):
+    bars_dir = tmp_path / "bars"
+    _write_bars(bars_dir, bars, "2026-11-16")
+    spy = float(bars["SPY"]["close"].iloc[-1])
+    store.write("snapshot.json", {"_day": "2026-11-17", "SPY": {"last": spy * 2}})
+    # 18 Nov: yesterday's late ticks are not an 18 Nov bar, so the bar folder stays the only truth
+    out = live.load_bars(cfg, bars_dir, pd.Timestamp("2026-11-18"))
+    assert out["SPY"].index[-1] == pd.Timestamp("2026-11-16")
+    assert float(out["SPY"]["close"].iloc[-1]) == spy
+    px = live.prices_now(cfg, out, {"cash": 0, "positions": {}, "prices": {}}, pd.Timestamp("2026-11-18"))
+    assert px["SPY"] == spy
+    # the same file read on its own session is the current price
+    px = live.prices_now(cfg, out, {"cash": 0, "positions": {}, "prices": {}}, pd.Timestamp("2026-11-17"))
+    assert abs(px["SPY"] - spy * 2) < 1e-6
 
 
 def test_equity_counts_cash_frozen_against_working_orders():

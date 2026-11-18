@@ -38,12 +38,11 @@ def flat_by(cfg: Cfg, day: pd.Timestamp | None = None) -> str:
     return cfg.catalyst.get("flat_by_half_day_et" if half else "flat_by_et", "15:10")
 
 
-def prices_now(cfg: Cfg, bars: dict[str, pd.DataFrame], acct: dict) -> dict[str, float]:
+def prices_now(cfg: Cfg, bars: dict[str, pd.DataFrame], acct: dict, day: pd.Timestamp | None = None) -> dict[str, float]:
     px = {s: float(df["close"].iloc[-1]) for s, df in bars.items()}
-    snap = store.read("snapshot.json", {}) or {}
+    snap = snapshot_for(day or today_et())
     for s, q in snap.items():
-        s = store.clean_symbol(s)
-        v = (q.get("last") or q.get("price") or q.get("close")) if isinstance(q, dict) else q
+        v = q.get("last") or q.get("price") or q.get("close")
         if v:
             px[s] = float(v)
     px.update({s: v for s, v in acct.get("prices", {}).items() if s not in snap})
@@ -100,9 +99,18 @@ def current_mode(cfg: Cfg, day: pd.Timestamp, equity: float) -> tuple[str, dict,
     return mode, state, notes
 
 
+def snapshot_for(day: pd.Timestamp) -> dict[str, dict]:
+    """Today's partial bars, or nothing. The 17 Nov snapshot sat in the file overnight and every plan on
+    the 18th read those late ticks as an 18 Nov bar - NKE showed 39.21 when it closed at 35.85."""
+    doc = store.read("snapshot.json", {}) or {}
+    if str(doc.get("_day") or "") != str(pd.Timestamp(day).normalize().date()):
+        return {}
+    return {store.clean_symbol(k): v for k, v in doc.items() if isinstance(v, dict) and not k.startswith("_")}
+
+
 def load_bars(cfg: Cfg, folder: str | Path, day: pd.Timestamp) -> dict[str, pd.DataFrame]:
     bars = data.load_all(folder, symbols(cfg))
-    snap = {store.clean_symbol(k): v for k, v in (store.read("snapshot.json", {}) or {}).items()}
+    snap = snapshot_for(day)
     return data.apply_snapshot(bars, snap, day) if snap else bars
 
 
@@ -129,7 +137,7 @@ def plan(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dic
         raise RuntimeError(f"stale data: {bench} last bar {last}, need a current-session snapshot for {day.date()}")
     missing = [s for s in symbols(cfg) if s not in bars]
     acct = store.account()
-    px = prices_now(cfg, bars, acct)
+    px = prices_now(cfg, bars, acct, day)
     eq = equity_of(acct, px)
     mode, state, notes = current_mode(cfg, day, eq)
     events = store.read("events.json", {}) or {}
@@ -166,7 +174,7 @@ def risk_check(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) 
     day = (day or today_et()).normalize()
     bars = load_bars(cfg, bars_dir, day)
     acct = store.account()
-    px = prices_now(cfg, bars, acct)
+    px = prices_now(cfg, bars, acct, day)
     eq = equity_of(acct, px)
     mode, state, _ = current_mode(cfg, day, eq)
     tickets = [t for t in (store.read("tickets.json", []) or []) if t.get("day") == str(day.date())]
@@ -252,7 +260,7 @@ def guard(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
     day = (day or today_et()).normalize()
     bars = load_bars(cfg, bars_dir, day)
     acct = store.account()
-    px = prices_now(cfg, bars, acct)
+    px = prices_now(cfg, bars, acct, day)
     eq = equity_of(acct, px)
     mode, state, notes = current_mode(cfg, day, eq)
     kill = []
@@ -311,11 +319,11 @@ def ideas(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
     raw = store.read("ideas.json", []) or []
     syms = sorted({i["symbol"].upper().removeprefix("US.") for i in raw})
     bars = data.load_all(bars_dir, syms) if syms else {}
-    snap = {store.clean_symbol(k): v for k, v in (store.read("snapshot.json", {}) or {}).items()}
+    snap = snapshot_for(day)
     if snap:
         bars = data.apply_snapshot(bars, snap, day)
     acct = store.account()
-    px = prices_now(cfg, load_bars(cfg, bars_dir, day), acct)
+    px = prices_now(cfg, load_bars(cfg, bars_dir, day), acct, day)
     eq = equity_of(acct, px)
     ov = store.read("override.json", {}) or {}
     if ov.get("day") != str(day.date()):
@@ -400,7 +408,7 @@ def eod(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dict
     day = (day or today_et()).normalize()
     bars = load_bars(cfg, bars_dir, day)
     acct = store.account()
-    px = prices_now(cfg, bars, acct)
+    px = prices_now(cfg, bars, acct, day)
     eq = equity_of(acct, px)
     mode, state, _ = current_mode(cfg, day, eq)
     store.ensure_contest_start(cfg, store.start_equity(cfg) or eq)
@@ -522,7 +530,7 @@ def ingest_account(cfg: Cfg, cash_file: str | Path, positions_file: str | Path |
 
 def ingest_snapshot(raw_file: str | Path) -> dict:
     snap = data.normalize_snapshot(_load_json(raw_file))
-    store.write("snapshot.json", snap)
+    store.write("snapshot.json", {"_day": str(today_et().date()), **snap})
     store.log("notes", {"role": "strategist", "note": f"snapshot ingested: {len(snap)} symbols"})
     return {"symbols": len(snap), "names": sorted(snap)[:20], "as_of": dt.datetime.now(dt.timezone.utc).isoformat()}
 

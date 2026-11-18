@@ -1,11 +1,17 @@
 {
- "day": "2026-11-17",
+ "day": "2026-11-18",
  "notes": [
   {
    "symbol": "NVDA",
-   "playbook": "catalyst_momentum",
-   "idea_id": "NVDA",
-   "why": "owner directive: pre-position for tonight's Q3 print. Submit an idea with id 2026-11-17-NVDA-preposition (swing, entry pre-market or regular, stop 0.5-1.5 ATR, R:R >= 2.5). An owner override keyed to NVDA is staged and covers the first NVDA idea scoring 55-69."
+   "playbook": "failed_rally_put / continuation_call",
+   "idea_id": "2026-11-18-NVDA-gap",
+   "why": "closed 155.46 and gaped +4.8% after the print (162.95, range to 163.86), so the crowd's puts are upside down. Put only if it fades back under 158 (the gap fill); call only if it clears 165 on volume. Neither has happened, so the desk is not in."
+  },
+  {
+   "symbol": "QQQ",
+   "playbook": "failed_rally_put",
+   "idea_id": "2026-11-18-QQQ-gap",
+   "why": "gaped to 665.93 after the print, +1.4%. Put only if it loses 656 (the gap fill) and cannot reclaim it in the first hour. A gap-up is not a failed rally."
   }
  ]
 }
