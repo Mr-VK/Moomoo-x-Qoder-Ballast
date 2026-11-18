@@ -1,0 +1,16 @@
+[
+  {
+    "id": "2026-11-18-GX-SPY-5494b2",
+    "day": "2026-11-18",
+    "sleeve": "guided",
+    "action": "close",
+    "symbol": "SPY",
+    "side": "SELL",
+    "qty": 16,
+    "limit": 727.14,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "reason": "loser at the next session (last 727.5 below entry 738.39 and the 5-day)",
+    "est_value": 11640.0
+  }
+]

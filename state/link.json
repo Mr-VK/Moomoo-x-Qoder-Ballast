@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-17T18:53:56+00:00",
+  "ts": "2026-11-18T16:23:59+00:00",
   "ok": true,
-  "tool": "sim_trade_input_order",
+  "tool": "sim_trade_position_list",
   "error": "",
-  "note": "re-authorised; CRM sell 75 @198.44 DAY placed as order 3306831, working",
-  "since": "2026-11-17T18:53:56+00:00",
-  "last_ok": "2026-11-17T18:53:56+00:00",
-  "account_as_of": "2026-11-17T15:44:38+00:00"
+  "note": "post-exit reconcile: SPY flat, AMGN 17, cash 91579.15",
+  "since": "2026-11-17T15:26:24+00:00",
+  "last_ok": "2026-11-18T16:23:59+00:00",
+  "account_as_of": "2026-11-18T16:23:49+00:00"
 }

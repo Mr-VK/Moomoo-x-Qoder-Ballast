@@ -1,15 +1,1 @@
-{
-  "SPY": {
-    "qty": 16,
-    "entry": 738.39,
-    "stop": 723.59,
-    "target": 760.59,
-    "atr10": 14.8,
-    "opened": "2026-11-17",
-    "max_sessions": 2,
-    "status": "open",
-    "ticket": "2026-11-17-G-SPY-1",
-    "note": "owner-guided index starter: SPY 1.4% above its 200-day, RSI(2) 10.0 after a 1.9% down day; 2:1 with a 1.5-ATR stop",
-    "winner_max_sessions": 5
-  }
-}
+{}
