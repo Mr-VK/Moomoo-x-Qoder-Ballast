@@ -223,7 +223,9 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
                         "at_risk": round(abs(float(b["qty"])) * abs(float(b["entry"]) - float(b["stop"])) * mult, 2)})
         elif s in mr:
             ep = mr[s].get("entry_price")
-            row.update({"entry": ep, "entry_date": mr[s].get("entry_date"),
+            st = mr[s].get("stop_price")
+            row.update({"entry": ep, "entry_date": mr[s].get("entry_date"), "stop": st,
+                        "at_risk": round(abs(q * (ep - st)), 2) if ep and st else 0.0,
                         "unrealized": round((p - ep) * q, 2) if ep else None})
         row.setdefault("at_risk", 0.0)
         positions.append(row)
