@@ -292,7 +292,7 @@ def dip_sleeves(cfg: Cfg, bars, day, book: dict, allow_entries: bool = True
                     why[old] = f"{name} rotate out: {txt}"
                     free += 1
             for r2, s, row in sorted(cands[name], key=lambda x: x[0])[:max(free, 0)]:
-                if cuts:
+                if cuts and not cfg.portfolio.get("entries_after_cut", False):
                     why[s] = (f"{name} entry skipped: the book cut {cuts[0]} today; no new risk in the "
                               f"same session")
                     continue

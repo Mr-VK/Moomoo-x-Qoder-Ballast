@@ -49,6 +49,8 @@ portfolio:
   use_ballast: false            # owner, 17 Nov: idle money stays in cash; SGOV is not a parking sleeve
   min_trade_value: 1000         # USD
   max_new_core_entries: 2       # owner, 18 Nov: stage entries, at most two new core positions per session
+  entries_after_cut: false      # default true blocks fresh risk on a cut day; owner asked for new trades
+                                # after the 18 Nov exits, so a cut no longer ends the session's entries
   correlation_buckets:          # owner, 18 Nov: count overlapping bets as one position, not several
     - name: us_large_beta       # XLY's largest holding is Amazon, so AMZN and XLY are partly the same bet
       symbols: [SPY, DIA, QQQ, XLY, AMZN]
