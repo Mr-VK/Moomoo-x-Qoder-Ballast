@@ -525,6 +525,9 @@ def ingest_account(cfg: Cfg, cash_file: str | Path, positions_file: str | Path |
         store.ensure_contest_start(cfg, equity, meta)
     store.log("notes", {"role": "strategist", "note": f"account ingested: cash ${cash:,.2f}, equity ${equity:,.2f}, "
                                                     f"{len(positions)} positions"})
+    # An ingestion is the first place we learn a guided position is gone. The 18 Nov AMZN sale happened by
+    # hand, and only the guard reconciled it, so a guard run would have sold shares the account no longer held.
+    guided.reconcile(str(today_et().date()), positions)
     return acct
 
 

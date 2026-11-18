@@ -118,3 +118,13 @@ def test_equity_counts_cash_frozen_against_working_orders():
     from ballast import live
     acct = {"cash": 17_380.28, "frozen_cash": 29_222.51, "positions": {"CRM": 75}, "prices": {"CRM": 197.63}}
     assert round(live.equity_of(acct, {"CRM": 197.63}), 2) == round(17_380.28 + 29_222.51 + 75 * 197.63, 2)
+
+
+def test_ingesting_a_sale_the_desk_did_not_make_drops_the_guided_position(cfg, state_dir, tmp_path):
+    from ballast import live, store
+    store.write("guided.json", {"AMZN": {"qty": 46, "entry": 257.29, "opened": "2026-11-17", "status": "open"}})
+    (tmp_path / "cash.json").write_text(json.dumps({"data": {"balance": "1000", "total_asset": "1000"}}))
+    (tmp_path / "pos.json").write_text(json.dumps({"data": [{"symbol": "SPY", "qty": "16", "cur_price": "730"}]}))
+    live.ingest_account(cfg, tmp_path / "cash.json", tmp_path / "pos.json")
+    assert "AMZN" not in (store.read("guided.json", {}) or {})
+    assert any(f.get("symbol") == "AMZN" and f.get("side") == "CLOSE" for f in store.read_log("fills"))
