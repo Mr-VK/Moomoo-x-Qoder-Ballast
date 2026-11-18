@@ -1,16 +1,15 @@
 {
-  "as_of": "2026-11-16",
-  "equity": 1000087.46,
-  "return": 9.12203429883629e-05,
+  "as_of": "2026-11-18",
+  "equity": 99136.06,
+  "return": -0.008639400000000075,
   "metrics": {},
   "mode": "normal",
-  "gross_risk": 0.5977,
+  "gross_risk": 0.6103,
   "positions": {
-    "EMR": 921,
-    "GDHG": 100,
-    "XLY": 1261,
-    "ITT": 724,
-    "GM": 1765
+    "XLF": 263,
+    "ACN": 64,
+    "DIS": 132,
+    "AMGN": 33
   },
   "days": 1
 }
