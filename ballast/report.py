@@ -640,9 +640,15 @@ function notes() {
   });
 }
 function tape() {
+  const status = r => {
+    const st = r.status || r.decision || r.reason || "";
+    // A refused ticket is the one that needs the why; approval and fills speak for themselves.
+    return r.note && ["blocked", "replaced", "skipped", "rejected"].includes(String(r.status || "").toLowerCase())
+      ? st + " \u2014 " + r.note : st;
+  };
   table($("orders"), [["Time (ET)", r => etTime(r.ts)],
     ["Side", "side"], ["Symbol", "symbol"], ["Qty", "qty"],
-    ["Price", r => r.limit == null ? "" : money2(r.limit)], ["Status / note", r => r.status || r.decision || r.reason || ""]],
+    ["Price", r => r.limit == null ? "" : money2(r.limit)], ["Status / note", status]],
     S.orders_today);
   table($("fills"), [["Time (ET)", r => etTime(r.ts)],
     ["Side", "side"], ["Symbol", "symbol"], ["Qty", "qty"],
