@@ -58,22 +58,24 @@ def quote(sym: str, key: str) -> dict | None:
     return q
 
 
-def broker_marks(max_age_min: float = 30.0) -> dict[str, float]:
-    """The broker's own last price per symbol from the most recent account ingestion.
+def broker_marks(max_age_min: float = 30.0) -> tuple[float, dict[str, float]]:
+    """The broker's own last price per symbol from the most recent account ingestion, with its timestamp.
 
-    Finnhub's free tier is delayed, so a delayed quote must never replace a fresher broker mark: on 17 Nov
-    it showed CRM at the prior close and a $780 equity the account did not have."""
+    Finnhub used to be delayed on the free tier, so a delayed quote must never replace a fresher broker mark:
+    on 17 Nov it showed CRM at the prior close and a $780 equity the account did not have. The reverse is
+    just as wrong — an account read from three minutes ago is staler than a 24-second-old print, and holding
+    the older number is what makes the page look frozen. Each symbol takes whichever print is newer."""
     p = ROOT / "state" / "account.json"
     if not p.exists():
-        return {}
+        return 0.0, {}
     a = json.loads(p.read_text())
     try:
-        age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(a["as_of"])).total_seconds()
+        as_of = dt.datetime.fromisoformat(a["as_of"]).timestamp()
     except (KeyError, TypeError, ValueError):
-        return {}
-    if age > max_age_min * 60:
-        return {}
-    return {s: float(v) for s, v in (a.get("prices") or {}).items() if v}
+        return 0.0, {}
+    if dt.datetime.now(dt.timezone.utc).timestamp() - as_of > max_age_min * 60:
+        return 0.0, {}
+    return as_of, {s: float(v) for s, v in (a.get("prices") or {}).items() if v}
 
 
 def entry_prices() -> dict[str, tuple[float, str]]:
@@ -117,7 +119,7 @@ def build(live: bool) -> dict:
     day_base = equity
     midnight = dt.datetime.now(ZoneInfo("America/New_York")).replace(hour=0, minute=0, second=0, microsecond=0)
     marked = 0
-    marks = broker_marks()
+    broker_as_of, marks = broker_marks()
     broker_marked = 0
     rows = st["positions"] + (st.get("watchlist") or {}).get("rows", [])[:12]
     # One quote per symbol, fetched side by side: serially this took 10s a page load.
@@ -128,7 +130,8 @@ def build(live: bool) -> dict:
         mult = 100 if store.is_option(row["symbol"]) else 1
         q = qs.get(row["symbol"])
         broker = marks.get(row["symbol"])
-        if broker is not None:
+        print_at = float((q or {}).get("t") or 0)             # when the quote's print actually happened
+        if broker is not None and broker_as_of >= print_at:
             price, row["mark_source"] = broker, "broker"
             broker_marked += 1
         elif q:
