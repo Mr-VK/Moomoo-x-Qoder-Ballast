@@ -1,29 +1,29 @@
 {
- "as_of": "2026-11-19T15:18:14-05:00",
+ "as_of": "2026-11-19T15:22:41-05:00",
  "profile": "active",
- "equity": 107442.66,
+ "equity": 107473.02,
  "cash": 91587.13,
  "frozen_cash": 1.01,
  "start_equity": 100000.0,
- "contest_return": 0.07443,
- "day_pnl": 0.08379,
+ "contest_return": 0.07473,
+ "day_pnl": 0.0841,
  "mode": "normal",
- "peak_equity": 100186.07916809082,
- "drawdown": 0.07243,
+ "peak_equity": 107465.41,
+ "drawdown": 7e-05,
  "stop_file": false,
  "positions": [
   {
    "symbol": "DIS",
    "qty": 132,
-   "price": 120.11,
-   "value": 15854.52,
-   "weight": 0.1476,
+   "price": 120.34,
+   "value": 15884.88,
+   "weight": 0.1478,
    "sleeve": "catalyst",
    "entry": 121.92,
    "stop": 118.31,
    "target": 131.4,
    "horizon": "swing",
-   "unrealized": -238.92,
+   "unrealized": -208.56,
    "reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
    "at_risk": 476.52,
    "entry_reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
@@ -32,22 +32,23 @@
   }
  ],
  "link": {
-  "ts": "2026-11-19T20:18:14+00:00",
-  "ok": false,
-  "tool": "sim_trade_cash_info",
-  "error": "MCP error -32603 after 15:10:40 ET",
-  "note": "connector died mid-read; re-authorize moomoo MCP",
-  "since": "2026-11-19T20:18:14+00:00",
-  "last_ok": "2026-11-19T19:17:35+00:00"
+  "ts": "2026-11-19T20:16:55+00:00",
+  "ok": true,
+  "tool": "sim_trade_cash_info,sim_trade_position_list,sim_trade_history_order_list,sim_trade_max_buy_sell,quote_market_snapshot",
+  "error": "",
+  "note": "risk officer guard 15:15 ET: account/quote reads ok on paper 5829963",
+  "since": "2026-11-17T15:26:24+00:00",
+  "last_ok": "2026-11-19T20:16:55+00:00",
+  "account_as_of": "2026-11-19T20:16:32+00:00"
  },
  "positions_summary": {
   "count": 1,
-  "value": 15854.52,
+  "value": 15884.88,
   "cost": 16093.44,
-  "unrealized": -238.92,
-  "unrealized_pct": -1.48,
+  "unrealized": -208.56,
+  "unrealized_pct": -1.3,
   "day_pnl": null,
-  "weight": 0.14756
+  "weight": 0.1478
  },
  "owner_override": {
   "day": "2026-11-17",
@@ -60,8 +61,8 @@
   "cash": 91587.13,
   "long_mv": 15854.52,
   "short_mv": 0,
-  "as_of": "2026-11-19T20:14:15+00:00",
-  "source": "moomoo MCP"
+  "as_of": "2026-11-19T20:16:32+00:00",
+  "source": "owner"
  },
  "approvals": {
   "day": "2026-11-19",
@@ -71,7 +72,7 @@
   "orders": [],
   "exits": [
    {
-    "id": "2026-11-19-X-DIS-d36ff4",
+    "id": "2026-11-19-X-DIS-ff335e",
     "day": "2026-11-19",
     "sleeve": "catalyst",
     "action": "close",
@@ -80,36 +81,16 @@
     "instrument": "stock",
     "side": "SELL",
     "qty": 132,
-    "limit": 120.54,
+    "limit": 120.23,
     "order_type": "LIMIT",
     "tif": "DAY",
-    "reason": "loser at the next session (last 120.6 vs entry 121.92)",
+    "reason": "loser at the next session (last 120.29 vs entry 121.92)",
     "tp_order_id": "3309014",
-    "est_value": 15919.2,
+    "est_value": 15878.28,
     "status": "held",
-    "held": "no owner approval for today: the desk proposes, the owner approves"
-   },
-   {
-    "id": "2026-11-19-X-DIS-5db6be",
-    "day": "2026-11-19",
-    "sleeve": "catalyst",
-    "action": "close",
-    "symbol": "DIS",
-    "underlying": "DIS",
-    "instrument": "stock",
-    "side": "SELL",
-    "qty": 132,
-    "limit": 120.73,
-    "order_type": "LIMIT",
-    "tif": "DAY",
-    "reason": "loser at the next session (last 120.795 vs entry 121.92)",
-    "tp_order_id": "3309014",
-    "est_value": 15944.94,
+    "held": "no owner approval for today: the desk proposes, the owner approves",
     "do_not_place": true,
-    "blocked": "DIS qty_avbl 0 / max_sell_qty_round_lot 0 at 14:17 ET: foreign working order 3311383 (SELL 132 DIS @122.50, empty ticket text, not in state/orders.json, status 2 since 11:08 ET) reserves every share at a better price. Placing this ticket would be rejected; if 3311383 fills first a fresh SELL 132 would open a short. Risk Officer holds it until the account is desk-only.",
-    "note": "tp_order_id 3309014 is already CANCELLED (18 Nov order list: status 5 at 20:01 ET), so the executor cancel step is moot; state/orders.json still lists it as submitted (stale).",
-    "status": "held",
-    "held": "19 Nov: no sells without the owner's approval"
+    "do_not_place_why": "qty_avbl 0 / sim_trade_max_buy_sell max_sell_qty_round_lot 0: foreign order 3311383 (SELL 132 DIS @122.50, empty text, status 2 since 11:08 ET) reserves every share; a second SELL after it fills could open a short. Needs owner approval AND a free position."
    }
   ],
   "kills": []
@@ -955,8 +936,8 @@
    "entry_reason": "stock_dip entry: RSI(2) 1.1 < 10, 5.8 ATR above the 200-day, SPY in uptrend",
    "score": null,
    "playbook": "pullback_bounce",
-   "mark": 439.435,
-   "unrealized": -126.9
+   "mark": 438.8,
+   "unrealized": -137.7
   },
   {
    "symbol": "AMGN",
@@ -969,8 +950,8 @@
    "entry_reason": "rebalance to target weight",
    "score": null,
    "playbook": "pullback_bounce",
-   "mark": 439.435,
-   "unrealized": -117.42
+   "mark": 438.8,
+   "unrealized": -127.58
   },
   {
    "symbol": "DIS",
@@ -983,8 +964,8 @@
    "entry_reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
    "score": 90,
    "playbook": "catalyst_momentum",
-   "mark": 120.11,
-   "unrealized": -238.92
+   "mark": 120.34,
+   "unrealized": -208.56
   },
   {
    "symbol": "NVDA",
@@ -997,8 +978,8 @@
    "entry_reason": "manual add by the owner",
    "score": null,
    "playbook": null,
-   "mark": 148.255,
-   "unrealized": -9.85
+   "mark": 147.24,
+   "unrealized": -60.6
   },
   {
    "symbol": "NVDA",
@@ -1011,8 +992,8 @@
    "entry_reason": "manual buy by the owner after the Q3 beat",
    "score": null,
    "playbook": null,
-   "mark": 148.255,
-   "unrealized": -262.15
+   "mark": 147.24,
+   "unrealized": -333.2
   }
  ],
  "trade_stats": {
@@ -1525,6 +1506,26 @@
    "reason": "loser at the next session (last 120.795 vs entry 121.92)",
    "tp_order_id": "3309014",
    "est_value": 15944.94
+  },
+  {
+   "ts": "2026-11-19T20:16:34+00:00",
+   "day": "2026-11-19",
+   "status": "held",
+   "id": "2026-11-19-X-DIS-ff335e",
+   "sleeve": "catalyst",
+   "action": "close",
+   "symbol": "DIS",
+   "underlying": "DIS",
+   "instrument": "stock",
+   "side": "SELL",
+   "qty": 132,
+   "limit": 120.23,
+   "order_type": "LIMIT",
+   "tif": "DAY",
+   "reason": "loser at the next session (last 120.29 vs entry 121.92)",
+   "tp_order_id": "3309014",
+   "est_value": 15878.28,
+   "held": "no owner approval for today: the desk proposes, the owner approves"
   }
  ],
  "fills_today": [
@@ -2048,8 +2049,8 @@
    "what": "exit_ticket_held"
   },
   "executor": {
-   "ts": "2026-11-19T20:15:24+00:00",
-   "what": "19 Nov, owner trades between cloud runs (broker 15:11 ET): ANT short 210 @111.50 (order 3311996) opened and covered (short_mv back to 0); NVDA 120 and AMGN 33 left the account; only DIS 132 remains. Cash $91,587.13, long MV $15,854.52, total assets $107,442.66. Exit prices are not journaled until the fills history reads back (connector -32603), so no invented fill prices."
+   "ts": "2026-11-19T20:16:34+00:00",
+   "what": "held"
   }
  },
  "equity_curve": [

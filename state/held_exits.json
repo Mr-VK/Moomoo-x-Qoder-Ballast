@@ -1,6 +1,6 @@
 [
   {
-    "id": "2026-11-19-X-DIS-d36ff4",
+    "id": "2026-11-19-X-DIS-ff335e",
     "day": "2026-11-19",
     "sleeve": "catalyst",
     "action": "close",
@@ -9,35 +9,15 @@
     "instrument": "stock",
     "side": "SELL",
     "qty": 132,
-    "limit": 120.54,
+    "limit": 120.23,
     "order_type": "LIMIT",
     "tif": "DAY",
-    "reason": "loser at the next session (last 120.6 vs entry 121.92)",
+    "reason": "loser at the next session (last 120.29 vs entry 121.92)",
     "tp_order_id": "3309014",
-    "est_value": 15919.2,
+    "est_value": 15878.28,
     "status": "held",
-    "held": "no owner approval for today: the desk proposes, the owner approves"
-  },
-  {
-    "id": "2026-11-19-X-DIS-5db6be",
-    "day": "2026-11-19",
-    "sleeve": "catalyst",
-    "action": "close",
-    "symbol": "DIS",
-    "underlying": "DIS",
-    "instrument": "stock",
-    "side": "SELL",
-    "qty": 132,
-    "limit": 120.73,
-    "order_type": "LIMIT",
-    "tif": "DAY",
-    "reason": "loser at the next session (last 120.795 vs entry 121.92)",
-    "tp_order_id": "3309014",
-    "est_value": 15944.94,
+    "held": "no owner approval for today: the desk proposes, the owner approves",
     "do_not_place": true,
-    "blocked": "DIS qty_avbl 0 / max_sell_qty_round_lot 0 at 14:17 ET: foreign working order 3311383 (SELL 132 DIS @122.50, empty ticket text, not in state/orders.json, status 2 since 11:08 ET) reserves every share at a better price. Placing this ticket would be rejected; if 3311383 fills first a fresh SELL 132 would open a short. Risk Officer holds it until the account is desk-only.",
-    "note": "tp_order_id 3309014 is already CANCELLED (18 Nov order list: status 5 at 20:01 ET), so the executor cancel step is moot; state/orders.json still lists it as submitted (stale).",
-    "status": "held",
-    "held": "19 Nov: no sells without the owner's approval"
+    "do_not_place_why": "qty_avbl 0 / sim_trade_max_buy_sell max_sell_qty_round_lot 0: foreign order 3311383 (SELL 132 DIS @122.50, empty text, status 2 since 11:08 ET) reserves every share; a second SELL after it fills could open a short. Needs owner approval AND a free position."
   }
 ]
