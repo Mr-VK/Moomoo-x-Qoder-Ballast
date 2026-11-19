@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-19T20:16:55+00:00",
+  "ts": "2026-11-19T21:11:48+00:00",
   "ok": true,
-  "tool": "sim_trade_cash_info,sim_trade_position_list,sim_trade_history_order_list,sim_trade_max_buy_sell,quote_market_snapshot",
+  "tool": "sim_trade_cash_info,sim_trade_position_list,sim_trade_history_order_list,quote_market_snapshot",
   "error": "",
-  "note": "risk officer guard 15:15 ET: account/quote reads ok on paper 5829963",
+  "note": "risk officer report-run freshness refresh 16:10 ET: read-only account/quote reads ok on paper 5829963",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-19T20:16:55+00:00",
-  "account_as_of": "2026-11-19T20:16:32+00:00"
+  "last_ok": "2026-11-19T21:11:48+00:00",
+  "account_as_of": "2026-11-19T21:11:38+00:00"
 }

@@ -1,15 +1,25 @@
 {
-  "as_of": "2026-11-18",
-  "equity": 99136.06,
-  "return": -0.008639400000000075,
-  "metrics": {},
-  "mode": "normal",
-  "gross_risk": 0.6103,
-  "positions": {
-    "XLF": 263,
-    "ACN": 64,
-    "DIS": 132,
-    "AMGN": 33
+  "as_of": "2026-11-19",
+  "equity": 107461.14,
+  "return": 0.0746114,
+  "metrics": {
+    "days": 2,
+    "total_return": 0.07461,
+    "cagr": 8662.27053,
+    "ann_vol": 1.03961,
+    "sharpe": 9.131,
+    "sharpe_excess": null,
+    "sortino": null,
+    "max_drawdown": -0.00864,
+    "calmar": 1002647.236,
+    "pct_days_up": 0.5,
+    "worst_day": -0.00864,
+    "best_day": 0.08398
   },
-  "days": 1
+  "mode": "normal",
+  "gross_risk": 0.1477,
+  "positions": {
+    "DIS": 132
+  },
+  "days": 2
 }

@@ -18,9 +18,9 @@
   },
   "history": [],
   "last_check": {
-    "equity": 107465.41,
-    "drawdown": 0.0,
-    "day_pnl": 0.08402,
+    "equity": 107461.14,
+    "drawdown": -4e-05,
+    "day_pnl": 0.08398,
     "mode": "normal"
   }
 }
