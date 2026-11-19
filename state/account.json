@@ -173,7 +173,7 @@
     "PLTR": 154.45,
     "ANT": 96.123
   },
-  "equity": 107442.66,
+  "equity": 107473.02,
   "start_equity": 100000.0,
   "source": "owner",
   "account_id": "5829963",
@@ -181,7 +181,7 @@
   "account_type": 2,
   "title": "Moomoo x Qoder AI Paper Trading Agent Challenge",
   "contest": true,
-  "long_mv": 15854.52,
+  "long_mv": 15884.88,
   "short_mv": 0,
   "cash_available": 91587.13,
   "frozen_cash": 1.01
