@@ -65,7 +65,8 @@ dip_sleeves:                    # buy a sharp pullback inside an uptrend, exit o
     enabled: true
     symbols: stocks             # a universe list name, or an explicit list
     max_positions: 3            # owner: 4-6 positions in total, split with the ETF slots
-    weight: 0.15                # 15% slice: inside the 20-25% single-position ceiling
+    weight: 0.20                # owner, 18 Nov: 15% made a 2% move worth $300; a 20% slice is
+                                # what turns a 1.5-2.5% day into the $250-500 he is after
     rsi_entry: 10               # RSI(2) below this (10 beat 5 under the 6-position limit, 17 Nov re-test)
     exit_sma: 5                 # exit when the close is back above the 5-day average
     max_hold_days: 2          # owner, 17 Nov: out on the next session unless the trade is a winner
@@ -75,7 +76,8 @@ dip_sleeves:                    # buy a sharp pullback inside an uptrend, exit o
     min_cushion_atr: 1.0        # owner, 18 Nov: a long needs 1 ATR of air above the 200-day, or the stop
                                 # sits far below the level whose break already kills the thesis (CRM, 17 Nov)
     stop_beyond_sma_atr: 0.25   # and the stop never sits further than this below the 200-day
-    scale_out_at_atr: 1.0       # owner, 18 Nov: bank half at +1 ATR, a target that lands in a session
+    scale_out_at_atr: 0.75      # owner, 18 Nov: bank half at +0.75 ATR (~+2%), a move that lands
+                                # inside a session; the rest trails so a runner is never cut short
     scale_out_frac: 0.5
     breakeven_at_atr: 0.4       # once +0.4 ATR, the stop moves to the entry
     trail_atr: 0.75             # the runner trails 0.75 ATR behind the high
@@ -92,7 +94,7 @@ dip_sleeves:                    # buy a sharp pullback inside an uptrend, exit o
     stop_atr: 1.0
     min_cushion_atr: 1.0
     stop_beyond_sma_atr: 0.25
-    scale_out_at_atr: 1.0
+    scale_out_at_atr: 0.75
     scale_out_frac: 0.5
     breakeven_at_atr: 0.4
     trail_atr: 0.75
@@ -101,7 +103,7 @@ dip_sleeves:                    # buy a sharp pullback inside an uptrend, exit o
     enabled: true
     symbols: risk_assets
     max_positions: 2
-    weight: 0.15
+    weight: 0.20
     rsi_entry: 10
     exit_sma: 5
     max_hold_days: 2          # owner, 17 Nov: out on the next session unless the trade is a winner
@@ -109,7 +111,7 @@ dip_sleeves:                    # buy a sharp pullback inside an uptrend, exit o
     stop_atr: 1.0
     min_cushion_atr: 1.0         # same location gate as the stock sleeve
     stop_beyond_sma_atr: 0.25
-    scale_out_at_atr: 1.0
+    scale_out_at_atr: 0.75
     scale_out_frac: 0.5
     breakeven_at_atr: 0.4
     trail_atr: 0.75
@@ -227,8 +229,10 @@ catalyst:                       # news/event trades, scored 0-100 (ballast/catal
   min_reward_risk: 2.0          # owner: at least 2x reward for 1x risk; aim for 3x
   min_reward_risk_leveraged: 2.5   # options and leveraged ETFs need 2.5x to pay for the extra decay
   override_min_score: 55        # owner manual override (state/override.json) may accept 55-69 with a note
-  risk_per_trade: 0.005         # 0.5% of equity lost if the stop is hit
-  max_position: 0.20            # per trade, stocks and plain ETFs (inside the 25% ceiling)
+  risk_per_trade: 0.0075        # owner, 18 Nov: 0.5% capped a catalyst near 17% of equity, which
+                                # makes a 2% day worth ~$330; 0.75% lets a scored catalyst reach 25%
+  max_position: 0.25            # owner, 18 Nov: a scored catalyst may use the full 25% ceiling;
+                                # at 20% a 2% day was $400, at 25% it is $500
   max_position_leveraged: 0.10  # per trade, leveraged ETFs
   max_open: 2                   # catalyst slots; core + catalyst never exceed portfolio.max_positions
   max_new_per_day: 4
