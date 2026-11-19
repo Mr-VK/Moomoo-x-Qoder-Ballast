@@ -1,0 +1,21 @@
+[
+  {
+    "id": "2026-11-19-X-DIS-d36ff4",
+    "day": "2026-11-19",
+    "sleeve": "catalyst",
+    "action": "close",
+    "symbol": "DIS",
+    "underlying": "DIS",
+    "instrument": "stock",
+    "side": "SELL",
+    "qty": 132,
+    "limit": 120.54,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "reason": "loser at the next session (last 120.6 vs entry 121.92)",
+    "tp_order_id": "3309014",
+    "est_value": 15919.2,
+    "status": "held",
+    "held": "no owner approval for today: the desk proposes, the owner approves"
+  }
+]

@@ -1,18 +1,1 @@
-[
-  {
-    "id": "2026-11-19-XLF-66896e",
-    "day": "2026-11-19",
-    "symbol": "XLF",
-    "side": "SELL",
-    "qty": 263,
-    "limit": 55.76,
-    "order_type": "LIMIT",
-    "tif": "DAY",
-    "est_value": 14671.45,
-    "target_weight": 0.0,
-    "sleeve": "core",
-    "action": "close",
-    "playbook": "",
-    "reason": "etf_dip exit: loser on day 1: below entry 56.51 and below the 5-day, so it would likely lose again"
-  }
-]
+[]

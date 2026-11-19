@@ -174,8 +174,8 @@ def plan(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dic
 
 
 def _owner_approvals(cfg: Cfg, day: pd.Timestamp) -> set[str] | None:
-    """Owner rule (18 Nov): an opening ticket is placed only when its symbol is approved for that session.
-    Sells are never gated — a stop must not wait for a chat message. None means the gate is switched off."""
+    """Owner rule (19 Nov): no order at all — buy or sell — is placed unless its symbol is approved for that
+    session. Entries and exits alike wait for the owner; the desk proposes. None means the gate is off."""
     ex = cfg.get("execution") or {}
     if not ex.get("require_owner_approval", False):
         return None
@@ -183,6 +183,18 @@ def _owner_approvals(cfg: Cfg, day: pd.Timestamp) -> set[str] | None:
     if str(doc.get("day")) != str(day.date()):
         return set()
     return {str(s).upper() for s in (doc.get("symbols") or [])}
+
+
+def _split_approved(cfg: Cfg, day: pd.Timestamp, tickets: list[dict]) -> tuple[list[dict], list[dict]]:
+    """(approved, held) for the owner gate. Held tickets are never handed to the Executor."""
+    approvals = _owner_approvals(cfg, day)
+    if approvals is None:
+        return tickets, []
+    ok = [t for t in tickets if str(t.get("symbol", "")).upper() in approvals]
+    held = [{**t, "status": "held",
+             "held": "no owner approval for today: the desk proposes, the owner approves"}
+            for t in tickets if str(t.get("symbol", "")).upper() not in approvals]
+    return ok, held
 
 
 def risk_check(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dict:
@@ -219,15 +231,9 @@ def risk_check(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) 
                                                                     if q and s not in core))
         ok, bad = ok + cok, bad + cbad
         store.write("catalyst_tickets.json", [])
-    approvals = _owner_approvals(cfg, day)
-    if approvals is not None:
-        kept = []
-        for t in ok:
-            if t["side"] == "SELL" or str(t["symbol"]).upper() in approvals:
-                kept.append(t)
-            else:
-                bad.append({**t, "rejected": "no owner approval for today: the desk proposes, the owner buys"})
-        ok = kept
+    ok, held = _split_approved(cfg, day, ok)                 # owner, 19 Nov: buys and sells both wait
+    bad = bad + [{**t, "rejected": t["held"]} for t in held]
+    store.write("held_orders.json", held)
     store.write("approved.json", ok)
     store.write("rejected.json", bad)
     store.write("tickets.json", [])                          # a ticket is reviewed once
@@ -296,7 +302,13 @@ def guard(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
         kill = [t for t in kill if t["side"] == "SELL"]
         ok, _ = risk.check_orders(cfg, kill, core, acct["cash"], px, mode, equity=eq)
         kill = ok
+    kill, kill_held = _split_approved(cfg, day, kill)         # owner, 19 Nov: a sell needs his approval too
+    for t in kill:
+        store.log("orders", {"day": t["day"], "status": "approved", **t})
+    for t in kill_held:
+        store.log("orders", {"day": t["day"], "status": "held", **t})
     store.write("kill_tickets.json", kill)
+    store.write("held_kills.json", kill_held)
     ex = []
     b = book()
     for sym in list(b):                                       # take-profit filled or closed by hand
@@ -318,21 +330,24 @@ def guard(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> di
         flat = cfg.catalyst.get("flat_by_half_day_et" if half else "flat_by_et", "15:45")
         held = {s: int(np.busday_count(b["opened"], str(day.date()))) for s, b in book().items()}
         ex = catalyst.exits(cfg, str(day.date()), book(), px, now_et_hhmm(), mode, flat, held)
-        for t in ex:
-            store.log("orders", {"day": t["day"], "status": "approved", **t})
     gb = guided.reconcile(str(day.date()), acct["positions"])
     gex = []
     if gb:
         gheld = {s: int(np.busday_count(g["opened"], str(day.date()))) for s, g in gb.items() if g.get("opened")}
         gex = guided.exits(cfg, str(day.date()), px, acct["positions"], gheld, mode, bars)
-        for t in gex:
-            store.log("orders", {"day": t["day"], "status": "approved", **t})
         ex += gex
+    ex, ex_held = _split_approved(cfg, day, ex)               # owner, 19 Nov: stop exits wait for his yes
+    for t in ex:
+        store.log("orders", {"day": t["day"], "status": "approved", **t})
+    for t in ex_held:
+        store.log("orders", {"day": t["day"], "status": "held", **t})
     store.write("exit_tickets.json", ex)
+    store.write("held_exits.json", ex_held)
     att = attention(cfg, day, mode)
     store.write("attention.json", att or {})
     out = {"day": str(day.date()), "equity": round(eq, 2), "mode": mode, "notes": notes,
            "check": state.get("last_check"), "kill_tickets": kill, "exit_tickets": ex,
+           "held_kills": kill_held, "held_exits": ex_held,
            "trail_moves": trail, "catalyst_open": book(), "guided_open": gb, "attention": att}
     return out
 
@@ -475,7 +490,8 @@ def bind_account(cfg: Cfg, account_id: str, market: int = 100, account_type: int
             shutil.move(str(j), arch / "journal")
         for name in ("state.json", "contest.json", "account.json", "catalyst_book.json", "tickets.json",
                      "approved.json", "rejected.json", "fills.json", "plan.json", "exit_tickets.json",
-                     "ideas.json", "kill_tickets.json", "catalyst_tickets.json", "STOP"):
+                     "ideas.json", "kill_tickets.json", "catalyst_tickets.json", "STOP",
+                     "held_orders.json", "held_exits.json", "held_kills.json"):
             store.path(name).unlink(missing_ok=True)
         store.log("notes", {"role": "owner", "note": f"account bind reset: {old.get('account_id')} -> {account_id}",
                             "archive": str(arch)})

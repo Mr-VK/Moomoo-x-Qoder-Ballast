@@ -49,6 +49,10 @@ def check(cfg: Cfg, idea: dict, atr: float, stop_atr: float, rr: float,
     floor = float(pb.get("min_reward_risk") or 0)
     if floor and rr < floor:
         fails.append(f"reward:risk {rr:.2f} below the {name} floor {floor:.1f}")
+    top = float(pb.get("max_reward_risk") or 0)
+    if top and rr > top:
+        fails.append(f"reward:risk {rr:.2f} above the {name} ceiling {top:.1f}: a target that far cannot "
+                     f"fill inside the hold")
     lo, hi = pb.get("stop_atr") or [0, 99]
     if atr and stop_atr and not (float(lo) <= float(stop_atr) <= float(hi)):
         fails.append(f"stop {stop_atr:.2f} ATR outside the {name} band {lo}-{hi}")

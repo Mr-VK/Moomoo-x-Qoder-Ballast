@@ -14,7 +14,7 @@ def bars(price=100.0, n=80, trend=0.002, vol=20e6):
 
 def idea(**k):
     base = {"id": "i1", "symbol": "NVDA", "side": "long", "instrument": "stock", "entry": 100.0, "stop": 98.5,
-            "target": 104.0, "playbook": "catalyst_momentum", "catalyst": "earnings beat",
+            "target": 102.25, "playbook": "catalyst_momentum", "catalyst": "earnings beat",
             "catalyst_strength": 3, "sources": ["https://x"]}
     return base | k
 
@@ -31,24 +31,24 @@ def test_score_good_long_passes_and_sizes_to_risk():
 
 def test_rejects_penny_bad_rr_and_unsourced():
     assert catalyst.score_idea(CFG, idea(entry=3, stop=2.9, target=3.5), bars(3.0))["fails"]
-    assert any("reward:risk" in f for f in catalyst.score_idea(CFG, idea(target=101), bars())["fails"])
+    assert any("reward:risk" in f for f in catalyst.score_idea(CFG, idea(target=100.4), bars())["fails"])
     low = catalyst.score_idea(CFG, idea(sources=[]), bars())
     assert low["parts"]["catalyst"] == 0
 
 
 def test_short_and_option():
     df = bars(trend=-0.002)
-    sc = catalyst.score_idea(CFG, idea(side="short", stop=101.5, target=96), df)
+    sc = catalyst.score_idea(CFG, idea(side="short", stop=101.5, target=98.5), df)
     assert not sc["fails"] and sc["parts"]["trend"] == 20
     opt = idea(instrument="option", option_symbol="NVDA261124C100000", option_premium=2.5)
     tk, _ = catalyst.tickets_from_ideas(CFG, "2026-11-17", [opt], {"NVDA": bars()}, 100_000)
-    assert tk and tk[0]["qty"] == 6 and tk[0]["stop"] == 1.5 and tk[0]["target"] == 4.0  # 1.5% at score 90+
+    assert tk and tk[0]["qty"] == 6 and tk[0]["stop"] == 1.5 and tk[0]["target"] == 3.5  # 1.5% at score 90+
 
 
 def test_intraday_trade_is_banked_whole_at_one_r():
     tk, _ = catalyst.tickets_from_ideas(CFG, "2026-11-17", [idea()], {"NVDA": bars()}, 100_000)
     book = catalyst.apply_fill({}, tk[0], {"qty": tk[0]["qty"], "price": 100.0, "day": "2026-11-17"})
-    ex = catalyst.exits(CFG, "2026-11-17", book, {"NVDA": 101.6}, "11:00", "normal", "15:45")
+    ex = catalyst.exits(CFG, "2026-11-17", book, {"NVDA": 101.2}, "11:00", "normal", "15:45")
     assert ex and "intraday bank" in ex[0]["reason"]
     assert ex[0]["qty"] == abs(book["NVDA"]["qty"])          # the whole day trade, not half
 
@@ -56,7 +56,7 @@ def test_intraday_trade_is_banked_whole_at_one_r():
 def test_fresh_ipo_scores_on_its_first_day_without_history():
     day = pd.DataFrame({"open": [100.0], "high": [110.0], "low": [95.0], "close": [105.0], "volume": [8e6]},
                        index=pd.bdate_range("2026-11-19", periods=1))
-    ip = idea(symbol="ANT", entry=106.0, stop=99.0, target=125.0, playbook="ipo_day1",
+    ip = idea(symbol="ANT", entry=106.0, stop=99.0, target=111.0, playbook="ipo_day1",
               fresh_ipo=True, day_dollar_volume=9e8)
     sc = catalyst.score_idea(CFG, ip, day)
     assert not sc["fails"] and sc["score"] >= 70, sc

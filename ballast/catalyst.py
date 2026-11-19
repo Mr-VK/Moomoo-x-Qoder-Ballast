@@ -38,6 +38,18 @@ from .config import Cfg
 from . import playbooks, store
 
 
+def _rr_points(rr: float) -> int:
+    """Owner, 19 Nov: a day trade banks 0.5-1R. A target at that distance scores full marks; the old 2.5-3R
+    dreams scored highest but never filled, so distance is now a penalty, not a virtue."""
+    if 0.6 <= rr <= 1.5:
+        return 40
+    if 0.5 <= rr < 0.6 or 1.5 < rr <= 2.0:
+        return 30
+    if 2.0 < rr <= 3.0:
+        return 15
+    return 0
+
+
 def _ind(df: pd.DataFrame) -> dict:
     c = df["close"]
     tr = pd.concat([df["high"] - df["low"], (df["high"] - c.shift()).abs(), (df["low"] - c.shift()).abs()], axis=1).max(axis=1)
@@ -69,7 +81,7 @@ def _score_fresh_ipo(cfg: Cfg, idea: dict, df: pd.DataFrame | None) -> dict:
     rr_min = float(k.get("min_reward_risk", 2.0))
     if rr and rr < rr_min:
         fails.append(f"reward:risk {rr:.2f} below {rr_min:.1f}")
-    parts["reward_risk"] = 40 if rr >= 3 else 34 if rr >= 2.5 else 28 if rr >= 2 else 0
+    parts["reward_risk"] = _rr_points(rr)
     strength = int(idea.get("catalyst_strength", 0)) if idea.get("sources") else 0
     parts["catalyst"] = [0, 14, 22, 30][max(0, min(3, strength))]
     dollar = float(idea.get("day_dollar_volume") or 0) or (
@@ -105,7 +117,7 @@ def score_idea(cfg: Cfg, idea: dict, df: pd.DataFrame | None) -> dict:
         rr = reward / risk
     if min(e, x["close"]) < k.min_price:
         fails.append(f"price under ${k.min_price} (no penny stocks)")
-    parts["reward_risk"] = 40 if rr >= 3 else 34 if rr >= 2.5 else 28 if rr >= 2 else 0
+    parts["reward_risk"] = _rr_points(rr)
     lev = is_leveraged(cfg, idea["symbol"].upper().removeprefix("US.")) or idea.get("instrument") == "option"
     rr_min = float(k.get("min_reward_risk_leveraged" if lev else "min_reward_risk", 2.0))
     if rr < rr_min:

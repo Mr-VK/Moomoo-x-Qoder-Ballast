@@ -16,7 +16,7 @@ def bars(price=100.0, n=80, trend=0.002, vol=20e6):
 
 def idea(**k):
     base = {"id": "i1", "symbol": "NVDA", "side": "long", "instrument": "stock", "entry": 100.0, "stop": 98.5,
-            "target": 104.0, "playbook": "catalyst_momentum", "catalyst_strength": 3, "sources": ["https://x"]}
+            "target": 102.25, "playbook": "catalyst_momentum", "catalyst_strength": 3, "sources": ["https://x"]}
     return base | k
 
 
@@ -39,7 +39,7 @@ def test_session_horizon_and_stop_bands_are_enforced():
     pb = playbooks.check(CFG, idea(playbook="opening_range_break"), 2.0, 2.5, 3.0)
     assert any("outside the opening_range_break band" in f for f in pb["fails"])
     pb = playbooks.check(CFG, idea(playbook="catalyst_momentum"), 2.0, 0.75, 2.2)
-    assert any("floor 2.5" in f for f in pb["fails"])
+    assert any("ceiling 1.5" in f for f in pb["fails"]), pb["fails"]
 
 
 def test_after_hours_and_opening_range_windows():
@@ -49,10 +49,12 @@ def test_after_hours_and_opening_range_windows():
     tk, rows = catalyst.tickets_from_ideas(CFG, "2026-11-17", [idea(session="post", catalyst_strength=2)],
                                            df, 100_000)
     assert not tk and "after-hours" in rows[0]["decision"]
-    tk, rows = catalyst.tickets_from_ideas(CFG, "2026-11-17", [idea(playbook="opening_range_break")],
+    tk, rows = catalyst.tickets_from_ideas(CFG, "2026-11-17",
+                                           [idea(playbook="opening_range_break", target=101.5)],
                                            df, 100_000, now_hhmm="08:45")
     assert not tk and "start at 09:45" in rows[0]["decision"]
-    tk, rows = catalyst.tickets_from_ideas(CFG, "2026-11-17", [idea(playbook="opening_range_break")],
+    tk, rows = catalyst.tickets_from_ideas(CFG, "2026-11-17",
+                                           [idea(playbook="opening_range_break", target=101.5)],
                                            df, 100_000, now_hhmm="09:50")
     assert tk, rows
 

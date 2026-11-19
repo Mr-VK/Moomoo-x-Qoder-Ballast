@@ -130,41 +130,45 @@ playbooks:                      # one action plan per setup (owner, 17 Nov): no 
     sessions: [pre, regular, post]
     post_strength_min: 3        # after-hours entries only for a strength-3 dated catalyst
     horizons: [intraday, swing]
-    min_reward_risk: 2.5
+    min_reward_risk: 0.6        # owner, 19 Nov: a day trade realistically banks 0.5-1R, not 2.5R; the ticket
+    max_reward_risk: 1.5        # target must be reachable inside the hold, or the bank rule fires instead
     stop_atr: [0.5, 1.5]
     breakeven_at_r: 1.0         # move the stop to the entry once the trade is +1R
     trail_atr: 1.5              # then trail 1.5 ATR(10) behind the high (in front of the low for shorts)
     profit_lock_at_r: 0.75      # owner, 19 Nov: once +0.75R, the stop keeps 0.25R, so a winner is never
     profit_lock_keep_r: 0.25    # handed back while the trade works toward its target
     entry: "dated hard catalyst (earnings, FDA, FOMC) that price and volume confirm, aligned with the 20/50-day trend"
-    exit: "stop, 2R+ target, breakeven at +1R then a 1.5 ATR trail, intraday flat time; swing losers cut at the next session, winners run to 5, flat trades out at 2"
+    exit: "stop, 1R target (a day trade banks whole at +0.75R), profit lock at +0.75R, 1.5 ATR trail, intraday flat time; swing losers cut at the next session, winners run to 5, flat trades out at 2"
   - name: opening_range_break
     kind: catalyst
     sessions: [regular]
     entry_after: "09:45"        # only from the 09:50 run: the first 15-minute range must be complete
     horizons: [intraday]
-    min_reward_risk: 2.0
+    min_reward_risk: 0.6
+    max_reward_risk: 1.2
     stop_atr: [0.3, 1.2]
     profit_lock_at_r: 0.75
     profit_lock_keep_r: 0.25
     entry: "break of the first 15-minute range on volume with a catalyst; TSLA takes normal size, other names need the headline"
-    exit: "stop at the other side of the range, 2R target, flat by 15:10 ET"
+    exit: "stop at the other side of the range, 1R target, bank at +0.75R, flat by 15:10 ET"
   - name: gap_fill_fade
     kind: catalyst
     sessions: [regular]
     entry_after: "09:45"
     horizons: [intraday]
-    min_reward_risk: 2.0
+    min_reward_risk: 0.6
+    max_reward_risk: 1.2
     stop_atr: [0.3, 1.0]
     profit_lock_at_r: 0.75
     profit_lock_keep_r: 0.25
     entry: "gap of 1.5%+ against the 20-day trend that stalls in the first 30 minutes; fade it back toward the prior close"
-    exit: "prior close / 2R target, stop beyond the gap extreme, flat by 15:10 ET"
+    exit: "prior close or 1R target, bank at +0.75R, stop beyond the gap extreme, flat by 15:10 ET"
   - name: trend_continuation
     kind: catalyst
     sessions: [pre, regular]
     horizons: [intraday, swing]
-    min_reward_risk: 2.5
+    min_reward_risk: 0.6
+    max_reward_risk: 1.5
     stop_atr: [0.5, 2.0]
     breakeven_at_r: 1.0
     trail_atr: 2.0
@@ -177,7 +181,8 @@ playbooks:                      # one action plan per setup (owner, 17 Nov): no 
     sessions: [regular]
     entry_after: "09:45"        # never the first print: wait until the opening range holds
     horizons: [intraday]
-    min_reward_risk: 2.0
+    min_reward_risk: 0.6
+    max_reward_risk: 1.2
     stop_atr: [0.3, 1.5]
     breakeven_at_r: 0.5
     trail_atr: 0.75
@@ -189,10 +194,11 @@ playbooks:                      # one action plan per setup (owner, 17 Nov): no 
     kind: catalyst
     sessions: [regular]
     horizons: [swing]
-    min_reward_risk: 2.5
+    min_reward_risk: 0.6
+    max_reward_risk: 1.5
     stop_atr: [0.5, 2.0]
     entry: "RSI(2) 90+ with the close under the 20-day (failed rally), or a close under the 200-day after a weak bounce; buy a 5-9 DTE put within 2% of spot"
-    exit: "premium +60% or -40%, cut at the next session if the premium is under the entry, hard out at 2 sessions"
+    exit: "premium +40% or -40%, cut at the next session if the premium is under the entry, hard out at 2 sessions"
 
 calendar:                       # pre-holiday overlay: hold from the prior close to the close of these days
   enabled: true
@@ -247,8 +253,8 @@ research:                        # what the Strategist may read and watch; US ma
 catalyst:                       # news/event trades, scored 0-100 (ballast/catalyst.py documents the score)
   enabled: true
   min_score: 70                 # owner: confidence (score) must be 70+ before any trade
-  min_reward_risk: 2.0          # owner: at least 2x reward for 1x risk; aim for 3x
-  min_reward_risk_leveraged: 2.5   # options and leveraged ETFs need 2.5x to pay for the extra decay
+  min_reward_risk: 0.6          # owner, 19 Nov: a day trade banks 0.5-1R; a 2.5R target never fills in the hold
+  min_reward_risk_leveraged: 0.75  # options/leveraged still need a bit more than 1:1 to pay for the decay
   override_min_score: 55        # owner manual override (state/override.json) may accept 55-69 with a note
   risk_per_trade: 0.0075        # owner, 18 Nov: 0.5% capped a catalyst near 17% of equity, which
                                 # makes a 2% day worth ~$330; 0.75% lets a scored catalyst reach 25%
@@ -261,8 +267,8 @@ catalyst:                       # news/event trades, scored 0-100 (ballast/catal
   max_open_risk: 0.02           # money at risk to all stops together
   min_price: 5                  # no penny stocks (organisers)
   min_dollar_volume: 50000000   # 20-day average dollar volume
-  intraday_bank_at_r: 1.0       # owner, 19 Nov: his winning day trades left at +1.5-2.5% (PLTR +1.5%,
-                                # SPCX +2.0%/+1.8%); a day trade that reaches +1R is banked whole
+  intraday_bank_at_r: 0.75      # owner, 19 Nov: his winning day trades left at +1.5-2.5% (PLTR +1.5%,
+                                # SPCX +2.0%/+1.8%), i.e. 0.5-0.75R - bank the whole trade there
   fresh_ipo:                    # owner, 19 Nov: ANT was the day's best trade; no 50-day history to score
     enabled: true               # an idea marked fresh_ipo is scored on first-day volume, stop and R:R only
   long_min_cushion_atr: 1.0     # owner, 18 Nov: a long entry needs 1 ATR of air above the 200-day
@@ -282,15 +288,17 @@ catalyst:                       # news/event trades, scored 0-100 (ballast/catal
     expiry_days_min: 5              # calendar days to expiry when bought: no weeklies on the edge of decay
     expiry_days_max: 9
     premium_stop: 0.40              # long option stop = -40% of premium ...
-    premium_target: 0.60            # ... target +60% (owner, 18 Nov: bank the 4-5% underlying move), 1.5:1
+    premium_target: 0.40            # ... target +40% (owner, 19 Nov: 60% needs an underlying move the hold
+                                    # rarely delivers in two sessions), 1:1
 
 execution:
   limit_offset_bps: 5           # marketable limit: buy at last +5 bps, sell at last -5 bps
   slippage_bps: 3               # used by the backtest (stocks and ETFs, per side)
   ballast_slippage_bps: 1       # SGOV: very tight spread
   fee_per_order: 0.99           # moomoo SG platform fee per order (paper may charge nothing)
-  require_owner_approval: true  # owner, 18 Nov: an opening ticket is placed only when the symbol
-                                # is in state/approvals.json for that session; sells are never gated
+  require_owner_approval: true  # owner, 19 Nov: NO ticket - buy or sell, entries, stop exits, even the kill
+                                # switch - is placed unless its symbol is in state/approvals.json for that
+                                # session. Held orders land in state/held_*.json for the owner to approve
   plan_time_et: "15:35"         # plan, risk-check and place orders in the last 25 minutes
   half_day_plan_time_et: "12:35"
   half_days: ["2026-11-27"]

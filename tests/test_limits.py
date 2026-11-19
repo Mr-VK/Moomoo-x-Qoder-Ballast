@@ -50,18 +50,19 @@ def test_rotation_takes_a_winner_first_then_a_loser(cfg):
 
 
 def test_reward_risk_floor(cfg):
+    # owner, 19 Nov: a day trade banks 0.5-1R, so the floor is a *reachable* 0.6 and a distant target fails
     base = {"id": "i1", "symbol": "NVDA", "side": "long", "instrument": "stock", "entry": 100.0,
-            "stop": 97.0, "target": 104.0, "catalyst_strength": 3, "sources": ["https://x"]}
+            "stop": 99.0, "target": 100.4, "catalyst_strength": 3, "sources": ["https://x"]}
     sc = catalyst.score_idea(cfg, base, flat())
-    assert any("reward:risk 1.33 below 2.0" in f for f in sc["fails"])
-    lev = base | {"symbol": "TQQQ", "stop": 98.0, "target": 104.4}     # 2.2:1
-    assert any("below 2.5" in f for f in catalyst.score_idea(cfg, lev, flat())["fails"])
+    assert any("reward:risk 0.40 below 0.6" in f for f in sc["fails"]), sc
+    lev = base | {"symbol": "TQQQ", "stop": 98.0, "target": 101.2}     # 0.6:1, under the leveraged floor
+    assert any("reward:risk 0.60 below" in f for f in catalyst.score_idea(cfg, lev, flat())["fails"])
 
 
 def test_owner_override_accepts_55_to_69(cfg):
     idea = {"id": "i9", "symbol": "NVDA", "side": "long", "instrument": "stock", "entry": 100.0,
-            "stop": 98.5, "target": 104.0, "playbook": "trend_continuation",
-            "catalyst_strength": 2, "sources": ["https://x"]}
+            "stop": 98.5, "target": 102.25, "playbook": "trend_continuation",
+            "catalyst_strength": 1, "sources": ["https://x"]}
     sc = catalyst.score_idea(cfg, idea, flat())
     assert 55 <= sc["score"] < 70, sc
     tk, rows = catalyst.tickets_from_ideas(cfg, "2026-11-17", [idea], {"NVDA": flat()}, 100_000)
@@ -90,8 +91,8 @@ def test_override_file_and_attention(cfg, state_dir, monkeypatch):
 
 def test_override_by_ticker_covers_one_idea(cfg):
     idea = {"id": "2026-11-17-NVDA-preposition", "symbol": "NVDA", "side": "long", "instrument": "stock",
-            "entry": 100.0, "stop": 98.5, "target": 104.0, "playbook": "trend_continuation",
-            "catalyst_strength": 2, "sources": ["https://x"]}
+            "entry": 100.0, "stop": 98.5, "target": 102.25, "playbook": "trend_continuation",
+            "catalyst_strength": 1, "sources": ["https://x"]}
     ov = {"idea_id": "NVDA", "note": "owner: earnings pre-position"}
     tk, rows = catalyst.tickets_from_ideas(cfg, "2026-11-17", [idea], {"NVDA": flat()}, 100_000, override=ov)
     assert len(tk) == 1 and rows[0]["override"] == "owner: earnings pre-position"

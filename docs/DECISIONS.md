@@ -481,3 +481,26 @@ the universe, no 50-day history, so the scorer returned 0.
 **Why:** the owner asked for the desk to fit the profitability pattern he proved on the day - fast banks on
 dated catalysts, a mix of names, and no trades the desk cannot explain. Blind entries stay blocked by
 `execution.require_owner_approval`.
+
+## 19 Nov 2026 - Every sell needs the owner, and targets sit at 1R (D37)
+
+**Owner, 19 Nov:** "Do not sell existing positions without my approval... Your suggestions are again at 2.5R
+which is not realistic in a day. You got to eye for 1R or 0.5R to 0.75R."
+
+**Approval gate now covers sells.** `execution.require_owner_approval` gates every ticket - entries, stop
+exits, guided exits and the kill switch. Unapproved tickets are written to `state/held_orders.json`,
+`state/held_exits.json` and `state/held_kills.json` with status `held`, never to `exit_tickets.json` or
+`kill_tickets.json`, so no Executor can place them. The desk proposes; the owner approves.
+
+**Consequence, stated plainly:** a stop and the -6% drawdown kill switch no longer act unattended. They fire as
+held proposals and wait for the owner. If the owner wants the kill switch to act alone, that is a one-line
+config change; until then the risk officer's protection is a recommendation, not an order.
+
+**Targets.** Catalyst playbooks now carry `min_reward_risk: 0.6` and `max_reward_risk: 1.2-1.5` (intraday vs
+swing). The scorer gives full marks (40) to a target 0.6-1.5R away and zero to anything past 3R - distance is a
+penalty, not a virtue. `intraday_bank_at_r` 1.0 -> 0.75, so a day trade is banked whole at +0.75R. Option
+premium target 60% -> 40% (1:1 against the -40% stop): a +60% premium needs an underlying move a two-session
+hold rarely delivers.
+
+**Why:** his four winning trades on 19 Nov banked +1.5% to +2% (0.5-0.75R at the desk's stop distances); the
+desk's losers were all waiting for targets 2R+ away.

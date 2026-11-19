@@ -60,6 +60,10 @@ def test_guard_kill_flattens_to_cash(cfg, bars, state_dir, tmp_path):
     store.write("snapshot.json", {"_day": "2026-11-17", "SPY": {"last": spy}})
     g = live.guard(cfg, bars_dir, day)
     assert g["mode"] == "kill_day"
+    assert not g["kill_tickets"] and g["held_kills"], "19 Nov: a kill sell waits for the owner's approval"
+    assert ("SPY", "SELL") in {(t["symbol"], t["side"]) for t in g["held_kills"]}
+    store.write("approvals.json", {"day": "2026-11-17", "symbols": ["SPY"]})
+    g = live.guard(cfg, bars_dir, day)
     sides = {(t["symbol"], t["side"]) for t in g["kill_tickets"]}
     assert ("SPY", "SELL") in sides and ("SGOV", "BUY") not in sides
 
