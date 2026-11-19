@@ -1,29 +1,59 @@
 {
- "day": "2026-11-18",
+ "day": "2026-11-19",
  "notes": [
+  {
+   "symbol": "AMZN",
+   "playbook": "catalyst_momentum",
+   "idea_id": "2026-11-19-AMZN-anthropic (not submitted)",
+   "why": "the only name in the universe that passes every pre-market filter (+1.8% pre at 272.62, close 267.74 above its 20-day 257.13 and 20>50, 2.8 ATR above the 200-day 244.91, $12.9B ADV) on a real dated catalyst: Anthropic priced its IPO at $83 (above the $70-78 range) and trades today, with Amazon an investor and AWS partner. Not traded: the 52-week closing high is 284.02, so a 2.5R target is 285-305, i.e. +4.5% to +12% against a 0.5-1.2 ATR stop (ATR 9.85 = 3.7%); only the tightest 0.5 ATR stop makes 2.5R reachable (2 sessions ~1 sigma = 5.2%) and that stop is inside the noise of a gap-up. Chasing a +1.8% gap after +3.8% yesterday does not clear the 'reachable target' rule, so no idea was submitted. Re-look at the 09:50 run only if it holds 268 with volume and gives an opening-range structure."
+  },
   {
    "symbol": "NVDA",
    "playbook": "failed_rally_put",
-   "idea_id": "2026-11-18-NVDA-reversal",
-   "why": "gaped to 159.70 and gave all of it back to 152.62 on 126M shares, 25% under its 200-day. The gap fill happened, but RSI(2) is 2.8: a put here would chase a move that is already stretched down, and the desk's failed_rally_put wants a weak bounce into resistance (RSI(2) 60+), not a collapse. Watch for a bounce back toward 158-160 that stalls; no trade today."
+   "idea_id": "",
+   "why": "earnings context (owner note): Q3 beat on 17 Nov (EPS 2.68 vs 2.48, revenue 115.8B, Q4 guide 130B) but the stock closed 150.96, -3.0% on the print, now 3.85 ATR under its 200-day (203.45) and ~26% off its recent level; interim CEO Colette Kress told staff 'let us look forward', the board says it will not reinstate Jensen Huang, and Heidrick has approached Arm's Rene Haas. Pre-market +1.2% at 152.77 is an AI-tape bounce, not a setup: no long (0.0 cushion, D28 hard gate) and no put (RSI(2) 2.2 is a collapse, not a failed rally that needs RSI(2) 90+ or a stalled bounce). Watch only."
   },
   {
-   "symbol": "QQQ",
-   "playbook": "failed_rally_put",
-   "idea_id": "2026-11-18-QQQ-gap",
-   "why": "the 656 gap-fill test was met at 653.80 but QQQ reclaimed 657.21 by late morning, so the break did not hold and the failed-rally put is off. RSI(2) 10.5 with price 3.6% under its 200-day: no setup either way."
+   "symbol": "CRM",
+   "playbook": "catalyst_momentum",
+   "idea_id": "",
+   "why": "owner watch/rebound: CRM 190.40 close, pre 190.20, still 0.88 ATR under its 200-day (197.32) and 1.2 RSI(2) - the D28 location gate blocks any long, and D29's exit already took the position off at 189.225 on 18 Nov. Fresh positive headline today: the US Commerce Department picked Salesforce's consortium as one of the first 33 priority packages under the 'US Superintelligence Export Program' (cloud+data+AI+Agentforce bundle), plus a Cyber Week forecast. That is a reason to watch for a reclaim of ~197-198 (200-day) or the 199.82 old entry, not a reason to buy under the line. No trade."
   },
   {
    "symbol": "DIS",
    "playbook": "catalyst_momentum",
    "idea_id": "2026-11-18-DIS-earnings",
-   "why": "FY26 Q4 beat this morning (adj EPS 1.77 vs 1.68, revenue 25.95B vs 25.16B, +16% y/y; Experiences +15%; segment op income +43%) and seven PT hikes (135-141). Gapped 1.3% and trended to 122.01, its 52-week closing high, on ~1.4x normal volume pace while SPY/DIA are red: relative strength on a hard catalyst. Idea written and scored 90 -> ticket BUY 132 @122.05, stop 118.31 (1.2 ATR), target 131.40."
+   "why": "held catalyst long 132 @121.92, last 122.36 close / pre 121.25, stop 118.31, target 131.40, high water 122.88. +1R breakeven 125.53 still 2.6% away; no new idea on a name already in the book - the guard owns the stop/target. Pre-market soft (-0.9%) with the AI gap pulling money elsewhere; the FY26 Q4 beat thesis is intact while 118.31 holds."
   },
   {
-   "symbol": "UNH",
-   "playbook": "failed_rally_put",
+   "symbol": "WSM",
+   "playbook": "gap_fill_fade",
    "idea_id": "",
-   "why": "Healthcare is the epicentre today: Warren's 'Break Up Big Pharma' bill (UNH/CVS/CI named) plus the CMS CRUSH fraud rule. UNH -8.3% (2.6x volume pace), ELV -5.6%, CVS -2.8%, MRK -2.9%. Too late to chase a day-one collapse (RSI(2) single digits); the failed_rally_put wants a weak bounce back toward the 20-day that stalls. No trade today; re-screen tomorrow."
+   "why": "Q3 reported pre-market and the stock is -7.2% at 241.50 vs the 260.09 close, even though it was +4.4% on 18 Nov and RSI(2) 82.3 into the print. A gap down against the 20-day uptrend (sma20 256.21) is a gap_fill_fade candidate toward the prior close, but that playbook is regular-session only from 09:45 ET and the gap is 7%, far beyond the 1.5% 'stall' definition; also no verified press release yet in the news feed, so no source. Not traded pre-market; re-check at 09:50 only if the first 30 minutes stall above 240."
+  },
+  {
+   "symbol": "GOOGL",
+   "playbook": "catalyst_momentum",
+   "idea_id": "",
+   "why": "two fresh catalysts (Gemini 4 Neon launch; Anthropic IPO investor) and +3.9% pre at 293.37, but 282.44 close is 4.53 ATR UNDER its 200-day (337.33): a bounce in a downtrend. D28 hard-rejects the long. Same for QQQ (-0.54 ATR), MU (-0.51), XLK (-0.55), AVGO (-0.18) and TSLA (0.45 cushion): the whole AI gap is happening below or at the line, which is why the desk does not chase it."
+  },
+  {
+   "symbol": "XLV",
+   "playbook": "pullback_bounce",
+   "idea_id": "",
+   "why": "rule sleeve: RSI(2) 2.9 with the close 13.4 ATR above its 200-day, -2.2% on 18 Nov on the healthcare policy overhang (Warren break-up bill, CMS CRUSH rule); pre-market -0.35% at 180.54. The plan is free to use the second ETF slot here; XLE (RSI(2) 6.6, 1.5 ATR above the line, -3.3%) is the other eligible name. Stock slots are full (ACN, AMGN, DIS), so MRK (RSI(2) 1.7, Isomorphic AI deal headline today) cannot be taken even though it is a valid dip."
+  },
+  {
+   "symbol": "ACN",
+   "playbook": "pullback_bounce",
+   "idea_id": "2026-11-19-ACN day-1 test",
+   "why": "held core stock 64 @231.783 (entered 18 Nov), pre-market 227.02, stop 223.59. The 08:45 plan emitted a CLOSE ticket because the D26 day-1 test (below entry and below the 5-day) reads the pre-market mark as the session close. Judgement for the Risk Officer: the test belongs to the session (15:20 plan); the entry was an RSI(2) 0.8 extreme dip in a 200-day uptrend with 4.66 ATR of cushion, and 227.02 is 0.4% above the 18 Nov low 227.34 - selling there is selling the low before the bounce the sleeve exists to catch. Either reject the close and re-test at 15:20, or accept it knowingly."
+  },
+  {
+   "symbol": "AMGN",
+   "playbook": "pullback_bounce",
+   "idea_id": "2026-11-19-AMGN day-1 test",
+   "why": "held core stock 33 @446.774, pre-market 443.51, stop 435.05. Same day-1 artifact as ACN: -0.7% under entry and under the 5-day, but the loss is inside a third of one ATR (11.73) and the stock is 5.1 ATR above its 200-day. Same recommendation: the RO should defer the day-1 test to the session close rather than sell pre-open."
   }
  ]
 }
