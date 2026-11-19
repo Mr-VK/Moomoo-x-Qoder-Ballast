@@ -164,6 +164,13 @@ def build(live: bool) -> dict:
         equity += row["value"]
         marked += 1
     st["equity"] = round(equity, 2)
+    # Day P&L is the account's, not the open book's: yesterday's close equity to now, so realized gains the
+    # owner banked by hand between agent runs still show (marking only open positions read -0.25% on a +8.4% day).
+    today_iso = dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    prev = [r for r in (st.get("equity_curve") or []) if str(r.get("day")) < today_iso]
+    day_base = float(prev[-1]["equity"]) if prev else float(st["start_equity"])
+    st["day_base"] = round(day_base, 2)
+    st["day_pnl_usd"] = round(equity - day_base, 2)
     st["day_pnl"] = round(equity / day_base - 1, 6) if day_base else 0
     st["contest_return"] = round(equity / float(st["start_equity"]) - 1, 6)
     st["peak_equity"] = round(max(float(st.get("peak_equity") or 0), equity), 2)

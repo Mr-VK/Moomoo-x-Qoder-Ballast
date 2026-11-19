@@ -40,12 +40,18 @@ def flat_by(cfg: Cfg, day: pd.Timestamp | None = None) -> str:
 
 def prices_now(cfg: Cfg, bars: dict[str, pd.DataFrame], acct: dict, day: pd.Timestamp | None = None) -> dict[str, float]:
     px = {s: float(df["close"].iloc[-1]) for s, df in bars.items()}
-    snap = snapshot_for(day or today_et())
-    for s, q in snap.items():
+    px.update(acct.get("prices", {}))
+    # A snapshot print only replaces the account's mark when it is newer: an 14:45 snapshot must not overwrite
+    # a 15:11 broker read, and an 11:00 account read must not mask a 15:00 snapshot.
+    try:
+        acct_ts = dt.datetime.fromisoformat(str(acct.get("as_of"))).timestamp()
+    except (TypeError, ValueError):
+        acct_ts = 0.0
+    for s, q in snapshot_for(day or today_et()).items():
         v = q.get("last") or q.get("price") or q.get("close")
-        if v:
+        ts = float(q.get("update_time") or 0) / 1000.0
+        if v and (s not in acct.get("prices", {}) or ts >= acct_ts):
             px[s] = float(v)
-    px.update({s: v for s, v in acct.get("prices", {}).items() if s not in snap})
     return px
 
 
@@ -549,22 +555,43 @@ def ingest_account(cfg: Cfg, cash_file: str | Path, positions_file: str | Path |
         for s, q in snap.items():
             prices.setdefault(s, q["last"])
     cash = float(cinfo["cash"])
-    computed = cash + sum(q * prices.get(s, 0) * (100 if store.is_option(s) else 1) for s, q in positions.items())
-    equity = computed if positions and all(prices.get(s) for s in positions) else (cinfo["equity"] or computed)
+    mult = lambda s: 100 if store.is_option(s) else 1
+    long_mv = sum(q * prices.get(s, 0) * mult(s) for s, q in positions.items() if q > 0)
+    short_mv = sum(q * prices.get(s, 0) * mult(s) for s, q in positions.items() if q < 0)
+    total = cinfo.get("equity")
+    if short_mv < 0 and total:
+        # moomoo's `balance` is available cash: 160% of a short's market value is frozen out of it. Re-add
+        # that so the book's cash is real cash, and anchor equity on total_asset instead of a fabricated loss.
+        cash = float(total) - long_mv - short_mv
+    computed = cash + float(cinfo.get("frozen_cash") or 0) + long_mv + short_mv
+    equity = computed if positions and all(prices.get(s) for s in positions) else (total or computed)
     meta = store.account_meta()
     b = store.binding()
     meta = {**{k: b.get(k) for k in ("account_id", "market", "account_type", "title", "contest") if b.get(k) is not None},
             **meta}
     start = store.start_equity(cfg) or equity
-    acct = {"as_of": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-            "cash": round(cash, 2), "positions": positions, "prices": prices,
+    acct = {**meta,
+            "as_of": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "cash": round(cash, 2), "frozen_cash": round(float(cinfo.get("frozen_cash") or 0), 2),
+            "positions": positions, "prices": prices,
+            "long_mv": round(long_mv, 2), "short_mv": round(short_mv, 2),
+            "cash_available": round(float(cinfo["cash"]), 2),
             "equity": round(float(equity), 2), "start_equity": round(float(start), 2),
-            "source": "moomoo MCP", **meta}
+            "source": "moomoo MCP"}
     store.write("account.json", acct)
     if not store.contest_snapshot().get("start_equity"):
         store.ensure_contest_start(cfg, equity, meta)
+    # A broker read is the day's authoritative equity point, so the curve moves even when the owner trades by
+    # hand between cloud runs. One row per day: a second ingest replaces it rather than stacking a fake step.
+    day = today_et()
+    store.upsert_log("equity", {"day": str(day.date()), "equity": round(float(equity), 2),
+                                "cash": round(cash, 2), "positions": positions,
+                                "gross_risk": round((long_mv - short_mv) / float(equity), 4) if equity else 0,
+                                "mode": (store.read("state.json", {}) or {}).get("mode_today", "normal"),
+                                "benchmark_close": prices.get(cfg.universe.benchmark)})
     store.log("notes", {"role": "strategist", "note": f"account ingested: cash ${cash:,.2f}, equity ${equity:,.2f}, "
-                                                    f"{len(positions)} positions"})
+                                                    f"{len(positions)} positions"
+                                                    + (f", short MV ${short_mv:,.2f}" if short_mv else "")})
     # An ingestion is the first place we learn a guided position is gone. The 18 Nov AMZN sale happened by
     # hand, and only the guard reconciled it, so a guard run would have sold shares the account no longer held.
     guided.reconcile(str(today_et().date()), positions)

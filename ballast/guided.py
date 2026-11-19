@@ -130,16 +130,23 @@ def apply_fill(b: dict, f: dict) -> dict:
 
 
 def reconcile(day: str, held: dict[str, float]) -> dict:
-    """Drop entries whose position is gone (exit filled outside the desk) and log the close once."""
+    """Drop entries whose position is gone (exit filled outside the desk). A close is journaled only when its
+    fill price is known; otherwise it is noted, so no fake price lands in the track record."""
     b = book()
     for sym in list(b):
         g = b[sym]
         if g.get("status", "open") == "pending" or held.get(sym, 0) > 0:
             continue
-        store.log("fills", {"day": day, "symbol": sym, "side": "CLOSE", "qty": abs(int(g.get("qty") or 0)),
-                            "price": g.get("exit"), "sleeve": "guided",
-                            "reason": "guided exit filled outside the desk",
-                            "note": "position gone from account: stop, target or manual close"})
+        rec = {"day": day, "symbol": sym, "side": "CLOSE", "qty": abs(int(g.get("qty") or 0)),
+               "price": g.get("exit"), "sleeve": "guided",
+               "reason": "guided exit filled outside the desk",
+               "note": "position gone from account: stop, target or manual close"}
+        if rec["price"] is not None:
+            store.log("fills", rec)
+        else:
+            store.log("notes", {"role": "executor", "note": f"{sym}: position gone from the account on {day}, "
+                                                            "exit price not known yet; journal the broker fill, "
+                                                            "do not invent one"})
         b.pop(sym)
     store.write("guided.json", b)
     return b

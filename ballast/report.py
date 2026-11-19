@@ -186,9 +186,14 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
     now = dt.datetime.now(ZoneInfo("America/New_York"))
     today = now.date().isoformat()
     px = dict(acct.get("prices", {}))
+    try:
+        acct_ts = dt.datetime.fromisoformat(str(acct.get("as_of"))).timestamp()
+    except (TypeError, ValueError):
+        acct_ts = 0.0
     for s, q in L.snapshot_for(pd.Timestamp(today)).items():
         v = q.get("last")
-        if v:
+        ts = float(q.get("update_time") or 0) / 1000.0
+        if v and (s not in px or ts >= acct_ts):
             px[s] = float(v)
     eq = L.equity_of(acct, px)
     start = store.start_equity(cfg)
@@ -198,16 +203,18 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
     state = store.read("state.json", {}) or {}
     book = store.read("catalyst_book.json", {}) or {}
     gbook = store.read("guided.json", {}) or {}
+    obook = store.read("owner_book.json", {}) or {}
     mr = (state.get("mr") or {})
     positions = []
     for s, q in sorted(acct["positions"].items()):
         p = px.get(s, 0.0)
         mult = 100 if store.is_option(s) else 1
-        g, b = gbook.get(s), book.get(s)
+        g, b, o = gbook.get(s), book.get(s), obook.get(s)
         row = {"symbol": s, "qty": q, "price": round(p, 4), "value": round(q * p * mult, 2),
                "weight": round(q * p * mult / eq, 4) if eq else None,
-               "sleeve": "guided" if g else "catalyst" if b else
+               "sleeve": "guided" if g else "catalyst" if b else "owner" if o else
                          (mr.get(s, {}).get("sleeve") or ("ballast" if s == cfg.universe.ballast else "core"))}
+        side = -1 if q < 0 else 1
         if g:
             ep = float(g["entry"]) if g.get("entry") else None
             row.update({"entry": round(ep, 4) if ep else None, "stop": g.get("stop"), "target": g.get("target"),
@@ -215,12 +222,22 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
                         "horizon": f"max {g.get('max_sessions', 2)} sessions", "reason": g.get("note"),
                         "unrealized": round((p - ep) * q * mult, 2) if ep else None})
             if ep:
-                row["unrealized_pct"] = round((p / ep - 1) * 100, 2)
+                row["unrealized_pct"] = round((p / ep - 1) * 100 * side, 2)
         elif b:
             row.update({"entry": round(b["entry"], 4), "stop": b["stop"], "target": b["target"],
                         "horizon": b.get("horizon"), "unrealized": round((p - b["entry"]) * b["qty"] * mult, 2),
                         "reason": b.get("reason"),
                         "at_risk": round(abs(float(b["qty"])) * abs(float(b["entry"]) - float(b["stop"])) * mult, 2)})
+        elif o:
+            ep = float(o["entry"]) if o.get("entry") else None
+            row.update({"entry": round(ep, 4) if ep else None, "stop": o.get("stop"), "target": o.get("target"),
+                        "entry_date": o.get("opened"), "reason": o.get("note"),
+                        "horizon": "owner's own trade: the desk records and marks it, never exits it",
+                        "unrealized": round((p - ep) * q * mult, 2) if ep else None,
+                        "at_risk": round(abs(float(o["entry"]) - float(o["stop"])) * abs(q) * mult, 2)
+                        if ep and o.get("stop") else 0.0})
+            if ep:
+                row["unrealized_pct"] = round((p / ep - 1) * 100 * side, 2)
         elif s in mr:
             ep = mr[s].get("entry_price")
             st = mr[s].get("stop_price")
@@ -271,6 +288,14 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
                               "unrealized_pct": round(pun / pcost * 100, 2) if pcost else None,
                               "day_pnl": None, "weight": round(pv / eq, 5) if eq else None},
         "owner_override": store.read("override.json", {}) or None,
+        "broker": {"equity": acct.get("equity"), "cash": acct.get("cash_available", acct.get("cash")),
+                   "long_mv": acct.get("long_mv"), "short_mv": acct.get("short_mv"),
+                   "as_of": acct.get("as_of"), "source": acct.get("source")},
+        "approvals": {"day": today, "symbols": sorted((store.read("approvals.json", {}) or {}).get("symbols") or [])
+                      if str((store.read("approvals.json", {}) or {}).get("day")) == today else []},
+        "held": {"orders": store.read("held_orders.json", []) or [],
+                 "exits": store.read("held_exits.json", []) or [],
+                 "kills": store.read("held_kills.json", []) or []},
         "watchlist": _watchlist(cfg, today, {p["symbol"] for p in positions}),
         "trades": rt["closed"][:60], "open_trades": rt["open"], "trade_stats": tradebook.stats(rt["closed"]),
         "playbook_stats": tradebook.playbook_stats(rt["closed"]),
@@ -357,6 +382,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 18px 24px}
 <button id="theme" title="Light / dark">&#9681;</button><span class="time" id="countdown"></span></div></header>
 <div class="banner ok" id="banner"></div><main>
 <section><h2>At a glance</h2><div class="tiles" id="tiles"></div></section>
+<section><h2>Waiting on you <span class="muted">(the desk proposes, you approve: add the symbol to state/approvals.json for today)</span></h2>
+<div class="panel" id="approvals"></div></section>
 <section><h2>Positions <span class="muted">(open positions marked live; i = why entered and the plan)</span></h2>
 <div class="muted" id="psum" style="margin-bottom:6px"></div><div class="panel" id="positions"></div></section>
 <section><h2>Equity</h2><div class="panel" id="curve"></div></section>
@@ -432,7 +459,7 @@ function etParts(d) {
 }
 const marketOpen = d => { const p = etParts(d);
   return ["Mon","Tue","Wed","Thu","Fri"].includes(p.wd) && p.mins >= 570 && p.mins < 960; };
-const ageMin = () => Math.max(0, (Date.now() - new Date(S.as_of)) / MIN);
+const ageMin = () => Math.max(0, (Date.now() - new Date((S.broker && S.broker.as_of) || S.as_of)) / MIN);
 const ago = m => m < 1 ? "just now" : m < 90 ? Math.round(m) + " min ago"
   : (m / 60).toFixed(1) + " h ago";
 const etTime = ts => !ts ? "" : new Date(ts).toLocaleTimeString("en-US", {timeZone:"America/New_York",
@@ -443,13 +470,14 @@ function freshness() {
   let kind = "ok", text;
   if (S.stop_file) { kind = "bad"; text = "MANUAL STOP is set. The next guard run flattens risk and blocks new entries."; }
   else if (S.attention && S.attention.detail) { kind = "warn"; text = "ACTION REQUIRED: " + S.attention.detail; }
-  else if (!open) { kind = "warn"; text = "Market is closed (ET). Last update " + ago(m) + "."; }
+  else if (!open) { kind = "warn"; text = "Market is closed (ET). The account was last read " + ago(m) + "."; }
   else if (L.ok === false) { kind = "bad"; text = "moomoo link DOWN" +
     (L.last_ok ? " since " + ago((Date.now() - new Date(L.last_ok)) / MIN) : "") +
     (L.error ? " (" + L.error + ")" : "") + ": the agents cannot read the account. Re-authorize the moomoo connector."; }
-  else if (m > 30) { kind = "bad"; text = "STALE: last update " + ago(m) + " during market hours. Check the agents."; }
-  else if (m > 15) { kind = "warn"; text = "Aging: last update " + ago(m) + "."; }
-  else { text = "Live: updated " + ago(m) + "."; }
+  else if (m > 30) { kind = "bad"; text = "ACCOUNT READ IS " + Math.round(m) + " MIN OLD" +
+    ": cash and positions are the broker's last read, trades made since are not in it. Refresh after the next agent run."; }
+  else if (m > 15) { kind = "warn"; text = "Account read " + ago(m) + ". Marks are live; the broker line is not."; }
+  else { text = "Live: account read " + ago(m) + ", marks from Finnhub."; }
   b.className = "banner " + kind; b.textContent = text;
   f.className = "pill " + kind; f.textContent = S.stop_file ? "STOP" : !open ? "closed" : m > 30 ? "stale" : "fresh";
   const lp = $("link");
@@ -464,6 +492,26 @@ function header() {
   $("asof").textContent = new Date(S.as_of).toLocaleString("en-US", {timeZone:"America/New_York",
     month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) + " ET";
 }
+function approvals() {
+  const box = $("approvals"), h = S.held || {}, ap = (S.approvals || {}).symbols || [], rows = [];
+  const add = (kind, t) => rows.push({kind, ...t});
+  (h.orders || []).forEach(t => add("entry", t));
+  (h.exits || []).forEach(t => add("exit", t));
+  (h.kills || []).forEach(t => add("kill", t));
+  box.innerHTML = "";
+  if (!rows.length) {
+    box.appendChild(el("p", "muted", (ap.length ? "Nothing waiting. Approved for today: " + ap.join(", ") + "."
+      : "Nothing waiting, and no symbol is approved for today.")));
+    return;
+  }
+  table(box, [["What", "kind"], ["Symbol", "symbol"],
+    ["Side", r => r.kind === "kill" ? "flatten" : (r.side || "")],
+    ["Qty", "qty"], ["Price", r => r.limit || r.limit_price || r.price || r.ref || ""],
+    ["Why", r => r.reason || r.held || ""], ["Ticket", "ticket_id"]], rows);
+  const p = el("p", "muted", "Approve by putting these symbols in state/approvals.json for " +
+    ((S.approvals || {}).day || "today") + "; nothing is placed until then.");
+  p.style.margin = "8px 0 0"; box.appendChild(p);
+}
 function tiles() {
   const box = $("tiles"); box.innerHTML = "";
   const catRisk = (S.positions || []).filter(p => p.sleeve === "catalyst")
@@ -471,9 +519,17 @@ function tiles() {
   const lim = S.limits || {};
   const add = (k, v, sub, c) => { const t = el("div", "tile"); t.appendChild(el("div", "k", k));
     t.appendChild(el("div", "v " + (c || ""), v)); if (sub) t.appendChild(el("div", "s", sub)); box.appendChild(t); };
-  add("Equity", money2(S.equity), "cash " + money(S.cash));
+  const br = S.broker || {};
+  add("Equity", money2(S.equity), br.equity && Math.abs(br.equity - S.equity) > 25
+      ? "desk " + money(S.equity) + " vs broker " + money(br.equity) : "broker total assets",
+      br.equity && Math.abs(br.equity - S.equity) > 25 ? "warn" : "");
+  add("Cash", money(S.cash), (br.short_mv ? "short " + money(-br.short_mv) + " | " : "") +
+      "broker cash " + money(br.cash == null ? S.cash : br.cash));
+  add("Account read", ago(ageMin()),
+      (S.broker && S.broker.source ? S.broker.source + " · " : "") + "cash, positions and orders come from here");
   add("Contest return", signed(S.contest_return), "since start", cls(S.contest_return));
-  add("Today P&L", signed(S.day_pnl), "soft " + pct(lim.daily_soft_stop ?? -0.02, 1) +
+  add("Today P&L", signed(S.day_pnl), (S.day_pnl_usd == null ? "" : sgn(S.day_pnl_usd) + " vs " +
+      money(S.day_base) + " · ") + "soft " + pct(lim.daily_soft_stop ?? -0.02, 1) +
       " | kill " + pct(lim.daily_kill ?? -0.03, 1), cls(S.day_pnl));
   add("Drawdown", pct(S.drawdown || 0), "kill at " + pct(lim.drawdown_kill ?? -0.06, 1), cls(S.drawdown));
   add("Peak equity", money(S.peak_equity), "manual stop: " + (S.stop_file ? "SET" : "no"));
@@ -657,7 +713,7 @@ function tape() {
     ["Price", r => r.price == null ? "" : money2(r.price)], ["Ticket", r => r.ticket_id || r.order_id || ""]],
     S.fills_today);
 }
-function render() { header(); freshness(); tiles(); curve(); watchView(); agents(); positions(); tradeHistory(); ideas(); notes(); tape(); }
+function render() { header(); freshness(); approvals(); tiles(); curve(); watchView(); agents(); positions(); tradeHistory(); ideas(); notes(); tape(); }
 let next = Date.now() + REFRESH_MIN * MIN;
 function tick() { const left = Math.max(0, next - Date.now());
   $("countdown").textContent = "auto refresh in " + Math.ceil(left / MIN) + " min";

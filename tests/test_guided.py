@@ -52,8 +52,11 @@ def test_reconcile_drops_a_closed_position_only(state_dir):
                                 "AMZN": {**guided.book()["SPY"], "ticket": "2026-11-17-G-AMZN-1", "qty": 46}})
     b = guided.reconcile("2026-11-17", {"AMZN": 46})
     assert list(b) == ["AMZN"]
-    fills = [r for r in store.read_log("fills") if r.get("symbol") == "SPY"]
-    assert fills and fills[-1]["side"] == "CLOSE" and fills[-1]["sleeve"] == "guided"
+    # No exit price is known, so no fake fill: the close is noted, not journaled at price None.
+    fills = [r for r in store.read_log("fills") if r.get("symbol") == "SPY" and r.get("side") == "CLOSE"]
+    assert not fills
+    notes = [n for n in store.read_log("notes") if "SPY" in str(n.get("note"))]
+    assert notes and "do not invent one" in notes[-1]["note"]
 
 
 def test_record_fills_opens_the_guided_entry(cfg, state_dir):

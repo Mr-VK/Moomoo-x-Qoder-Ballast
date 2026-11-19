@@ -504,3 +504,43 @@ hold rarely delivers.
 
 **Why:** his four winning trades on 19 Nov banked +1.5% to +2% (0.5-0.75R at the desk's stop distances); the
 desk's losers were all waiting for targets 2R+ away.
+
+## 19 Nov 2026 - The dashboard reads the broker, shorts included (D38)
+
+**Owner, 19 Nov:** "The dashboard is still broken and is not upto date. Its not reflecting correctly and not
+the info I want. Why is it breaking everytime?"
+
+**Root causes, all three real:**
+1. **The page built from `state/account.json`, which only moves when a chain step runs.** Between runs, the
+   owner's own fills were invisible. At 15:10 ET the broker's total assets were $107,442.66 while the page
+   showed $99.9k - a $7.5k hole made of his realized P&L.
+2. **Shorts poisoned the cash field.** moomoo's `balance` is available cash with 160% of the short's market
+   value frozen out of it. Ingesting it while a short was open would have computed a -6% kill, so the guard
+   refused to ingest at all - and the page froze.
+3. **A stale server process** served old code after the 18 Nov merge, so a fixed stop still rendered empty.
+
+**Fix:**
+- `ingest-account` reconciles a short book off `total_asset`: `cash = total_asset - long_mv - short_mv`, so
+  equity lands on the broker's number to the cent, and `cash_available`/`long_mv`/`short_mv` are kept for
+  audit. Long-only books keep `balance + hold`.
+- `data.normalize_cash` carries `hold` as frozen cash, plus `long_mv`/`short_mv`.
+- An ingestion writes the day's authoritative equity point (`store.upsert_log`), so the curve moves on hand
+  trades, not only on `eod`.
+- Marks: the account's price wins over an older snapshot; a snapshot only replaces it when newer
+  (`update_time`), in the report and in `prices_now`.
+- Report: an `owner` sleeve for hand trades (`state/owner_book.json`), short-aware P&L sign, a broker block,
+  and a "Waiting on you" panel for held orders/exits/kills.
+- Dashboard day P&L is the account's (yesterday's close equity to now), not the open book's: marking only open
+  positions read -0.25% on a +8.4% day. Freshness is measured from the broker read, not the page build.
+- `guided.reconcile` no longer journals a close with no price (it logged `NVDA CLOSE @ None` during today's
+  ingest); it notes the exit and waits for the broker fill.
+
+**Owner's next read (15:11 ET):** cash $91,587.13, long MV $15,854.52 (DIS 132), short MV 0, total assets
+$107,442.66, +7.44% on the contest. The 14:01 ANT short 210 @111.50 (order 3311996) was covered by then; NVDA
+120 and AMGN 33 left the account. Exit prices stay unjournaled until the fills history reads back (connector
+-32603 at 15:11).
+
+**Lesson for the algo:** the desk's own two positions (ACN, XLF) lost -$191 to -$2.85% while the owner made
+$8.4k on the same tape. The pattern to copy is not the size, it is the timing: enter on the session's dated
+catalyst, bank inside the session, and cut the loser the same day. The desk now does that; what it lacks is
+the ability to short a parabolic fade (ANT) and to see a name with no 50-day history (ANT, SPCX).

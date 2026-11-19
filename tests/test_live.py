@@ -132,7 +132,9 @@ def test_ingesting_a_sale_the_desk_did_not_make_drops_the_guided_position(cfg, s
     (tmp_path / "pos.json").write_text(json.dumps({"data": [{"symbol": "SPY", "qty": "16", "cur_price": "730"}]}))
     live.ingest_account(cfg, tmp_path / "cash.json", tmp_path / "pos.json")
     assert "AMZN" not in (store.read("guided.json", {}) or {})
-    assert any(f.get("symbol") == "AMZN" and f.get("side") == "CLOSE" for f in store.read_log("fills"))
+    assert not any(f.get("symbol") == "AMZN" and f.get("price") is None for f in store.read_log("fills"))
+    notes = store.read_log("notes")
+    assert any("AMZN" in str(n.get("note")) and "exit price not known" in str(n.get("note")) for n in notes)
 
 
 def test_an_opening_ticket_needs_the_owner_in_approvals(cfg, bars, state_dir, tmp_path):

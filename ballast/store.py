@@ -55,6 +55,16 @@ def log(journal: str, record: dict) -> None:
         f.write(json.dumps(rec, default=str) + "\n")
 
 
+def upsert_log(journal: str, record: dict, key: str = "day") -> None:
+    """Log a row that must appear once per `key` (an intraday re-ingest replaces the day's row, it does not
+    stack another equity point)."""
+    p = path(f"journal/{journal}.jsonl")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    rec = {"ts": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), **record}
+    rows = [r for r in read_log(journal) if r.get(key) != rec.get(key)] + [rec]
+    p.write_text("\n".join(json.dumps(r, default=str) for r in rows) + "\n")
+
+
 def read_log(journal: str) -> list[dict]:
     p = path(f"journal/{journal}.jsonl")
     if not p.exists():
@@ -170,5 +180,7 @@ def account() -> dict:
             "prices": {clean_symbol(k): float(v) for k, v in prices.items()},
             "equity": float(raw["equity"]) if raw.get("equity") else None,
             "start_equity": float(raw["start_equity"]) if raw.get("start_equity") else None,
+            "long_mv": raw.get("long_mv"), "short_mv": raw.get("short_mv"),
+            "cash_available": raw.get("cash_available"),
             **meta}
 

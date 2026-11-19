@@ -1,1 +1,2 @@
 {"ts": "2026-11-18T21:10:18+00:00", "day": "2026-11-18", "equity": 99136.06, "cash": 38637.42, "positions": {"XLF": 263, "ACN": 64, "DIS": 132, "AMGN": 33}, "gross_risk": 0.6103, "mode": "normal", "benchmark_close": 730.22}
+{"ts": "2026-11-19T20:14:15+00:00", "day": "2026-11-19", "equity": 107442.66, "cash": 91587.13, "positions": {"DIS": 132}, "gross_risk": 0.1476, "mode": "normal", "benchmark_close": null}

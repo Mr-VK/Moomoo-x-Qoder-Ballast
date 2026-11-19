@@ -1,22 +1,22 @@
 {
-  "as_of": "2026-11-19T18:48:08+00:00",
-  "cash": 51502.66,
-  "positions": {
-    "NVDA": 120,
-    "DIS": 132,
-    "AMGN": 33
-  },
-  "prices": {
-    "NVDA": 148.69,
-    "DIS": 121.32,
-    "AMGN": 441.16
-  },
-  "equity": 99917.98,
-  "start_equity": 100000.0,
-  "source": "owner",
   "account_id": "5829963",
   "market": 100,
   "account_type": 2,
   "title": "Moomoo x Qoder AI Paper Trading Agent Challenge",
-  "contest": true
+  "contest": true,
+  "source": "moomoo MCP",
+  "as_of": "2026-11-19T20:14:15+00:00",
+  "cash": 91587.13,
+  "frozen_cash": 1.01,
+  "positions": {
+    "DIS": 132
+  },
+  "prices": {
+    "DIS": 120.11
+  },
+  "long_mv": 15854.52,
+  "short_mv": 0,
+  "cash_available": 91587.13,
+  "equity": 107442.66,
+  "start_equity": 100000.0
 }

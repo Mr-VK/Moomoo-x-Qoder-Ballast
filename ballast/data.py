@@ -200,8 +200,10 @@ def normalize_cash(raw) -> dict:
     equity = _first(d, "total_asset", "equity", "net_asset", "net_asset_value", "total_assets", default=cash)
     return {"cash": float(cash), "equity": float(equity),
             "market_value": float(_first(d, "mv", "market_value", "market_val", "securities_assets", default=0) or 0),
+            "long_mv": float(_first(d, "long_mv", default=0) or 0),
+            "short_mv": float(_first(d, "short_mv", default=0) or 0),
             "buying_power": _first(d, "max_power_long", "power", "buying_power"),
-            "frozen_cash": _first(d, "frozen_cash", "frozen"),
+            "frozen_cash": float(_first(d, "hold", "frozen_cash", "frozen", default=0) or 0),
             "currency": _first(d, "currency", "money_type")}
 
 
