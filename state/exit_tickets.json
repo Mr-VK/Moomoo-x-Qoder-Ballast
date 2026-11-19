@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "id": "2026-11-19-X-DIS-c087d9",
+    "day": "2026-11-19",
+    "sleeve": "catalyst",
+    "action": "close",
+    "symbol": "DIS",
+    "underlying": "DIS",
+    "instrument": "stock",
+    "side": "SELL",
+    "qty": 132,
+    "limit": 121.64,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "reason": "loser at the next session (last 121.7 vs entry 121.92)",
+    "tp_order_id": "3309014",
+    "est_value": 16064.4
+  }
+]
