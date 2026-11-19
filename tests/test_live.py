@@ -28,6 +28,7 @@ def test_end_to_end_session(cfg, bars, state_dir, tmp_path):
     assert out["mode"] == "normal" and out["tickets"]
     assert "SGOV" not in out["weights"]
     assert len([s for s in out["weights"] if s != "SGOV"]) <= cfg.portfolio.max_positions
+    store.write("approvals.json", {"day": str(day.date()), "symbols": [t["symbol"] for t in out["tickets"]]})
     chk = live.risk_check(cfg, bars_dir, day)
     assert chk["approved"] and not chk["rejected"]
 
@@ -128,3 +129,22 @@ def test_ingesting_a_sale_the_desk_did_not_make_drops_the_guided_position(cfg, s
     live.ingest_account(cfg, tmp_path / "cash.json", tmp_path / "pos.json")
     assert "AMZN" not in (store.read("guided.json", {}) or {})
     assert any(f.get("symbol") == "AMZN" and f.get("side") == "CLOSE" for f in store.read_log("fills"))
+
+
+def test_an_opening_ticket_needs_the_owner_in_approvals(cfg, bars, state_dir, tmp_path):
+    bars_dir = tmp_path / "bars"
+    _write_bars(bars_dir, bars, "2026-11-16")
+    day = pd.Timestamp("2026-11-17")
+    store.write("account.json", {"cash": 100_000, "positions": {}})
+    store.write("snapshot.json", {"_day": "2026-11-17", "SPY": {"last": float(bars["SPY"]["close"].iloc[-1])}})
+    tix = [{"day": "2026-11-17", "id": f"t-{s}", "symbol": s, "side": "BUY", "qty": 10,
+            "limit": round(float(bars[s]["close"].iloc[-1]), 2)} for s in ("AMGN", "ACN")]
+    store.write("tickets.json", tix)
+    chk = live.risk_check(cfg, bars_dir, day)                    # no approvals file at all
+    assert not chk["approved"] and len(chk["rejected"]) == 2
+    assert all("owner approval" in r.get("rejected", "") for r in chk["rejected"])
+    store.write("tickets.json", tix)                             # the check consumed the tickets
+    store.write("approvals.json", {"day": "2026-11-17", "symbols": ["AMGN"]})
+    chk = live.risk_check(cfg, bars_dir, day)
+    assert [t["symbol"] for t in chk["approved"]] == ["AMGN"]
+    assert [t["symbol"] for t in chk["rejected"]] == ["ACN"]

@@ -170,6 +170,18 @@ def plan(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dic
     return out | {"tickets": tickets}
 
 
+def _owner_approvals(cfg: Cfg, day: pd.Timestamp) -> set[str] | None:
+    """Owner rule (18 Nov): an opening ticket is placed only when its symbol is approved for that session.
+    Sells are never gated — a stop must not wait for a chat message. None means the gate is switched off."""
+    ex = cfg.get("execution") or {}
+    if not ex.get("require_owner_approval", False):
+        return None
+    doc = store.read("approvals.json", {}) or {}
+    if str(doc.get("day")) != str(day.date()):
+        return set()
+    return {str(s).upper() for s in (doc.get("symbols") or [])}
+
+
 def risk_check(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) -> dict:
     day = (day or today_et()).normalize()
     bars = load_bars(cfg, bars_dir, day)
@@ -204,6 +216,15 @@ def risk_check(cfg: Cfg, bars_dir: str | Path, day: pd.Timestamp | None = None) 
                                                                     if q and s not in core))
         ok, bad = ok + cok, bad + cbad
         store.write("catalyst_tickets.json", [])
+    approvals = _owner_approvals(cfg, day)
+    if approvals is not None:
+        kept = []
+        for t in ok:
+            if t["side"] == "SELL" or str(t["symbol"]).upper() in approvals:
+                kept.append(t)
+            else:
+                bad.append({**t, "rejected": "no owner approval for today: the desk proposes, the owner buys"})
+        ok = kept
     store.write("approved.json", ok)
     store.write("rejected.json", bad)
     store.write("tickets.json", [])                          # a ticket is reviewed once
