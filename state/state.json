@@ -10,7 +10,7 @@
       "entry_date": "2026-11-18",
       "entry_price": 231.783,
       "atr": 8.192992797851584,
-      "stop_price": 207.151,
+      "stop_price": 223.59,
       "high_water": 231.73,
       "playbook": "pullback_bounce",
       "low_water": 230.28
@@ -20,7 +20,7 @@
       "entry_date": "2026-11-18",
       "entry_price": 446.774,
       "atr": 11.727993774414063,
-      "stop_price": 411.72,
+      "stop_price": 435.05,
       "high_water": 447.17,
       "playbook": "pullback_bounce",
       "low_water": 444.56
@@ -30,7 +30,7 @@
       "entry_date": "2026-11-18",
       "entry_price": 56.505,
       "atr": 0.9999999847412105,
-      "stop_price": 53.48,
+      "stop_price": 55.51,
       "high_water": 56.48,
       "playbook": "pullback_bounce"
     }

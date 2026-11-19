@@ -1,18 +1,1 @@
-[
-  {
-    "id": "2026-11-18-XLF-ec572b",
-    "day": "2026-11-18",
-    "symbol": "XLF",
-    "side": "BUY",
-    "qty": 263,
-    "limit": 56.51,
-    "order_type": "LIMIT",
-    "tif": "DAY",
-    "est_value": 14854.24,
-    "target_weight": 0.15,
-    "sleeve": "core",
-    "action": "open",
-    "playbook": "pullback_bounce",
-    "reason": "etf_dip entry: RSI(2) 5.6 < 10, 2.8 ATR above the 200-day, SPY in uptrend"
-  }
-]
+[]
