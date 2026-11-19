@@ -1,53 +1,91 @@
 [
   {
+    "id": "2026-11-19-C-WMT-eb1869",
     "day": "2026-11-19",
-    "id": "2026-11-19-ACN-1d1ccd",
-    "symbol": "ACN",
-    "side": "SELL",
-    "qty": 64,
-    "limit": 226.9,
+    "sleeve": "catalyst",
+    "action": "open",
+    "idea_id": "2026-11-19-WMT-earnings-reversal",
+    "symbol": "WMT",
+    "underlying": "WMT",
+    "instrument": "stock",
+    "side": "BUY",
+    "position_side": "long",
+    "qty": 195,
+    "limit": 126.33,
     "order_type": "LIMIT",
     "tif": "DAY",
-    "est_value": 14529.09,
-    "target_weight": 0.0,
-    "sleeve": "core",
-    "action": "close",
-    "playbook": "",
-    "reason": "stock_dip exit: loser on day 1: below entry 231.78 and below the 5-day, so it would likely lose again",
-    "rejected": "risk-officer DEFER (not placed today): the D26 day-1 loser test was run on an 08:47 ET pre-market mark, before the 19 Nov session produced a print. D26 defines the next-session test on the close vs entry and the 5-day average, and its own roll-out note warns that an open-of-session cut is often a cut on a gap that would have recovered. ACN 18 Nov close 227.49 is below entry 231.783 and below the 5-day 242.98, so the cut is the right action on session data - it is the pre-open timing and pricing that fail. Re-run at the 09:50 open chain (fallback 15:20 close plan) on a real in-session print; if still below entry and the 5-day, cut then. 1-ATR stop 223.59 stands and the dip book entry stays in state/state.json."
+    "session": "regular",
+    "horizon": "swing",
+    "stop": 123.2,
+    "target": 134.2,
+    "underlying_stop": 123.2,
+    "underlying_target": 134.2,
+    "money_at_risk": 610.35,
+    "score": 94,
+    "reason": "Q3 FY27 beat (adj EPS 0.65 vs 0.64; revenue 188.8B +5.2% vs 187.4B) and FY guide raised to 2.84-2.89; the 3.2% gap-down open (123.29) on the soft guide midpoint was fully reclaimed by midday on above-average volume - a bullish reversal in a defensive name while SPY lost its 200-day",
+    "playbook": "catalyst_momentum",
+    "playbook_rules": {
+      "sessions": [
+        "pre",
+        "regular",
+        "post"
+      ],
+      "horizons": [
+        "intraday",
+        "swing"
+      ],
+      "min_reward_risk": 2.5,
+      "breakeven_at_r": 1.0,
+      "trail_atr": 1.5,
+      "stop_atr": [
+        0.5,
+        1.5
+      ]
+    },
+    "atr": 2.5837,
+    "sources": [
+      "https://news.futunn.com/post/1005040775",
+      "https://news.futunn.com/post/1005046634"
+    ],
+    "est_value": 24634.35,
+    "rejected": "risk-officer REJECT (no shrink): the setup checks pass - score 94 >= 70, R:R 2.51 >= 2.5 (entry 126.33 / stop 123.20 / target 134.20), location legal (18 Nov close 125.76 is 2.74 ATR above the 200-day 118.67, stop 1.75 ATR above the line), risk 610.35 = 0.62% of equity (<= 0.75%), position 24.9% (<= 25%), 2nd catalyst slot (DIS is the 1st). The ticket still cannot go: (1) CATALYST GROSS 41.2% > 30% hard cap - DIS 16,017.54 (16.2%) + WMT 24,634.35 (24.9%) = 40,651.89 on equity 98,742.78, and DIS cannot be closed first because its qty_avbl is 0 behind foreign order 3311383, so the gross breach is structural, not a sequencing problem; (2) IT CANNOT FILL - broker max_cash_buy_qty at 126.33 is 188 < 195 while the live balance is 23,794.00 with 11,824.00 frozen against a foreign ANT BUY 120 @98.50 (3311770 placed 12:35 ET); 195 x 126.33 = 24,634.35 > available cash; (3) ACCOUNT NOT DESK-ONLY - foreign working orders sit on the desk's own names (AMGN 3311634, NVDA 3311623, DIS 3311383) and a new foreign buy went in 4 minutes before this review, so no new risk is sized on this account; (4) state/account.json cash 35,614.99 (17:32Z) no longer matches the live broker (balance 23,794.00 + hold 11,824.00) - ingesting the raw payload would read cash 23,794 and fake a -13% drawdown kill, so the sizing basis is unreliable. A gross-fitted 107-share variant would pass the arithmetic and is still refused: it would be a second catalyst sized around a position the desk cannot exit, on an account another hand is trading in real time."
   },
   {
+    "id": "2026-11-19-AMGN-ee3e8a",
     "day": "2026-11-19",
-    "id": "2026-11-19-AMGN-26e461",
     "symbol": "AMGN",
     "side": "SELL",
     "qty": 33,
-    "limit": 443.29,
+    "limit": 440.06,
     "order_type": "LIMIT",
     "tif": "DAY",
-    "est_value": 14635.83,
+    "est_value": 14529.24,
     "target_weight": 0.0,
     "sleeve": "core",
     "action": "close",
     "playbook": "",
     "reason": "stock_dip exit: loser on day 1: below entry 446.77 and below the 5-day, so it would likely lose again",
-    "rejected": "risk-officer DEFER (not placed today): same defect as ACN - the D26 day-1 test was evaluated on an 08:47 ET pre-market mark, not on 19 Nov session data. AMGN 18 Nov close 443.89 is below entry 446.774 and the 5-day 459.37, so the cut is due on session data; re-run at the 09:50 open chain (fallback 15:20) and cut if still a loser. 1-ATR stop 435.05 stands; the dip book entry stays in state/state.json."
+    "rejected": "risk-officer DO NOT PLACE (cannot fill): the D26 cut is due on session data - last 439.55 vs entry 446.838 and 5-day 455.57, and 18 Nov close 443.89 was already below both - but all 33 shares are reserved by a foreign working order (3311634, SELL 33 AMGN @443.00, status submitted, not in state/orders.json). qty_avbl 0 and broker max_sell_qty 0, so a SELL 33 would be rejected; if 3311634 fills first an identical re-sell would open a short. Ticket held: re-issue only after the foreign working order resolves and the account is confirmed desk-only. Core stop 435.05 still stands in state/state.json mr.",
+    "do_not_place": true,
+    "blocked_by_order": "3311634"
   },
   {
+    "id": "2026-11-19-NVDA-ed8de2",
     "day": "2026-11-19",
-    "id": "2026-11-19-XLF-52fb47",
-    "symbol": "XLF",
-    "side": "BUY",
-    "qty": 85,
-    "limit": 56.64,
+    "symbol": "NVDA",
+    "side": "SELL",
+    "qty": 120,
+    "limit": 150.5,
     "order_type": "LIMIT",
     "tif": "DAY",
-    "est_value": 4811.85,
-    "target_weight": 0.2,
+    "est_value": 18069.6,
+    "target_weight": 0.0,
     "sleeve": "core",
-    "action": "rebalance",
-    "playbook": "pullback_bounce",
-    "reason": "rebalance to target weight",
-    "rejected": "risk-officer REJECT: an opening/rebalance ticket with no owner approval recorded for 2026-11-19 (state/approvals.json is absent; execution.require_owner_approval=true). Independent of that gate it would still be blocked: XLF closed 18 Nov at 56.42, under the 56.505 entry and under the 5-day 57.71, and D28's cut latch forbids new risk in a session where the book cuts a position - the same plan already skipped ABBV, MRK, EWBC and XLV for that reason, so adding 85 shares to XLF contradicts the plan's own rule. No limit was raised; the position stays at 263 shares."
+    "action": "close",
+    "playbook": "",
+    "reason": "exit: plan target is zero",
+    "rejected": "risk-officer DO NOT PLACE (same unavailability problem as DIS/AMGN): the desk never approved this position - NVDA 120 is the sum of two foreign fills (3311362 BUY 70 @152 and 3311644 BUY 50 @148.452, avg cost 150.521) and appears in no state/orders.json ticket. qty_avbl is 50, not 120: foreign working order 3311623 (SELL 70 NVDA @154.00, status submitted) reserves 70 shares, and the broker's max_sell_qty at 150.50 is 50. A SELL 120 would be rejected at entry; if 3311623 fills first the remaining sell of 120 against 50 shares would open a 50-share short, which the Active profile forbids outside a catalyst ticket. Selling is the right direction (last 149.62, below the 200-day 203.35, plan target zero) but it cannot be done by this ticket - no partial 50-share substitute is approved either, because that would trade one tranche of non-desk flow against another. Held: do_not_place until the owner cancels 3311623 and confirms the account is desk-only.",
+    "do_not_place": true,
+    "blocked_by_order": "3311623"
   }
 ]

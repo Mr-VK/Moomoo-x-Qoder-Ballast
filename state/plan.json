@@ -1,66 +1,49 @@
 {
   "day": "2026-11-19",
-  "equity": 98696.79,
+  "equity": 98960.24,
   "mode": "normal",
-  "risk_notes": [],
-  "weights": {
-    "XLF": 0.2
-  },
+  "risk_notes": [
+    "planned on an earlier session but never filled, so dropped from the book: ACN"
+  ],
+  "weights": {},
   "reasons": {
-    "HD": "stock_dip entry skipped: only 0.6 ATR above the 200-day, needs 1.0 so the stop lands under the line",
-    "ACN": "stock_dip exit: loser on day 1: below entry 231.78 and below the 5-day, so it would likely lose again",
     "AMGN": "stock_dip exit: loser on day 1: below entry 446.77 and below the 5-day, so it would likely lose again",
-    "USB": "stock_dip entry skipped: only 0.6 ATR above the 200-day, needs 1.0 so the stop lands under the line",
-    "LECO": "stock_dip entry skipped: only 0.3 ATR above the 200-day, needs 1.0 so the stop lands under the line",
-    "ABBV": "stock_dip entry skipped: the book cut ACN today; no new risk in the same session",
-    "MRK": "stock_dip entry skipped: the book cut ACN today; no new risk in the same session",
-    "EWBC": "stock_dip entry skipped: the book cut ACN today; no new risk in the same session",
-    "XLV": "etf_dip entry skipped: the book cut ACN today; no new risk in the same session"
+    "XLF": "etf_dip exit: loser on day 1: below entry 56.51 and below the 5-day, so it would likely lose again"
   },
   "diagnostics": {
     "mode": "normal",
     "trend_candidates": [],
     "unscaled_portfolio_vol": 0.0,
     "regime_notes": [
+      "SPY below 200-day average: risk x1.0",
       "event next session (Anthropic (ANT) second trading day; no dated US data on the moomoo calendar; Black Friday week retail flow begins (Cyber Week 24-30 Nov per Salesforce).): risk x1.0"
     ],
     "risk_scale": 1.0,
-    "gross_risk": 0.2,
-    "positions": 1
+    "gross_risk": 0,
+    "positions": 0
   },
-  "playbooks": {
-    "XLF": "pullback_bounce"
-  },
+  "playbooks": {},
   "missing_data": [],
   "pending_mr_state": {
-    "ACN": {
-      "sleeve": "stock_dip",
-      "entry_date": "2026-11-18",
-      "entry_price": 231.783,
-      "atr": 8.192992797851584,
-      "stop_price": 223.59,
-      "high_water": 231.73,
-      "playbook": "pullback_bounce",
-      "low_water": 230.28
-    },
     "AMGN": {
       "sleeve": "stock_dip",
       "entry_date": "2026-11-18",
-      "entry_price": 446.774,
-      "atr": 11.727993774414063,
+      "entry_price": 446.838,
+      "atr": 11.0373,
       "stop_price": 435.05,
       "high_water": 447.17,
       "playbook": "pullback_bounce",
-      "low_water": 444.56
+      "low_water": 435.48
     },
     "XLF": {
       "sleeve": "etf_dip",
       "entry_date": "2026-11-18",
       "entry_price": 56.505,
-      "atr": 0.9999999847412105,
+      "atr": 0.872,
       "stop_price": 55.51,
-      "high_water": 56.48,
-      "playbook": "pullback_bounce"
+      "high_water": 56.635,
+      "playbook": "pullback_bounce",
+      "low_water": 55.3
     }
   },
   "thesis": "Liquid large/mid caps in a 200-day uptrend that just had a sharp RSI(2) pullback tend to bounce; up to 6 positions (stocks and ETFs), 25% ceiling each, idle money in cash. No new entries while SPY is below its 200-day average.",
