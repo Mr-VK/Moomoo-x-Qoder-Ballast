@@ -1,36 +1,26 @@
 {
-  "peak_equity": 100186.07916809082,
-  "day": "2026-11-19",
-  "day_start_equity": 99136.06,
-  "mode_today": "normal",
-  "kill_dd_until": null,
-  "mr": {
-    "AMGN": {
-      "sleeve": "stock_dip",
-      "entry_date": "2026-11-18",
-      "entry_price": 446.838,
-      "atr": 11.0373,
-      "stop_price": 435.05,
-      "high_water": 447.17,
-      "playbook": "pullback_bounce",
-      "low_water": 435.48
-    },
-    "XLF": {
-      "sleeve": "etf_dip",
-      "entry_date": "2026-11-18",
-      "entry_price": 56.505,
-      "atr": 0.872,
-      "stop_price": 55.51,
-      "high_water": 56.635,
-      "playbook": "pullback_bounce",
-      "low_water": 55.3
-    }
-  },
-  "history": [],
-  "last_check": {
-    "equity": 99767.33,
-    "drawdown": -0.00418,
-    "day_pnl": 0.00637,
-    "mode": "normal"
+ "peak_equity": 100186.07916809082,
+ "day": "2026-11-19",
+ "day_start_equity": 99136.06,
+ "mode_today": "normal",
+ "kill_dd_until": null,
+ "mr": {
+  "AMGN": {
+   "sleeve": "stock_dip",
+   "entry_date": "2026-11-18",
+   "entry_price": 446.838,
+   "atr": 11.0373,
+   "stop_price": 435.05,
+   "high_water": 447.17,
+   "playbook": "pullback_bounce",
+   "low_water": 435.48
   }
+ },
+ "history": [],
+ "last_check": {
+  "equity": 99755.51,
+  "drawdown": -0.004296,
+  "day_pnl": 0.006248,
+  "mode": "normal"
+ }
 }
