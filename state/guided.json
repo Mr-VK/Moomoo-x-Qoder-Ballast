@@ -1,20 +1,20 @@
 {
- "NVDA": {
-  "underlying": "NVDA",
-  "instrument": "stock",
-  "status": "open",
-  "qty": 120,
-  "entry": 150.521,
-  "opened": "2026-11-19",
-  "atr10": 12.95,
-  "stop": 137.61,
-  "target": 163.47,
-  "high_water": 150.521,
-  "low_water": 148.51,
-  "scaled": false,
-  "max_sessions": 30,
-  "winner_max_sessions": 30,
-  "hold_through": "2026-11-20",
-  "note": "owner's manual buy on 19 Nov after the Q3 beat: 70 @152 + 50 @148.452. Desk records it so the stop (1 ATR, 137.61) and P&L are visible; no desk ticket opened or closed it."
- }
+  "NVDA": {
+    "underlying": "NVDA",
+    "instrument": "stock",
+    "status": "open",
+    "qty": 120,
+    "entry": 150.521,
+    "opened": "2026-11-19",
+    "atr10": 12.95,
+    "stop": 137.61,
+    "target": 163.47,
+    "high_water": 150.521,
+    "low_water": 148.255,
+    "scaled": false,
+    "max_sessions": 30,
+    "winner_max_sessions": 30,
+    "hold_through": "2026-11-20",
+    "note": "owner's manual buy on 19 Nov after the Q3 beat: 70 @152 + 50 @148.452. Desk records it so the stop (1 ATR, 137.61) and P&L are visible; no desk ticket opened or closed it."
+  }
 }
