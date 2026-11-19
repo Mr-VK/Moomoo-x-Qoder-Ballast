@@ -10,6 +10,7 @@ cutover and daily runbooks are in §5-§6. If you are an agent, append a note in
 
 | Date | Owner input | Status |
 |---|---|---|
+| 19 Nov | "I had to close some trades manually for whatever glitches... update the dashboard alone with new data. Make note of the trades that took place in the account and learn from it and update the algo to fit that profitability trend. Check Anthropic, Palantir, Spacex trades... NO NEW TRADES until tomorrow (Friday 20th November). Tomorrow you can start trading from premarket and you have to come up with 3 trade suggestions for me to manually review and approve. I need the proposed entry price, reason and proposed exit price." | D35: day trades bank whole at +1R, profit lock 0.25R at +0.75R, `ipo_day1` playbook + fresh-IPO scoring, bars load for any fetched name. Tracker rebuilt on the broker's 19 Nov book (NVDA 120 as guided; ACN/XLF gone) and pushed. No trades placed after 12:43 ET; the three Friday suggestions are staged in §3 |
 | 18 Nov | "Salesforce has turned green now. Watch carefully and close it before EOD at profit. Even a minor 50 to 100$ is okay. Watch Amazon with NVDA earnings and Anthropic IPO ... Watch NVDA for sure, whether its an option or a stock purchase, if we get the direction correct right before the earnings, we could get a pop or a crash ... Lets get some profits today though" | Live 13:37 ET: CRM **197.74, still 2.08 under the 199.82 buy** (it bounced +2.2% off the 193.41 low, not to green), so no sale; AMZN holds through 19 Nov via `hold_through` (D30); NVDA at 153.84 is **24.5% under its 200-day** so no long passes the gate and an oversold print is not a failed rally for a put; book is 6/6 so any NVDA trade needs a slot first |
 | 18 Nov | "Tighten guided levels, Wait for CRM to rebound to 197+ and watch for crossing above our buy price and then we can cut. There are some chance of little rebound of 2%. So lets watch every position likewise, if it turns out positive and is running up, we can hold, otherwise we will cut the positions with minimal profit." | D29: breakeven-band exit coded (low-water mark, 0.1 ATR under, band up to +0.5 ATR); guided levels moved to AMZN 246.31/273.76 and SPY 723.59/760.59 and logged. CRM not sold: waiting for the rebound to the entry. DIA/XLY trim not executed (owner chose to watch) |
 | 18 Nov | "We should maintain a good risk to reward ratio... but we may not exactly hit it all the time at 2:1 or 2.5:1. So we got to take profit when it matters. Its an 8.5 day competition and we are on day 1... A short on salesforce would have been worthwhile looking at 9% down now... Profitable returns are key no matter what. If we got to act fast, we got to do it. We should not do high frequency trading though... Design it to be a winner." Approved the four proposed fixes. | D28 built and tested: 1.0-ATR cushion above the 200-day on every new long, stop under the line, breakeven +0.5 / bank 50% +1.5 / trail 1.0 ATR, 2 new core entries per session and none after a cut, `us_large_beta` 35% bucket. 107 tests pass. Nothing traded; no orders placed |
@@ -501,3 +502,12 @@ Do not edit another agent's files. If two threads need the same file, the Orches
   `raw/quotes_20261118_1416_full.json` (gitignored); `state/account.json` as_of 19:17:05Z;
   `state/snapshot.json` 164 symbols, `_day` 2026-11-18; `state/journal/notes.jsonl` risk-officer guard row;
   `account-check` ok:true.
+
+**The owner trades alongside the desk (19 Nov).** Account 5829963 is not desk-only: the owner buys and sells
+manually between runs (19 Nov: ANT day-1 IPO, PLTR, two SPCX round trips, NVDA 120). Rules for every agent:
+- A position the desk did not size is the owner's. Record it (guided book or `sleeve: owner` fills) and keep
+  the chain running — an owner fill is not a reason to halt planning or the executor.
+- Never place an order on an owner symbol or override his working orders; a symbol with a working owner order
+  has `qty_avbl` 0, so a duplicate could open a short.
+- Entries still need `state/approvals.json` for the session (`execution.require_owner_approval`). Sells never
+  wait. The desk proposes; the owner approves.
