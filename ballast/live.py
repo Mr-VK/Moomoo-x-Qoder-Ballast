@@ -109,7 +109,10 @@ def snapshot_for(day: pd.Timestamp) -> dict[str, dict]:
 
 
 def load_bars(cfg: Cfg, folder: str | Path, day: pd.Timestamp) -> dict[str, pd.DataFrame]:
-    bars = data.load_all(folder, symbols(cfg))
+    """Universe bars plus any other symbol the Strategist has fetched into the folder: a scored catalyst
+    outside the troughs (an IPO day one, a name that is not in the dip list) must be scoreable."""
+    extra = [p.stem.removeprefix("US.") for p in Path(folder).glob("*.csv")]
+    bars = data.load_all(folder, list(dict.fromkeys(symbols(cfg) + sorted(extra))))
     snap = snapshot_for(day)
     return data.apply_snapshot(bars, snap, day) if snap else bars
 

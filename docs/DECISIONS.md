@@ -459,3 +459,25 @@ never as today.
 does not fail loudly - it produces a plausible number, a stop off that number, and a decision. The 17 Nov bars
 were also missing from the folder entirely; they are now backfilled from yfinance, and the four held names
 checked against the broker (SPY, CRM, XLY, DIA) tie out to the last print to the cent.
+
+## 19 Nov 2026 - The owner's own trades set the profit pattern (D35)
+
+**What happened:** the owner traded 5829963 alongside the desk and his round trips were the day's only wins:
+ANT (Anthropic day 1) 120 @98.50 -> 108.68 (+10.3%, +$1,221.60); SPCX short 100 @140.25 -> 137.50 (+2.0%,
++$275) then long 80 @136 -> 138.50 (+1.8%, +$200); PLTR 70 @155.625 -> 158.00 (+1.5%, +$166). He also cut
+the desk's ACN at -2.85% himself. The desk's own core (ACN, XLF) both lost, because its exits sat at targets
+2R away while the move that mattered happened inside the session. ANT was impossible for the desk: outside
+the universe, no 50-day history, so the scorer returned 0.
+
+**Change (rules only, no trades):**
+- `catalyst.intraday_bank_at_r: 1.0` - a day trade that reaches +1R is banked whole, not held for a 2R target.
+- `profit_lock_at_r: 0.75` / `profit_lock_keep_r: 0.25` on every momentum playbook - once +0.75R, the stop
+  keeps 0.25R, so a winner cannot round-trip (AMGN was green overnight and closed red).
+- New `ipo_day1` playbook and a fresh-IPO scoring path (`fresh_ipo: true`, first-day dollar volume, stop and
+  R:R only, no trend gate). Owner approval still gates every entry, so a day-1 IPO is proposed, never taken
+  blind.
+- `live.load_bars` now loads any bar file present, so a name fetched outside the dip universe can be scored.
+
+**Why:** the owner asked for the desk to fit the profitability pattern he proved on the day - fast banks on
+dated catalysts, a mix of names, and no trades the desk cannot explain. Blind entries stay blocked by
+`execution.require_owner_approval`.

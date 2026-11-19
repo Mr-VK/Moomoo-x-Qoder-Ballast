@@ -57,5 +57,6 @@ def check(cfg: Cfg, idea: dict, atr: float, stop_atr: float, rr: float,
         fails.append(f"{name} entries start at {after} ET: write it at the 09:50 run, not before")
     notes.append(f"{name}: {pb.get('entry', '')}"
                  + (f" | exit: {pb['exit']}" if pb.get("exit") else ""))
-    keep = ("sessions", "horizons", "min_reward_risk", "breakeven_at_r", "trail_atr", "stop_atr")
+    keep = ("sessions", "horizons", "min_reward_risk", "breakeven_at_r", "trail_atr", "stop_atr",
+            "profit_lock_at_r", "profit_lock_keep_r")
     return {"playbook": name, "rules": {k: pb[k] for k in keep if k in pb}, "notes": notes, "fails": fails}

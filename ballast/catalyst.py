@@ -48,7 +48,46 @@ def _ind(df: pd.DataFrame) -> dict:
             "adv": float((c * df["volume"]).rolling(20).mean().iloc[-1])}
 
 
+def _score_fresh_ipo(cfg: Cfg, idea: dict, df: pd.DataFrame | None) -> dict:
+    """A first-day IPO has no 50-day history, so the trend and 200-day gates cannot be scored. What can be
+    checked is the trade itself: a liquid, heavily covered first day, a stop inside the opening range and at
+    least 2:1. The owner's 19 Nov ANT trade (+10.3% in one session) is the template."""
+    k = cfg.catalyst
+    side, e, s, t = idea.get("side", "long"), float(idea["entry"]), float(idea["stop"]), float(idea["target"])
+    fails, parts = [], {}
+    if side != "long":
+        fails.append("fresh IPOs trade long only: there is no borrow story on day one")
+    risk = e - s
+    reward = t - e
+    rr = reward / risk if risk > 0 and reward > 0 else 0.0
+    if rr <= 0:
+        fails.append("stop/target on the wrong side of entry")
+    bar = df.iloc[-1] if df is not None and len(df) else None
+    px = float(idea.get("last") or (bar["close"] if bar is not None else 0) or 0)
+    if px and px < k.min_price:
+        fails.append(f"price under ${k.min_price} (no penny stocks)")
+    rr_min = float(k.get("min_reward_risk", 2.0))
+    if rr and rr < rr_min:
+        fails.append(f"reward:risk {rr:.2f} below {rr_min:.1f}")
+    parts["reward_risk"] = 40 if rr >= 3 else 34 if rr >= 2.5 else 28 if rr >= 2 else 0
+    strength = int(idea.get("catalyst_strength", 0)) if idea.get("sources") else 0
+    parts["catalyst"] = [0, 14, 22, 30][max(0, min(3, strength))]
+    dollar = float(idea.get("day_dollar_volume") or 0) or (
+        float(bar["close"]) * float(bar["volume"]) if bar is not None else 0.0)
+    parts["liquidity"] = 20 if dollar >= 5e8 else 12 if dollar >= 1.5e8 else 6 if dollar >= k.min_dollar_volume else 0
+    if dollar < k.min_dollar_volume:
+        fails.append(f"first-day dollar volume ${dollar/1e6:.0f}M below ${k.min_dollar_volume/1e6:.0f}M")
+    atr = float(bar["high"] - bar["low"]) if bar is not None else 0.0
+    m = risk / atr if atr > 0 and risk > 0 else 0
+    parts["stop_sanity"] = 10 if 0.3 <= m <= 1.5 else 0
+    return {"score": int(sum(parts.values())), "parts": parts, "fails": fails, "reward_risk": round(rr, 2),
+            "stop_atr": round(m, 2), "adv_musd": round(dollar / 1e6, 1), "last_close": round(px, 2),
+            "atr": round(atr, 4), "fresh_ipo": True}
+
+
 def score_idea(cfg: Cfg, idea: dict, df: pd.DataFrame | None) -> dict:
+    if idea.get("fresh_ipo") and (cfg.catalyst.get("fresh_ipo") or {}).get("enabled", True):
+        return _score_fresh_ipo(cfg, idea, df)
     k = cfg.catalyst
     side, e, s, t = idea.get("side", "long"), float(idea["entry"]), float(idea["stop"]), float(idea["target"])
     fails, parts = [], {}
@@ -334,6 +373,10 @@ def trail_stops(book: dict, prices: dict[str, float]) -> list[dict]:
             gain = entry - lw
         gate = float(rules.get("breakeven_at_r") or 1.0)
         new = stop
+        lock_at = float(rules.get("profit_lock_at_r") or 0)      # owner, 19 Nov: never round-trip a gain
+        lock_keep = float(rules.get("profit_lock_keep_r") or 0.25)
+        if lock_at and gain >= lock_at * risk:
+            new = max(new, entry + lock_keep * risk) if long_ else min(new, entry - lock_keep * risk)
         if gain >= gate * risk:
             new = max(new, entry) if long_ else min(new, entry)
         if gain >= risk:
@@ -368,6 +411,12 @@ def exits(cfg: Cfg, day: str, book: dict, prices: dict[str, float], now_hhmm: st
             why = f"stop {b['stop']} hit (last {px})"
         elif (long_ and px >= b["target"]) or (not long_ and px <= b["target"]):
             why = f"target {b['target']} reached (last {px})"
+        elif b.get("horizon") == "intraday" and float(b.get("risk") or 0) > 0 and (
+                ((px - entry) / float(b["risk"]) if long_ else (entry - px) / float(b["risk"]))
+                >= float(k.get("intraday_bank_at_r", 1.0))):
+            # Owner, 19 Nov: his winning day trades left at +1.5-2.5% (PLTR, SPCX twice), not at a 2R target
+            # that never filled. A day trade that reaches +1R is banked whole and the risk is gone.
+            why = f"intraday bank at +{abs(px - entry) / float(b['risk']):.1f}R (last {px})"
         elif b.get("horizon", "intraday") == "intraday" and now_hhmm >= flat_by:
             why = f"intraday trade: flat by {flat_by} ET"
         elif held >= 1 and not winning:

@@ -134,6 +134,8 @@ playbooks:                      # one action plan per setup (owner, 17 Nov): no 
     stop_atr: [0.5, 1.5]
     breakeven_at_r: 1.0         # move the stop to the entry once the trade is +1R
     trail_atr: 1.5              # then trail 1.5 ATR(10) behind the high (in front of the low for shorts)
+    profit_lock_at_r: 0.75      # owner, 19 Nov: once +0.75R, the stop keeps 0.25R, so a winner is never
+    profit_lock_keep_r: 0.25    # handed back while the trade works toward its target
     entry: "dated hard catalyst (earnings, FDA, FOMC) that price and volume confirm, aligned with the 20/50-day trend"
     exit: "stop, 2R+ target, breakeven at +1R then a 1.5 ATR trail, intraday flat time; swing losers cut at the next session, winners run to 5, flat trades out at 2"
   - name: opening_range_break
@@ -143,6 +145,8 @@ playbooks:                      # one action plan per setup (owner, 17 Nov): no 
     horizons: [intraday]
     min_reward_risk: 2.0
     stop_atr: [0.3, 1.2]
+    profit_lock_at_r: 0.75
+    profit_lock_keep_r: 0.25
     entry: "break of the first 15-minute range on volume with a catalyst; TSLA takes normal size, other names need the headline"
     exit: "stop at the other side of the range, 2R target, flat by 15:10 ET"
   - name: gap_fill_fade
@@ -152,6 +156,8 @@ playbooks:                      # one action plan per setup (owner, 17 Nov): no 
     horizons: [intraday]
     min_reward_risk: 2.0
     stop_atr: [0.3, 1.0]
+    profit_lock_at_r: 0.75
+    profit_lock_keep_r: 0.25
     entry: "gap of 1.5%+ against the 20-day trend that stalls in the first 30 minutes; fade it back toward the prior close"
     exit: "prior close / 2R target, stop beyond the gap extreme, flat by 15:10 ET"
   - name: trend_continuation
@@ -162,8 +168,23 @@ playbooks:                      # one action plan per setup (owner, 17 Nov): no 
     stop_atr: [0.5, 2.0]
     breakeven_at_r: 1.0
     trail_atr: 2.0
+    profit_lock_at_r: 0.75
+    profit_lock_keep_r: 0.25
     entry: "pullback to the 20-day average inside a strong 50/200-day uptrend, with a fresh headline"
     exit: "stop, 3R target, breakeven at +1R then a 2 ATR trail; losers cut at the next session, winners to 5, flat trades out at 2"
+  - name: ipo_day1               # owner, 19 Nov: ANT (Anthropic) was the day's best trade and the desk could not have taken it
+    kind: catalyst
+    sessions: [regular]
+    entry_after: "09:45"        # never the first print: wait until the opening range holds
+    horizons: [intraday]
+    min_reward_risk: 2.0
+    stop_atr: [0.3, 1.5]
+    breakeven_at_r: 0.5
+    trail_atr: 0.75
+    profit_lock_at_r: 0.5
+    profit_lock_keep_r: 0.25
+    entry: "first trading day of a large, heavily covered IPO: buy above the high of the first 15 minutes on heavy volume, idea carries fresh_ipo: true and the day's dollar volume; no pre-market, no gap-and-fade"
+    exit: "bank the whole trade at +1R (the intraday bank), stop inside the opening range, flat by 15:10 ET"
   - name: failed_rally_put    # long puts (owner, 17 Nov): a rally that fails is the cleanest short-side setup
     kind: catalyst
     sessions: [regular]
@@ -240,6 +261,10 @@ catalyst:                       # news/event trades, scored 0-100 (ballast/catal
   max_open_risk: 0.02           # money at risk to all stops together
   min_price: 5                  # no penny stocks (organisers)
   min_dollar_volume: 50000000   # 20-day average dollar volume
+  intraday_bank_at_r: 1.0       # owner, 19 Nov: his winning day trades left at +1.5-2.5% (PLTR +1.5%,
+                                # SPCX +2.0%/+1.8%); a day trade that reaches +1R is banked whole
+  fresh_ipo:                    # owner, 19 Nov: ANT was the day's best trade; no 50-day history to score
+    enabled: true               # an idea marked fresh_ipo is scored on first-day volume, stop and R:R only
   long_min_cushion_atr: 1.0     # owner, 18 Nov: a long entry needs 1 ATR of air above the 200-day
   long_stop_beyond_sma_atr: 0.25  # and a stop no further than this below it (the thesis dies at the 200-day)
   allow_short: true             # large, liquid names only (the liquidity rule)

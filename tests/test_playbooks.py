@@ -64,9 +64,9 @@ def test_ticket_carries_the_plan_and_guard_trails_by_it():
     assert t["playbook"] == "catalyst_momentum" and t["playbook_rules"]["trail_atr"] == 1.5
     book = catalyst.apply_fill({}, t, {"qty": t["qty"], "price": 100.0, "day": "2026-11-17"})
     assert book["NVDA"]["playbook"] == "catalyst_momentum" and book["NVDA"]["atr"] > 0
-    # +1R: stop moves to breakeven ...
+    # +1R: the profit lock keeps 0.25R, so the winner is never handed back ...
     moves = catalyst.trail_stops(book, {"NVDA": 101.6})
-    assert book["NVDA"]["stop"] == 100.0 and moves
+    assert book["NVDA"]["stop"] == 100.38 and moves
     # ... and then trails 1.5 ATR behind the high
     catalyst.trail_stops(book, {"NVDA": 104.0})
     assert book["NVDA"]["stop"] == round(104.0 - 1.5 * book["NVDA"]["atr"], 2)
