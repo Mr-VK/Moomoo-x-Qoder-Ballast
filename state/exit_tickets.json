@@ -1,6 +1,6 @@
 [
   {
-    "id": "2026-11-19-X-DIS-c087d9",
+    "id": "2026-11-19-X-DIS-ff872c",
     "day": "2026-11-19",
     "sleeve": "catalyst",
     "action": "close",
@@ -9,11 +9,13 @@
     "instrument": "stock",
     "side": "SELL",
     "qty": 132,
-    "limit": 121.64,
+    "limit": 121.14,
     "order_type": "LIMIT",
     "tif": "DAY",
-    "reason": "loser at the next session (last 121.7 vs entry 121.92)",
+    "reason": "loser at the next session (last 121.2 vs entry 121.92)",
     "tp_order_id": "3309014",
-    "est_value": 16064.4
+    "est_value": 15998.4,
+    "do_not_place": true,
+    "blocked": "DIS qty_avbl 0: a foreign pending order (3311383, SELL 132 DIS @122.5, empty ticket text, not in state/orders.json) already reserves all 132 shares and sells them at a better price. Placing this ticket now would be rejected, and if 3311383 fills first a further SELL 132 could open a short. Risk Officer holds this ticket until the owner clears the account."
   }
 ]

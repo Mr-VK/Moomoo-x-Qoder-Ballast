@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-19T16:16:57+00:00",
+  "ts": "2026-11-19T17:17:25+00:00",
   "ok": true,
-  "tool": "quote_market_snapshot",
+  "tool": "sim_trade_cash_info,sim_trade_position_list,sim_trade_history_order_list,quote_market_snapshot",
   "error": "",
-  "note": "guard refresh 11:15 ET, 166 quotes (164 universe + SPCX/PLTR)",
+  "note": "guard refresh 12:15 ET: 6 positions, 12 orders today, 166 quotes",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-19T16:16:57+00:00",
-  "account_as_of": "2026-11-19T15:16:16+00:00"
+  "last_ok": "2026-11-19T17:17:25+00:00",
+  "account_as_of": "2026-11-19T17:16:39+00:00"
 }

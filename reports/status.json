@@ -1,63 +1,46 @@
 {
- "as_of": "2026-11-19T11:16:57-05:00",
+ "as_of": "2026-11-19T12:17:25-05:00",
  "profile": "active",
- "equity": 98210.8,
- "cash": 38638.44,
+ "equity": 98182.88,
+ "cash": 13474.99,
  "frozen_cash": null,
  "start_equity": 100000.0,
- "contest_return": -0.01789,
- "day_pnl": -0.00933,
+ "contest_return": -0.01817,
+ "day_pnl": -0.00961,
  "mode": "normal",
  "peak_equity": 100186.07916809082,
- "drawdown": -0.01972,
+ "drawdown": -0.01999,
  "stop_file": false,
  "positions": [
   {
-   "symbol": "ACN",
-   "qty": 64,
-   "price": 221.365,
-   "value": 14167.36,
-   "weight": 0.1443,
-   "sleeve": "stock_dip",
-   "entry": 231.783,
-   "entry_date": "2026-11-18",
-   "stop": 223.59,
-   "at_risk": 524.35,
-   "unrealized": -666.75,
-   "entry_reason": "stock_dip entry: RSI(2) 2.6 < 10, 5.4 ATR above the 200-day, SPY in uptrend",
-   "playbook": "pullback_bounce",
-   "entry_at": "12:47",
-   "unrealized_pct": -4.49
-  },
-  {
    "symbol": "AMGN",
    "qty": 33,
-   "price": 441.53,
-   "value": 14570.49,
-   "weight": 0.1484,
+   "price": 438.835,
+   "value": 14481.55,
+   "weight": 0.1475,
    "sleeve": "stock_dip",
    "entry": 446.774,
    "entry_date": "2026-11-18",
    "stop": 435.05,
    "at_risk": 386.89,
-   "unrealized": -173.05,
+   "unrealized": -261.99,
    "entry_reason": "rebalance to target weight",
    "playbook": "pullback_bounce",
    "entry_at": "12:47",
-   "unrealized_pct": -1.17
+   "unrealized_pct": -1.78
   },
   {
    "symbol": "DIS",
    "qty": 132,
-   "price": 121.7,
-   "value": 16064.4,
-   "weight": 0.1636,
+   "price": 121.2,
+   "value": 15998.4,
+   "weight": 0.1629,
    "sleeve": "catalyst",
    "entry": 121.92,
    "stop": 118.31,
    "target": 131.4,
    "horizon": "swing",
-   "unrealized": -29.04,
+   "unrealized": -95.04,
    "reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
    "at_risk": 476.52,
    "entry_reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
@@ -65,41 +48,71 @@
    "entry_at": "12:47"
   },
   {
+   "symbol": "NVDA",
+   "qty": 120,
+   "price": 148.665,
+   "value": 17839.8,
+   "weight": 0.1817,
+   "sleeve": "core",
+   "at_risk": 0.0,
+   "entry_reason": null
+  },
+  {
+   "symbol": "PLTR",
+   "qty": 70,
+   "price": 156.31,
+   "value": 10941.7,
+   "weight": 0.1114,
+   "sleeve": "core",
+   "at_risk": 0.0,
+   "entry_reason": null
+  },
+  {
+   "symbol": "SPCX",
+   "qty": 80,
+   "price": 135.9201,
+   "value": 10873.61,
+   "weight": 0.1107,
+   "sleeve": "core",
+   "at_risk": 0.0,
+   "entry_reason": null
+  },
+  {
    "symbol": "XLF",
    "qty": 263,
-   "price": 56.1601,
-   "value": 14770.11,
-   "weight": 0.1504,
+   "price": 55.41,
+   "value": 14572.83,
+   "weight": 0.1484,
    "sleeve": "etf_dip",
    "entry": 56.505,
    "entry_date": "2026-11-18",
    "stop": 55.51,
    "at_risk": 261.69,
-   "unrealized": -90.71,
+   "unrealized": -287.99,
    "entry_reason": "etf_dip entry: RSI(2) 5.6 < 10, 2.8 ATR above the 200-day, SPY in uptrend",
    "playbook": "pullback_bounce",
    "entry_at": "15:36",
-   "unrealized_pct": -0.61
+   "unrealized_pct": -1.94
   }
  ],
  "link": {
-  "ts": "2026-11-19T16:16:57+00:00",
+  "ts": "2026-11-19T17:17:25+00:00",
   "ok": true,
-  "tool": "quote_market_snapshot",
+  "tool": "sim_trade_cash_info,sim_trade_position_list,sim_trade_history_order_list,quote_market_snapshot",
   "error": "",
-  "note": "guard refresh 11:15 ET, 166 quotes (164 universe + SPCX/PLTR)",
+  "note": "guard refresh 12:15 ET: 6 positions, 12 orders today, 166 quotes",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-19T16:16:57+00:00",
-  "account_as_of": "2026-11-19T15:16:16+00:00"
+  "last_ok": "2026-11-19T17:17:25+00:00",
+  "account_as_of": "2026-11-19T17:16:39+00:00"
  },
  "positions_summary": {
-  "count": 4,
-  "value": 59572.36,
-  "cost": 60531.91,
-  "unrealized": -959.55,
-  "unrealized_pct": -1.59,
+  "count": 6,
+  "value": 84707.89,
+  "cost": 45697.8,
+  "unrealized": -645.02,
+  "unrealized_pct": -1.41,
   "day_pnl": null,
-  "weight": 0.60658
+  "weight": 0.86276
  },
  "owner_override": {
   "day": "2026-11-17",
@@ -471,8 +484,8 @@
    "entry_reason": "stock_dip entry: RSI(2) 1.1 < 10, 5.8 ATR above the 200-day, SPY in uptrend",
    "score": null,
    "playbook": "pullback_bounce",
-   "mark": 441.53,
-   "unrealized": -91.29
+   "mark": 438.835,
+   "unrealized": -137.1
   },
   {
    "symbol": "AMGN",
@@ -485,8 +498,8 @@
    "entry_reason": "rebalance to target weight",
    "score": null,
    "playbook": "pullback_bounce",
-   "mark": 441.53,
-   "unrealized": -83.9
+   "mark": 438.835,
+   "unrealized": -127.02
   },
   {
    "symbol": "ACN",
@@ -499,8 +512,8 @@
    "entry_reason": "stock_dip entry: RSI(2) 2.6 < 10, 5.4 ATR above the 200-day, SPY in uptrend",
    "score": null,
    "playbook": "pullback_bounce",
-   "mark": 221.365,
-   "unrealized": -666.75
+   "mark": 217.23,
+   "unrealized": -931.39
   },
   {
    "symbol": "DIS",
@@ -513,8 +526,8 @@
    "entry_reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
    "score": 90,
    "playbook": "catalyst_momentum",
-   "mark": 121.7,
-   "unrealized": -29.04
+   "mark": 121.2,
+   "unrealized": -95.04
   },
   {
    "symbol": "XLF",
@@ -527,8 +540,8 @@
    "entry_reason": "etf_dip entry: RSI(2) 5.6 < 10, 2.8 ATR above the 200-day, SPY in uptrend",
    "score": null,
    "playbook": "pullback_bounce",
-   "mark": 56.1601,
-   "unrealized": -90.71
+   "mark": 55.41,
+   "unrealized": -287.99
   }
  ],
  "trade_stats": {
@@ -684,6 +697,25 @@
    "reason": "loser at the next session (last 121.7 vs entry 121.92)",
    "tp_order_id": "3309014",
    "est_value": 16064.4
+  },
+  {
+   "ts": "2026-11-19T17:16:41+00:00",
+   "day": "2026-11-19",
+   "status": "approved",
+   "id": "2026-11-19-X-DIS-ff872c",
+   "sleeve": "catalyst",
+   "action": "close",
+   "symbol": "DIS",
+   "underlying": "DIS",
+   "instrument": "stock",
+   "side": "SELL",
+   "qty": 132,
+   "limit": 121.14,
+   "order_type": "LIMIT",
+   "tif": "DAY",
+   "reason": "loser at the next session (last 121.2 vs entry 121.92)",
+   "tp_order_id": "3309014",
+   "est_value": 15998.4
   }
  ],
  "fills_today": [],
@@ -770,6 +802,59 @@
     "ACN 221.365 is through its 1-ATR stop 223.59 with no hourly cover all session; AMGN (441.53 vs 446.838 entry) is a D26 day-1 core loser",
     "data/bars must be reseeded by the Strategist before the 15:20 close chain (plan + SMA200/ATR gates will otherwise fail)"
    ]
+  },
+  {
+   "ts": "2026-11-19T16:18:00+00:00",
+   "day": "2026-11-19",
+   "role": "risk",
+   "kind": "guard",
+   "verdict": "blocked",
+   "why": "Guard 11:15 ET: STOPPED before `ballast guard` because the account refresh cannot be trusted. Read-only moomoo reads succeeded (sim_trade_cash_info, sim_trade_position_list, sim_trade_history_order_list, quote_market_snapshot 166/166 codes, all quotes fresh at 16:16Z; link ok, account-check ok on paper 5829963). The position list is no longer the desk's book: it carries an UNRECORDED SHORT, SPCX -100 @ 140.25 (pstn_type 1, opened ~11:09 ET, filled order 3311366), plus five live pending orders placed 11:08-11:13 ET that appear in no Ballast file (orders 3311362 NVDA BUY 70 @152, 3311375 PLTR BUY 70 @159.3, 3311391 SPCX BUY 100 to cover @137.5, 3311377 ACN SELL 64 @225, 3311383 DIS SELL 132 @123; all order_trade_time_type 2 = extended hours, empty `text`, no ticket id). SPCX and PLTR are outside config/active.yaml and shorts are catalyst-ticket-only, so these were not placed by the desk. Cash-payload effect: sim_trade_cash_info balance is now -5,297.954 with hold 35,545.983 and short_mv -14,009; balance + hold + 1.6*short_mv = 52,662.43 = total_asset 97,909.914 - mv 45,247.485, i.e. `balance` is available cash net of frozen pending-order funds and 160% short collateral, not the desk's cash figure. ingest-account would therefore have written cash -5,297.95 and equity 39,983.15, -59.2% vs the broker total_asset 97,909.91, which would have faked a drawdown kill (-6%) and produced kill tickets selling every long. I did NOT run ingest-account and did NOT run guard, so state/account.json is unchanged (as_of 15:16Z) and no kill_tickets/exit_tickets/attention changes were made by this run. state/snapshot.json WAS refreshed (166/166, 16:16Z) because quote data is clean. Manual mode read on broker truth (total_asset 97,909.91): drawdown -2.27% from peak 100,186.08, day P&L -1.24% vs day-start 99,136.06 -> mode normal, no soft stop, no daily kill, no drawdown kill. Existing state/exit_tickets.json still holds the unplaced 10:15 DIS ticket c087d9 (SELL 132 @121.64, cancel TP 3309014 first); it is now blocked anyway because DIS qty_avbl is 0 behind the foreign pending sell 3311383, and ACN qty_avbl is 0 behind 3311377. Core stops by last: ACN 219.99 THROUGH 223.59 (-1.61%), AMGN 437.86 vs 435.05 (+0.65%), XLF 55.835 vs 55.51 (+0.59%); DIS 121.805 vs catalyst entry 121.92 = still a next-session loser.",
+   "warnings": [
+    "Unrecorded short SPCX -100 (not in universe, no catalyst/guided record, no Ballast order) on the contest paper account; short exposure ~14,009 USD and the account is now using margin (available cash -5,297.95), which the Active profile forbids.",
+    "Five pending foreign orders (3311362, 3311375, 3311391, 3311377, 3311383), all extended-hours type during the regular session; if they fill they will change the book under the desk (NVDA/PLTR buys, SPCX cover, ACN/DIS sells) and can conflict with any Ballast ticket on the same symbols (DIS and ACN now show qty_avbl 0).",
+    "state/account.json is stale as of 15:16Z and understates total cash by ~14,025 (short proceeds); do not size buys from it until the account is clean.",
+    "data/bars is still absent in this checkout (check-data 164/164 missing) - plan/SMA200/ATR gates cannot run.",
+    "Owner/orchestrator action needed: identify who placed SPCX/PLTR/NVDA/ACN/DIS orders, cancel or let them settle, confirm the paper account is desk-only, then rerun guard."
+   ],
+   "exit_tickets": [],
+   "kill_tickets": []
+  },
+  {
+   "ts": "2026-11-19T16:17:25+00:00",
+   "day": "2026-11-19",
+   "role": "orchestrator",
+   "kind": "guard",
+   "action": "chain halted at the risk officer before executor",
+   "why": "Guard run 11:15 ET: session ok (2026-11-19, market open, paper 5829963). The Risk Officer refreshed the snapshot (166 symbols, 16:16Z) but stopped before ingest-account and before guard: the paper account carries activity Ballast never placed. Unrecorded SHORT SPCX -100 @140.25 (order 3311366, ~11:09 ET, symbol not in config/active.yaml, no catalyst/guided record, ~14,009 short exposure, account on margin) and five live extended-hours pending orders placed 11:08-11:13 ET with no Ballast ticket id: NVDA BUY 70 @152 (3311362), PLTR BUY 70 @159.3 (3311375), SPCX BUY 100 cover @137.5 (3311391), ACN SELL 64 @225 (3311377), DIS SELL 132 @123 (3311383). Cross-checked: none of those six order ids appear in state/orders.json or state/journal/orders.jsonl, and SPCX appears nowhere in Ballast state; only 3309014 (the DIS take-profit) is ours. Ingesting the polluted sim_trade_cash_info payload (balance -5,297.95) would have written equity 39,983 and fired a false -6% drawdown kill. Executor NOT invoked: no tickets were written this run and the foreign pending orders on DIS/ACN leave qty_avbl 0 on both. Broker truth: equity 97,909.91, DD -2.27% from peak 100,186.08, day P&L -1.24%, mode normal, kill_tickets [] and exit_tickets unchanged (only the unplaced 10:15 DIS ticket c087d9). data/bars still absent (check-data 164/164 missing).",
+   "open_items": [
+    "OWNER ACTION: identify who placed SPCX short + NVDA/PLTR/SPCX/ACN/DIS pending orders on the contest account at 11:08-11:13 ET; cancel them, confirm the account is desk-only, then rerun the guard refresh from a clean payload",
+    "DIS 132 catalyst loser: exit ticket c087d9 (SELL @121.64, cancel TP 3309014 first) still unplaced and now blocked by foreign pending sell 3311383 (qty_avbl 0)",
+    "ACN 219.99 is through its 1-ATR stop 223.59 with no hourly cover since the open; AMGN/XLF near stops; the 15:20 plan is the next cut opportunity",
+    "state/account.json is stale by design (as_of 15:16Z, no ingest this run); do not size buys from it - it understates cash by ~14,025 of short proceeds",
+    "data/bars must be reseeded by the Strategist (check-data 164/164 missing)"
+   ]
+  },
+  {
+   "ts": "2026-11-19T17:18:00+00:00",
+   "day": "2026-11-19",
+   "role": "risk",
+   "kind": "guard",
+   "verdict": "blocked",
+   "why": "Guard 12:15 ET: ran, but the chain must stop. Refreshed state/account.json + state/snapshot.json read-only from paper 5829963: sim_trade_cash_info balance 13,474.99 / mv 84,667.57 / total_asset 98,147.58; sim_trade_position_list 6 positions (DIS 132, AMGN 33, SPCX 80, NVDA 120, PLTR 70, XLF 263); sim_trade_history_order_list 12 orders today; quote_market_snapshot 166/166 codes at 17:16Z, all priced; account-check ok. Ingested: cash 13,474.99, equity 98,128.80 (0.019% from broker total_asset). `python -m ballast guard` -> mode NORMAL: equity 98,182.88, drawdown -1.999% from peak 100,186.08 (-6% clear), day P&L -0.961% vs day-start 99,136.06 (-2% soft / -3% kill clear). kill_tickets []; attention {} (a catalyst position is open); trail_moves none. exit_tickets: guard wrote one SELL, DIS 132 @121.14 LIMIT DAY (catalyst_momentum swing, entry 121.92, last 121.2 = next-session loser, tp_order_id 3309014). I did NOT hand that ticket off: DIS qty_avbl is 0 because foreign order 3311383 (SELL 132 DIS @122.5) reserves all 132 shares at a better price, and a second SELL 132 after it fills could open a short, so the ticket is marked do_not_place in state/exit_tickets.json. THE ACCOUNT IS NOT DESK-ONLY and has kept trading during this run: SPCX (not in config/active.yaml) 80 long, NVDA 120, PLTR 70 are positions Ballast never sized or approved; the desk's own ACN 64 was sold by foreign order 3311377 @225.17 (realized -423.23) and no Ballast ticket caused it. FIVE foreign orders are working right now (empty `text`, none in state/orders.json): 3311674 SPCX SELL 80 @138.5 placed 12:14 ET (one minute before this run), 3311634 AMGN SELL 33 @443 and 3311623 NVDA SELL 70 @154, 3311514 PLTR SELL 70 @158, 3311383 DIS SELL 132 @122.5 - so the outside hand can liquidate AMGN and DIS under the desk. Foreign fills this hour: 3311362 NVDA BUY 70 @152, 3311644 NVDA BUY 50 @148.452, 3311375 PLTR BUY 70 @155.625, 3311366 SPCX SELL(short) 100 @140.25, 3311391 SPCX cover 100 @137.5, 3311638 SPCX BUY 80 @136, 3311377 ACN SELL 64 @225.17. Desk book if read straight: DIS/AMGN/XLF plus 3 foreign names = 6/6, cash 13.7%, gross 86.3% - inside limits, so no kill and no exit on the desk's own positions. Core stop watch: XLF last 55.38 is THROUGH its 55.51 1-ATR stop (-0.23%), AMGN 438.75 is 0.85% above 435.05, and guard writes no core exit tickets, so the 15:20 plan is the only cover. data/bars is absent: check-data reports 164/164 missing, so plan/SMA200/ATR cannot run until the Strategist reseeds. Chain must stop before the Executor; place nothing.",
+   "warnings": [
+    "Account is not desk-only and is being traded by another hand in real time: SPCX 80 long (outside the universe), NVDA 120, PLTR 70 are Ballast-unknown positions; the desk's ACN was closed by foreign order 3311377.",
+    "Five foreign working orders can change or liquidate the desk's own book at any moment: AMGN SELL 33 @443 (3311634), DIS SELL 132 @122.5 (3311383), NVDA SELL 70 @154 (3311623), PLTR SELL 70 @158 (3311514), SPCX SELL 80 @138.5 (3311674, placed 12:14 ET).",
+    "DIS exit ticket 2026-11-19-X-DIS-ff872c is held (do_not_place): qty_avbl 0 behind 3311383; a duplicate SELL could open a short if that order fills first.",
+    "XLF 55.38 is through its 1-ATR core stop 55.51; AMGN 438.75 is 0.85% above 435.05. guard does not enforce core stops.",
+    "state/account.json now truthfully carries the foreign positions, so the 15:20 plan sees 6/6 names (NVDA counted as core) and cannot add risk; cash is 13,474.99, not the 38,638.44 of the stale file.",
+    "data/bars absent (check-data 164/164 missing): the closing plan cannot run until seed-bars.",
+    "state/state.json mr still holds ACN with stop 223.59 although the position is gone; plan prunes it next run."
+   ],
+   "exit_tickets": [
+    "2026-11-19-X-DIS-ff872c (held, do_not_place)"
+   ],
+   "kill_tickets": []
   }
  ],
  "agents": {
@@ -778,23 +863,23 @@
    "what": "account bind reset: 1506464 -> 5829963"
   },
   "strategist": {
-   "ts": "2026-11-19T15:16:19+00:00",
-   "what": "snapshot ingested: 164 symbols"
+   "ts": "2026-11-19T17:16:39+00:00",
+   "what": "snapshot ingested: 166 symbols"
   },
   "risk-officer": {
    "ts": "2026-11-18T19:17:39+00:00",
    "what": "no_action"
   },
   "orchestrator": {
-   "ts": "2026-11-19T15:20:00+00:00",
+   "ts": "2026-11-19T16:17:25+00:00",
    "what": "notes"
   },
   "risk": {
-   "ts": "2026-11-19T15:17:50+00:00",
-   "what": "exit_ticket"
+   "ts": "2026-11-19T17:18:00+00:00",
+   "what": "blocked"
   },
   "executor": {
-   "ts": "2026-11-19T15:16:33+00:00",
+   "ts": "2026-11-19T17:16:41+00:00",
    "what": "approved"
   }
  },
