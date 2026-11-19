@@ -48,10 +48,11 @@ def test_catalyst_long_rejects_a_stop_far_below_the_200_day():
 def test_dip_stop_lands_just_under_the_200_day():
     from ballast.strategy import _stop_price
     sl = sleeve(CFG)
-    stop = _stop_price(sl, entry=104.0, atr=2.0, sma200=100.0)      # 2 ATR of air, 3 ATR ATR-stop would be 98
+    stop = _stop_price(sl, entry=104.0, atr=2.0, sma200=100.0)      # 1 ATR stop lands above the line
+    assert stop == 102.0
+    sl["stop_atr"] = 3.0                                            # a deep stop is floored under the 200-day
+    stop = _stop_price(sl, entry=104.0, atr=2.0, sma200=100.0)
     assert stop == 99.5                                             # the 200-day line minus 0.25 ATR
-    stop = _stop_price(sl, entry=112.0, atr=2.0, sma200=100.0)      # far above the line: the ATR stop binds
-    assert stop == 106.0
 
 
 def test_dip_entry_needs_the_cushion_and_says_why(cfg, bars):
@@ -70,11 +71,11 @@ def test_half_is_banked_at_the_target_and_the_runner_trails():
     from ballast.strategy import _hold_or_exit
     sl = sleeve(CFG)
     held = {"entry_price": 100.0, "atr": 4.0, "stop_price": 96.0, "high_water": 100.0}
-    keep, why = _hold_or_exit(sl, held, row(106.0), "sma5", days=0)
-    assert why is None and keep["scaled"] is True                   # +1.5 ATR: bank half, keep the runner
-    assert keep["stop_price"] == 102.0                              # breakeven passed, then a 1 ATR trail
-    keep, why = _hold_or_exit(sl, keep, row(101.5), "sma5", days=1)
-    assert "stop 102.00" in why                                     # the runner gives back 1 ATR and leaves
+    keep, why = _hold_or_exit(sl, held, row(104.5), "sma5", days=0)
+    assert why is None and keep["scaled"] is True                   # +1 ATR: bank half, keep the runner
+    assert keep["stop_price"] == 101.5                              # breakeven passed, then a 0.75 ATR trail
+    keep, why = _hold_or_exit(sl, keep, row(101.0), "sma5", days=1)
+    assert "stop 101.50" in why                                     # the runner gives back 0.75 ATR and leaves
 
 
 def test_stop_moves_to_breakeven_after_half_an_atr():
@@ -92,7 +93,7 @@ def test_entry_day_high_that_precedes_the_fill_never_trails_the_stop():
     assert why is None and keep["high_water"] == 199.82            # CRM's 211 print came before the fill
     assert keep["stop_price"] < 199.82                              # the stop stays under the price
     keep, why = _hold_or_exit(sl, held, row(205.0, sma5=214.0, sma200=197.38, high=211.0), "sma5", days=1)
-    assert keep["high_water"] == 211.0 and keep["stop_price"] == 202.85   # held overnight: the high counts
+    assert keep["high_water"] == 211.0 and keep["stop_price"] == 204.8875  # held overnight: the high counts
 
 
 def test_an_entry_never_filled_is_dropped_from_the_book():

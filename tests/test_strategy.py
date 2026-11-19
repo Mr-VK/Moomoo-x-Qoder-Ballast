@@ -90,7 +90,7 @@ def test_two_session_rule_cuts_a_loser_at_the_next_session(cfg, bars):
     day = bars[sym].index[i]
     close = float(bars[sym]["close"].iloc[i])
     held = {"sleeve": "stock_dip", "entry_price": close * 1.02, "entry_date": str(bars[sym].index[i - 1].date()),
-            "atr": 1.0}
+            "atr": 1.0, "stop_price": close * 0.90}                 # far enough that the time rule fires, not the stop
     _, book, why = dip_sleeves(cfg, bars, day, {sym: held}, allow_entries=False)
     assert sym not in book
     assert "loser on day 1" in why[sym]
