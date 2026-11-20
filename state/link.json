@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-20T20:27:02+00:00",
+  "ts": "2026-11-20T21:01:05+00:00",
   "ok": true,
-  "tool": "quote_stock_quote",
+  "tool": "quote_market_snapshot",
   "error": "",
-  "note": "MCP quote_stock_quote ok, 165-name snapshot ingested",
+  "note": "risk-officer midday risk-check read-only marks for WMT/HD + owner positions",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-20T20:27:02+00:00",
-  "account_as_of": "2026-11-20T20:22:01+00:00"
+  "last_ok": "2026-11-20T21:01:05+00:00",
+  "account_as_of": "2026-11-20T18:18:50+00:00"
 }

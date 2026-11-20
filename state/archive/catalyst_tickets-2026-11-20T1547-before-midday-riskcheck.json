@@ -1,0 +1,107 @@
+[
+  {
+    "id": "2026-11-20-C-WMT-24b012",
+    "day": "2026-11-20",
+    "sleeve": "catalyst",
+    "action": "open",
+    "idea_id": "2026-11-20-wmt-1",
+    "symbol": "WMT",
+    "underlying": "WMT",
+    "instrument": "stock",
+    "side": "BUY",
+    "position_side": "long",
+    "qty": 210,
+    "limit": 129.79,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "session": "regular",
+    "horizon": "intraday",
+    "stop": 127.2,
+    "target": 132.38,
+    "underlying_stop": 127.2,
+    "underlying_target": 132.38,
+    "money_at_risk": 543.9,
+    "score": 94,
+    "reason": "Walmart FY27 Q3 beat (19 Nov) and is up ~3% today on above-average volume while the AI/semi complex unwinds (AVGO -11%, MU -13%, QQQ -3.6% below its 200-day). Defensive consumer rotation is the day's funding bid: WMT holds above its 20-day (124.92) with 4.3 ATR of air over the 200-day (118.67).",
+    "playbook": "catalyst_momentum",
+    "playbook_rules": {
+      "sessions": [
+        "pre",
+        "regular",
+        "post"
+      ],
+      "horizons": [
+        "intraday",
+        "swing"
+      ],
+      "min_reward_risk": 0.6,
+      "breakeven_at_r": 1.0,
+      "trail_atr": 1.5,
+      "stop_atr": [
+        0.5,
+        1.5
+      ],
+      "profit_lock_at_r": 0.75,
+      "profit_lock_keep_r": 0.25
+    },
+    "atr": 2.5732,
+    "sources": [
+      "https://news.futunn.com/post/1005025292",
+      "https://news.futunn.com/post/1005205073"
+    ],
+    "est_value": 27255.9
+  },
+  {
+    "id": "2026-11-20-C-HD-d6e42f",
+    "day": "2026-11-20",
+    "sleeve": "catalyst",
+    "action": "open",
+    "idea_id": "2026-11-20-hd-1",
+    "symbol": "HD",
+    "underlying": "HD",
+    "instrument": "stock",
+    "side": "BUY",
+    "position_side": "long",
+    "qty": 79,
+    "limit": 343.1,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "session": "regular",
+    "horizon": "intraday",
+    "stop": 338.0,
+    "target": 348.2,
+    "underlying_stop": 338.0,
+    "underlying_target": 348.2,
+    "money_at_risk": 402.9,
+    "score": 94,
+    "reason": "Home Depot Q3 (19 Nov): revenue $43.4B vs $42.8B consensus, adj EPS $3.86 vs $3.84; stock is +1.9% today and a Dow leader in a -2% SPY tape. Trend intact above the 20-day (338.53) and 50-day (314.35), 1.6 ATR above the 200-day (328.77).",
+    "playbook": "catalyst_momentum",
+    "playbook_rules": {
+      "sessions": [
+        "pre",
+        "regular",
+        "post"
+      ],
+      "horizons": [
+        "intraday",
+        "swing"
+      ],
+      "min_reward_risk": 0.6,
+      "breakeven_at_r": 1.0,
+      "trail_atr": 1.5,
+      "stop_atr": [
+        0.5,
+        1.5
+      ],
+      "profit_lock_at_r": 0.75,
+      "profit_lock_keep_r": 0.25
+    },
+    "atr": 8.6839,
+    "sources": [
+      "https://news.futunn.com/post/1004749792",
+      "https://news.futunn.com/post/1004749793",
+      "https://news.futunn.com/post/1005205073"
+    ],
+    "est_value": 27104.9
+  }
+]
