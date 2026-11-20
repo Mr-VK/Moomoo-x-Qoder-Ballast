@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-20T17:16:18+00:00",
+  "ts": "2026-11-20T18:16:32+00:00",
   "ok": true,
-  "tool": "quote_market_snapshot",
+  "tool": "sim_trade_position_list",
   "error": "",
-  "note": "12:15 ET guard refresh: cash/positions/snapshot read-only; PLTR 100, TQQQ 340; equity 109143.87",
+  "note": "13:15 ET guard refresh: cash/positions/snapshot read-only; ANT 130, SNDK 130, PLTR 100, TQQQ 340; equity 109096.07",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-20T17:16:18+00:00",
-  "account_as_of": "2026-11-20T17:16:12+00:00"
+  "last_ok": "2026-11-20T18:16:32+00:00",
+  "account_as_of": "2026-11-20T18:16:13+00:00"
 }
