@@ -1,1 +1,57 @@
-[]
+[
+  {
+    "id": "2026-11-20-C-WMT-53750d",
+    "day": "2026-11-20",
+    "sleeve": "catalyst",
+    "action": "open",
+    "idea_id": "20261120-wmt-long",
+    "symbol": "WMT",
+    "underlying": "WMT",
+    "instrument": "stock",
+    "side": "BUY",
+    "position_side": "long",
+    "qty": 211,
+    "limit": 127.6,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "session": "regular",
+    "horizon": "swing",
+    "stop": 124.73,
+    "target": 130.47,
+    "underlying_stop": 124.73,
+    "underlying_target": 130.47,
+    "money_at_risk": 605.57,
+    "score": 94,
+    "reason": "WMT FY27 Q3 (19 Nov pre-market) beat: revenue $188.8B +5.2%, adj EPS $0.65 vs $0.62, FY guide raised; stock closed soft on a risk-off tape (-1.0%) and is bid +1.4% pre-market (127.81 vs 126.04) as staples/defensives lead (XLP +1.16%, COST +1.35%, PEP +1.63%).",
+    "playbook": "catalyst_momentum",
+    "playbook_rules": {
+      "sessions": [
+        "pre",
+        "regular",
+        "post"
+      ],
+      "horizons": [
+        "intraday",
+        "swing"
+      ],
+      "min_reward_risk": 0.6,
+      "breakeven_at_r": 1.0,
+      "trail_atr": 1.5,
+      "stop_atr": [
+        0.5,
+        1.5
+      ],
+      "profit_lock_at_r": 0.75,
+      "profit_lock_keep_r": 0.25
+    },
+    "atr": 2.792,
+    "sources": [
+      "state/events.json 2026-11-19 WMT FY27 Q3 pre-market entry",
+      "raw/quotes_20261120_0845.json (WMT pre 127.81 vs close 126.04, +1.4%)",
+      "https://news.futunn.com/post/1005178160000"
+    ],
+    "est_value": 26923.6,
+    "status": "held",
+    "held": "no owner approval for today: the desk proposes, the owner approves"
+  }
+]

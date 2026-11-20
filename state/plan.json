@@ -1,10 +1,8 @@
 {
-  "day": "2026-11-19",
+  "day": "2026-11-20",
   "equity": 107910.25,
   "mode": "normal",
-  "risk_notes": [
-    "planned on an earlier session but never filled, so dropped from the book: AMGN"
-  ],
+  "risk_notes": [],
   "weights": {},
   "reasons": {},
   "diagnostics": {
@@ -12,8 +10,7 @@
     "trend_candidates": [],
     "unscaled_portfolio_vol": 0.0,
     "regime_notes": [
-      "SPY below 200-day average: risk x1.0",
-      "event next session (Anthropic (ANT) second trading day; no dated US data on the moomoo calendar; Black Friday week retail flow begins (Cyber Week 24-30 Nov per Salesforce).): risk x1.0"
+      "SPY below 200-day average: risk x1.0"
     ],
     "risk_scale": 1.0,
     "gross_risk": 0,
