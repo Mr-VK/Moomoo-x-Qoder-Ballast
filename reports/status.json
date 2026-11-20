@@ -1,54 +1,35 @@
 {
- "as_of": "2026-11-19T16:12:39-05:00",
+ "as_of": "2026-11-19T19:46:56-05:00",
  "profile": "active",
- "equity": 107461.14,
- "cash": 91587.13,
- "frozen_cash": 1.01,
+ "equity": 107910.25,
+ "cash": 107910.25,
+ "frozen_cash": null,
  "start_equity": 100000.0,
- "contest_return": 0.07461,
- "day_pnl": 0.08398,
+ "contest_return": 0.0791,
+ "day_pnl": 0.08851,
  "mode": "normal",
- "peak_equity": 107465.41,
- "drawdown": -4e-05,
+ "peak_equity": 107910.25,
+ "drawdown": 0.0,
  "stop_file": false,
- "positions": [
-  {
-   "symbol": "DIS",
-   "qty": 132,
-   "price": 120.25,
-   "value": 15873.0,
-   "weight": 0.1477,
-   "sleeve": "catalyst",
-   "entry": 121.92,
-   "stop": 118.31,
-   "target": 131.4,
-   "horizon": "swing",
-   "unrealized": -220.44,
-   "reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
-   "at_risk": 476.52,
-   "entry_reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
-   "playbook": "catalyst_momentum",
-   "entry_at": "12:47"
-  }
- ],
+ "positions": [],
  "link": {
-  "ts": "2026-11-19T21:11:48+00:00",
+  "ts": "2026-11-19T20:16:55+00:00",
   "ok": true,
-  "tool": "sim_trade_cash_info,sim_trade_position_list,sim_trade_history_order_list,quote_market_snapshot",
+  "tool": "sim_trade_cash_info,sim_trade_position_list,sim_trade_history_order_list,sim_trade_max_buy_sell,quote_market_snapshot",
   "error": "",
-  "note": "risk officer report-run freshness refresh 16:10 ET: read-only account/quote reads ok on paper 5829963",
+  "note": "risk officer guard 15:15 ET: account/quote reads ok on paper 5829963",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-19T21:11:48+00:00",
-  "account_as_of": "2026-11-19T21:11:38+00:00"
+  "last_ok": "2026-11-19T20:16:55+00:00",
+  "account_as_of": "2026-11-19T20:16:32+00:00"
  },
  "positions_summary": {
-  "count": 1,
-  "value": 15873.0,
-  "cost": 16093.44,
-  "unrealized": -220.44,
-  "unrealized_pct": -1.37,
+  "count": 0,
+  "value": 0,
+  "cost": null,
+  "unrealized": 0,
+  "unrealized_pct": null,
   "day_pnl": null,
-  "weight": 0.14771
+  "weight": 0.0
  },
  "owner_override": {
   "day": "2026-11-17",
@@ -56,48 +37,451 @@
   "note": "owner exception 17 Nov: NVDA pre-position through tonight's Q3 print",
   "at": "2026-11-17T11:54:26+00:00"
  },
- "broker": {
-  "equity": 107461.14,
-  "cash": 91587.13,
-  "long_mv": 15873.0,
-  "short_mv": 0,
-  "as_of": "2026-11-19T21:11:38+00:00",
-  "source": "moomoo MCP"
- },
- "approvals": {
-  "day": "2026-11-19",
-  "symbols": []
- },
- "held": {
-  "orders": [],
-  "exits": [
-   {
-    "id": "2026-11-19-X-DIS-ff335e",
-    "day": "2026-11-19",
-    "sleeve": "catalyst",
-    "action": "close",
-    "symbol": "DIS",
-    "underlying": "DIS",
-    "instrument": "stock",
-    "side": "SELL",
-    "qty": 132,
-    "limit": 120.23,
-    "order_type": "LIMIT",
-    "tif": "DAY",
-    "reason": "loser at the next session (last 120.29 vs entry 121.92)",
-    "tp_order_id": "3309014",
-    "est_value": 15878.28,
-    "status": "held",
-    "held": "no owner approval for today: the desk proposes, the owner approves",
-    "do_not_place": true,
-    "do_not_place_why": "qty_avbl 0 / sim_trade_max_buy_sell max_sell_qty_round_lot 0: foreign order 3311383 (SELL 132 DIS @122.50, empty text, status 2 since 11:08 ET) reserves every share; a second SELL after it fills could open a short. Needs owner approval AND a free position."
-   }
-  ],
-  "kills": []
- },
  "watchlist": {
   "day": "2026-11-19",
+  "basis": "2026-11-19",
+  "benchmark": {
+   "symbol": "SPY",
+   "above200": false,
+   "vs200": -1.8
+  },
+  "events": [
+   {
+    "date": "2026-11-19",
+    "event": "Anthropic first trading day (per tracker, subject to clearance)"
+   }
+  ],
   "rows": [
+   {
+    "symbol": "WSM",
+    "theme": "Retail and e-commerce",
+    "theme_watch": "Black Friday week and holiday sales: guidance, traffic and promotions; 27 Nov is a half day",
+    "sleeve": "stock dip",
+    "setup": "news \u00b7 gap_fill_fade",
+    "playbook": "gap_fill_fade",
+    "price": 220.66,
+    "day_pct": -15.16,
+    "rsi2": 11.5,
+    "vs200": 1.92,
+    "atr_pct": 5.51,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "news",
+    "trigger": "Q3 out, 234.50 (-9.84%), opening 245.2 high 247.22 and still making session lows - a trend day, no first-30-minute stall, and a put here is chasing a 10% move (RSI(2) 82 into the print had the close above its 20-day, so failed_rally_put did not qualify at the close). No trade."
+   },
+   {
+    "symbol": "AMD",
+    "theme": "AI, semis and hyperscalers",
+    "theme_watch": "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers",
+    "sleeve": "stock dip",
+    "setup": "news \u00b7 failed_rally_put",
+    "playbook": "failed_rally_put",
+    "price": 489.19,
+    "day_pct": -7.72,
+    "rsi2": 24.2,
+    "vs200": 14.13,
+    "atr_pct": 10.43,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "news",
+    "trigger": "-7% to -9.5% on a Hunterbrook Media report on China ties; gap-up at 543 collapsed to 492 (15.9% range). Bearish catalyst in an uptrend - no playbook (short needs a downtrend)"
+   },
+   {
+    "symbol": "UNH",
+    "theme": "Healthcare and medical",
+    "theme_watch": "FDA decisions, trial read-outs, Medicare/policy headlines and managed-care guidance",
+    "sleeve": "stock dip",
+    "setup": "news \u00b7 failed_rally_put",
+    "playbook": "failed_rally_put",
+    "price": 330.48,
+    "day_pct": -5.55,
+    "rsi2": 1.9,
+    "vs200": -9.57,
+    "atr_pct": 4.69,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "news",
+    "trigger": "-5.5% today, -20.5% in 3 days: CMS Medicare Advantage fraud-audit proposal + Medicare-for-All push. Below the 200-day but the move is a fresh breakdown, not a weak bounce; buying puts at the low is chasing"
+   },
+   {
+    "symbol": "ACN",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "stock dip",
+    "setup": "news \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 218.58,
+    "day_pct": -3.92,
+    "rsi2": 0.4,
+    "vs200": 16.77,
+    "atr_pct": 4.19,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "news",
+    "trigger": "HELD core 64 @231.783 (18 Nov). In-session print 220.62 (-3.02%, low 218.705) is THROUGH the 1-ATR stop 223.59 and below entry and the 5-day 242.98, so both the stop and the D26 day-1 loser cut now fire on a real session print. Plan ticket: SELL 64 LIMIT 220.51. No top-up."
+   },
+   {
+    "symbol": "AMZN",
+    "theme": "AI, semis and hyperscalers",
+    "theme_watch": "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers",
+    "sleeve": "stock dip",
+    "setup": "news \u00b7 opening_range_break",
+    "playbook": "opening_range_break",
+    "price": 257.37,
+    "day_pct": -3.87,
+    "rsi2": 30.4,
+    "vs200": 5.04,
+    "atr_pct": 3.68,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "news",
+    "trigger": "Opening range 09:30-09:45 (1-min MCP): 270.50-271.44. Price broke BELOW the range low and sits 269.3-269.8 (+0.76% on the day) - a breakdown, not a breakout; the ANT catalyst is bullish so a short has no bearish reason, and a long needs a 285-305 target that a fading tape will not reach. Rejected, no idea."
+   },
+   {
+    "symbol": "NVDA",
+    "theme": "AI, semis and hyperscalers",
+    "theme_watch": "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers",
+    "sleeve": "stock dip",
+    "setup": "news \u00b7 failed_rally_put",
+    "playbook": "failed_rally_put",
+    "price": 145.98,
+    "day_pct": -3.3,
+    "rsi2": 1.0,
+    "vs200": -28.2,
+    "atr_pct": 8.59,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "news",
+    "trigger": "Rallied +4.8% to 158.13 on the Anthropic/NVDA-beat follow-through, then round-tripped to 150.0 (-0.6%) after the WSJ $500bn financing-plan story and a Freedom Broker PT cut 305->230. Failed rally, but the book already holds 120 NVDA (unapproved) - a short here is a hedge, not a clean idea"
+   },
+   {
+    "symbol": "QQQ",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "ETF dip",
+    "setup": "news \u00b7 catalyst_momentum",
+    "playbook": "catalyst_momentum",
+    "price": 645.04,
+    "day_pct": -2.19,
+    "rsi2": 8.1,
+    "vs200": -5.42,
+    "atr_pct": 2.92,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "news",
+    "trigger": "The AI gap faded: QQQ 675.3 high -> 662.24, MU 760 -> 727.22, NVDA 158.13 -> 153.27, SPY 739.9 -> 729.68. Direct AI/semis longs sit at or under their 200-day (D28 hard gate) and there is no bearish dated catalyst for a short. No trade."
+   },
+   {
+    "symbol": "XLV",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "ETF dip",
+    "setup": "news \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 177.46,
+    "day_pct": -2.05,
+    "rsi2": 1.3,
+    "vs200": 10.99,
+    "atr_pct": 1.95,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "news",
+    "trigger": "Still an eligible RSI(2) dip (-1.93% today, 13.4 ATR above its 200-day), but the plan cuts three positions in this run and the cut latch blocks new core risk (strategy.py: `cuts and not entries_after_cut` skips entries). Config's entries_after_cut false reads as 'no entries on a cut session', which matches D28; the comment above the setting says the opposite and should be fixed by the owner."
+   },
+   {
+    "symbol": "DIS",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "stock dip",
+    "setup": "news \u00b7 catalyst_momentum",
+    "playbook": "catalyst_momentum",
+    "price": 120.25,
+    "day_pct": -1.72,
+    "rsi2": 51.3,
+    "vs200": 16.05,
+    "atr_pct": 2.63,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "news",
+    "trigger": "HELD catalyst 132 @121.92, last 121.99, stop 118.31 / target 131.40 both intact, high water 122.88; +1R breakeven 125.53 not reached. Guard owns it. No add."
+   },
+   {
+    "symbol": "XLF",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "ETF dip",
+    "setup": "news \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 55.58,
+    "day_pct": -1.49,
+    "rsi2": 2.7,
+    "vs200": 3.43,
+    "atr_pct": 1.6,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "news",
+    "trigger": "HELD etf_dip 263 @56.505. 55.91 (-0.90%, low 55.87) is below entry and the 5-day 57.71; stop 55.51 intact. Same D26 day-1 loser rule applies, so the plan emitted SELL 263 LIMIT 55.88. This is a third cut the pre-market chain did not list (its XLF ticket was a BUY 85 rebalance)."
+   },
+   {
+    "symbol": "AMGN",
+    "theme": "Healthcare and medical",
+    "theme_watch": "FDA decisions, trial read-outs, Medicare/policy headlines and managed-care guidance",
+    "sleeve": "stock dip",
+    "setup": "news \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 438.82,
+    "day_pct": -1.14,
+    "rsi2": 0.5,
+    "vs200": 15.28,
+    "atr_pct": 2.46,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "news",
+    "trigger": "HELD core 33 @446.774. 437.53 (-1.43%) is below entry and the 5-day 459.37; the 1-ATR stop 435.05 held by 0.43 (low 435.48). D26 day-1 loser cut due on a real print. Plan ticket: SELL 33 LIMIT 437.31."
+   },
+   {
+    "symbol": "WMT",
+    "theme": "Retail and e-commerce",
+    "theme_watch": "Black Friday week and holiday sales: guidance, traffic and promotions; 27 Nov is a half day",
+    "sleeve": "stock dip",
+    "setup": "news \u00b7 gap_fill_fade",
+    "playbook": "gap_fill_fade",
+    "price": 126.04,
+    "day_pct": -1.04,
+    "rsi2": 10.0,
+    "vs200": 6.21,
+    "atr_pct": 2.06,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "news",
+    "trigger": "Q3 beat + FY raise, yet 125.82 (-1.21%). 1-min bars: opened 125.435, high 126.22 at 09:36, then made new session lows (124.27 at 10:37) - it never stalled, so a fade toward the 127.36 prior close is not a setup. Data caveat: the moomoo snapshot prints open/low 123.29 while the 1-min klines never trade there; conflicting prints are a no-trade, and the snapshot is not used for today's bar."
+   },
+   {
+    "symbol": "TTWO",
+    "theme": "",
+    "theme_watch": "",
+    "setup": "news \u00b7 catalyst_momentum",
+    "playbook": "catalyst_momentum",
+    "status": "news",
+    "trigger": "GTA VI launches today (Metacritic 99), opened 214.6, ran 225.6, now 216.7 - flat after a 7.8% range; momentum gone by midday",
+    "price": null,
+    "day_pct": null,
+    "rsi2": null,
+    "vs200": null,
+    "atr_pct": null,
+    "last": null,
+    "held": false
+   },
+   {
+    "symbol": "DE",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "stock dip",
+    "setup": "stock dip \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 624.89,
+    "day_pct": -3.08,
+    "rsi2": 0.6,
+    "vs200": 2.03,
+    "atr_pct": 3.15,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "armed",
+    "trigger": "RSI2 0.6 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
+   },
+   {
+    "symbol": "MRK",
+    "theme": "Healthcare and medical",
+    "theme_watch": "FDA decisions, trial read-outs, Medicare/policy headlines and managed-care guidance",
+    "sleeve": "stock dip",
+    "setup": "stock dip \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 132.81,
+    "day_pct": -3.61,
+    "rsi2": 0.7,
+    "vs200": 3.67,
+    "atr_pct": 3.05,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "armed",
+    "trigger": "RSI2 0.7 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
+   },
+   {
+    "symbol": "EWBC",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "stock dip",
+    "setup": "stock dip \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 123.96,
+    "day_pct": -1.7,
+    "rsi2": 0.8,
+    "vs200": 0.97,
+    "atr_pct": 2.12,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "armed",
+    "trigger": "RSI2 0.8 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
+   },
+   {
+    "symbol": "ABBV",
+    "theme": "Healthcare and medical",
+    "theme_watch": "FDA decisions, trial read-outs, Medicare/policy headlines and managed-care guidance",
+    "sleeve": "stock dip",
+    "setup": "stock dip \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 283.54,
+    "day_pct": -0.86,
+    "rsi2": 1.2,
+    "vs200": 18.34,
+    "atr_pct": 2.11,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "armed",
+    "trigger": "RSI2 1.2 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
+   },
+   {
+    "symbol": "BLK",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "stock dip",
+    "setup": "stock dip \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 1135.81,
+    "day_pct": -2.86,
+    "rsi2": 1.5,
+    "vs200": 6.98,
+    "atr_pct": 2.6,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "armed",
+    "trigger": "RSI2 1.5 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
+   },
+   {
+    "symbol": "HD",
+    "theme": "Retail and e-commerce",
+    "theme_watch": "Black Friday week and holiday sales: guidance, traffic and promotions; 27 Nov is a half day",
+    "sleeve": "stock dip",
+    "setup": "stock dip \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 336.68,
+    "day_pct": -0.28,
+    "rsi2": 2.0,
+    "vs200": 2.41,
+    "atr_pct": 2.6,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "armed",
+    "trigger": "RSI2 2.0 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
+   },
+   {
+    "symbol": "PM",
+    "theme": "Food, beverage and restaurants",
+    "theme_watch": "Holiday season volumes and input costs; defensive rotation if macro turns risk-off",
+    "sleeve": "stock dip",
+    "setup": "stock dip \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 186.43,
+    "day_pct": -3.27,
+    "rsi2": 2.4,
+    "vs200": 2.82,
+    "atr_pct": 2.74,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "armed",
+    "trigger": "RSI2 2.4 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
+   },
+   {
+    "symbol": "JNJ",
+    "theme": "Healthcare and medical",
+    "theme_watch": "FDA decisions, trial read-outs, Medicare/policy headlines and managed-care guidance",
+    "sleeve": "stock dip",
+    "setup": "stock dip \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 267.14,
+    "day_pct": -2.04,
+    "rsi2": 2.7,
+    "vs200": 7.17,
+    "atr_pct": 2.44,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "armed",
+    "trigger": "RSI2 2.7 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
+   },
+   {
+    "symbol": "LLY",
+    "theme": "Healthcare and medical",
+    "theme_watch": "FDA decisions, trial read-outs, Medicare/policy headlines and managed-care guidance",
+    "sleeve": "stock dip",
+    "setup": "stock dip \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 1351.12,
+    "day_pct": -2.29,
+    "rsi2": 2.9,
+    "vs200": 21.36,
+    "atr_pct": 2.96,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "armed",
+    "trigger": "RSI2 2.9 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
+   },
+   {
+    "symbol": "V",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "stock dip",
+    "setup": "stock dip \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 402.25,
+    "day_pct": -3.12,
+    "rsi2": 2.9,
+    "vs200": 15.73,
+    "atr_pct": 2.21,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "armed",
+    "trigger": "RSI2 2.9 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
+   },
+   {
+    "symbol": "MA",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "stock dip",
+    "setup": "stock dip \u00b7 pullback_bounce",
+    "playbook": "pullback_bounce",
+    "price": 626.5,
+    "day_pct": -2.62,
+    "rsi2": 3.0,
+    "vs200": 15.46,
+    "atr_pct": 2.22,
+    "last": "2026-11-19",
+    "held": false,
+    "event": "",
+    "status": "armed",
+    "trigger": "RSI2 3.0 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
+   },
    {
     "symbol": "TLT",
     "theme": "",
@@ -201,11 +585,33 @@
     "trigger": "buy a 5-9 DTE put, strike within 2% of spot; underlying stop 352.76, target 310.88"
    }
   ],
-  "error": "no bars in /data/workspace/ballast/data/bars",
-  "shown": 6,
-  "total": 6
+  "shown": 30,
+  "total": 170
  },
  "trades": [
+  {
+   "symbol": "DIS",
+   "side": "long",
+   "sleeve": "catalyst",
+   "qty": 132,
+   "entry": 121.92,
+   "entry_day": "2026-11-18",
+   "entry_at": "12:47",
+   "exit": 123.66,
+   "exit_day": "2026-11-19",
+   "exit_at": "19:32",
+   "hold": "30h 45m",
+   "pnl": 229.68,
+   "ret_pct": 1.43,
+   "outcome": "win",
+   "entry_reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
+   "exit_reason": "catalyst exit filled outside the desk: owner's foreign SELL 132 @122.50 (order 3311383) filled at avg 123.66 on 19 Nov ~17:02 ET (extended session), a better exit than the desk's held 120.23 ticket",
+   "score": 90,
+   "playbook": "catalyst_momentum",
+   "entry_ticket": "2026-11-18-C-DIS-ad6076",
+   "exit_ticket": "2026-11-18-C-DIS-ad6076",
+   "entry_id": "2026-11-18-DIS-earnings"
+  },
   {
    "symbol": "ANT",
    "side": "long",
@@ -513,20 +919,6 @@
    "unrealized": -127.26
   },
   {
-   "symbol": "DIS",
-   "side": "long",
-   "qty": 132,
-   "sleeve": "catalyst",
-   "entry": 121.92,
-   "entry_day": "2026-11-18",
-   "entry_at": "12:47",
-   "entry_reason": "DIS reported FY26 Q4 this morning: adj EPS 1.77 vs 1.68 consensus, revenue 25.95B vs 25.16B (+16% y/y, +8% ex-extra week), segment operating income 4.97B +43%, Experiences revenue 10.1B +15%; 7 analysts raised targets (Needham 135, Rosenblatt 141, BofA 135, Guggenheim 135, Barclays 135, WFC 140, JPM 140). Stock gapped 1.3% and trended to 122.01 = its 52-week closing high on ~1.4x normal volume pace while the tape is soft (SPY -0.1%, DIA -0.9%), i.e. relative strength on a hard dated catalyst.",
-   "score": 90,
-   "playbook": "catalyst_momentum",
-   "mark": 120.25,
-   "unrealized": -220.44
-  },
-  {
    "symbol": "NVDA",
    "side": "long",
    "qty": 50,
@@ -556,17 +948,29 @@
   }
  ],
  "trade_stats": {
-  "closed": 12,
-  "wins": 6,
+  "closed": 13,
+  "wins": 7,
   "losses": 6,
-  "win_rate": 0.5,
-  "avg_win": 375.78,
+  "win_rate": 0.538,
+  "avg_win": 354.91,
   "avg_loss": -302.57,
-  "profit_factor": 1.24,
-  "expectancy": 36.6,
-  "realized": 439.26
+  "profit_factor": 1.37,
+  "expectancy": 51.46,
+  "realized": 668.94
  },
  "playbook_stats": [
+  {
+   "playbook": "catalyst_momentum",
+   "closed": 1,
+   "wins": 1,
+   "losses": 0,
+   "win_rate": 1.0,
+   "avg_win": 229.68,
+   "avg_loss": null,
+   "profit_factor": null,
+   "expectancy": 229.68,
+   "realized": 229.68
+  },
   {
    "playbook": "owner_guided",
    "closed": 2,
@@ -1234,6 +1638,31 @@
    "action": "close",
    "reason": "etf_dip exit: loser on day 1: below entry 56.51 and below the 5-day, so it would likely lose again",
    "playbook": ""
+  },
+  {
+   "ts": "2026-11-19T20:16:32+00:00",
+   "day": "2026-11-19",
+   "symbol": "NVDA",
+   "side": "CLOSE",
+   "qty": 120,
+   "price": null,
+   "sleeve": "guided",
+   "reason": "guided exit filled outside the desk",
+   "note": "position gone from account: stop, target or manual close"
+  },
+  {
+   "ts": "2026-11-20T00:32:56+00:00",
+   "day": "2026-11-19",
+   "symbol": "DIS",
+   "side": "CLOSE",
+   "qty": 132,
+   "price": 123.66,
+   "order_id": "3311383",
+   "ticket_id": "2026-11-18-C-DIS-ad6076",
+   "sleeve": "catalyst",
+   "action": "close",
+   "reason": "catalyst exit filled outside the desk: owner's foreign SELL 132 @122.50 (order 3311383) filled at avg 123.66 on 19 Nov ~17:02 ET (extended session), a better exit than the desk's held 120.23 ticket",
+   "note": "broker position qty 0 / mv 0 confirmed read-only; booked from the broker order history, not a desk ticket"
   }
  ],
  "ideas_today": [
@@ -1293,36 +1722,6 @@
   }
  ],
  "notes_today": [
-  {
-   "ts": "2026-11-19T15:17:50+00:00",
-   "day": "2026-11-19",
-   "role": "risk",
-   "kind": "guard",
-   "verdict": "exit_ticket",
-   "why": "Guard 10:15 ET. Refreshed state/account.json + state/snapshot.json read-only from moomoo: sim_trade_cash_info balance 38,638.44 / total_asset 98,217.39, 4 positions (DIS 132, AMGN 33, ACN 64, XLF 263); quote_market_snapshot 164/164 universe codes at 15:16Z (BRK-B returned invalid_symbol as US.BRK-B, refetched as US.BRK.B); account-check ok. Normalized equity 98,220.02 (0.003% from the broker total_asset) vs 98,715.15 at the 08:47 mark. mode normal: drawdown -1.97% from peak 100,186.08, day P&L -0.93% vs day-start 99,136.06 - no soft stop (-2%), no daily kill (-3%), no drawdown kill (-6%). kill_tickets [] (nothing written). exit_tickets: one SELL, DIS 132 @ 121.64 LIMIT DAY, catalyst_momentum swing, entry 121.92, last 121.70 = loser at the next session (D-playbook), tp_order_id 3309014 must be cancelled before the sell; risk-reducing, so the RO keeps it and adds nothing. attention.json {} - a catalyst position (DIS) is open, so no ACTION REQUIRED banner. Trail moves: none (DIS not at +1R).",
-   "warnings": [
-    "ACN last 221.365 is THROUGH its 1-ATR stop 223.59 (-0.99%); AMGN 441.53 is 1.49% above 435.05 and XLF 56.16 above 55.51. guard writes no exit tickets for core dip positions by design, and no 09:50 in-session chain appears in the journal after the pre-market veto, so ACN has had no hourly or in-session stop since the open. The 15:20 plan must cut ACN (and AMGN is also a D26 day-1 loser at 441.53 vs 446.838 entry).",
-    "data/bars is absent in this checkout: check-data reports 164/164 symbols missing. Guard output is unaffected (marks come from the fresh snapshot, catalyst ATR/levels live in state/catalyst_book.json), but plan and any SMA200/ATR gate will fail until the Strategist reseeds.",
-    "guard was invoked twice (second run to capture the full payload), so journal/orders.jsonl carries two 'approved' DIS close lines (7d7c78, c087d9); state/exit_tickets.json holds exactly one ticket (c087d9)."
-   ],
-   "exit_tickets": [
-    "2026-11-19-X-DIS-c087d9"
-   ],
-   "kill_tickets": []
-  },
-  {
-   "ts": "2026-11-19T15:20:00+00:00",
-   "day": "2026-11-19",
-   "role": "orchestrator",
-   "kind": "guard",
-   "action": "chain halted before executor",
-   "why": "Guard run 10:15 ET completed: session ok (is_session true, market_open_now true), account-check ok (paper 5829963). Risk Officer refreshed state/account.json + state/snapshot.json and ran guard: mode normal (DD -1.97%, day -0.93%), kill_tickets [] and one risk-reducing exit ticket (DIS 132 SELL @121.64 LIMIT). Executor NOT invoked because the risk officer reported missing data: data/bars is absent from this checkout and check-data reports 164/164 symbols missing. Per the desk rule a chain stops at the first reported missing or stale data; the orchestrator has no mandate to judge whether the gap is material. Exit ticket 2026-11-19-X-DIS-c087d9 is left unplaced in state/exit_tickets.json.",
-   "open_items": [
-    "DIS 132 catalyst loser: exit ticket c087d9 waiting (cancel TP 3309014, then sell 132 @121.64)",
-    "ACN 221.365 is through its 1-ATR stop 223.59 with no hourly cover all session; AMGN (441.53 vs 446.838 entry) is a D26 day-1 core loser",
-    "data/bars must be reseeded by the Strategist before the 15:20 close chain (plan + SMA200/ATR gates will otherwise fail)"
-   ]
-  },
   {
    "ts": "2026-11-19T16:17:25+00:00",
    "day": "2026-11-19",
@@ -1579,43 +1978,73 @@
    "note": "Owner action needed: identify who trades 5829963, cancel or settle the three foreign working orders, confirm the account is desk-only, re-seed bars, then rerun guard. No desk order was sent this run."
   },
   {
-   "ts": "2026-11-19T21:12:22+00:00",
+   "ts": "2026-11-19T20:16:51+00:00",
    "day": "2026-11-19",
    "role": "risk",
-   "kind": "report_refresh",
-   "verdict": "ok",
-   "why": "Report-run freshness refresh 16:10-16:11 ET, read-only. moomoo link answered (the 20:18Z -32603 is stale, not current): sim_trade_cash_info balance 91,587.131 / hold 1.012 / long_mv 15,873 / short_mv 0 / total_asset 107,461.143; sim_trade_position_list DIS 132 (qty_avbl 0) and eight zero-qty rows; sim_trade_history_order_list 20 orders today; quote_market_snapshot 167/167 priced, newest print 16:11:20 ET, DIS 120.25 at 16:10:05 ET. MARKET CLOSED (quote_market_state AFTER_HOURS_BEGIN, regular close 16:00 ET; SPY after 715.768 on 1.24M after-hours shares). Ingested account + snapshot: cash 91,587.13, frozen 1.01, equity 107,461.14 = broker total_asset (DIS 132 x 120.25 + cash + hold). Vs the owner's 15:11 read (107,442.66) the ONLY change is the DIS mark 120.11 -> 120.25 (+18.48); cash and positions identical, so nothing was invented and nothing was reconciled off a stale file. Journal/broker mismatch (reported, not fixed - fills are the Executor's file): journal fills stop at 12:42:33 ET (XLF 3311801), so the fills record still implies NVDA 120 and AMGN 33, both gone at the broker - AMGN 33 sold 14:25:09 ET by order 3311634 @461.336, NVDA 120 sold 14:30:54 ET by 3311805 @154.221; unjournaled too are the ANT 210 short 14:01:15 ET / cover 14:42:57 ET (@83, +5,985 per broker - below the day's 92.72 low, a broker-record oddity) and the AMD 37 round trip 14:52/15:01 ET (+372.84). Position net still reconciles: only DIS 132. Still working: foreign 3311383 DIS SELL 132 @122.50 (status 2 since 12:07 ET), which reserves all 132 shares; a desk sell of DIS is unplaceable and would risk a short if it fills first. No guard run, no exit/kill/attention tickets, no orders, no plan change. Note: the CLI refreshed reports/status.json + dashboard.html automatically at 21:11:48Z as its built-in monitoring hook on ingest-account/link-check - no report numbers were hand-written and eod will rebuild them.",
+   "kind": "guard",
+   "verdict": "exit_ticket_held",
+   "why": "Guard 15:15 ET. Read-only moomoo refresh on paper 5829963: sim_trade_cash_info balance 91,587.131 / hold 1.012 / long_mv 15,884.88 / short_mv 0 / total_asset 107,473.023; sim_trade_position_list only DIS 132 (qty_avbl 0), every other row qty 0 (NVDA, AMGN, ACN, XLF, AMD, PLTR, ANT, SPCX all flat); sim_trade_history_order_list 20 orders today; quote_market_snapshot 167/167 codes at 20:16Z (15:16 ET), all priced; account-check ok. This time the cash payload is ingestable: no short is open (short_mv 0), so balance is real cash and equity = 91,587.13 + 15,884.88 = 107,472.01 vs broker total_asset 107,473.02 (0.001% = the 1.012 'hold'). Ingested: cash 91,587.13, positions {DIS 132}, equity 107,472.01; snapshot 167 symbols _day 2026-11-19. `python -m ballast guard` -> mode NORMAL: equity 107,465.41 = a NEW peak (dd 0.0%), day P&L +8.40% vs day-start 99,136.06 (-2% soft / -3% kill clear). kill_tickets []; attention {} (a catalyst position is open); trail_moves none; guided_open {} (NVDA reconciled away: the broker closed it, foreign order 3311805 SELL 120 filled 154.221). exit_tickets [] and held_exits [1]: DIS 132 @120.23 LIMIT DAY (catalyst_momentum swing, entry 121.92, last 120.29 = next-session loser, tp 3309014 long since cancelled) waits on the owner gate (require_owner_approval: true, no state/approvals.json for today) - and is ALSO unplaceable: qty_avbl 0 / max_sell_qty_round_lot 0 behind foreign working order 3311383 (SELL 132 DIS @122.50, empty text, status 2 since 11:08 ET), so a duplicate SELL after it fills could open a short. Marked do_not_place in held_exits.json. Not a kill, not a soft stop: nothing for the Executor.",
    "warnings": [
-    "state/fills.json is empty and journal/fills.jsonl misses today's five post-12:42 ET fills (AMGN, NVDA, ANT short+cover, AMD round trip); the journal therefore overstates the book by NVDA 120 + AMGN 33 until the Executor records them.",
-    "Foreign 3311383 DIS SELL 132 @122.50 is still working after hours with the desk's only position behind it (qty_avbl 0); if it fills, DIS leaves the book at 122.50 and the desk's catalyst stop/target are moot.",
-    "report files were touched by the CLI monitoring hook, not by hand: reports/status.json and dashboard.html now carry the 16:11 book; eod regenerates both."
+    "The account is NOT desk-only and the outside hand is active today: 15 untagged orders (text='') between 10:08 and 15:12 ET, including the NVDA 120 close @154.221 (+443.92), the AMGN 33 close @461.336 (+478.40), ANT round trips (+5,985) and AMD 37 round trips (+372.84). The desk's core AMGN and the owner-guided NVDA left the book without a desk ticket.",
+    "One foreign order still working: 3311383 DIS SELL 132 @122.50 reserves the whole catalyst position. If it fills, the desk's DIS is gone at a better price than our 120.23 ticket - that is fine for the P&L but the Executor must not re-sell it.",
+    "state/state.json mr still carries AMGN with stop 435.05 although the broker shows qty 0 since 14:45 ET. guard does not prune the dip book; the next plan will, but until then no desk stop watches AMGN (nothing to watch - flat).",
+    "data/bars is absent in this checkout: check-data reports 164/164 missing. Guard is unaffected (marks from the fresh snapshot, catalyst levels from catalyst_book.json) but the 15:20 plan/SMA200/ATR gates cannot run until the Strategist reseeds.",
+    "equity 107,472 is +7.5% over the 100,000 start and a new peak, almost entirely from the owner's manual trading (ANT, SPCX, PLTR, NVDA, AMGN), not from the desk's rule sleeves. Peak equity in state/state.json now resets to this number, so a desk-only comparison later must not read the owner's gains as desk edge."
+   ],
+   "exit_tickets": [
+    "2026-11-19-X-DIS-ff335e (held by owner gate, do_not_place: qty_avbl 0 behind 3311383)"
+   ],
+   "kill_tickets": []
+  },
+  {
+   "day": "2026-11-19",
+   "role": "strategist",
+   "thesis": "Closing 16:00 ET: restored all 164 bar series to 2026-11-19 (seed + broker quote_history_kline merge). Live broker read shows the contest account is now FLAT (all names qty 0, mv 0) at equity $107,910.25 cash - the 132-share DIS holding and the owner's other names (ANT/SPCX/PLTR/NVDA/AMGN/ACN/AMD/XLF) are closed, so the brief's 'DIS 132 + foreign working sell' is superseded and no DIS sell is planned. Broad risk-off close (SPY 715.87 -1.80%, QQQ -2.12%, IWM -2.19%, XLY -2.81%); SPY sits below its 200-day so the core dip sleeve takes NO new entries - plan and ideas both produced 0 tickets. Three regime-gated manual-review candidates staged for Fri 20 Nov premarket (XLV, ABBV, ACN) - mean-reversion dips in 200-day uptrends, 1-ATR stop / 2-ATR target = 2:1, well under the 25% cap.",
+   "invalidation": "Regime gate: any new long is void while SPY is below its 200-day average; each suggestion invalidates on a close below its 1-ATR stop or a lower low on Friday's opening range. Contest account must stay the only book (no practice-account trades).",
+   "changes": "Refresh: 164/164 bars last=2026-11-19 (check-data green); account re-ingested live (flat, cash 107,910.25, equity 107,910.25); snapshot re-ingested 165 symbols for 2026-11-19. Ran ideas (0 scored) and plan (0 tickets, 0 weights). WARN: engine state.mr still carries an orphaned AMGN stock_dip entry after the position closed - plan already lists it as dropped from pending_mr_state, but status/guard may still see it; Risk Officer should reconcile before the next guard. Per owner rule no trades placed today; nothing executes tonight."
+  },
+  {
+   "ts": "2026-11-20T00:41:55+00:00",
+   "day": "2026-11-19",
+   "role": "risk",
+   "verdict": "approved",
+   "why": "No-op check on an empty ticket set: tickets.json [] -> risk-check approved 0, rejected 0, held_orders 0; approved.json written as [] (no stale entry). Owner rule (no new trades today, Friday premarket is the earliest and stays manual) and the empty book agree, so there was nothing to shrink or veto. Guard on the flat book: mode NORMAL, equity/cash 107,910.25, peak 107,910.25, drawdown 0.0, day P&L +8.85%, kill_tickets [] and exit_tickets [] (held_kills/held_exits [] too).",
+   "reconciled": {
+    "amgn_mr_orphan": "state.json mr carried a stock_dip AMGN entry (entry 446.838, stop 435.05) while the broker shows AMGN qty 0. mr is read only by the dip sleeve; guard never reads it, so no kill or exit ticket could fire from it. It would only have re-emitted an AMGN plan weight, and plan already pruned it (risk_notes: planned on an earlier session but never filled). risk-check applied the plan's pending_mr_state {}, so mr is now {} - no phantom AMGN sell path remains.",
+    "dis": "DIS 132 in catalyst_book was the last exit-shaped artifact. The position is flat at the broker: the owner's foreign SELL 132 @122.50 (order 3311383) filled at avg 123.66. Booked the close at 123.66 from the broker order history, removed DIS from catalyst_book, and guard then rewrote held_exits.json (was the DIS ticket with do_not_place true / qty_avbl 0) to [] and exit_tickets.json to []. No exit or kill ticket survives for a flat position."
+   },
+   "broker_check": "read-only: account 5829963 contest paper; sim_trade_cash_info balance 107,910.251, total_asset 107,910.251, hold 0, long_mv 0, short_mv 0; position_list 9 rows all qty 0 / mv 0; today's order history (20 orders) all status 4 filled except 3311623 (NVDA 70 @154) status 5 cancelled - zero working orders left. No short is open, so the cash-info balance is safe to ingest; state/account.json already matches it, nothing re-ingested.",
+   "warnings": [
+    "account is not desk-only: today's fills came from owner/foreign orders (DIS 3311383, AMGN 3311634, ACN 3311377, NVDA, ANT, SPCX, PLTR, AMD) - no desk tickets were placed",
+    "rejected.json was rewritten to [] by risk-check (its normal behaviour); the 19 Nov rejections stay in state/journal/orders.jsonl",
+    "three manual-review candidates (XLV, ABBV, ACN) remain ideas only; they are not tickets and must not enter approved.json without the owner's Friday approval"
    ]
   }
  ],
  "agents": {
   "owner": {
-   "ts": "2026-11-19T20:15:24+00:00",
-   "what": "do not reconcile the dashboard off stale account.json again: the 15:11 read is the source of truth, equity $107,442.66."
+   "ts": "2026-11-17T07:50:53+00:00",
+   "what": "account bind reset: 1506464 -> 5829963"
   },
   "strategist": {
-   "ts": "2026-11-19T21:11:38+00:00",
-   "what": "account ingested: cash $91,587.13, equity $107,461.14, 1 positions"
+   "ts": "2026-11-19T23:07:32+00:00",
+   "what": "decisions"
   },
   "risk-officer": {
-   "ts": "2026-11-19T20:18:14+00:00",
-   "what": "moomoo link down: sim_trade_cash_info MCP error -32603 after 15:10:40 ET"
+   "ts": "2026-11-18T19:17:39+00:00",
+   "what": "no_action"
   },
   "orchestrator": {
-   "ts": "2026-11-19T21:12:39+00:00",
+   "ts": "2026-11-20T00:46:56+00:00",
    "what": "equity"
   },
   "risk": {
-   "ts": "2026-11-19T21:12:22+00:00",
-   "what": "ok"
+   "ts": "2026-11-20T00:41:55+00:00",
+   "what": "approved"
   },
   "executor": {
-   "ts": "2026-11-19T20:16:34+00:00",
-   "what": "held"
+   "ts": "2026-11-20T00:32:56+00:00",
+   "what": "broker position qty 0 / mv 0 confirmed read-only; booked from the broker order history, not a desk ticket"
   }
  },
  "equity_curve": [
@@ -1626,12 +2055,7 @@
   },
   {
    "day": "2026-11-19",
-   "equity": 107461.14,
-   "benchmark": 715.87
-  },
-  {
-   "day": "2026-11-19",
-   "equity": 107461.14,
+   "equity": 107910.25,
    "benchmark": 715.87
   }
  ],
