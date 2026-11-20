@@ -1,75 +1,62 @@
 {
  "day": "2026-11-20",
+ "run": "closing 15:20 ET",
+ "summary": "No desk suggestions for the closing run: 0 ideas written, 0 catalyst tickets, 0 plan tickets. The core dip sleeve is hard-blocked (SPY 4.78% BELOW its 200-day) and no catalyst swing setup is clean enough to score 70 on a -3% tape closing at its low with VIX >30. Both of the owner's positions are his own hand trades with his own working exits; the desk proposes nothing in those names.",
  "notes": [
   {
-   "symbol": "WMT",
-   "playbook": "catalyst_momentum",
-   "why": "SUGGESTION 1 (score 94). FY27 Q3 beat 19 Nov (rev 188.8B +5.2%, adj EPS 0.65 vs 0.62, FY guide raised), closed -1.0% on the risk-off tape, now +1.4% pre (127.81 vs 126.04) with staples leading. Entry 127.60, stop 124.73 (1.0 ATR), target 130.47 (1R), 211 sh = 24.9% eq, risk $606. Entry 3.2 ATR above the 200-day (118.67)."
-  },
-  {
-   "symbol": "INTU",
-   "playbook": "catalyst_momentum",
-   "why": "SUGGESTION 2 (score 86). FY revenue guide cut + Mailchimp sale; -9.4% pre (280.99 vs 310.02), below the 20/50/200-day. Sell the bounce at 281.50, stop 288.40 (0.5 ATR), bank 276.33 (0.75R), 95 sh = 24.8% eq, risk $656. Intraday only, flat by 15:10 ET."
-  },
-  {
-   "symbol": "XLP",
-   "playbook": "catalyst_momentum",
-   "why": "SUGGESTION 3 (score 84). Defensive rotation, ETF so no stock slot: +1.16% on 19 Nov, pre 90.90, 4.1 ATR above the 200-day (84.20). Entry 90.75, stop 89.16 (1.1 ATR), target 92.34 (1R), 297 sh = 25.0% eq, risk $472."
-  },
-  {
-   "symbol": "XLV",
-   "playbook": "catalyst_momentum",
-   "why": "WATCH. +0.57% on 19 Nov but below the 20-day (184.35) and inside the 200-day uptrend; no dated catalyst today. Would need a fresh headline and a reclaim of the 20-day."
-  },
-  {
-   "symbol": "GILD",
-   "playbook": "catalyst_momentum",
-   "why": "WATCH. +1.44% on 19 Nov, close 166.53 basically at the 20-day (166.24), 1.0% above the 50-day; no dated catalyst. A clean pullback-bounce name if SPY were above its 200-day."
-  },
-  {
-   "symbol": "COST",
-   "playbook": "catalyst_momentum",
-   "why": "WATCH. +1.35% on 19 Nov, 1108.56 pre (+1.3%), 6.2 ATR above the 200-day: strongest staple but no dated catalyst and a wide 19.2 ATR; a $1,100 share price makes sizing coarse."
-  },
-  {
-   "symbol": "PEP",
-   "playbook": "catalyst_momentum",
-   "why": "WATCH. +1.63% on 19 Nov but 139.00 is under the 200-day (143.54): bounce inside a downtrend, fails the long gate."
-  },
-  {
-   "symbol": "SBUX",
-   "playbook": "catalyst_momentum",
-   "why": "WATCH. +1.44% on 19 Nov, 104.47 just under the 20-day (105.38) and above the 50-day; no dated catalyst."
-  },
-  {
-   "symbol": "META",
-   "playbook": "failed_rally_put",
-   "why": "WATCH short side. -4.03% pre, 596.22 below the 20-day 624.22 and the 200-day 628.68: failed rally, but the RSI(2) already reset so a put would be chasing after the gap. Revisit only on a weak bounce toward 620."
-  },
-  {
-   "symbol": "AMD",
-   "playbook": "failed_rally_put",
-   "why": "WATCH short side. -6.23% pre at ~459 vs 489.19 close; 14.5% above the 200-day (427.14) so still in a longer uptrend - a short into that is a counter-trend trade, not a desk setup."
-  },
-  {
-   "symbol": "MU",
-   "playbook": "failed_rally_put",
-   "why": "WATCH short side. -4.06% pre (690.44 close is already under the 200-day 769.70, the 20-day 808.61 and the 50-day 925.35) - a confirmed downtrend, but there is no dated catalyst today and the gap already happened, so a put here is chasing."
-  },
-  {
-   "symbol": "UNH",
-   "playbook": "failed_rally_put",
-   "why": "AVOID. 330.48 is 9.3% below the 200-day and 17.4% below the 20-day after a -2.4% session; that is a collapse, not a failed rally, and a put here is late."
-  },
-  {
-   "symbol": "T/TJX/SCHW/NEE/SAIA/GGG/BURL",
+   "symbol": "SPY",
    "playbook": "n/a",
-   "why": "EXCLUDED - stale bars (last 2026-11-16). put-scan listed them off old data; do not trade until bars are refreshed."
+   "why": "BLOCKER. 694.41 (-3.00%), 4.78% below the 200-day, 20-day vol 26%. `plan` reports 'SPY below 200-day average' and emits 0 core tickets for both dip sleeves (require_benchmark_uptrend: true). No core entry is possible until SPY reclaims the line, however many names are 'armed'."
   },
   {
-   "symbol": "NVDA/TSLA/TQQQ/ANT/SPCX",
+   "symbol": "BLK/PYPL/TXN/PM/LMT/MSFT/AAPL/AMGN/BRK-B/LIN",
+   "playbook": "pullback_bounce",
+   "why": "ARMED but unbuyable. All 10 print RSI(2) < 10 while above their own 200-day (BLK 0.7, PYPL 1.2, TXN 1.6, PM 1.7, LMT 2.1, MSFT 3.0, AAPL 3.6, AMGN 3.9, BRK-B 4.5, LIN 4.5). They are exactly the names the core sleeve would buy - and the benchmark gate forbids it. Watch them as the first candidates on the session that SPY closes back above its 200-day; do not hand-trade them out of sleeve."
+  },
+  {
+   "symbol": "TLT",
+   "playbook": "failed_rally_put",
+   "why": "REJECTED put. put-scan lists it (81.48, RSI(2) 97.6, 1.38% under the 200-day, 2.51:1 to 79.52). But shorting the one asset class that is being bought in this panic is a bet against the tape that is driving it: if equities keep falling, TLT keeps rising. No dated bearish catalyst, no source, and the R:R is a mechanical artefact of a 1-ATR stop."
+  },
+  {
+   "symbol": "TJX",
+   "playbook": "failed_rally_put",
+   "why": "REJECTED put. put-scan lists it (140.60, RSI(2) 80.0, 5.68% under the 200-day). It just gapped +8.0% on 18 Nov earnings and has held that gap for two sessions while the market fell 3% - that is relative strength, not a failed rally. Shorting the strongest large-cap retailer into Black Friday week is the wrong side."
+  },
+  {
+   "symbol": "T/MCD/BURL",
+   "playbook": "failed_rally_put",
+   "why": "REJECTED puts. All three are defensive/consumer names that closed GREEN on a -3% day (T +2.63%, MCD +0.93%, BURL +0.67%) and sit under their 200-day only because of long-term de-rating, not a fresh break. No dated bearish catalyst. Note T/TJX/BURL bars are now refreshed to 2026-11-20, so their put-scan rows are no longer stale-data artefacts - the rejection is on merit."
+  },
+  {
+   "symbol": "MU/AMD/INTU/META",
+   "playbook": "failed_rally_put",
+   "why": "NO ENTRY. The clean downtrends all already gapped (MU -13.60%, AMD -12.61%, INTU -10.07%, META -5.56%). Buying puts at 15:35 after the move is chasing, and the 15:10 intraday cut-off has passed. A put needs a weak BOUNCE to sell, and we have not had one yet - revisit on a failed bounce toward the 20-day next session."
+  },
+  {
+   "symbol": "NVDA",
    "playbook": "n/a",
-   "why": "EXCLUDED - the owner has working orders here (NVDA buy 100@139, TSLA sell 35@370, TQQQ buy 140@45, ANT buy 100@87, SPCX sell 120@135). The desk never duplicates owner symbols or overrides working orders."
+   "why": "EXCLUDED - owner symbol, traded twice today (100 @139 -> 142, 140 @131.70 -> 147.401). Desk does not enter owner names."
+  },
+  {
+   "symbol": "SNDK/TQQQ",
+   "playbook": "n/a",
+   "why": "EXCLUDED - the owner holds both as hand trades with his own working exits (SELL 130 SNDK @82.00 order 3315335; SELL 340 TQQQ @47.50 order 3314785). qty_avbl 0 on both. The desk records and marks them in state/owner_book.json and never exits them."
+  },
+  {
+   "symbol": "TSLA/ANT/PLTR/SPCX/AMD",
+   "playbook": "n/a",
+   "why": "EXCLUDED - owner symbols, all round-tripped or attempted today (TSLA short +189.88, ANT short +1,708.80 and long +455.00, PLTR +200.00, SPCX and AMD shorts cancelled unfilled). No desk entry in a name the owner is actively trading."
+  },
+  {
+   "symbol": "AAON/ALLY/AYI/CASY/CELH/CHE/CSL/CW/DKS/EHC/ELF/EME/EWBC/EXP/F/FAS/FHN/FLR/GGG/ITT/JBL/KNSL/LECO/LII/MANH/MTZ/NVT/ONTO/PFGC/RGA/RPM/RS/SAIA/SGOV/THC/TXRH/UFPI/USFD/WING/WSO",
+   "playbook": "n/a",
+   "why": "STALE BARS - last bar 2026-11-16 for these 40 names. They are out of scope for any ticket today. ONTO is the only one that moved hard (-13.70%) and it has no usable bars, so no read was taken on it. The 124 names that matter (all majors, theme names, both owner positions, T/TJX/BURL, INTU, CSCO, GM, MDT, BKNG, DECK, TOL, OC, FIX, FND, UPRO/TNA/TECL) are refreshed to 2026-11-20."
+  },
+  {
+   "symbol": "NEXT-SESSION",
+   "playbook": "n/a",
+   "why": "Black Friday week (26 Nov closed, 27 Nov 13:00 ET half day). The two things that would unlock desk risk: (1) SPY closing back above its 200-day, which turns the 10 armed dip names into core tickets; (2) a weak bounce in MU/AMD/INTU/META toward the 20-day, which would make a failed_rally_put scoreable. No FOMC until 8-9 Dec."
   }
  ]
 }

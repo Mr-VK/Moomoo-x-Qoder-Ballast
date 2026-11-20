@@ -5,7 +5,15 @@
     "stop": null,
     "target": null,
     "opened": "2026-11-20",
-    "note": "owner hand trade: 240 @47.00 (order 3313746, filled 10:14:42 ET) + 100 @44.70 (order 3314678, filled 11:02:00 ET) = 340 @46.3235 blended, matches broker cost_price 46.323; resting sell 340 @47.50 (order 3314785). CORRECTED 20 Nov: prior entry 44.7625 cited order 3313837 @44.78 - that order does not exist in the broker's full 20 Nov order list for 5829963; cloud guard record was wrong. The desk records and marks it, never exits it"
+    "note": "owner hand trade: 240 @47.00 (order 3313746, filled 10:14:42 ET) + 100 @44.70 (order 3314678, filled 11:02:00 ET) = 340 @46.3235 blended, matches broker cost_price 46.323; resting sell 340 @47.50 (order 3314785) still working at 15:30 ET, qty_avbl 0. Mark 41.9797 = -4.3435/sh = -1,476.79 unrealized. CORRECTED 20 Nov: prior entry 44.7625 cited order 3313837 which does not exist in the broker's 20 Nov order list. The desk records and marks it, never exits it"
+  },
+  "SNDK": {
+    "qty": 130,
+    "entry": 80.789,
+    "stop": null,
+    "target": null,
+    "opened": "2026-11-20",
+    "note": "owner hand trade: BUY 130 @80.80 filled @80.789 (order 3315210, 12:26 ET) after his earlier short attempt 120 @84.5 (3314864) was cancelled unfilled. Resting sell 130 @82.00 (order 3315335) working at 15:30 ET, qty_avbl 0. Mark 79.76 = -1.029/sh = -133.77 unrealized. First day after the 1-for-8 split; -15.5% on the day. The desk records and marks it, never exits it"
   },
   "_closed": [
     {
@@ -27,14 +35,66 @@
       "opened": "2026-11-20",
       "closed": "2026-11-20",
       "note": "owner hand trade (OWNER-NVDA buy 100 @139, order 3313723) sold 100 @142 at 10:00 ET (order 3314118); booked here for audit only, never acted on by the desk"
+    },
+    {
+      "symbol": "NVDA",
+      "qty": 140,
+      "entry": 131.7,
+      "exit": 147.401,
+      "realized": 2198.14,
+      "opened": "2026-11-20",
+      "closed": "2026-11-20",
+      "note": "owner hand trade #2: BUY 140 @131.70 (order 3315379, 13:17 ET) sold 140 @147.401 (order 3315380, limit 134, 13:26 ET) - filled far above the limit on a favourable print; realized +2,198.14; audit only"
+    },
+    {
+      "symbol": "PLTR",
+      "qty": 100,
+      "entry": 146.0,
+      "exit": 148.0,
+      "realized": 200.0,
+      "opened": "2026-11-20",
+      "closed": "2026-11-20",
+      "note": "owner hand trade: BUY 100 @146 (order 3314766, 11:28 ET) sold 100 @148 (order 3314945, 13:00 ET); realized +200.00; audit only"
+    },
+    {
+      "symbol": "ANT",
+      "qty": -120,
+      "entry": 100.24,
+      "exit": 86.0,
+      "realized": 1708.8,
+      "opened": "2026-11-20",
+      "closed": "2026-11-20",
+      "note": "owner hand trade: short 120 @100.24 (order 3314139) covered 120 @86 (order 3314366, re-priced 85->86); realized +1,708.80; audit only"
+    },
+    {
+      "symbol": "ANT",
+      "qty": 130,
+      "entry": 84.0,
+      "exit": 87.5,
+      "realized": 455.0,
+      "opened": "2026-11-20",
+      "closed": "2026-11-20",
+      "note": "owner hand trade #2: BUY 130 @84 (order 3315224, 12:47 ET) sold 130 @87.50 (order 3315331, 13:24 ET); realized +455.00; audit only"
     }
   ],
-  "PLTR": {
-    "qty": 100,
-    "entry": 146.0,
-    "stop": null,
-    "target": null,
-    "opened": "2026-11-20",
-    "note": "owner hand trade (BUY 100 PLTR @146, order 3314766, filled 11:28:27 ET); the desk records and marks it, never exits it"
-  }
+  "_working_owner_orders": [
+    {"order_id": "3314785", "symbol": "TQQQ", "side": "SELL", "qty": 340, "limit": 47.5, "session": "extended", "since_et": "11:03", "note": "owner exit for the whole 340-share TQQQ position"},
+    {"order_id": "3315335", "symbol": "SNDK", "side": "SELL", "qty": 130, "limit": 82.0, "session": "extended", "since_et": "13:25", "note": "owner exit for the whole 130-share SNDK position"}
+  ],
+  "_cancelled_unfilled": [
+    {"order_id": "3314130", "symbol": "SPCX", "side": "SELL_SHORT", "qty": 150, "limit": 131.0, "note": "cancelled 1795193149 (~15:05 ET) unfilled; owner has no SPCX position"},
+    {"order_id": "3314864", "symbol": "SNDK", "side": "SELL_SHORT", "qty": 120, "limit": 84.5, "note": "cancelled 1795193166; he bought 130 long instead"},
+    {"order_id": "3314869", "symbol": "ANT", "side": "SELL_SHORT", "qty": 115, "limit": 90.5, "note": "cancelled 1795195526 unfilled"},
+    {"order_id": "3314878", "symbol": "AMD", "side": "SELL_SHORT", "qty": 35, "limit": 447.0, "note": "cancelled 1795193179 unfilled"}
+  ],
+  "_realized_today": {
+    "TSLA": 189.875,
+    "NVDA_first": 300.0,
+    "NVDA_second": 2198.14,
+    "PLTR": 200.0,
+    "ANT_short": 1708.8,
+    "ANT_long": 455.0,
+    "total": 5051.815
+  },
+  "_refreshed": "2026-11-20T20:35Z (15:35 ET) from sim_trade_position_list + sim_trade_history_order_list for 5829963"
 }

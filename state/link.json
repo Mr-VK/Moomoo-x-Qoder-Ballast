@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-20T20:16:25+00:00",
+  "ts": "2026-11-20T20:27:02+00:00",
   "ok": true,
-  "tool": "quote_market_snapshot",
+  "tool": "quote_stock_quote",
   "error": "",
-  "note": "15:16 ET guard refresh: 165-name snapshot + cash/positions read-only; SNDK 130, TQQQ 340; equity 111043.35",
+  "note": "MCP quote_stock_quote ok, 165-name snapshot ingested",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-20T20:16:25+00:00",
-  "account_as_of": "2026-11-20T20:16:16+00:00"
+  "last_ok": "2026-11-20T20:27:02+00:00",
+  "account_as_of": "2026-11-20T20:22:01+00:00"
 }

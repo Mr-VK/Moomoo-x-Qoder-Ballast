@@ -1,6 +1,6 @@
 {
   "day": "2026-11-20",
-  "equity": 108120.1,
+  "equity": 111254.34,
   "mode": "normal",
   "risk_notes": [],
   "weights": {},
@@ -10,6 +10,7 @@
     "trend_candidates": [],
     "unscaled_portfolio_vol": 0.0,
     "regime_notes": [
+      "SPY 20d vol 26% > 25%: risk x1.0",
       "SPY below 200-day average: risk x1.0"
     ],
     "risk_scale": 1.0,

@@ -14,3 +14,4 @@
 {"ts": "2026-11-20T14:56:51+00:00", "day": "2026-11-20", "equity": 108059.71, "mode": "normal", "weights": {}, "reasons": {}, "risk_notes": [], "regime": ["SPY below 200-day average: risk x1.0"], "tickets": 1}
 {"ts": "2026-11-20T14:59:48+00:00", "day": "2026-11-20", "equity": 108059.71, "mode": "normal", "weights": {}, "reasons": {}, "risk_notes": [], "regime": ["SPY below 200-day average: risk x1.0"], "tickets": 0}
 {"ts": "2026-11-20T15:01:18+00:00", "day": "2026-11-20", "equity": 108120.1, "mode": "normal", "weights": {}, "reasons": {}, "risk_notes": [], "regime": ["SPY below 200-day average: risk x1.0"], "tickets": 0}
+{"ts": "2026-11-20T20:28:06+00:00", "day": "2026-11-20", "equity": 111254.34, "mode": "normal", "weights": {}, "reasons": {}, "risk_notes": [], "regime": ["SPY 20d vol 26% > 25%: risk x1.0", "SPY below 200-day average: risk x1.0"], "tickets": 0}

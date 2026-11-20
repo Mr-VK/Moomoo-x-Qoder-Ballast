@@ -1,5 +1,5 @@
 {
-  "peak_equity": 111048.84,
+  "peak_equity": 111254.34,
   "day": "2026-11-20",
   "day_start_equity": 107910.25,
   "mode_today": "normal",
@@ -7,9 +7,9 @@
   "mr": {},
   "history": [],
   "last_check": {
-    "equity": 111048.84,
+    "equity": 111254.34,
     "drawdown": 0.0,
-    "day_pnl": 0.02909,
+    "day_pnl": 0.03099,
     "mode": "normal"
   }
 }

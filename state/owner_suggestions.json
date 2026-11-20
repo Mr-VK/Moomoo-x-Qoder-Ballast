@@ -1,215 +1,45 @@
 {
   "day": "2026-11-20",
-  "generated_at": "2026-11-20T15:03:00Z",
+  "generated_at": "2026-11-20T20:40:00Z",
   "prepared_by": "strategist",
-  "session": "opening (10:03 ET refresh of the 08:45 pre-market set)",
-  "status": "awaiting owner approval - nothing has been sent to the broker",
+  "session": "closing 15:20-15:40 ET",
+  "status": "no suggestions - nothing has been sent to the broker and nothing is held for approval",
+  "headline": "No desk trade into the close or into Monday. The tape does not support one.",
   "session_context": {
-    "equity": 108120.1,
-    "cash": 76229.88,
-    "cash_available": 76229.88,
-    "frozen_cash": 44949.77,
-    "frozen_breakdown": "24,059.01 held for the owner's working buys (TQQQ 240 @47, TSLA 35 @365) plus 20,890.76 of 160% short collateral on the TSLA short, reconciled off the broker's total assets",
+    "equity": 111254.34,
+    "cash": 86691.48,
+    "frozen_cash": 9.05,
+    "long_market_value": 24553.81,
     "positions": {
-      "TSLA": -35
+      "SNDK": {"qty": 130, "cost": 80.789, "mark": 79.76, "owner_exit_working": "SELL 130 @82.00 (3315335)"},
+      "TQQQ": {"qty": 340, "cost": 46.3235, "mark": 41.9797, "owner_exit_working": "SELL 340 @47.50 (3314785)"}
     },
     "owner_hand_trades_today": [
-      "NVDA BUY 100 @139 (order 3313723) then SELL 100 @142 (order 3314118): flat, +$300 realized by the owner, not the desk",
-      "TSLA SELL 35 @370.425 (order 3313718): owner short, resting buy 35 @365 (order 3313886)"
+      "TSLA short 35 @370.425 -> covered @365 (+189.88)",
+      "NVDA long 100 @139 -> 142 (+300.00)",
+      "NVDA long 140 @131.70 -> 147.401 (+2,198.14)",
+      "ANT short 120 @100.24 -> covered @86 (+1,708.80)",
+      "ANT long 130 @84.00 -> 87.50 (+455.00)",
+      "PLTR long 100 @146 -> 148 (+200.00)",
+      "owner realized today (his own trading): +5,051.82"
     ],
-    "regime": "risk-off AI/tech unwind into a defensive rotation: SPY +0.3% at 717.85 but 1.4 ATR below its 200-day, QQQ -0.4% at 642.6, DIA +1.0% at 494.9, XLV +1.3%, XLP +1.6%, XLU +0.7%; NVDA -2.7% at 142.11 on a new 52-week low (138.84), ANT -4.9%, SPCX -3.4%, TQQQ -1.3%. Breadth is with the Dow, not the Nasdaq.",
     "owner_working_orders_excluded": [
-      "TQQQ BUY 240 @47 (3313746, working)",
-      "ANT SELL 120 @95 (3314139, working)",
-      "SPCX SELL 150 @134 (3314130, working)",
-      "TSLA BUY 35 @365 (3313886, working; position on loan, qty_avbl 0)"
+      "TQQQ SELL 340 @47.50 (3314785)",
+      "SNDK SELL 130 @82.00 (3315335)"
     ],
-    "excluded_symbols": [
-      "NVDA",
-      "TSLA",
-      "TQQQ",
-      "ANT",
-      "SPCX"
-    ],
-    "catalyst_sleeve_gross_cap_pct": 30.0,
-    "catalyst_sleeve_cap_dollars": 32436.03,
-    "portfolio_note": "The risk officer re-checked all three 94-scored opening tickets against a $108,120.10 book. Each sizes to ~25% of equity (the 25% single-name ceiling binds, ~$26.9-27.0k a name), so the 30% catalyst gross cap ($32,436) admits only ONE at full size: WMT is held for owner approval; XLP and HD were rejected with 'catalyst gross would exceed 30%'. If the owner wants more than one, trim to ~15% each (WMT 125, XLP 177, HD 47 = 30.0% combined, ~$27.2k gross, ~$0.9k at risk). Rank order: 1 WMT, 2 XLP, 3 HD. The pre-market INTU short is dead: it opened at 284.34, never traded 281.50 and has reversed to 298.12."
+    "excluded_symbols": ["SNDK", "TQQQ", "NVDA", "TSLA", "ANT", "PLTR", "SPCX", "AMD"],
+    "regime": "capitulation-style liquidation, not a rotation: SPY 694.41 -3.00% (closed 0.25% off the low on 88.9M shares), QQQ -4.84%, XLK -6.60%, NVDA -12.52%, AMD -12.61%, MU -13.60%. Defensives bid (XLP +1.26%, WMT +2.25%, UNH +3.26%, T +2.63%) but GLD -3.81% and TLT +1.41% - gold sold with equities is forced deleveraging, the classic 'sell what you can' signature. VIX above 30, highest since April. SPY is 4.78% below its 200-day.",
+    "blockers": {
+      "core_dip_sleeve": "HARD BLOCKED - require_benchmark_uptrend is true and SPY is below its 200-day. Ten names are armed (BLK, PYPL, TXN, PM, LMT, MSFT, AAPL, AMGN, BRK-B, LIN, all RSI(2) < 10 above their own 200-day) and none can be bought.",
+      "catalyst_sleeve": "0 ideas reached the 70 bar. The only mechanical put candidates (TLT, TJX, T, MCD, BURL) are flight-to-quality or relatively-strong names, and the clean downtrends (MU, AMD, INTU, META) already gapped - a put at 15:35 is chasing, and the 15:10 intraday cut-off has passed anyway.",
+      "time": "15:20 ET: no new intraday entry is permitted; a swing would carry full overnight and weekend risk into a VIX>30 tape."
+    }
   },
-  "suggestions": [
-    {
-      "rank": 1,
-      "symbol": "US.WMT",
-      "instrument": "stock",
-      "side": "long",
-      "playbook": "catalyst_momentum",
-      "session": "regular",
-      "horizon": "intraday",
-      "entry_limit": 129.3,
-      "stop": 127.1,
-      "target": 131.5,
-      "qty": 209,
-      "pct_equity": 25.0,
-      "notional": 27023.7,
-      "money_at_risk": 459.8,
-      "risk_pct_equity": 0.43,
-      "reward_risk": 1.0,
-      "score": 94,
-      "score_parts": {
-        "reward_risk": 40,
-        "trend": 20,
-        "catalyst": 14,
-        "liquidity": 10,
-        "stop_sanity": 10
-      },
-      "d28": {
-        "entry_cushion_atr_above_sma200": 2.9,
-        "stop_atr": 0.88,
-        "sma200": 118.99
-      },
-      "desk_status": "held by the risk officer for owner approval (catalyst_tickets consumed; state/held_orders.json)",
-      "reason": "Walmart FY27 Q3 (19 Nov pre-market) beat: revenue $188.8B +5.2%, adj EPS $0.65 vs $0.62, FY sales guide raised; the stock was sold -1.0% into the risk-off tape and is now +2.3% at 129.25 with a 129.80 opening-range high, while DIA +0.8% and XLP +1.6% lead the rotation out of semis (MU -6.5%, AMD -5.1%, NVDA -3.7%). Holding above the 127.22 opening-range low on 4.7M shares.",
-      "exit_rules": "Bank whole at 131.50 (1R) or take the 0.75R profit lock near 130.95 and keep a 25% runner; stop 127.10 (0.88 ATR); breakeven at +1R, 1.5 ATR trail; this is an intraday ticket, hard flat by 15:10 ET.",
-      "sources": [
-        "https://news.futunn.com/post/1005178160000",
-        "https://news.futunn.com/post/1005205073",
-        "https://news.futunn.com/post/1005175640",
-        "raw/quotes_20261120_0951.json (WMT 129.25 vs prev close 126.04, OR 127.22-129.80)"
-      ]
-    },
-    {
-      "rank": 2,
-      "symbol": "US.XLP",
-      "instrument": "etf",
-      "side": "long",
-      "playbook": "opening_range_break",
-      "session": "regular",
-      "horizon": "intraday",
-      "entry_limit": 91.6,
-      "stop": 90.75,
-      "target": 92.45,
-      "qty": 295,
-      "pct_equity": 24.99,
-      "notional": 27022.0,
-      "money_at_risk": 250.75,
-      "risk_pct_equity": 0.23,
-      "reward_risk": 1.0,
-      "score": 94,
-      "score_parts": {
-        "reward_risk": 40,
-        "trend": 20,
-        "catalyst": 14,
-        "liquidity": 10,
-        "stop_sanity": 10
-      },
-      "d28": {
-        "entry_cushion_atr_above_sma200": 3.99,
-        "stop_atr": 0.64,
-        "sma200": 85.01
-      },
-      "desk_status": "rejected by the risk officer: catalyst gross would exceed 30% (WMT takes the sleeve)",
-      "reason": "Defensive rotation: consumer staples lead a seventh-day AI/tech unwind (XLP +1.6% vs XLK -2.0%, QQQ -0.6%), first 15-minute range 90.80-91.57 held and the ETF is pressing the high; ETF so no stock slot used, and staples are the one sector bid into VIX >30 and a 5.00% 10-year.",
-      "exit_rules": "Breakout ticket: bank whole at 92.45 (1R) or 0.75R near 92.24 with a 25% runner; stop 90.75 at the other side of the opening range; hard flat by 15:10 ET.",
-      "sources": [
-        "https://news.futunn.com/post/1005178160000",
-        "raw/quotes_20261120_0951.json (XLP 91.34 vs prev close 89.86, OR 90.80-91.57)"
-      ]
-    },
-    {
-      "rank": 3,
-      "symbol": "US.HD",
-      "instrument": "stock",
-      "side": "long",
-      "playbook": "catalyst_momentum",
-      "session": "regular",
-      "horizon": "intraday",
-      "entry_limit": 344.5,
-      "stop": 339.0,
-      "target": 350.0,
-      "qty": 78,
-      "pct_equity": 24.85,
-      "notional": 26871.0,
-      "money_at_risk": 429.0,
-      "risk_pct_equity": 0.4,
-      "reward_risk": 1.0,
-      "score": 94,
-      "score_parts": {
-        "reward_risk": 40,
-        "trend": 20,
-        "catalyst": 14,
-        "liquidity": 10,
-        "stop_sanity": 10
-      },
-      "d28": {
-        "entry_cushion_atr_above_sma200": 1.47,
-        "stop_atr": 0.64,
-        "sma200": 331.89
-      },
-      "desk_status": "rejected by the risk officer: catalyst gross would exceed 30% (WMT takes the sleeve)",
-      "reason": "Home Depot FY26 Q3 (17 Nov) beat on sales ($43.4B vs $42.8B) and adj EPS ($3.86 vs $3.84), raised the FY sales guide to ~$172.1B and named CFO Richard McPhail CEO; after a -2.4% post-print drop the stock is reversing +2.3% today at 344.33 (opening range 339.26-346.90) as the Dow leads and it is cited as one of the index's top contributors.",
-      "exit_rules": "Bank whole at 350.00 (1R) or 0.75R near 348.63 with a 25% runner; stop 339.00 under the opening range; hard flat by 15:10 ET.",
-      "sources": [
-        "https://news.futunn.com/post/1005205073",
-        "https://news.futunn.com/post/1005191465",
-        "https://news.futunn.com/post/1004912737",
-        "https://news.futunn.com/post/1004749792",
-        "raw/quotes_20261120_0951.json (HD 344.63 vs prev close 336.68, OR 339.26-346.90)"
-      ]
-    },
-    {
-      "rank": 4,
-      "symbol": "US.INTU",
-      "instrument": "stock",
-      "side": "short",
-      "playbook": "catalyst_momentum",
-      "session": "regular",
-      "horizon": "intraday",
-      "entry_limit": 281.5,
-      "stop": 288.4,
-      "target": 276.33,
-      "qty": 0,
-      "pct_equity": 0,
-      "notional": 0,
-      "money_at_risk": 0,
-      "risk_pct_equity": 0,
-      "reward_risk": 0.75,
-      "score": 86,
-      "score_parts": {
-        "reward_risk": 40,
-        "trend": 10,
-        "catalyst": 20,
-        "liquidity": 6,
-        "stop_sanity": 10
-      },
-      "desk_status": "invalidated at the open - do not act",
-      "reason": "PRE-MARKET SHORT, NOW DEAD. Intuit guided FY revenue below consensus and confirmed the Mailchimp sale; it was -9.4% pre-market and the plan was to sell a weak bounce at 281.50. Instead it opened 284.34 (low 284.06), never traded the entry, and has reversed to 298.12 (high 300.44) - a gap-fill-and-reverse, so the short thesis (a weak bounce) is wrong. Kept here only so the owner sees why the pre-market rank-2 suggestion is withdrawn.",
-      "exit_rules": "No order. The next valid short would need a fresh failed rally back under 281.50 with volume; there is no ticket and no entry today.",
-      "sources": [
-        "https://news.futunn.com/post/1005173477",
-        "https://www.benzinga.com/news/63460648",
-        "raw/quotes_20261120_0951.json (INTU open 284.34, low 284.06, last 298.12)"
-      ]
-    }
+  "suggestions": [],
+  "what_would_change_this": [
+    "SPY closes back above its 200-day -> the 10 armed dip names become core tickets on the next plan run (2 new core entries max, 20% each).",
+    "A weak bounce in MU / AMD / INTU / META toward the 20-day -> a failed_rally_put becomes scoreable; write it next session, do not chase today's gap.",
+    "A dated hard catalyst inside an uptrend (earnings / FDA) -> catalyst_momentum. There is none after today's close, and the next scheduled macro is FOMC 8-9 Dec."
   ],
-  "excluded": [
-    {
-      "symbol": "NVDA/TSLA/TQQQ/ANT/SPCX",
-      "why": "owner hand trades and working orders; the desk never duplicates owner symbols"
-    },
-    {
-      "symbol": "T/TJX/SCHW/NEE/SAIA/GGG/BURL",
-      "why": "stale bars (last 2026-11-16) - not tradeable on this plan"
-    },
-    {
-      "symbol": "SPY/QQQ/DIA/IWM",
-      "why": "index dip sleeve blocked: SPY 1.4 ATR below its 200-day"
-    },
-    {
-      "symbol": "UNH/LOW/UBER/PEP/TJX",
-      "why": "bid defensives but entry sits under 1.0 ATR above the 200-day: the long gate fails"
-    },
-    {
-      "symbol": "META/MU/AMD/ORCL/INTC/PYPL",
-      "why": "down-trending, no long gate, and no dated catalyst beyond the sector unwind; shorts would be chasing"
-    }
-  ]
+  "notes": "Both of your open positions are your own hand trades with your own exits working (SNDK 130 @82.00, TQQQ 340 @47.50); the desk marks them in state/owner_book.json and does not touch them. Today you realized +5,051.82 across six round trips. The desk's discipline today was to not add risk: with SPY 4.78% under its 200-day and VIX >30, every long is a knife-catch and every short is late. Next session is Monday 23 Nov; market closed Thu 26 Nov, half day Fri 27 Nov (13:00 ET)."
 }
