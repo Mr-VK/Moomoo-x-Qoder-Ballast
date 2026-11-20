@@ -4,5 +4,4 @@
 {"ts": "2026-11-19T21:12:39+00:00", "day": "2026-11-19", "equity": 107461.14, "cash": 91587.13, "positions": {"DIS": 132}, "gross_risk": 0.1477, "mode": "normal", "benchmark_close": 715.87}
 {"ts": "2026-11-20T00:46:56+00:00", "day": "2026-11-19", "equity": 107910.25, "cash": 107910.25, "positions": {}, "gross_risk": 0.0, "mode": "normal", "benchmark_close": 715.87}
 {"ts": "2026-11-20T00:48:15+00:00", "day": "2026-11-19", "equity": 107910.25, "cash": 107910.25, "positions": {}, "gross_risk": 0.0, "mode": "normal", "benchmark_close": 715.87}
-{"ts": "2026-11-20T16:16:22+00:00", "day": "2026-11-20", "equity": 109782.88, "cash": 79745.89, "positions": {"TQQQ": 340}, "gross_risk": 0.1406, "mode": "normal", "benchmark_close": 707.39}
-{"ts": "2026-11-20T16:32:21+00:00", "day": "2026-11-20", "equity": 109468.17, "cash": 79744.89, "positions": {"TQQQ": 340, "PLTR": 100}, "gross_risk": 0.2715, "mode": "normal", "benchmark_close": null}
+{"ts": "2026-11-20T17:16:12+00:00", "day": "2026-11-20", "equity": 109143.87, "cash": 79746.91, "positions": {"PLTR": 100, "TQQQ": 340}, "gross_risk": 0.2693, "mode": "normal", "benchmark_close": 701.75}

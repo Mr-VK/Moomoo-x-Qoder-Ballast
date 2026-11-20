@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-20T16:32:23+00:00",
+  "ts": "2026-11-20T17:16:18+00:00",
   "ok": true,
-  "tool": "sim_trade_position_list",
+  "tool": "quote_market_snapshot",
   "error": "",
-  "note": "11:30 read-only check ok; ANT closed +1708.80; TQQQ 340 @46.323 with owner sell 47.5; equity 109468.17",
+  "note": "12:15 ET guard refresh: cash/positions/snapshot read-only; PLTR 100, TQQQ 340; equity 109143.87",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-20T16:32:23+00:00",
-  "account_as_of": "2026-11-20T16:32:21+00:00"
+  "last_ok": "2026-11-20T17:16:18+00:00",
+  "account_as_of": "2026-11-20T17:16:12+00:00"
 }
