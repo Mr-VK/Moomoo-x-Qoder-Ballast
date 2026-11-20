@@ -1,13 +1,23 @@
 {
-  "TSLA": {
-    "qty": -35,
-    "entry": 370.425,
+  "TQQQ": {
+    "qty": 340,
+    "entry": 44.7625,
     "stop": null,
     "target": null,
     "opened": "2026-11-20",
-    "note": "owner hand trade (OWNER-TSLA sell/short 35 @370.425, pstn_id 744033; resting buy 35 @365); the desk records and marks it, never exits it"
+    "note": "owner hand trade (OWNER-TQQQ 240 @44.78 order 3313837, +100 @44.70 order 3314678; resting sell 340 @47.50 order 3314785); the desk records and marks it, never exits it"
   },
   "_closed": [
+    {
+      "symbol": "TSLA",
+      "qty": -35,
+      "entry": 370.425,
+      "exit": 365.0,
+      "realized": 189.88,
+      "opened": "2026-11-20",
+      "closed": "2026-11-20",
+      "note": "owner hand trade (OWNER-TSLA sell/short 35 @370.425, order 3313886) covered 35 @365 (order 3313886/#3313886 fam); booked here for audit only, never acted on by the desk"
+    },
     {
       "symbol": "NVDA",
       "qty": 100,

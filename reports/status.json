@@ -1,74 +1,46 @@
 {
- "as_of": "2026-11-20T10:17:19-05:00",
+ "as_of": "2026-11-20T11:16:49-05:00",
  "profile": "active",
- "equity": 109817.09,
- "cash": 71748.64,
- "frozen_cash": 50174.25,
+ "equity": 109783.56,
+ "cash": 79745.89,
+ "frozen_cash": 14605.07,
  "start_equity": 100000.0,
- "contest_return": 0.09817,
- "day_pnl": 0.01767,
+ "contest_return": 0.09784,
+ "day_pnl": 0.01736,
  "mode": "normal",
  "peak_equity": 109817.09,
- "drawdown": 0.0,
+ "drawdown": -0.00031,
  "stop_file": false,
  "positions": [
   {
-   "symbol": "ANT",
-   "qty": -120,
-   "price": 87.38,
-   "value": -10485.6,
-   "weight": -0.0955,
-   "sleeve": "core",
-   "at_risk": 0.0,
-   "entry_reason": null
-  },
-  {
    "symbol": "TQQQ",
-   "qty": 240,
-   "price": 46.945,
-   "value": 11266.8,
-   "weight": 0.1026,
+   "qty": 340,
+   "price": 45.39,
+   "value": 15432.6,
+   "weight": 0.1406,
    "sleeve": "core",
    "at_risk": 0.0,
    "entry_reason": null
-  },
-  {
-   "symbol": "TSLA",
-   "qty": -35,
-   "price": 368.2,
-   "value": -12887.0,
-   "weight": -0.1173,
-   "sleeve": "owner",
-   "entry": 370.425,
-   "stop": null,
-   "target": null,
-   "entry_date": "2026-11-20",
-   "reason": "owner hand trade (OWNER-TSLA sell/short 35 @370.425, pstn_id 744033; resting buy 35 @365); the desk records and marks it, never exits it",
-   "horizon": "owner's own trade: the desk records and marks it, never exits it",
-   "unrealized": 77.88,
-   "at_risk": 0.0,
-   "unrealized_pct": 0.6,
-   "entry_reason": "owner hand trade (OWNER-TSLA sell/short 35 @370.425, pstn_id 744033; resting buy 35 @365); the desk records and marks it, never exits it"
   }
  ],
  "link": {
-  "ts": "2026-11-20T15:17:17+00:00",
+  "ts": "2026-11-20T16:16:49+00:00",
   "ok": true,
-  "tool": "sim_trade_account_list,sim_trade_cash_info,sim_trade_position_list,quote_market_snapshot",
+  "tool": "sim_trade_cash_info,sim_trade_position_list,sim_trade_history_order_list,quote_market_snapshot",
   "error": "",
-  "note": "risk officer 10:15 ET guard refresh: read-only account and 20-symbol snapshot ok on paper 5829963",
+  "note": "risk officer 11:15 ET guard refresh: read-only account, positions, order history and 24-symbol snapshot ok on paper 5829963",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-20T15:17:17+00:00",
-  "account_as_of": "2026-11-20T15:17:12+00:00"
+  "last_ok": "2026-11-20T16:16:49+00:00",
+  "account_as_of": "2026-11-20T16:16:22+00:00"
  },
  "positions_summary": {
-  "count": 3,
-  "value": -12105.8,
-  "cost": -12964.88,
-  "unrealized": 77.88,
-  "unrealized_pct": -0.6,
+  "count": 1,
+  "value": 15432.6,
+  "cost": null,
+  "unrealized": 0,
+  "unrealized_pct": null,
   "day_pnl": null,
-  "weight": -0.11024
+  "weight": 0.14057
  },
  "owner_override": {
   "day": "2026-11-17",
@@ -77,11 +49,11 @@
   "at": "2026-11-17T11:54:26+00:00"
  },
  "broker": {
-  "equity": 109817.09,
-  "cash": 71748.64,
-  "long_mv": 11266.8,
-  "short_mv": -23372.6,
-  "as_of": "2026-11-20T15:17:12+00:00",
+  "equity": 109782.88,
+  "cash": 79745.89,
+  "long_mv": 15432.6,
+  "short_mv": 0,
+  "as_of": "2026-11-20T16:16:22+00:00",
   "source": "moomoo MCP"
  },
  "approvals": {
@@ -693,8 +665,8 @@
    "entry_reason": "manual add by the owner",
    "score": null,
    "playbook": null,
-   "mark": null,
-   "unrealized": null
+   "mark": 137.47,
+   "unrealized": -549.1
   },
   {
    "symbol": "NVDA",
@@ -707,8 +679,8 @@
    "entry_reason": "manual buy by the owner after the Q3 beat",
    "score": null,
    "playbook": null,
-   "mark": null,
-   "unrealized": null
+   "mark": 137.47,
+   "unrealized": -1017.1
   }
  ],
  "trade_stats": {
@@ -1550,6 +1522,28 @@
    "role": "risk",
    "verdict": "hold",
    "why": "opening chain 10:10 ET: account-check ok (contest 5829963); broker read cash 76,290.36, short MV -13,014.23, total_asset 108,157.90 vs account.json 108,120.10 (+0.035%), frozen 44,882 = 24,059 working-buy hold + 20,823 TSLA 160% short collateral; positions {TSLA -35} and the NVDA in/out match owner_book.json and the order history. tickets.json and catalyst_tickets.json were both empty, so risk-check approved nothing (approved.json []). WMT 209 @129.30 is the only live proposal and is HELD for lack of state/approvals.json; on merit it passes score 94, R:R 1.0, stop 0.88 ATR, 3.97 ATR above the 200-day, 24.99% vs the 30% catalyst cap and 45.6% cash left, but 209 sh is 24.985% of equity at its limit and 25.045% at the 129.61 mark \u2014 recommend 200 sh. XLP and HD stay rejected on the 30% catalyst gross cap. Nothing for the Executor to place today."
+  },
+  {
+   "ts": "2026-11-20T15:18:26+00:00",
+   "day": "2026-11-20",
+   "role": "risk",
+   "kind": "guard",
+   "verdict": "no_action",
+   "why": "10:15 ET guard slot (refreshed 10:17 ET). Account read-only from paper 5829963: cash $71,748.64, frozen $50,174.25, equity $109,817.09; snapshot 20 symbols at 10:16 ET (TSLA 366.52, WMT 129.78, SPY 713.11, QQQ 635.34). mode normal: day P&L +1.77% vs 107,910.25, drawdown 0.00% from peak 109,817.09. The desk's own books are empty (catalyst_book {}, guided {}), so guard wrote kill_tickets [], exit_tickets [], held_kills [], held_exits [], trail_moves []. attention.json was written as {} : three ideas today scored 94 (WMT/XLP/HD), above the 70 bar, so no manual-override ping. Nothing for the Executor. Data freshness: account 10:17 ET, snapshot 10:16 ET, bars to 2026-11-19 - no staleness. Reconciliation drift found and fixed by the refresh: the 10:01 account read carried only TSLA -35 / cash 76,229.88 / equity 108,120.10; the broker since filled the owner's ANT short (10:04), the TQQQ buy (10:14) and the NVDA round trip, so the refreshed file matches the broker at 10:17."
+  },
+  {
+   "ts": "2026-11-20T15:18:26+00:00",
+   "day": "2026-11-20",
+   "role": "risk",
+   "kind": "breach",
+   "verdict": "veto_new_risk",
+   "why": "RULE BREACH (owner hand trades, not desk tickets): the bound contest account 5829963 is running a SHORT book on margin in a long-only, no-margin desk. Positions 10:17 ET: TSLA -35 (11.7% of equity, owner short entry 3313718 @370.425), ANT -120 (9.6%, NOT in owner_book.json, NOT in the contest universe, order 3314139 filled 10:04 @100.24), TQQQ 240 long (10.3%, 3x leveraged, filled 10:14 with no scored catalyst ticket). Plus a WORKING short entry: SPCX SELL 150 @134 (~$20.1k, order 3314130, extended hours) that would take short exposure to ~39% of equity. Short collateral is $37.4k; with the $12.8k resting TSLA cover, 45.7% of equity is frozen. Shorts are allowed only through a scored catalyst ticket (catalyst.allow_short) and never as core or hand trades; the core is long-only and the desk uses no margin. The desk cannot manage any of it: core_positions() drops qty<=0, so plan, risk-check and kill tickets are blind to both shorts, while TQQQ is in the universe with no owner_book row and is therefore mis-booked as a CORE position - a status/STOP kill would emit SELL 240 TQQQ (the owner's leveraged ETF) and still leave the shorts untouched. The owner's hand trades also now set the desk's peak equity (109,817.09), so their losses would trigger the desk's -6% drawdown kill (~103,228) on risk the desk does not own. DECISION: no exit/kill ticket written. TSLA already has a working cover/profit-lock (BUY 35 @365, order 3313886); a desk cover would double up and can flip the position long, owner hand trades are marked not exited (owner_book note), and execution.require_owner_approval is on so any desk ticket is held anyway. No state/STOP written: it is the owner's command, it cannot close the shorts and it would target TQQQ. Standing action: veto every new BUY at the next risk-check (and risk sleeve stays cash) until the shorts and the leveraged long are closed or the owner instructs otherwise in writing. Owner/orchestrator to do: add ANT and TQQQ to state/owner_book.json, decide on the SPCX working order, and add a short/margin assertion to account-check (it passes today)."
+  },
+  {
+   "ts": "2026-11-20T15:19:19+00:00",
+   "day": "2026-11-20",
+   "role": "orchestrator",
+   "note": "10:15 ET guard chain: session-info is_session true, market_open_now true; account-check ok (contest 5829963). Risk officer refreshed account/snapshot/quotes (equity 109,817.09, cash 71,748.64, positions TSLA -35 / ANT -120 / TQQQ +240) and ran guard: mode normal, day P&L +1.77%, drawdown 0.0 -> kill/exit tickets empty, attention {}; executor skipped (no tickets). Risk officer flagged the owner's short/leveraged book as veto_new_risk (no ticket, no STOP: thresholds not hit and owner hand trades carry working orders). Data: data/bars was missing in the sandbox (164/164 absent) -> restored the shipped seed (164/164 present, last bar 2026-11-16, stale); the closing strategist must ingest fresh bars+full snapshot before plan. No orders placed."
   }
  ],
  "agents": {
@@ -1558,20 +1552,20 @@
    "what": "do not reconcile the dashboard off stale account.json again: the 15:11 read is the source of truth, equity $107,442.66."
   },
   "strategist": {
-   "ts": "2026-11-20T15:17:12+00:00",
-   "what": "snapshot ingested: 20 symbols"
+   "ts": "2026-11-20T16:16:22+00:00",
+   "what": "account ingested: cash $79,745.89, equity $109,782.88, 1 positions"
   },
   "risk-officer": {
    "ts": "2026-11-19T20:18:14+00:00",
    "what": "moomoo link down: sim_trade_cash_info MCP error -32603 after 15:10:40 ET"
   },
   "orchestrator": {
-   "ts": "2026-11-20T15:17:12+00:00",
+   "ts": "2026-11-20T16:16:22+00:00",
    "what": "equity"
   },
   "risk": {
-   "ts": "2026-11-20T15:05:22+00:00",
-   "what": "hold"
+   "ts": "2026-11-20T15:18:26+00:00",
+   "what": "no_action"
   },
   "executor": {
    "ts": "2026-11-20T15:02:05+00:00",
@@ -1606,8 +1600,8 @@
   },
   {
    "day": "2026-11-20",
-   "equity": 109817.09,
-   "benchmark": 713.11
+   "equity": 109782.88,
+   "benchmark": 707.39
   }
  ],
  "limits": {
