@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-20T21:01:05+00:00",
+  "ts": "2026-11-20T21:11:24+00:00",
   "ok": true,
-  "tool": "quote_market_snapshot",
+  "tool": "sim_trade_history_order_list",
   "error": "",
-  "note": "risk-officer midday risk-check read-only marks for WMT/HD + owner positions",
+  "note": "report refresh 16:10 ET: cash/positions/snapshot/orders read ok",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-20T21:01:05+00:00",
-  "account_as_of": "2026-11-20T18:18:50+00:00"
+  "last_ok": "2026-11-20T21:11:24+00:00",
+  "account_as_of": "2026-11-20T21:11:13+00:00"
 }

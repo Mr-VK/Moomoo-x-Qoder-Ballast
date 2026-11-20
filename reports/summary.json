@@ -1,23 +1,26 @@
 {
-  "as_of": "2026-11-19",
-  "equity": 107910.25,
-  "return": 0.07910250000000008,
+  "as_of": "2026-11-20",
+  "equity": 111141.04,
+  "return": 0.11141040000000002,
   "metrics": {
-    "days": 2,
-    "total_return": 0.0791,
-    "cagr": 14651.10541,
-    "ann_vol": 1.09046,
-    "sharpe": 9.228,
+    "days": 3,
+    "total_return": 0.11141,
+    "cagr": 7134.99168,
+    "ann_vol": 0.77649,
+    "sharpe": 11.879,
     "sharpe_excess": null,
     "sortino": null,
     "max_drawdown": -0.00864,
-    "calmar": 1695847.561,
-    "pct_days_up": 0.5,
+    "calmar": 825866.574,
+    "pct_days_up": 0.667,
     "worst_day": -0.00864,
     "best_day": 0.08851
   },
   "mode": "normal",
-  "gross_risk": 0.0,
-  "positions": {},
-  "days": 2
+  "gross_risk": 0.22,
+  "positions": {
+    "TQQQ": 340,
+    "SNDK": 130
+  },
+  "days": 7
 }
