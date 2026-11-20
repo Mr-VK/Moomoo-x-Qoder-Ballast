@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-19T19:46:56-05:00",
+ "as_of": "2026-11-19T19:48:15-05:00",
  "profile": "active",
  "equity": 107910.25,
  "cash": 107910.25,
@@ -13,14 +13,14 @@
  "stop_file": false,
  "positions": [],
  "link": {
-  "ts": "2026-11-19T20:16:55+00:00",
+  "ts": "2026-11-19T21:11:48+00:00",
   "ok": true,
-  "tool": "sim_trade_cash_info,sim_trade_position_list,sim_trade_history_order_list,sim_trade_max_buy_sell,quote_market_snapshot",
+  "tool": "sim_trade_cash_info,sim_trade_position_list,sim_trade_history_order_list,quote_market_snapshot",
   "error": "",
-  "note": "risk officer guard 15:15 ET: account/quote reads ok on paper 5829963",
+  "note": "risk officer report-run freshness refresh 16:10 ET: read-only account/quote reads ok on paper 5829963",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-19T20:16:55+00:00",
-  "account_as_of": "2026-11-19T20:16:32+00:00"
+  "last_ok": "2026-11-19T21:11:48+00:00",
+  "account_as_of": "2026-11-19T21:11:38+00:00"
  },
  "positions_summary": {
   "count": 0,
@@ -36,6 +36,23 @@
   "idea_id": "NVDA",
   "note": "owner exception 17 Nov: NVDA pre-position through tonight's Q3 print",
   "at": "2026-11-17T11:54:26+00:00"
+ },
+ "broker": {
+  "equity": 107910.25,
+  "cash": null,
+  "long_mv": null,
+  "short_mv": null,
+  "as_of": "2026-11-19T22:57:54+00:00",
+  "source": "owner"
+ },
+ "approvals": {
+  "day": "2026-11-19",
+  "symbols": []
+ },
+ "held": {
+  "orders": [],
+  "exits": [],
+  "kills": []
  },
  "watchlist": {
   "day": "2026-11-19",
@@ -728,6 +745,52 @@
    "entry_id": null
   },
   {
+   "symbol": "AMGN",
+   "side": "long",
+   "sleeve": "core",
+   "qty": 17,
+   "entry": 446.9,
+   "entry_day": "2026-11-18",
+   "entry_at": "10:45",
+   "exit": 461.336,
+   "exit_day": "2026-11-19",
+   "exit_at": "13:45",
+   "hold": "26h 59m",
+   "pnl": 245.41,
+   "ret_pct": 3.23,
+   "outcome": "win",
+   "entry_reason": "stock_dip entry: RSI(2) 1.1 < 10, 5.8 ATR above the 200-day, SPY in uptrend",
+   "exit_reason": "manual close by the owner (+$478.40 on the 33 sh bought at avg 446.838)",
+   "score": null,
+   "playbook": "pullback_bounce",
+   "entry_ticket": "2026-11-18-AMGN-ced740",
+   "exit_ticket": null,
+   "entry_id": null
+  },
+  {
+   "symbol": "AMGN",
+   "side": "long",
+   "sleeve": "core",
+   "qty": 16,
+   "entry": 446.774,
+   "entry_day": "2026-11-18",
+   "entry_at": "12:47",
+   "exit": 461.336,
+   "exit_day": "2026-11-19",
+   "exit_at": "13:45",
+   "hold": "24h 57m",
+   "pnl": 232.99,
+   "ret_pct": 3.26,
+   "outcome": "win",
+   "entry_reason": "rebalance to target weight",
+   "exit_reason": "manual close by the owner (+$478.40 on the 33 sh bought at avg 446.838)",
+   "score": null,
+   "playbook": "pullback_bounce",
+   "entry_ticket": "2026-11-18-AMGN-576b75",
+   "exit_ticket": null,
+   "entry_id": null
+  },
+  {
    "symbol": "XLF",
    "side": "long",
    "sleeve": "core",
@@ -891,34 +954,6 @@
  ],
  "open_trades": [
   {
-   "symbol": "AMGN",
-   "side": "long",
-   "qty": 17,
-   "sleeve": "core",
-   "entry": 446.9,
-   "entry_day": "2026-11-18",
-   "entry_at": "10:45",
-   "entry_reason": "stock_dip entry: RSI(2) 1.1 < 10, 5.8 ATR above the 200-day, SPY in uptrend",
-   "score": null,
-   "playbook": "pullback_bounce",
-   "mark": 438.82,
-   "unrealized": -137.36
-  },
-  {
-   "symbol": "AMGN",
-   "side": "long",
-   "qty": 16,
-   "sleeve": "core",
-   "entry": 446.774,
-   "entry_day": "2026-11-18",
-   "entry_at": "12:47",
-   "entry_reason": "rebalance to target weight",
-   "score": null,
-   "playbook": "pullback_bounce",
-   "mark": 438.82,
-   "unrealized": -127.26
-  },
-  {
    "symbol": "NVDA",
    "side": "long",
    "qty": 50,
@@ -948,15 +983,15 @@
   }
  ],
  "trade_stats": {
-  "closed": 13,
-  "wins": 7,
+  "closed": 15,
+  "wins": 9,
   "losses": 6,
-  "win_rate": 0.538,
-  "avg_win": 354.91,
+  "win_rate": 0.6,
+  "avg_win": 329.19,
   "avg_loss": -302.57,
-  "profit_factor": 1.37,
-  "expectancy": 51.46,
-  "realized": 668.94
+  "profit_factor": 1.63,
+  "expectancy": 76.49,
+  "realized": 1147.34
  },
  "playbook_stats": [
   {
@@ -985,15 +1020,15 @@
   },
   {
    "playbook": "pullback_bounce",
-   "closed": 6,
-   "wins": 1,
+   "closed": 8,
+   "wins": 3,
    "losses": 5,
-   "win_rate": 0.167,
-   "avg_win": 83.16,
+   "win_rate": 0.375,
+   "avg_win": 187.19,
    "avg_loss": -329.24,
-   "profit_factor": 0.05,
-   "expectancy": -260.51,
-   "realized": -1563.05
+   "profit_factor": 0.34,
+   "expectancy": -135.58,
+   "realized": -1084.65
   },
   {
    "playbook": "unlabeled",
@@ -1493,6 +1528,32 @@
  ],
  "fills_today": [
   {
+   "ts": "2026-11-19T17:44:14+00:00",
+   "day": "2026-11-19",
+   "symbol": "XLF",
+   "side": "SELL",
+   "qty": 263,
+   "price": 55.78,
+   "order_id": "3311801",
+   "ticket_id": "2026-11-19-XLF-66896e",
+   "sleeve": "core",
+   "action": "close",
+   "reason": "etf_dip exit: loser on day 1: below entry 56.51 and below the 5-day, so it would likely lose again",
+   "playbook": ""
+  },
+  {
+   "ts": "2026-11-19T18:45:00+00:00",
+   "day": "2026-11-19",
+   "symbol": "AMGN",
+   "side": "SELL",
+   "qty": 33,
+   "price": 461.336,
+   "order_id": "3311634",
+   "sleeve": "owner",
+   "reason": "manual close by the owner (+$478.40 on the 33 sh bought at avg 446.838)",
+   "note": "broker order history; desk core AMGN left the book without a desk ticket"
+  },
+  {
    "ts": "2026-11-19T18:52:56+00:00",
    "day": "2026-11-19",
    "symbol": "ACN",
@@ -1504,6 +1565,32 @@
    "action": "close",
    "source": "sim_trade_history_order_list row 3311377: status 4, cum_qty 64, avg_fill_price 225.17",
    "note": "NOT a desk order: text='' (no ticket), extended-hours limit 220, created 16:50:52Z and filled 16:59:32Z while approved.json was still unwritten. Recorded by the Executor to reconcile the 18 Nov core lot; position now qty 0 at the broker. Better exit than the vetoed 220.51 ticket."
+  },
+  {
+   "ts": "2026-11-19T20:16:32+00:00",
+   "day": "2026-11-19",
+   "symbol": "NVDA",
+   "side": "SELL",
+   "qty": 120,
+   "price": 154.221,
+   "order_id": "3311805",
+   "sleeve": "owner",
+   "reason": "manual close by the owner (+$443.92 on the 120 sh bought at avg 150.521)",
+   "note": "broker order history; replaces the null-price CLOSE row"
+  },
+  {
+   "ts": "2026-11-20T00:32:56+00:00",
+   "day": "2026-11-19",
+   "symbol": "DIS",
+   "side": "CLOSE",
+   "qty": 132,
+   "price": 123.66,
+   "order_id": "3311383",
+   "ticket_id": "2026-11-18-C-DIS-ad6076",
+   "sleeve": "catalyst",
+   "action": "close",
+   "reason": "catalyst exit filled outside the desk: owner's foreign SELL 132 @122.50 (order 3311383) filled at avg 123.66 on 19 Nov ~17:02 ET (extended session), a better exit than the desk's held 120.23 ticket",
+   "note": "broker position qty 0 / mv 0 confirmed read-only; booked from the broker order history, not a desk ticket"
   },
   {
    "ts": null,
@@ -1624,45 +1711,6 @@
    "order_id": "3311674",
    "reason": "manual profit take by the owner (+1.8%)",
    "note": "broker fill"
-  },
-  {
-   "ts": "2026-11-19T17:44:14+00:00",
-   "day": "2026-11-19",
-   "symbol": "XLF",
-   "side": "SELL",
-   "qty": 263,
-   "price": 55.78,
-   "order_id": "3311801",
-   "ticket_id": "2026-11-19-XLF-66896e",
-   "sleeve": "core",
-   "action": "close",
-   "reason": "etf_dip exit: loser on day 1: below entry 56.51 and below the 5-day, so it would likely lose again",
-   "playbook": ""
-  },
-  {
-   "ts": "2026-11-19T20:16:32+00:00",
-   "day": "2026-11-19",
-   "symbol": "NVDA",
-   "side": "CLOSE",
-   "qty": 120,
-   "price": null,
-   "sleeve": "guided",
-   "reason": "guided exit filled outside the desk",
-   "note": "position gone from account: stop, target or manual close"
-  },
-  {
-   "ts": "2026-11-20T00:32:56+00:00",
-   "day": "2026-11-19",
-   "symbol": "DIS",
-   "side": "CLOSE",
-   "qty": 132,
-   "price": 123.66,
-   "order_id": "3311383",
-   "ticket_id": "2026-11-18-C-DIS-ad6076",
-   "sleeve": "catalyst",
-   "action": "close",
-   "reason": "catalyst exit filled outside the desk: owner's foreign SELL 132 @122.50 (order 3311383) filled at avg 123.66 on 19 Nov ~17:02 ET (extended session), a better exit than the desk's held 120.23 ticket",
-   "note": "broker position qty 0 / mv 0 confirmed read-only; booked from the broker order history, not a desk ticket"
   }
  ],
  "ideas_today": [
@@ -1722,49 +1770,6 @@
   }
  ],
  "notes_today": [
-  {
-   "ts": "2026-11-19T16:17:25+00:00",
-   "day": "2026-11-19",
-   "role": "orchestrator",
-   "kind": "guard",
-   "action": "chain halted at the risk officer before executor",
-   "why": "Guard run 11:15 ET: session ok (2026-11-19, market open, paper 5829963). The Risk Officer refreshed the snapshot (166 symbols, 16:16Z) but stopped before ingest-account and before guard: the paper account carries activity Ballast never placed. Unrecorded SHORT SPCX -100 @140.25 (order 3311366, ~11:09 ET, symbol not in config/active.yaml, no catalyst/guided record, ~14,009 short exposure, account on margin) and five live extended-hours pending orders placed 11:08-11:13 ET with no Ballast ticket id: NVDA BUY 70 @152 (3311362), PLTR BUY 70 @159.3 (3311375), SPCX BUY 100 cover @137.5 (3311391), ACN SELL 64 @225 (3311377), DIS SELL 132 @123 (3311383). Cross-checked: none of those six order ids appear in state/orders.json or state/journal/orders.jsonl, and SPCX appears nowhere in Ballast state; only 3309014 (the DIS take-profit) is ours. Ingesting the polluted sim_trade_cash_info payload (balance -5,297.95) would have written equity 39,983 and fired a false -6% drawdown kill. Executor NOT invoked: no tickets were written this run and the foreign pending orders on DIS/ACN leave qty_avbl 0 on both. Broker truth: equity 97,909.91, DD -2.27% from peak 100,186.08, day P&L -1.24%, mode normal, kill_tickets [] and exit_tickets unchanged (only the unplaced 10:15 DIS ticket c087d9). data/bars still absent (check-data 164/164 missing).",
-   "open_items": [
-    "OWNER ACTION: identify who placed SPCX short + NVDA/PLTR/SPCX/ACN/DIS pending orders on the contest account at 11:08-11:13 ET; cancel them, confirm the account is desk-only, then rerun the guard refresh from a clean payload",
-    "DIS 132 catalyst loser: exit ticket c087d9 (SELL @121.64, cancel TP 3309014 first) still unplaced and now blocked by foreign pending sell 3311383 (qty_avbl 0)",
-    "ACN 219.99 is through its 1-ATR stop 223.59 with no hourly cover since the open; AMGN/XLF near stops; the 15:20 plan is the next cut opportunity",
-    "state/account.json is stale by design (as_of 15:16Z, no ingest this run); do not size buys from it - it understates cash by ~14,025 of short proceeds",
-    "data/bars must be reseeded by the Strategist (check-data 164/164 missing)"
-   ]
-  },
-  {
-   "ts": "2026-11-19T16:18:00+00:00",
-   "day": "2026-11-19",
-   "role": "risk",
-   "kind": "guard",
-   "verdict": "blocked",
-   "why": "Guard 11:15 ET: STOPPED before `ballast guard` because the account refresh cannot be trusted. Read-only moomoo reads succeeded (sim_trade_cash_info, sim_trade_position_list, sim_trade_history_order_list, quote_market_snapshot 166/166 codes, all quotes fresh at 16:16Z; link ok, account-check ok on paper 5829963). The position list is no longer the desk's book: it carries an UNRECORDED SHORT, SPCX -100 @ 140.25 (pstn_type 1, opened ~11:09 ET, filled order 3311366), plus five live pending orders placed 11:08-11:13 ET that appear in no Ballast file (orders 3311362 NVDA BUY 70 @152, 3311375 PLTR BUY 70 @159.3, 3311391 SPCX BUY 100 to cover @137.5, 3311377 ACN SELL 64 @225, 3311383 DIS SELL 132 @123; all order_trade_time_type 2 = extended hours, empty `text`, no ticket id). SPCX and PLTR are outside config/active.yaml and shorts are catalyst-ticket-only, so these were not placed by the desk. Cash-payload effect: sim_trade_cash_info balance is now -5,297.954 with hold 35,545.983 and short_mv -14,009; balance + hold + 1.6*short_mv = 52,662.43 = total_asset 97,909.914 - mv 45,247.485, i.e. `balance` is available cash net of frozen pending-order funds and 160% short collateral, not the desk's cash figure. ingest-account would therefore have written cash -5,297.95 and equity 39,983.15, -59.2% vs the broker total_asset 97,909.91, which would have faked a drawdown kill (-6%) and produced kill tickets selling every long. I did NOT run ingest-account and did NOT run guard, so state/account.json is unchanged (as_of 15:16Z) and no kill_tickets/exit_tickets/attention changes were made by this run. state/snapshot.json WAS refreshed (166/166, 16:16Z) because quote data is clean. Manual mode read on broker truth (total_asset 97,909.91): drawdown -2.27% from peak 100,186.08, day P&L -1.24% vs day-start 99,136.06 -> mode normal, no soft stop, no daily kill, no drawdown kill. Existing state/exit_tickets.json still holds the unplaced 10:15 DIS ticket c087d9 (SELL 132 @121.64, cancel TP 3309014 first); it is now blocked anyway because DIS qty_avbl is 0 behind the foreign pending sell 3311383, and ACN qty_avbl is 0 behind 3311377. Core stops by last: ACN 219.99 THROUGH 223.59 (-1.61%), AMGN 437.86 vs 435.05 (+0.65%), XLF 55.835 vs 55.51 (+0.59%); DIS 121.805 vs catalyst entry 121.92 = still a next-session loser.",
-   "warnings": [
-    "Unrecorded short SPCX -100 (not in universe, no catalyst/guided record, no Ballast order) on the contest paper account; short exposure ~14,009 USD and the account is now using margin (available cash -5,297.95), which the Active profile forbids.",
-    "Five pending foreign orders (3311362, 3311375, 3311391, 3311377, 3311383), all extended-hours type during the regular session; if they fill they will change the book under the desk (NVDA/PLTR buys, SPCX cover, ACN/DIS sells) and can conflict with any Ballast ticket on the same symbols (DIS and ACN now show qty_avbl 0).",
-    "state/account.json is stale as of 15:16Z and understates total cash by ~14,025 (short proceeds); do not size buys from it until the account is clean.",
-    "data/bars is still absent in this checkout (check-data 164/164 missing) - plan/SMA200/ATR gates cannot run.",
-    "Owner/orchestrator action needed: identify who placed SPCX/PLTR/NVDA/ACN/DIS orders, cancel or let them settle, confirm the paper account is desk-only, then rerun guard."
-   ],
-   "exit_tickets": [],
-   "kill_tickets": []
-  },
-  {
-   "ts": "2026-11-19T16:41:30+00:00",
-   "day": "2026-11-19",
-   "role": "strategist",
-   "kind": "handoff",
-   "did": "Seeded+refreshed bars to 2026-11-18 (check-data clean), ingested account (cash 38,638.44 / equity 97,870.46) and a 65-code same-session snapshot, researched the ANT open / WMT / WSM / AI-gap fade, scored 0 catalyst ideas, and ran `plan` (3 core closes, 0 entries).",
-   "found": "All three core dips are day-1 losers on real prints; ACN is already through its 223.59 stop (220.62). Every opening-range candidate failed: AMZN broke below its 09:30-09:45 range, WMT/WSM never stalled, the AI/semis complex is below its 200-day. Plan also cuts XLF, which the pre-market chain had as a BUY rebalance.",
-   "next": "Risk Officer: rule on the three closes (sells are not owner-gated), and if XLF is kept restore it in state.json mr - plan.pending_mr_state is {}. Executor: nothing until approved.json exists.",
-   "blocked": "No opening tickets can execute today: state/approvals.json is absent for 19 Nov. Bars came from the repo `fetch` (yfinance) because this sandbox has no Polygon/Finnhub key file; MCP history was not consumed.",
-   "evidence": "state/account.json (as_of 16:04Z), state/snapshot.json (65 symbols, _day 2026-11-19), state/tickets.json, state/plan.json, state/watchlist_notes.json, data/bars 164/164 to 2026-11-18."
-  },
   {
    "ts": "2026-11-19T17:17:48+00:00",
    "day": "2026-11-19",
@@ -1997,11 +2002,17 @@
    "kill_tickets": []
   },
   {
+   "ts": "2026-11-19T21:12:22+00:00",
    "day": "2026-11-19",
-   "role": "strategist",
-   "thesis": "Closing 16:00 ET: restored all 164 bar series to 2026-11-19 (seed + broker quote_history_kline merge). Live broker read shows the contest account is now FLAT (all names qty 0, mv 0) at equity $107,910.25 cash - the 132-share DIS holding and the owner's other names (ANT/SPCX/PLTR/NVDA/AMGN/ACN/AMD/XLF) are closed, so the brief's 'DIS 132 + foreign working sell' is superseded and no DIS sell is planned. Broad risk-off close (SPY 715.87 -1.80%, QQQ -2.12%, IWM -2.19%, XLY -2.81%); SPY sits below its 200-day so the core dip sleeve takes NO new entries - plan and ideas both produced 0 tickets. Three regime-gated manual-review candidates staged for Fri 20 Nov premarket (XLV, ABBV, ACN) - mean-reversion dips in 200-day uptrends, 1-ATR stop / 2-ATR target = 2:1, well under the 25% cap.",
-   "invalidation": "Regime gate: any new long is void while SPY is below its 200-day average; each suggestion invalidates on a close below its 1-ATR stop or a lower low on Friday's opening range. Contest account must stay the only book (no practice-account trades).",
-   "changes": "Refresh: 164/164 bars last=2026-11-19 (check-data green); account re-ingested live (flat, cash 107,910.25, equity 107,910.25); snapshot re-ingested 165 symbols for 2026-11-19. Ran ideas (0 scored) and plan (0 tickets, 0 weights). WARN: engine state.mr still carries an orphaned AMGN stock_dip entry after the position closed - plan already lists it as dropped from pending_mr_state, but status/guard may still see it; Risk Officer should reconcile before the next guard. Per owner rule no trades placed today; nothing executes tonight."
+   "role": "risk",
+   "kind": "report_refresh",
+   "verdict": "ok",
+   "why": "Report-run freshness refresh 16:10-16:11 ET, read-only. moomoo link answered (the 20:18Z -32603 is stale, not current): sim_trade_cash_info balance 91,587.131 / hold 1.012 / long_mv 15,873 / short_mv 0 / total_asset 107,461.143; sim_trade_position_list DIS 132 (qty_avbl 0) and eight zero-qty rows; sim_trade_history_order_list 20 orders today; quote_market_snapshot 167/167 priced, newest print 16:11:20 ET, DIS 120.25 at 16:10:05 ET. MARKET CLOSED (quote_market_state AFTER_HOURS_BEGIN, regular close 16:00 ET; SPY after 715.768 on 1.24M after-hours shares). Ingested account + snapshot: cash 91,587.13, frozen 1.01, equity 107,461.14 = broker total_asset (DIS 132 x 120.25 + cash + hold). Vs the owner's 15:11 read (107,442.66) the ONLY change is the DIS mark 120.11 -> 120.25 (+18.48); cash and positions identical, so nothing was invented and nothing was reconciled off a stale file. Journal/broker mismatch (reported, not fixed - fills are the Executor's file): journal fills stop at 12:42:33 ET (XLF 3311801), so the fills record still implies NVDA 120 and AMGN 33, both gone at the broker - AMGN 33 sold 14:25:09 ET by order 3311634 @461.336, NVDA 120 sold 14:30:54 ET by 3311805 @154.221; unjournaled too are the ANT 210 short 14:01:15 ET / cover 14:42:57 ET (@83, +5,985 per broker - below the day's 92.72 low, a broker-record oddity) and the AMD 37 round trip 14:52/15:01 ET (+372.84). Position net still reconciles: only DIS 132. Still working: foreign 3311383 DIS SELL 132 @122.50 (status 2 since 12:07 ET), which reserves all 132 shares; a desk sell of DIS is unplaceable and would risk a short if it fills first. No guard run, no exit/kill/attention tickets, no orders, no plan change. Note: the CLI refreshed reports/status.json + dashboard.html automatically at 21:11:48Z as its built-in monitoring hook on ingest-account/link-check - no report numbers were hand-written and eod will rebuild them.",
+   "warnings": [
+    "state/fills.json is empty and journal/fills.jsonl misses today's five post-12:42 ET fills (AMGN, NVDA, ANT short+cover, AMD round trip); the journal therefore overstates the book by NVDA 120 + AMGN 33 until the Executor records them.",
+    "Foreign 3311383 DIS SELL 132 @122.50 is still working after hours with the desk's only position behind it (qty_avbl 0); if it fills, DIS leaves the book at 122.50 and the desk's catalyst stop/target are moot.",
+    "report files were touched by the CLI monitoring hook, not by hand: reports/status.json and dashboard.html now carry the 16:11 book; eod regenerates both."
+   ]
   },
   {
    "ts": "2026-11-20T00:41:55+00:00",
@@ -2019,23 +2030,44 @@
     "rejected.json was rewritten to [] by risk-check (its normal behaviour); the 19 Nov rejections stay in state/journal/orders.jsonl",
     "three manual-review candidates (XLV, ABBV, ACN) remain ideas only; they are not tickets and must not enter approved.json without the owner's Friday approval"
    ]
+  },
+  {
+   "day": "2026-11-19",
+   "role": "strategist",
+   "thesis": "Opening chain 19 Nov (in-session print ~10:30 ET). The ANT-driven AI gap faded: SPY 739.9 high -> 729.68, QQQ 675.3 -> 662.24, MU 760 -> 727.22, NVDA 158.13 -> 153.27, so the opening range is a breakdown, not a breakout, and there is no opening-range long or gap-fade long that clears 70. The desk's work today is risk reduction: on real in-session prints all three core dip names are day-1 losers (ACN 220.62 vs 231.783 entry and 242.98 5-day, through its 223.59 stop; AMGN 437.53 vs 446.774 and 459.37, stop 435.05 held by 0.43; XLF 55.91 vs 56.505 and 57.71, stop 55.51 intact), so the plan cuts ACN 64, AMGN 33 and XLF 263 and takes no new risk (the cut latch blocks XLV). DIS catalyst stays: 121.99, stop 118.31, target 131.40, +1R 125.53 not reached. Equity 98,003.62 at plan marks (-1.14% day, -2.18% from peak), cash 38,638.44.",
+   "invalidation": "The three cuts are invalid only if the RO decides an in-session print cannot stand in for the session close on a day the tape is still moving; the rule reads the day-1 test on the close, and ACN's stop breach (223.59 vs 220.62) does not depend on the close at all. If the RO rejects the XLF cut it must restore XLF in state.json mr because plan.pending_mr_state is now empty (risk-check applies it unconditionally). ACN/AMGN/XLF have no hourly stop until this plan is approved - guard does not write exit tickets for core dips. DIS dies at 118.31. Any opening idea today also needs state/approvals.json for 19 Nov (absent) and a symbol not blocked by the cut latch.",
+   "changes": "Bars: seed-bars (through 16 Nov) then `ballast fetch` (yfinance, the same ladder the 08:45 run used; no Polygon/Finnhub key file exists in this sandbox) for 165 symbols, then truncated the 19 Nov partial bar -> 164/164 last 2026-11-18, check-data missing 0. Account: sim_trade_cash_info + sim_trade_position_list at 10:15 ET -> ingest-account, cash 38,638.44, equity 97,870.46 (broker mark), 4 positions; account-check ok. Snapshot: quote_market_snapshot 65 codes at 10:25 ET -> ingest-snapshot (same-session prints, prev_close = 18 Nov close). Calendar and events unchanged (events already carry 19/20 Nov; jobless claims 203K vs 198K consensus, the only hot calendar item). Ideas: 0 submitted, 0 scored (AMZN/WMT/WSM/QQQ-AI-fade/V rejected with reasons in state/watchlist_notes.json); `ballast ideas` ran and wrote catalyst_tickets.json []. Plan: 3 core closes (ACN 64 @220.51, AMGN 33 @437.31, XLF 263 @55.88), 0 entries; equity 98,003.62. Data caveat: the WMT snapshot open/low (123.29) disagrees with the 1-min klines (open 125.435, low 124.27) - treated as a no-trade; no idea used those prints."
+  },
+  {
+   "day": "2026-11-19",
+   "role": "strategist",
+   "thesis": "Pre-market 19 Nov: AI risk-on gap after Anthropic priced its IPO at $83 (above the $70-78 range, record raise) and trades today as ANT - Nasdaq-100 futures +2%, S&P +1.2%, NVDA +1.2%, AMD +1.7%, MU +4.3%, GOOGL +3.9%, AMZN +1.8% pre. But every direct AI/semis/index long is at or under its 200-day (QQQ -0.54 ATR, XLK -0.55, GOOGL -4.53, MU -0.51, NVDA -3.85, AVGO -0.18, ORCL -4.58) and TSLA sits at +0.45, so D28 blocks chasing the gap; a bounce in a downtrend is not a long. AMZN is the only name in the universe passing all pre-market filters (+1.8% at 272.62, close 267.74 above 20-day 257.13 and 20>50, 2.81 ATR above the 200-day 244.91, $12.9B ADV) on a real dated catalyst, but a 2.5R target is 285-305 vs a 52-week closing high of 284.02: only a 0.5 ATR stop (1.8%, inside the noise of a gap-up) makes it reachable, so no idea was submitted and AMZN is handed to the 09:50 opening-range run instead. Book: ACN 64, AMGN 33, DIS 132, XLF 263, cash 38,638.44; equity 98,696.79 at pre-market marks (broker prior-close mark 98,715.15). Rule plan: the D26 day-1 loser test fires on ACN and AMGN (both below entry and below the 5-day) and the ETF sleeve wants XLF rebalanced from 15% to 20%.",
+   "invalidation": "The two core closes are invalid if the RO judges that a pre-open quote is not the session close (the sleeve's test belongs to the 15:20 plan, and then the D26 stops ACN 223.59 / AMGN 435.05 / XLF 55.51 stand). The XLF add is an opening ticket and needs the owner's approvals.json for 19 Nov. Dip sleeve stops taking entries if SPY closes under its 200-day (730.02; pre-market 737.59). DIS catalyst dies at 118.31; the AMZN opening-range idea dies if it loses 268 on the open. Hawkish FOMC minutes (18 Nov) are the main risk to the AI gap holding.",
+   "changes": "Bars: seed-bars (through 16 Nov) then yfinance fetch -> 164/164 symbols last 2026-11-18 (check-data clean, missing none). Account: sim_trade_cash_info + sim_trade_position_list -> ingest-account, cash 38,638.44, equity 98,715.15, 4 positions (XLF 263, DIS 132, AMGN 33, ACN 64); account-check ok. Snapshot: quote_market_snapshot 164 codes at 08:47 ET -> ingest-snapshot. Calendar: quote_trading_days 16 Nov-31 Dec -> ingest-calendar (26 Nov closed, 27 Nov and 24 Dec MORNING). Events: 19 Nov (ANT first trade; WMT Q3 beat+raise -1.3% pre; WSM Q3 -7.2% pre; Philly Fed, leading indicators, claims 203K) and 20 Nov. Data caveat: a pre-open moomoo snapshot carries the PRIOR session's open/high/low/last, and using it as a 19 Nov bar duplicated 18 Nov - the duplicate made the entry-day high count as a post-entry high water, armed the +0.5 ATR breakeven and fired three false stop hits (ACN/AMGN/XLF). I rebuilt state/snapshot.json's per-symbol bar from the pre_price/pre_high/pre_low/pre_volume fields (pre-market mark) and re-ran plan, which removed the false stop hits. Ideas: 0 submitted, 0 scored, 0 catalyst tickets - AMZN/NVDA/CRM/GOOGL/WSM all rejected with reasons in state/watchlist_notes.json. Plan: 2 core closes (ACN SELL 64 @226.90, AMGN SELL 33 @443.29) + XLF BUY 85 @56.64 rebalance (needs owner approval). Stopped for the RO: state/state.json carries 1 ATR stops (223.59/435.05/55.51) while the 18 Nov plan printed 200-day-based levels (207.151/411.72/53.48); the plan/guard should use one set."
+  },
+  {
+   "day": "2026-11-19",
+   "role": "strategist",
+   "thesis": "Closing 16:00 ET: restored all 164 bar series to 2026-11-19 (seed + broker quote_history_kline merge). Live broker read shows the contest account is now FLAT (all names qty 0, mv 0) at equity $107,910.25 cash - the 132-share DIS holding and the owner's other names (ANT/SPCX/PLTR/NVDA/AMGN/ACN/AMD/XLF) are closed, so the brief's 'DIS 132 + foreign working sell' is superseded and no DIS sell is planned. Broad risk-off close (SPY 715.87 -1.80%, QQQ -2.12%, IWM -2.19%, XLY -2.81%); SPY sits below its 200-day so the core dip sleeve takes NO new entries - plan and ideas both produced 0 tickets. Three regime-gated manual-review candidates staged for Fri 20 Nov premarket (XLV, ABBV, ACN) - mean-reversion dips in 200-day uptrends, 1-ATR stop / 2-ATR target = 2:1, well under the 25% cap.",
+   "invalidation": "Regime gate: any new long is void while SPY is below its 200-day average; each suggestion invalidates on a close below its 1-ATR stop or a lower low on Friday's opening range. Contest account must stay the only book (no practice-account trades).",
+   "changes": "Refresh: 164/164 bars last=2026-11-19 (check-data green); account re-ingested live (flat, cash 107,910.25, equity 107,910.25); snapshot re-ingested 165 symbols for 2026-11-19. Ran ideas (0 scored) and plan (0 tickets, 0 weights). WARN: engine state.mr still carries an orphaned AMGN stock_dip entry after the position closed - plan already lists it as dropped from pending_mr_state, but status/guard may still see it; Risk Officer should reconcile before the next guard. Per owner rule no trades placed today; nothing executes tonight."
   }
  ],
  "agents": {
   "owner": {
-   "ts": "2026-11-17T07:50:53+00:00",
-   "what": "account bind reset: 1506464 -> 5829963"
+   "ts": "2026-11-19T20:15:24+00:00",
+   "what": "do not reconcile the dashboard off stale account.json again: the 15:11 read is the source of truth, equity $107,442.66."
   },
   "strategist": {
    "ts": "2026-11-19T23:07:32+00:00",
    "what": "decisions"
   },
   "risk-officer": {
-   "ts": "2026-11-18T19:17:39+00:00",
-   "what": "no_action"
+   "ts": "2026-11-19T20:18:14+00:00",
+   "what": "moomoo link down: sim_trade_cash_info MCP error -32603 after 15:10:40 ET"
   },
   "orchestrator": {
-   "ts": "2026-11-20T00:46:56+00:00",
+   "ts": "2026-11-20T00:48:15+00:00",
    "what": "equity"
   },
   "risk": {
@@ -2052,6 +2084,21 @@
    "day": "2026-11-18",
    "equity": 99136.06,
    "benchmark": 730.22
+  },
+  {
+   "day": "2026-11-19",
+   "equity": 107461.14,
+   "benchmark": 715.87
+  },
+  {
+   "day": "2026-11-19",
+   "equity": 107461.14,
+   "benchmark": 715.87
+  },
+  {
+   "day": "2026-11-19",
+   "equity": 107910.25,
+   "benchmark": 715.87
   },
   {
    "day": "2026-11-19",
