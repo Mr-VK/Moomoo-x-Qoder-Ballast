@@ -1,22 +1,16 @@
 {
-  "day": "2026-11-19",
-  "equity": 98960.24,
+  "day": "2026-11-20",
+  "equity": 108120.1,
   "mode": "normal",
-  "risk_notes": [
-    "planned on an earlier session but never filled, so dropped from the book: ACN"
-  ],
+  "risk_notes": [],
   "weights": {},
-  "reasons": {
-    "AMGN": "stock_dip exit: loser on day 1: below entry 446.77 and below the 5-day, so it would likely lose again",
-    "XLF": "etf_dip exit: loser on day 1: below entry 56.51 and below the 5-day, so it would likely lose again"
-  },
+  "reasons": {},
   "diagnostics": {
     "mode": "normal",
     "trend_candidates": [],
     "unscaled_portfolio_vol": 0.0,
     "regime_notes": [
-      "SPY below 200-day average: risk x1.0",
-      "event next session (Anthropic (ANT) second trading day; no dated US data on the moomoo calendar; Black Friday week retail flow begins (Cyber Week 24-30 Nov per Salesforce).): risk x1.0"
+      "SPY below 200-day average: risk x1.0"
     ],
     "risk_scale": 1.0,
     "gross_risk": 0,
@@ -24,28 +18,7 @@
   },
   "playbooks": {},
   "missing_data": [],
-  "pending_mr_state": {
-    "AMGN": {
-      "sleeve": "stock_dip",
-      "entry_date": "2026-11-18",
-      "entry_price": 446.838,
-      "atr": 11.0373,
-      "stop_price": 435.05,
-      "high_water": 447.17,
-      "playbook": "pullback_bounce",
-      "low_water": 435.48
-    },
-    "XLF": {
-      "sleeve": "etf_dip",
-      "entry_date": "2026-11-18",
-      "entry_price": 56.505,
-      "atr": 0.872,
-      "stop_price": 55.51,
-      "high_water": 56.635,
-      "playbook": "pullback_bounce",
-      "low_water": 55.3
-    }
-  },
+  "pending_mr_state": {},
   "thesis": "Liquid large/mid caps in a 200-day uptrend that just had a sharp RSI(2) pullback tend to bounce; up to 6 positions (stocks and ETFs), 25% ceiling each, idle money in cash. No new entries while SPY is below its 200-day average.",
   "invalidation": "Per trade: stop just under the 200-day (or 3 ATR below entry), half banked at +1.5 ATR, the runner trailed 1 ATR behind the high, the next-session loser cut, 2 sessions if flat, a 5-session winner cap. Sleeve: SPY below its 200-day average."
 }

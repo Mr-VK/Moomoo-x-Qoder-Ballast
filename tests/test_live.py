@@ -125,6 +125,23 @@ def test_equity_counts_cash_frozen_against_working_orders():
     assert round(live.equity_of(acct, {"CRM": 197.63}), 2) == round(17_380.28 + 29_222.51 + 75 * 197.63, 2)
 
 
+def test_a_short_and_working_orders_do_not_double_count_cash(cfg, state_dir, tmp_path):
+    """20 Nov: NVDA long 100, TSLA short -35 and four working orders. moomoo's `balance` is available cash,
+    `hold` only covers the working orders and 160% of the short is frozen out of neither, so adding `hold`
+    on top of an all-in cash figure invented a +$43k gain."""
+    from ballast import live
+    (tmp_path / "cash.json").write_text(json.dumps({"data": {
+        "balance": "42920.696", "hold": "43278.96", "long_mv": "14070", "mv": "1086.575",
+        "short_mv": "-12983.425", "total_asset": "108059.711"}}))
+    (tmp_path / "pos.json").write_text(json.dumps({"data": [
+        {"symbol": "NVDA", "qty": "100", "cur_price": "140.702", "pstn_type": 0},
+        {"symbol": "TSLA", "qty": "-35", "cur_price": "370.86", "pstn_type": 1}]}))
+    acct = live.ingest_account(cfg, tmp_path / "cash.json", tmp_path / "pos.json")
+    assert abs(acct["equity"] - 108_059.71) < 1.0
+    assert abs(acct["frozen_cash"] - 64_049.1) < 5
+    assert abs(live.equity_of(acct, acct["prices"]) - acct["equity"]) < 5.0
+
+
 def test_ingesting_a_sale_the_desk_did_not_make_drops_the_guided_position(cfg, state_dir, tmp_path):
     from ballast import live, store
     store.write("guided.json", {"AMZN": {"qty": 46, "entry": 257.29, "opened": "2026-11-17", "status": "open"}})
@@ -158,8 +175,8 @@ def test_an_opening_ticket_needs_the_owner_in_approvals(cfg, bars, state_dir, tm
 
 def test_short_collateral_is_not_double_counted_in_equity(cfg, state_dir, tmp_path):
     from ballast import live, store
-    # 20 Nov bug: with a short, cash is reconstructed from total_asset, so adding the frozen
-    # short collateral again inflated equity by exactly frozen_cash (149,642 vs 107,997).
+    # 20 Nov bug: with a short, adding the frozen short collateral on top of the broker's
+    # all-in cash inflated equity by exactly frozen_cash (149,642 vs 107,997).
     (tmp_path / "cash.json").write_text(json.dumps(
         {"data": {"balance": "58626.76", "total_asset": "107997.63", "hold": "41644.97"}}))
     (tmp_path / "pos.json").write_text(json.dumps(
@@ -167,4 +184,5 @@ def test_short_collateral_is_not_double_counted_in_equity(cfg, state_dir, tmp_pa
     live.ingest_account(cfg, tmp_path / "cash.json", tmp_path / "pos.json")
     acct = store.read("account.json", {})
     assert round(acct["equity"], 2) == 107997.63
-    assert round(acct["cash"], 2) == round(107997.63 + 35 * 365, 2)
+    identity = acct["cash"] + acct["frozen_cash"] + acct["long_mv"] + acct["short_mv"]
+    assert abs(identity - acct["equity"]) < 0.05

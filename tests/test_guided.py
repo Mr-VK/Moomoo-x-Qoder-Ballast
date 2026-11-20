@@ -46,6 +46,16 @@ def test_core_positions_leave_the_guided_book_alone(cfg, state_dir):
     assert "SPY" not in hold and hold["MSFT"] == 10
 
 
+def test_core_positions_leave_owner_hand_trades_alone(cfg, state_dir):
+    """20 Nov: the owner hand-bought 100 NVDA, a core-universe name, and plan read it as a zero-target core
+    position and wrote a SELL 100 exit ticket. Owner trades are recorded and marked, never exited."""
+    store.write("owner_book.json", {"NVDA": {"qty": 100, "entry": 139.0, "opened": "2026-11-20",
+                                             "note": "owner hand trade"}})
+    acct = {"cash": 43000.0, "positions": {"NVDA": 100, "MSFT": 10}, "prices": {"NVDA": 140.7, "MSFT": 520.0}}
+    hold = live.core_positions(cfg, acct)
+    assert "NVDA" not in hold and hold["MSFT"] == 10
+
+
 def test_reconcile_drops_a_closed_position_only(state_dir):
     put()
     store.write("guided.json", {"SPY": {**guided.book()["SPY"]},

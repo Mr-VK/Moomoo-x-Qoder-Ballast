@@ -123,6 +123,7 @@ Security and contest constraints that remain in force:
 | D14 | Confirm Pro credits and model IDs; target <= 1,350 | Pro, cheap/standard tiers |
 | D10 | Dashboard hosting: public `BallastStatus` repo + Qoder Sites/GH Pages, or private session files | public mirror implemented; owner adds `STATUS_MIRROR_TOKEN` and enables Pages |
 | D15 | Contest account ID/title/equity | no contest trading until bound |
+| D39 | **20 Nov: approve today's 3 suggestions** — WMT long 200 sh @127.60 (stop 124.73, target 130.47, score 94); INTU short 95 @281.50 (needs a live re-price after 09:30, risk officer veto: squeeze/collateral/3rd-slot); XLP long 297 @90.75 (risk officer holds it behind WMT — 30% catalyst cap). Detail in `reports/suggestions/2026-11-20-pre-market.md`. Approve by putting the symbols in `state/approvals.json` for 2026-11-20 | no orders today (`require_owner_approval`) |
 
 ## 4. Questions and blockers
 
@@ -511,3 +512,135 @@ manually between runs (19 Nov: ANT day-1 IPO, PLTR, two SPCX round trips, NVDA 1
   has `qty_avbl` 0, so a duplicate could open a short.
 - Entries still need `state/approvals.json` for the session (`execution.require_owner_approval`). Sells never
   wait. The desk proposes; the owner approves.
+
+### 2026-11-20T13:58Z strategist (pre-market run 08:45 ET)
+- Did: MCP-first refresh into `raw/` (quotes 96 names, cash, positions, 30 kline files) then
+  `ingest-account` / `ingest-snapshot` / `ingest-bars` / `ingest-calendar`; `check-data` 164 files present,
+  0 missing, 30 fresh to 2026-11-19 and 134 still at 2026-11-16 (excluded from trade ideas); `account-check
+  --require-contest` ok:true. Scored three ideas with `python -m ballast ideas` (WMT 94, INTU 86, XLP 84 —
+  none padded, no override needed), wrote `state/owner_suggestions.json` and
+  `reports/suggestions/2026-11-20-pre-market.md`, ran `python -m ballast plan` (no core tickets), `put-scan`
+  and `watchlist`, and filled `state/events.json` + `state/watchlist_notes.json` for 2026-11-20.
+  **No orders placed, no approvals.json / override.json written.**
+- Found: flat desk book on 5829963 — cash 79,005.27, equity 107,910.25, **0 positions**, and 28,904.98 frozen
+  under the owner's own working orders (TQQQ buy 140@45, ANT buy 100@87, NVDA buy 100@139, SPCX sell 120@135,
+  TSLA sell 35@370). Those five symbols are excluded from every desk idea. Tape is a risk-off AI unwind: SPY
+  708.91 pre (-1.0%, 0.88 ATR below its 200-day), QQQ -1.9% pre, VIX >30, Dec hike odds 98.5%; INTU -9.4% on a
+  guide cut and AMD/MU/META/ORCL -3.7 to -6.2% pre, while staples are bid (WMT +1.4%, COST +1.35%, XLP +1.2%).
+  `plan` returned `tickets: []` — correct, the dip sleeve cannot open while SPY is under its 200-day.
+- Next: orchestrator commits `state/owner_suggestions.json`, the suggestion report, `state/events.json`,
+  `state/watchlist_notes.json` and this note. **The three suggestions await the owner's manual approval**;
+  `execution.require_owner_approval` is true so nothing moves until he reviews `state/catalyst_tickets.json`.
+  The catalyst sleeve caps gross at 30% of equity, so at full size only ~1 of the 3 fits — rank WMT > INTU >
+  XLP, or trim to ~10% each (84 / 38 / 119 sh).
+- Blocked: nothing. Caveats: 134 symbols (incl. T, TJX, SCHW, NEE, SAIA, GGG, BURL) have stale 11-16 bars and
+  `put-scan` lists them off that old data — do not trade them; the moomoo US economic calendar had no dated
+  entry for 20 Nov, so UMich final at 10:00 ET comes from the news wrap only.
+- Evidence: `raw/quotes_20261120_0845.json`, `raw/cash_20261120_0845.json`,
+  `raw/positions_20261120_0845.json`, `raw/calendar_20261120.json`, `raw/<SYM>_klines_20261120.json` (30);
+  `state/account.json` as_of 13:49:19Z; `state/snapshot.json` `_day` 2026-11-20, 96 names;
+  `state/catalyst_tickets.json` (WMT 211 @127.60 / INTU 95 @281.50 / XLP 297 @90.75);
+  `state/journal/ideas.jsonl` score rows; `state/plan.json` day 2026-11-20.
+
+### 2026-11-20T13:58Z risk-officer (pre-market risk check, 08:55 ET)
+- Did: ran `account-check --require-contest` (ok:true), `check-data` (164 present, 0 missing) and
+  `python -m ballast risk-check` on the three owner-review catalyst tickets. Re-computed ATR10, SMA20/50/200,
+  RSI(2) and 20-day dollar volume from `data/bars` for WMT, INTU, XLP and SPY instead of trusting the ticket
+  fields. **No orders placed, no `approvals.json`, no config edit, no commit.**
+- Found (risk-check): `approved.json` **[]** — `execution.require_owner_approval` is true and there is no
+  `state/approvals.json` for 2026-11-20. WMT 211 @127.60 is in `held_orders.json` (only ticket under the 30%
+  catalyst gross cap). **INTU rejected**: "entry 281.5 more than 3% from last 310.02". **XLP rejected**:
+  "catalyst gross would exceed 30%". Mode normal, day P&L 0.00%, drawdown 0.00%, equity 107,910.25 matches
+  `plan.json`, 0 positions, 0 core tickets.
+- Found (independent vet): bars fresh to 2026-11-19 for all three; WMT +2.57 ATR above its 200-day (3.11 ATR
+  at the 127.60 entry), XLP +3.56 (4.12 at 90.75), INTU -2.61 (short side, gate N/A); SPY -0.88 ATR → dip
+  sleeve correctly out. Every ticket is inside 25% on paper (24.95 / 24.78 / 24.98%), 0% in `us_large_beta`,
+  2 stocks + 1 ETF, 74.8% combined gross, 1.61% open catalyst risk. But: (1) all three at full size is
+  **74.8% catalyst gross vs the 30% cap**, and the sleeve's `max_open: 2` rejects a third name **at any
+  size**, so the Strategist's "~10% each fits all three" fallback is not compliant; (2) WMT at 24.95% has
+  0.05% ceiling headroom — a 0.2% equity drop puts it over the owner's 25% rule; (3) INTU's short freezes
+  ~160% collateral (~$42.8k) of the $79.0k free cash for $655 of risk, and `catalyst.check` does not model
+  that at all; (4) INTU's 0.75R **is** allowed (config `catalyst.min_reward_risk: 0.6`, D37) — the 2.0 floor
+  still printed in the risk skill table is stale; (5) `prices_now` ignores the snapshot's pre-market `pre`
+  field, so an intraday ticket priced off the gap is compared with the 19 Nov close; (6) WMT+XLP at full
+  size ($53,876) cannot be funded with the owner's three working buy orders ($28,905) out of $79,005 free
+  cash — the pair would end below the 5% floor.
+- Recommendation: **approve WMT only, shrunk 211 → 200 sh** @127.60 ($25,520, 23.65% eq, $574 / 0.53% at
+  risk, stop 124.73, target 130.47, R:R 1.0). **Veto INTU** (unplaceable price band; 160% collateral on an
+  RSI2 8.6 squeeze; thinnest reward). **Hold/veto XLP** for today (30% cap eats it after WMT; same
+  defensive-rotation factor as WMT; cash test fails at full size). Compliant alternative if the owner wants
+  the stock/ETF mix: WMT 140 sh + XLP 148 sh = 29.0% gross, 0.59% open risk.
+- Next: owner decides in `state/owner_suggestions.json` / `state/held_orders.json`; the Strategist re-emits
+  tickets at the approved sizes (risk-check consumed `catalyst_tickets.json` — it is `[]` now), risk-check
+  re-runs, then the Executor places. Any WMT ticket needs a second approval for its stop exit (D37).
+- Blocked: nothing to trade — `state/approvals.json` absent, so every desk ticket is held by design.
+- Evidence: `state/approved.json` [], `state/rejected.json` (INTU, XLP, WMT-held), `state/held_orders.json`,
+  `state/journal/orders.jsonl` rows at 13:55:04Z, `state/journal/notes.jsonl` risk row,
+  `state/owner_suggestions.json`, indicators recomputed from `data/bars/{WMT,INTU,XLP,SPY}.csv`.
+
+### 2026-11-20T15:05Z strategist (opening run, 10:05 ET)
+- Did: refreshed account/cash/positions from moomoo (09:50 and 10:05 ET pulls), snapshot (163 names, `_day`
+  2026-11-20), bars through 2026-11-19 for 25 names (SPY, QQQ, IWM, DIA, XLP, XLV, XLK, XLF, XLU, XLI, XLY,
+  XLE, WMT, INTU, COST, PEP, GILD, HD, LOW, UBER, TJX, UNH, MRK, CASY, NOW), calendar/events and news for
+  the opening; wrote `state/owner_book.json` for the owner's hand trades; re-scored three opening ideas with
+  `python -m ballast ideas` (WMT 94, XLP 94, HD 94 — nothing padded, no override), ran `risk-check`
+  (WMT held, XLP+HD rejected on the 30% catalyst gross cap), `plan` (`tickets: []`) and `watchlist`; rewrote
+  `state/owner_suggestions.json` and added `reports/suggestions/2026-11-20-opening.md`. **No orders placed, no
+  `approvals.json`, no `override.json`, no config edit, no commit.**
+- Found (book): the pre-market "flat book" is stale. At 10:05 ET equity **108,120.10**, cash 76,229.88, one
+  position: the owner's **TSLA short −35 @370.425** (resting buy 35 @365, `qty_avbl 0`); frozen 44,949.77 =
+  24,059.01 under the owner's working buys (TQQQ 240 @47, TSLA 35 @365) + 20,890.76 of 160% short collateral.
+  The owner also hand-bought NVDA 100 @139 and sold it 100 @142 at 10:00 (+$300 booked by him — flat now), and
+  has working sells ANT 120 @95 / SPCX 150 @134 (his earlier SPCX sell 120 @135, SPCX buy 120 @128 and ANT buy
+  100 @87 are cancelled). **NVDA/TSLA/TQQQ/ANT/SPCX excluded from every desk proposal.**
+- Found (two code bugs, both fixed): (1) `ingest_account` added moomoo's `hold` on top of an all-in cash figure
+  with a short open, producing a phantom **$151,338.67 equity vs the broker's 108,059.71**; `frozen_cash` is
+  now reconciled off `total_asset` and equity anchors on `total_asset` (regression test added). (2) `plan`
+  read the owner's hand-bought NVDA (a core-universe name absent from catalyst/guided books) as a zero-target
+  core position and wrote a **SELL 100 @140.63 exit ticket**; `core_positions()` now subtracts
+  `owner_book.json` the way report.py already does ("owner: the desk records and marks it, never exits it"),
+  with a test. `python -m pytest -q` → **121 passed**.
+- Found (tape/ideas): risk-off semis unwind funded a defensive rotation — NVDA −2.7% at 142.11 on a new
+  52-week low (138.84), MU/AMD −5–6%, QQQ −0.4%, while DIA +1.0%, XLP +1.6%, XLV +1.3%. WMT (FY27 Q3 beat,
+  OR 127.22–129.80), XLP (opening-range break 90.80–91.57) and HD (FY26 Q3 beat, OR 339.26–346.90) all score
+  94 with stops 0.64–0.88 ATR, but each sizes to ~25% of equity so the **30% catalyst cap ($32,436) admits
+  one**: WMT is in `held_orders.json` (209 @129.30, stop 127.10, target 131.50); XLP (295 @91.60) and HD
+  (78 @344.50) are rejected on the cap. The pre-market INTU short (281.50) is **dead** — it opened 284.34,
+  never traded the entry and reversed to 298.12.
+- Next: the owner reviews `state/owner_suggestions.json` / `reports/suggestions/2026-11-20-opening.md`; on
+  approval the WMT ticket must be re-emitted (risk-check consumed `catalyst_tickets.json` → `[]`) and pass a
+  fresh risk-check before the Executor places it. If he wants two or three names, trim to ~15% each: WMT 125 +
+  XLP 177 + HD 47 = 30.0% gross, ~$0.9k at risk. `plan` has no core entries while SPY sits ~1.4 ATR under its
+  200-day; `watchlist` arms GM/ITT/DE (RSI2 <10) but dip entries stay paused until SPY recovers.
+- Blocked: nothing stale for the names acted on. Caveats: 139 universe symbols still carry 2026-11-16 bars
+  (`data/` is gitignored, `seed-bars` seeds through 11-16) — not tradeable off this plan; `snapshot.json`
+  prices are the 09:51 ET pull (the 10:06 quotes are in this note and the report).
+- Evidence: `raw/cash_20261120_1005.json`, `raw/positions_20261120_1005.json`, `raw/quotes_20261120_0951.json`,
+  `raw/<SYM>_klines_20261120.json` (25); `state/account.json` as_of 15:01:07Z; `state/owner_book.json`;
+  `state/held_orders.json` (WMT 209), `state/rejected.json` (XLP, HD, WMT-held), `state/approved.json` [],
+  `state/catalyst_tickets.json` [], `state/tickets.json` [], `state/watchlist.json`;
+  `state/journal/ideas.jsonl` (three 94 rows at 15:02Z); `state/journal/notes.jsonl` 15:02:56Z strategist row.
+
+### 2026-11-20T15:05Z risk officer (opening chain, 10:10 ET)
+- Did: `account-check --require-contest` (ok, paper contest 5829963) and `risk-check` against the empty
+  `tickets.json`/`catalyst_tickets.json` — nothing to approve, `approved.json` `[]`. Independently re-read the
+  paper account (cash, positions, today's order history) and recomputed WMT/SPY/XLP/HD indicators from
+  `data/bars` rather than trusting ticket fields; judged WMT as a proposal only. No guard run, no orders.
+- Found: broker at 10:10 ET cash 76,290.36, short MV -13,014.23, total_asset 108,157.90 vs `account.json`
+  108,120.10 (+0.035%), so the journal/account/broker agree; TSLA -35 matches `owner_book.json` and the NVDA
+  100@139→100@142 in/out matches orders 3313723/3314118; four working orders (ANT 120@95, SPCX 150@134,
+  TSLA 35@365, TQQQ 240@47) match `hold` 24,059.01; the other 20,823 of the frozen bucket is the 160% TSLA
+  short collateral. WMT 209 @129.30 / stop 127.10 / target 131.50 (score 94) passes score, R:R 1.0 (band
+  0.6-1.5), stop 0.88 ATR (band 0.5-1.5), location 3.97 ATR above the 200-day (118.99), 24.99% of equity vs the
+  30% catalyst gross cap and leaves 45.6% cash — but it is **held**: there is no `state/approvals.json` for
+  2026-11-20. Also 209 sh is 24.985% at its limit and **25.045% at the 129.61 mark** (only $16 of headroom at
+  the limit), so on approval it should be re-emitted at **200 sh** (23.97%). XLP (295 @91.60) and HD (78 @344.50)
+  stay rejected on the 30% catalyst gross cap. SPY 716.15 is 1.24 ATR under its 200-day, so no core entries.
+- Next: owner writes `state/approvals.json` `{"day": "2026-11-20", "symbols": ["WMT"]}` if he wants the trade;
+  the ticket must be re-emitted at <= 200 sh, pass a fresh risk-check, then the Executor places it (limit
+  129.30 is 0.24% under the last, so it would rest until a pullback).
+- Blocked: nothing approvable today — the owner gate is closed, so `approved.json` stays `[]` and the Executor
+  has nothing to place.
+- Evidence: `state/approved.json` [], `state/rejected.json` (XLP, HD, WMT-held + re-check notes),
+  `state/held_orders.json` (WMT 209 + `risk_review`), `state/journal/notes.jsonl` risk row, broker reads
+  5829963 (cash/positions/orders at 10:04-10:10 ET), quotes WMT 129.61 / SPY 716.15 / XLP 91.52 / HD 344.93.

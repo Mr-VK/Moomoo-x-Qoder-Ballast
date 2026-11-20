@@ -1,70 +1,75 @@
 {
- "day": "2026-11-19",
+ "day": "2026-11-20",
  "notes": [
   {
-   "symbol": "ACN",
-   "playbook": "pullback_bounce",
-   "why": "HELD core 64 @231.783 (18 Nov). In-session print 220.62 (-3.02%, low 218.705) is THROUGH the 1-ATR stop 223.59 and below entry and the 5-day 242.98, so both the stop and the D26 day-1 loser cut now fire on a real session print. Plan ticket: SELL 64 LIMIT 220.51. No top-up."
-  },
-  {
-   "symbol": "AMGN",
-   "playbook": "pullback_bounce",
-   "why": "HELD core 33 @446.774. 437.53 (-1.43%) is below entry and the 5-day 459.37; the 1-ATR stop 435.05 held by 0.43 (low 435.48). D26 day-1 loser cut due on a real print. Plan ticket: SELL 33 LIMIT 437.31."
-  },
-  {
-   "symbol": "XLF",
-   "playbook": "pullback_bounce",
-   "why": "HELD etf_dip 263 @56.505. 55.91 (-0.90%, low 55.87) is below entry and the 5-day 57.71; stop 55.51 intact. Same D26 day-1 loser rule applies, so the plan emitted SELL 263 LIMIT 55.88. This is a third cut the pre-market chain did not list (its XLF ticket was a BUY 85 rebalance)."
-  },
-  {
-   "symbol": "DIS",
-   "playbook": "catalyst_momentum",
-   "why": "HELD catalyst 132 @121.92, last 121.99, stop 118.31 / target 131.40 both intact, high water 122.88; +1R breakeven 125.53 not reached. Guard owns it. No add."
-  },
-  {
-   "symbol": "AMZN",
-   "playbook": "opening_range_break",
-   "why": "Opening range 09:30-09:45 (1-min MCP): 270.50-271.44. Price broke BELOW the range low and sits 269.3-269.8 (+0.76% on the day) - a breakdown, not a breakout; the ANT catalyst is bullish so a short has no bearish reason, and a long needs a 285-305 target that a fading tape will not reach. Rejected, no idea."
-  },
-  {
    "symbol": "WMT",
-   "playbook": "gap_fill_fade",
-   "why": "Q3 beat + FY raise, yet 125.82 (-1.21%). 1-min bars: opened 125.435, high 126.22 at 09:36, then made new session lows (124.27 at 10:37) - it never stalled, so a fade toward the 127.36 prior close is not a setup. Data caveat: the moomoo snapshot prints open/low 123.29 while the 1-min klines never trade there; conflicting prints are a no-trade, and the snapshot is not used for today's bar."
-  },
-  {
-   "symbol": "WSM",
-   "playbook": "gap_fill_fade",
-   "why": "Q3 out, 234.50 (-9.84%), opening 245.2 high 247.22 and still making session lows - a trend day, no first-30-minute stall, and a put here is chasing a 10% move (RSI(2) 82 into the print had the close above its 20-day, so failed_rally_put did not qualify at the close). No trade."
-  },
-  {
-   "symbol": "QQQ",
    "playbook": "catalyst_momentum",
-   "why": "The AI gap faded: QQQ 675.3 high -> 662.24, MU 760 -> 727.22, NVDA 158.13 -> 153.27, SPY 739.9 -> 729.68. Direct AI/semis longs sit at or under their 200-day (D28 hard gate) and there is no bearish dated catalyst for a short. No trade."
+   "why": "SUGGESTION 1 (score 94). FY27 Q3 beat 19 Nov (rev 188.8B +5.2%, adj EPS 0.65 vs 0.62, FY guide raised), closed -1.0% on the risk-off tape, now +1.4% pre (127.81 vs 126.04) with staples leading. Entry 127.60, stop 124.73 (1.0 ATR), target 130.47 (1R), 211 sh = 24.9% eq, risk $606. Entry 3.2 ATR above the 200-day (118.67)."
+  },
+  {
+   "symbol": "INTU",
+   "playbook": "catalyst_momentum",
+   "why": "SUGGESTION 2 (score 86). FY revenue guide cut + Mailchimp sale; -9.4% pre (280.99 vs 310.02), below the 20/50/200-day. Sell the bounce at 281.50, stop 288.40 (0.5 ATR), bank 276.33 (0.75R), 95 sh = 24.8% eq, risk $656. Intraday only, flat by 15:10 ET."
+  },
+  {
+   "symbol": "XLP",
+   "playbook": "catalyst_momentum",
+   "why": "SUGGESTION 3 (score 84). Defensive rotation, ETF so no stock slot: +1.16% on 19 Nov, pre 90.90, 4.1 ATR above the 200-day (84.20). Entry 90.75, stop 89.16 (1.1 ATR), target 92.34 (1R), 297 sh = 25.0% eq, risk $472."
   },
   {
    "symbol": "XLV",
-   "playbook": "pullback_bounce",
-   "why": "Still an eligible RSI(2) dip (-1.93% today, 13.4 ATR above its 200-day), but the plan cuts three positions in this run and the cut latch blocks new core risk (strategy.py: `cuts and not entries_after_cut` skips entries). Config's entries_after_cut false reads as 'no entries on a cut session', which matches D28; the comment above the setting says the opposite and should be fixed by the owner."
+   "playbook": "catalyst_momentum",
+   "why": "WATCH. +0.57% on 19 Nov but below the 20-day (184.35) and inside the 200-day uptrend; no dated catalyst today. Would need a fresh headline and a reclaim of the 20-day."
+  },
+  {
+   "symbol": "GILD",
+   "playbook": "catalyst_momentum",
+   "why": "WATCH. +1.44% on 19 Nov, close 166.53 basically at the 20-day (166.24), 1.0% above the 50-day; no dated catalyst. A clean pullback-bounce name if SPY were above its 200-day."
+  },
+  {
+   "symbol": "COST",
+   "playbook": "catalyst_momentum",
+   "why": "WATCH. +1.35% on 19 Nov, 1108.56 pre (+1.3%), 6.2 ATR above the 200-day: strongest staple but no dated catalyst and a wide 19.2 ATR; a $1,100 share price makes sizing coarse."
+  },
+  {
+   "symbol": "PEP",
+   "playbook": "catalyst_momentum",
+   "why": "WATCH. +1.63% on 19 Nov but 139.00 is under the 200-day (143.54): bounce inside a downtrend, fails the long gate."
+  },
+  {
+   "symbol": "SBUX",
+   "playbook": "catalyst_momentum",
+   "why": "WATCH. +1.44% on 19 Nov, 104.47 just under the 20-day (105.38) and above the 50-day; no dated catalyst."
+  },
+  {
+   "symbol": "META",
+   "playbook": "failed_rally_put",
+   "why": "WATCH short side. -4.03% pre, 596.22 below the 20-day 624.22 and the 200-day 628.68: failed rally, but the RSI(2) already reset so a put would be chasing after the gap. Revisit only on a weak bounce toward 620."
   },
   {
    "symbol": "AMD",
-   "why": "-7% to -9.5% on a Hunterbrook Media report on China ties; gap-up at 543 collapsed to 492 (15.9% range). Bearish catalyst in an uptrend - no playbook (short needs a downtrend)",
-   "playbook": "failed_rally_put"
+   "playbook": "failed_rally_put",
+   "why": "WATCH short side. -6.23% pre at ~459 vs 489.19 close; 14.5% above the 200-day (427.14) so still in a longer uptrend - a short into that is a counter-trend trade, not a desk setup."
+  },
+  {
+   "symbol": "MU",
+   "playbook": "failed_rally_put",
+   "why": "WATCH short side. -4.06% pre (690.44 close is already under the 200-day 769.70, the 20-day 808.61 and the 50-day 925.35) - a confirmed downtrend, but there is no dated catalyst today and the gap already happened, so a put here is chasing."
   },
   {
    "symbol": "UNH",
-   "why": "-5.5% today, -20.5% in 3 days: CMS Medicare Advantage fraud-audit proposal + Medicare-for-All push. Below the 200-day but the move is a fresh breakdown, not a weak bounce; buying puts at the low is chasing",
-   "playbook": "failed_rally_put"
+   "playbook": "failed_rally_put",
+   "why": "AVOID. 330.48 is 9.3% below the 200-day and 17.4% below the 20-day after a -2.4% session; that is a collapse, not a failed rally, and a put here is late."
   },
   {
-   "symbol": "NVDA",
-   "why": "Rallied +4.8% to 158.13 on the Anthropic/NVDA-beat follow-through, then round-tripped to 150.0 (-0.6%) after the WSJ $500bn financing-plan story and a Freedom Broker PT cut 305->230. Failed rally, but the book already holds 120 NVDA (unapproved) - a short here is a hedge, not a clean idea",
-   "playbook": "failed_rally_put"
+   "symbol": "T/TJX/SCHW/NEE/SAIA/GGG/BURL",
+   "playbook": "n/a",
+   "why": "EXCLUDED - stale bars (last 2026-11-16). put-scan listed them off old data; do not trade until bars are refreshed."
   },
   {
-   "symbol": "TTWO",
-   "why": "GTA VI launches today (Metacritic 99), opened 214.6, ran 225.6, now 216.7 - flat after a 7.8% range; momentum gone by midday",
-   "playbook": "catalyst_momentum"
+   "symbol": "NVDA/TSLA/TQQQ/ANT/SPCX",
+   "playbook": "n/a",
+   "why": "EXCLUDED - the owner has working orders here (NVDA buy 100@139, TSLA sell 35@370, TQQQ buy 140@45, ANT buy 100@87, SPCX sell 120@135). The desk never duplicates owner symbols or overrides working orders."
   }
  ]
 }

@@ -67,14 +67,15 @@ def book() -> dict:
 
 
 def core_positions(cfg: Cfg, acct: dict) -> dict[str, float]:
-    """Account positions that belong to the rule-based sleeves: catalyst and guided trades, and anything
-    outside the core universe (options, shorts, other tickers) are left alone by plan/risk-check/kill
-    tickets of the core."""
+    """Account positions that belong to the rule-based sleeves: catalyst, guided and owner hand trades, and
+    anything outside the core universe (options, shorts, other tickers) are left alone by
+    plan/risk-check/kill tickets of the core."""
     uni = set(symbols(cfg))
-    b, g = book(), guided.book()
+    b, g, o = book(), guided.book(), (store.read("owner_book.json", {}) or {})
     out = {}
     for s, q in acct["positions"].items():
-        q = q - max(0, (b.get(s) or {}).get("qty", 0)) - max(0, int((g.get(s) or {}).get("qty") or 0))
+        q = (q - max(0, (b.get(s) or {}).get("qty", 0)) - max(0, int((g.get(s) or {}).get("qty") or 0))
+             - max(0, int((o.get(s) or {}).get("qty") or 0)))
         if s in uni and q > 0:
             out[s] = q
     return out
@@ -559,15 +560,15 @@ def ingest_account(cfg: Cfg, cash_file: str | Path, positions_file: str | Path |
     long_mv = sum(q * prices.get(s, 0) * mult(s) for s, q in positions.items() if q > 0)
     short_mv = sum(q * prices.get(s, 0) * mult(s) for s, q in positions.items() if q < 0)
     total = cinfo.get("equity")
-    if short_mv < 0 and total:
-        # moomoo's `balance` is available cash: 160% of a short's market value is frozen out of it. Re-add
-        # that so the book's cash is real cash, and anchor equity on total_asset instead of a fabricated loss.
-        cash = float(total) - long_mv - short_mv
-    # With a short, cash was reconstructed from total_asset above; adding the frozen short
-    # collateral again would double-count it and inflate equity by exactly frozen_cash.
-    frozen = 0.0 if short_mv < 0 else float(cinfo.get("frozen_cash") or 0)
+    # moomoo's `balance` is available cash and `hold` only covers working orders: 160% of a short's market
+    # value is frozen out of `balance` and appears in neither field. Reconcile the frozen bucket against the
+    # broker's total_asset so the same cash is never counted twice (20 Nov: NVDA long + TSLA short with four
+    # working orders read as a fake +$43k gain when `hold` was added on top of an all-in cash figure).
+    frozen = float(cinfo.get("frozen_cash") or 0)
+    if total:
+        frozen = max(frozen, float(total) - cash - long_mv - short_mv)
     computed = cash + frozen + long_mv + short_mv
-    equity = computed if positions and all(prices.get(s) for s in positions) else (total or computed)
+    equity = float(total) if total else computed
     meta = store.account_meta()
     b = store.binding()
     meta = {**{k: b.get(k) for k in ("account_id", "market", "account_type", "title", "contest") if b.get(k) is not None},
@@ -575,7 +576,7 @@ def ingest_account(cfg: Cfg, cash_file: str | Path, positions_file: str | Path |
     start = store.start_equity(cfg) or equity
     acct = {**meta,
             "as_of": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-            "cash": round(cash, 2), "frozen_cash": round(float(cinfo.get("frozen_cash") or 0), 2),
+            "cash": round(cash, 2), "frozen_cash": round(frozen, 2),
             "positions": positions, "prices": prices,
             "long_mv": round(long_mv, 2), "short_mv": round(short_mv, 2),
             "cash_available": round(float(cinfo["cash"]), 2),
