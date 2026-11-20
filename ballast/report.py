@@ -254,7 +254,7 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
             row.setdefault("entry_reason", o.get("entry_reason"))
             row.setdefault("playbook", o.get("playbook"))
             row.setdefault("entry_at", o.get("entry_at"))
-        if o and o.get("entry") and row["sleeve"] not in ("guided", "catalyst"):
+        if o and o.get("entry") and row["sleeve"] not in ("guided", "catalyst", "owner"):
             row["entry"], row["entry_date"] = o["entry"], o.get("entry_day")
             row["unrealized"] = round((row["price"] - o["entry"]) * row["qty"], 2)
             row["unrealized_pct"] = round((row["price"] / o["entry"] - 1) * 100, 2)

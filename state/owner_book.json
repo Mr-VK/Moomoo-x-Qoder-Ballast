@@ -1,11 +1,11 @@
 {
   "TQQQ": {
     "qty": 340,
-    "entry": 44.7625,
+    "entry": 46.3235,
     "stop": null,
     "target": null,
     "opened": "2026-11-20",
-    "note": "owner hand trade (OWNER-TQQQ 240 @44.78 order 3313837, +100 @44.70 order 3314678; resting sell 340 @47.50 order 3314785); the desk records and marks it, never exits it"
+    "note": "owner hand trade: 240 @47.00 (order 3313746, filled 10:14:42 ET) + 100 @44.70 (order 3314678, filled 11:02:00 ET) = 340 @46.3235 blended, matches broker cost_price 46.323; resting sell 340 @47.50 (order 3314785). CORRECTED 20 Nov: prior entry 44.7625 cited order 3313837 @44.78 - that order does not exist in the broker's full 20 Nov order list for 5829963; cloud guard record was wrong. The desk records and marks it, never exits it"
   },
   "_closed": [
     {
@@ -16,7 +16,7 @@
       "realized": 189.88,
       "opened": "2026-11-20",
       "closed": "2026-11-20",
-      "note": "owner hand trade (OWNER-TSLA sell/short 35 @370.425, order 3313886) covered 35 @365 (order 3313886/#3313886 fam); booked here for audit only, never acted on by the desk"
+      "note": "owner hand trade: short 35 @370.425 (entry order 3313718) covered 35 @365 (order 3313886, owner re-priced 364->365); realized +189.88; booked for audit only, never acted on by the desk"
     },
     {
       "symbol": "NVDA",
@@ -28,5 +28,13 @@
       "closed": "2026-11-20",
       "note": "owner hand trade (OWNER-NVDA buy 100 @139, order 3313723) sold 100 @142 at 10:00 ET (order 3314118); booked here for audit only, never acted on by the desk"
     }
-  ]
+  ],
+  "PLTR": {
+    "qty": 100,
+    "entry": 146.0,
+    "stop": null,
+    "target": null,
+    "opened": "2026-11-20",
+    "note": "owner hand trade (BUY 100 PLTR @146, order 3314766, filled 11:28:27 ET); the desk records and marks it, never exits it"
+  }
 }
