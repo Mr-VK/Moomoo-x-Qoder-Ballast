@@ -1,0 +1,171 @@
+{
+  "day": "2026-11-20",
+  "sleeve": "owner",
+  "acc_id": "5829963",
+  "market": 100,
+  "account_title": "Moomoo x Qoder AI Paper Trading Agent Challenge",
+  "approval": "state/approvals.json (owner desk-chat tickets + his authoritative in-app edits)",
+  "absence_proof": {
+    "read_at_et": "2026-11-20T07:13:13-05:00",
+    "orders_today": [],
+    "positions": [],
+    "raw": "raw/owner_absence-2026-11-20.json"
+  },
+  "entries": [
+    {
+      "ticket_id": "2026-11-20-OWNER-TSLA",
+      "symbol": "US.TSLA",
+      "side": "SELL_SHORT",
+      "qty": 35,
+      "limit": 370.0,
+      "order_id": "3313718",
+      "status": "filled",
+      "broker_status": 4,
+      "cum_qty": 35,
+      "avg_fill": 370.425,
+      "filled_at_et": "2026-11-20T09:30:16-05:00",
+      "placed_at_et": "2026-11-20T07:13:50-05:00",
+      "raw_place_response": {"ret_code": 0, "ret_msg": "success", "data": {"order_id": "3313718"}},
+      "profit_lock": {"side": "BUY_BACK", "qty": 35, "limit": 364.0, "placed": true, "order_id": "3313886", "status": "filled", "avg_fill": 365.0, "filled_at_et": "2026-11-20T10:19:03-05:00", "note": "owner re-priced lock 364->365 in app; filled 35 @365"},
+      "closed": true,
+      "realized_pnl": 189.875
+    },
+    {
+      "ticket_id": "2026-11-20-OWNER-SPCX",
+      "symbol": "US.SPCX",
+      "side": "SELL_SHORT",
+      "qty": 120,
+      "limit": 135.0,
+      "order_id": "3313721",
+      "status": "cancelled_by_owner",
+      "broker_status": 5,
+      "cum_qty": 0,
+      "cancelled_at_et": "2026-11-20T09:37:29-05:00",
+      "placed_at_et": "2026-11-20T07:14:02-05:00",
+      "raw_place_response": {"ret_code": 0, "ret_msg": "success", "data": {"order_id": "3313721"}},
+      "profit_lock": {"placed": false, "reason": "owner cancelled the short; NO SPCX exit authorized - owner has not given an exit price"},
+      "owner_replacement": [
+        {"order_id": "3313965", "side": "BUY", "qty": 120, "limit": 128.0, "session": "extended", "status": "cancelled_by_owner", "cancelled_at_et": "2026-11-20T09:54:05-05:00", "cum_qty": 0},
+        {"order_id": "3314130", "side": "SELL_SHORT", "qty": 150, "limit": 131.0, "session": "extended", "status": "working", "broker_status": 2, "cum_qty": 0, "created_at_et": "2026-11-20T09:54:41-05:00", "note": "owner re-priced 134->131 at 10:50:10 ET; still unfilled at 11:30"}
+      ],
+      "note": "SPCX is now owner-manual: his SELL 150 @134 ext-hours rests unfilled; no desk lock pending owner exit price"
+    },
+    {
+      "ticket_id": "2026-11-20-OWNER-NVDA",
+      "symbol": "US.NVDA",
+      "side": "BUY",
+      "qty": 100,
+      "limit": 139.0,
+      "order_id": "3313723",
+      "status": "filled",
+      "broker_status": 4,
+      "cum_qty": 100,
+      "avg_fill": 139.0,
+      "filled_at_et": "2026-11-20T09:43:18-05:00",
+      "placed_at_et": "2026-11-20T07:14:08-05:00",
+      "raw_place_response": {"ret_code": 0, "ret_msg": "success", "data": {"order_id": "3313723"}},
+      "profit_lock": {"side": "SELL", "qty": 100, "limit": 143.0, "placed": false, "reason": "owner manually exited first: his SELL 100 @142 (3314118) filled 10:00:06 ET; position 0, a desk sell would open a short"},
+      "closed": true,
+      "closed_by": "owner-manual order 3314118, SELL 100 filled @142.00 at 2026-11-20T10:00:06-05:00",
+      "realized_pnl": 300.0
+    },
+    {
+      "ticket_id": "2026-11-20-OWNER-ANT",
+      "symbol": "US.ANT",
+      "side": "BUY",
+      "qty": 100,
+      "limit": 87.0,
+      "order_id": "3313724",
+      "status": "cancelled_by_owner",
+      "broker_status": 5,
+      "cum_qty": 0,
+      "cancelled_at_et": "2026-11-20T09:54:59-05:00",
+      "placed_at_et": "2026-11-20T07:14:19-05:00",
+      "raw_place_response": {"ret_code": 0, "ret_msg": "success", "data": {"order_id": "3313724"}},
+      "profit_lock": {"placed": false, "reason": "entry cancelled by owner; he flipped to a manual short with his own cover working"},
+      "owner_replacement": [
+        {"order_id": "3314139", "side": "SELL_SHORT", "qty": 120, "limit": 95.0, "session": "extended", "status": "filled", "avg_fill": 100.24, "filled_at_et": "2026-11-20T10:04:39-05:00"},
+        {"order_id": "3314366", "side": "BUY_BACK", "qty": 120, "limit": 85.0, "session": "extended", "status": "filled", "avg_fill": 86.0, "filled_at_et": "2026-11-20T10:38:00-05:00", "note": "owner re-priced cover 85->86 in app; filled 120 @86; ANT round trip realized +1708.80"},
+        {"order_id": "3314827", "side": "BUY", "qty": 100, "limit": 86.0, "session": "extended", "status": "cancelled_by_owner", "cancelled_at_et": "2026-11-20T11:13:45-05:00", "cum_qty": 0},
+        {"order_id": "3314869", "side": "SELL_SHORT", "qty": 115, "limit": 90.5, "session": "extended", "status": "working", "broker_status": 2, "cum_qty": 0, "created_at_et": "2026-11-20T11:15:08-05:00"}
+      ],
+      "closed": true,
+      "realized_pnl": 1708.8,
+      "note": "ANT owner-manual: short 120 @100.24 closed @86 (+1708.80); new SELL 115 @90.5 short attempt working, unfilled (last 87.74)"
+    },
+    {
+      "ticket_id": "2026-11-20-OWNER-TQQQ",
+      "symbol": "US.TQQQ",
+      "side": "BUY",
+      "qty": 140,
+      "limit": 45.0,
+      "order_id": "3313746",
+      "status": "filled",
+      "broker_status": 4,
+      "cum_qty": 240,
+      "avg_fill": 47.0,
+      "filled_at_et": "2026-11-20T10:14:42-05:00",
+      "placed_at_et": "2026-11-20T07:29:24-05:00",
+      "raw_place_response": {"ret_code": 0, "ret_msg": "success", "data": {"order_id": "3313746"}},
+      "owner_edits": "owner modified in app: price 45->46 (09:36 ET) then 47, qty 140->240; filled 240 @47",
+      "profit_lock": {"side": "SELL", "qty": 140, "limit": 46.5, "placed": true, "order_id": "3314520", "status": "cancelled_by_owner", "cancelled_at_et": "2026-11-20T10:38:22-05:00", "cum_qty": 0, "placed_at_et": "2026-11-20T10:33-05:00", "raw_place_response": {"ret_code": 0, "ret_msg": "success", "data": {"order_id": "3314520"}}, "note": "owner cancelled the desk lock 10:38 ET, averaged down, and placed his own exit"},
+      "owner_replacement": [
+        {"order_id": "3314678", "side": "BUY", "qty": 100, "limit": 44.7, "session": "extended", "status": "filled", "avg_fill": 44.7, "filled_at_et": "2026-11-20T11:02:00-05:00"},
+        {"order_id": "3314785", "side": "SELL", "qty": 340, "limit": 47.5, "session": "extended", "status": "working", "broker_status": 2, "cum_qty": 0, "created_at_et": "2026-11-20T11:03:11-05:00", "note": "owner's own exit for the whole 340-share position; qty_avbl 0 confirms it reserves everything"}
+      ],
+      "position_1130": {"qty": 340, "blended_cost": 46.323, "cur_price": 44.48, "unrealized_pnl": -626.62},
+      "blocked_attempt": {"qty": 240, "limit": 46.5, "error": "classifier block: qty 240 exceeds the explicit 140-share approval", "retried": false}
+    }
+  ],
+  "exits_placed": [
+    {"ticket_id": "2026-11-20-OWNER-TSLA-lock", "symbol": "US.TSLA", "side": "BUY_BACK", "qty": 35, "limit": 364.0, "order_id": "3313886", "status": "filled", "avg_fill": 365.0, "entry_order_id": "3313718", "text": "2026-11-20-OWNER-TSLA profit lock", "raw_place_response": {"ret_code": 0, "ret_msg": "success", "data": {"order_id": "3313886"}}, "note": "owner re-priced 364->365 in app before it filled"},
+    {"ticket_id": "2026-11-20-OWNER-TQQQ-lock", "symbol": "US.TQQQ", "side": "SELL", "qty": 140, "limit": 46.5, "order_id": "3314520", "status": "cancelled_by_owner", "cancelled_at_et": "2026-11-20T10:38:22-05:00", "cum_qty": 0, "entry_order_id": "3313746", "text": "2026-11-20-OWNER-TQQQ profit lock", "raw_place_response": {"ret_code": 0, "ret_msg": "success", "data": {"order_id": "3314520"}}, "note": "owner replaced it with his own SELL 340 @47.5 (3314785)"}
+  ],
+  "owner_activity_1030_to_1130": [
+    {"order_id": "3314520", "event": "cancelled", "detail": "desk TQQQ lock SELL 140 @46.50 cancelled by owner 10:38:22 ET, 0 filled"},
+    {"order_id": "3314366", "event": "re-priced then filled", "detail": "ANT cover 85->86, filled 120 @86 at 10:38:00 ET; realized +1708.80"},
+    {"order_id": "3314678", "event": "new fill", "detail": "TQQQ BUY 100 @44.7 ext-hours, filled 11:02:00 ET (average-down)"},
+    {"order_id": "3314766", "event": "new fill", "detail": "PLTR BUY 100 @146 ext-hours, filled 11:28:27 ET; new position +100"},
+    {"order_id": "3314785", "event": "new working", "detail": "TQQQ SELL 340 @47.5 ext-hours, 11:03:11 ET, reserves whole position"},
+    {"order_id": "3314130", "event": "re-priced", "detail": "SPCX SELL 150 short 134->131 at 10:50:10 ET, still unfilled"},
+    {"order_id": "3314827", "event": "new then cancelled", "detail": "ANT BUY 100 @86 ext-hours 11:08:45 ET, cancelled 11:13:45 ET, 0 filled"},
+    {"order_id": "3314864", "event": "new working", "detail": "SNDK SELL 120 @84.5 ext-hours short attempt, 11:14:26 ET, unfilled"},
+    {"order_id": "3314869", "event": "new working", "detail": "ANT SELL 115 @90.5 ext-hours short attempt, 11:15:08 ET, unfilled"},
+    {"order_id": "3314878", "event": "new working", "detail": "AMD SELL 35 @447 ext-hours short attempt, 11:16:24 ET, unfilled"}
+  ],
+  "fill_check_0931_et": {
+    "read_at_et": "2026-11-20T09:31-05:00",
+    "orders": {"3313718": {"status": 4, "cum_qty": 35, "avg_fill_price": "370.425"}, "3313721": {"status": 2, "cum_qty": 0}, "3313723": {"status": 2, "cum_qty": 0}, "3313724": {"status": 2, "cum_qty": 0}, "3313746": {"status": 2, "cum_qty": 0}},
+    "positions": [{"symbol": "TSLA", "qty": -35, "cost_price": 370.425, "cur_price": 365.645}],
+    "lock_absence_proof": "no profit-lock orders in the same read; only the five entries present",
+    "post_lock_position_read": {"symbol": "TSLA", "qty": -35, "qty_avbl": 0, "cur_price": 367.91, "note": "qty_avbl 0 confirms lock 3313886 reserves the whole short"}
+  },
+  "fill_check_1030_et": {
+    "read_at_et": "2026-11-20T10:30-05:00",
+    "orders": {
+      "3313718": {"status": 4, "cum_qty": 35, "avg_fill_price": "370.425"},
+      "3313886": {"status": 4, "cum_qty": 35, "avg_fill_price": "365", "price": "365", "update_time": "1795187943000000"},
+      "3313723": {"status": 4, "cum_qty": 100, "avg_fill_price": "139"},
+      "3313724": {"status": 5, "cum_qty": 0},
+      "3313746": {"status": 4, "cum_qty": 240, "avg_fill_price": "47", "qty": "240", "price": "47"},
+      "3313965": {"status": 5, "cum_qty": 0},
+      "3314130": {"status": 2, "cum_qty": 0, "side": 2, "qty": "150", "price": "134", "text": ""},
+      "3314139": {"status": 4, "cum_qty": 120, "avg_fill_price": "100.24", "side": 2, "price": "95", "text": ""},
+      "3314118": {"status": 4, "cum_qty": 100, "avg_fill_price": "142", "side": 2, "price": "142", "text": ""},
+      "3314366": {"status": 2, "cum_qty": 0, "side": 1, "qty": "120", "price": "85", "text": ""}
+    },
+    "positions": [
+      {"symbol": "TSLA", "qty": 0, "profit": 189.875},
+      {"symbol": "NVDA", "qty": 0, "profit": 300.0},
+      {"symbol": "TQQQ", "qty": 240, "qty_avbl": 240, "cost_price": 47.0, "cur_price": 45.76},
+      {"symbol": "ANT", "qty": -120, "qty_avbl": 0, "cost_price": 100.24, "cur_price": 86.18}
+    ],
+    "lock_absence_proof": "no NVDA/ANT/TQQQ profit-lock orders in the read; NVDA and ANT locks skipped (position closed / entry cancelled by owner); TQQQ lock placed once",
+    "post_lock_position_read": {"symbol": "TQQQ", "qty": 240, "qty_avbl": 100, "note": "qty_avbl 100 confirms lock 3314520 reserves 140 of 240 shares"}
+  },
+  "account_after_ingest": {"as_of": "2026-11-20T16:32:21+00:00", "equity": 109468.17, "cash": 79744.89, "cash_available": 79744.89, "frozen_cash": 5.08, "long_mv": 29718.2, "short_mv": 0, "broker_total_asset": 109468.169, "positions": {"TQQQ": 340, "PLTR": 100}, "raw": ["raw/cash-2026-11-20-1130.json", "raw/positions-2026-11-20-1130.json"]},
+  "realized_pnl_today": {"TSLA": 189.875, "NVDA": 300.0, "ANT_owner_manual": 1708.8, "DIS_owner_manual_19Nov": 229.68, "total_today": 2198.675},
+  "stop_losses": "none (owner forbade them today)",
+  "dis": "closed 19 Nov by owner order 3311383 filled 132 @123.66; journaled; held_exits cleared",
+  "notes": "11:30 ET read-only check: ANT owner round trip closed +1708.80 (cover filled @86 after his re-price). TQQQ: owner cancelled desk lock 3314520, averaged down +100 @44.7, now 340 @46.323 with his own SELL 340 @47.5 working (above blended cost; desk lock question moot). SPCX short re-priced to 131, unfilled. New owner working short attempts: ANT 115 @90.5, SNDK 120 @84.5, AMD 35 @447; new PLTR +100 @146. Equity 109468.17 = broker total_asset. No desk orders, modifies or cancels this turn; no stops."
+}

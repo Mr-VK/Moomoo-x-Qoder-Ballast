@@ -154,3 +154,17 @@ def test_an_opening_ticket_needs_the_owner_in_approvals(cfg, bars, state_dir, tm
     chk = live.risk_check(cfg, bars_dir, day)
     assert [t["symbol"] for t in chk["approved"]] == ["AMGN"]
     assert [t["symbol"] for t in chk["rejected"]] == ["ACN"]
+
+
+def test_short_collateral_is_not_double_counted_in_equity(cfg, state_dir, tmp_path):
+    from ballast import live, store
+    # 20 Nov bug: with a short, cash is reconstructed from total_asset, so adding the frozen
+    # short collateral again inflated equity by exactly frozen_cash (149,642 vs 107,997).
+    (tmp_path / "cash.json").write_text(json.dumps(
+        {"data": {"balance": "58626.76", "total_asset": "107997.63", "hold": "41644.97"}}))
+    (tmp_path / "pos.json").write_text(json.dumps(
+        {"data": [{"symbol": "TSLA", "qty": "-35", "cur_price": "365"}]}))
+    live.ingest_account(cfg, tmp_path / "cash.json", tmp_path / "pos.json")
+    acct = store.read("account.json", {})
+    assert round(acct["equity"], 2) == 107997.63
+    assert round(acct["cash"], 2) == round(107997.63 + 35 * 365, 2)

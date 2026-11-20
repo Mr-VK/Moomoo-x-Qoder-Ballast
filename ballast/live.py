@@ -563,7 +563,10 @@ def ingest_account(cfg: Cfg, cash_file: str | Path, positions_file: str | Path |
         # moomoo's `balance` is available cash: 160% of a short's market value is frozen out of it. Re-add
         # that so the book's cash is real cash, and anchor equity on total_asset instead of a fabricated loss.
         cash = float(total) - long_mv - short_mv
-    computed = cash + float(cinfo.get("frozen_cash") or 0) + long_mv + short_mv
+    # With a short, cash was reconstructed from total_asset above; adding the frozen short
+    # collateral again would double-count it and inflate equity by exactly frozen_cash.
+    frozen = 0.0 if short_mv < 0 else float(cinfo.get("frozen_cash") or 0)
+    computed = cash + frozen + long_mv + short_mv
     equity = computed if positions and all(prices.get(s) for s in positions) else (total or computed)
     meta = store.account_meta()
     b = store.binding()

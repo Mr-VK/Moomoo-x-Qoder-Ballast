@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-19T20:16:55+00:00",
+  "ts": "2026-11-20T16:32:23+00:00",
   "ok": true,
-  "tool": "sim_trade_cash_info,sim_trade_position_list,sim_trade_history_order_list,sim_trade_max_buy_sell,quote_market_snapshot",
+  "tool": "sim_trade_position_list",
   "error": "",
-  "note": "risk officer guard 15:15 ET: account/quote reads ok on paper 5829963",
+  "note": "11:30 read-only check ok; ANT closed +1708.80; TQQQ 340 @46.323 with owner sell 47.5; equity 109468.17",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-19T20:16:55+00:00",
-  "account_as_of": "2026-11-19T20:16:32+00:00"
+  "last_ok": "2026-11-20T16:32:23+00:00",
+  "account_as_of": "2026-11-20T16:32:21+00:00"
 }

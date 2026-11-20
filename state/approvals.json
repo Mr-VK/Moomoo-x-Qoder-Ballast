@@ -1,0 +1,13 @@
+{
+  "day": "2026-11-20",
+  "symbols": ["TSLA", "SPCX", "NVDA", "ANT", "TQQQ"],
+  "source": "owner message in desk chat, 20 Nov premarket: exact prices, no stop losses, follow only his inputs",
+  "tickets": [
+    {"symbol": "TSLA", "side": "SELL_SHORT", "qty": 35, "entry_limit": 370.0, "profit_lock": 364.0, "stop": null, "expected_pnl": 210.0},
+    {"symbol": "SPCX", "side": "BUY", "qty": 120, "entry_limit": 128.0, "profit_lock": null, "stop": null, "expected_pnl": null, "note": "owner cancelled desk short 3313721 at 09:37 ET and placed his own extended-hours BUY 120 @128 (order 3313965); exit price not yet given by owner"},
+    {"symbol": "NVDA", "side": "BUY", "qty": 100, "entry_limit": 139.0, "profit_lock": 143.0, "stop": null, "expected_pnl": 400.0},
+    {"symbol": "ANT", "side": "BUY", "qty": 100, "entry_limit": 87.0, "profit_lock": 94.0, "stop": null, "expected_pnl": 700.0},
+    {"symbol": "TQQQ", "side": "BUY", "qty": 140, "entry_limit": 46.0, "profit_lock": 46.5, "stop": null, "expected_pnl": 70.0, "note": "owner re-priced entry 45 -> 46 in app at 09:36 ET (order 3313746); lock 46.5 unchanged"}
+  ],
+  "notes": "Profit locks are exit limits placed only after the entry fills. No stop-loss orders per owner. DIS not approved today; owner's own order 3311383 (SELL 132 @122.50) still reserves the position."
+}
