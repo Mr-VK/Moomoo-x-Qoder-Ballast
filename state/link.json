@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-23T17:32:08+00:00",
+  "ts": "2026-11-23T19:15:56+00:00",
   "ok": true,
-  "tool": "quote_stock_quote",
+  "tool": "quote_market_snapshot",
   "error": "",
-  "note": "strategist midday refresh 12:32 ET: cash/positions/snapshot(78 names)",
+  "note": "",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-23T17:32:08+00:00",
-  "account_as_of": "2026-11-23T17:32:04+00:00"
+  "last_ok": "2026-11-23T19:15:56+00:00",
+  "account_as_of": "2026-11-23T19:15:54+00:00"
 }
