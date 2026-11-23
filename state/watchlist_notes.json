@@ -1,45 +1,50 @@
 {
- "day": "2026-11-23",
- "notes": [
-  {
-   "symbol": "CVS",
-   "why": "MIDDAY pick. CMS proposed Medicare Advantage Star Ratings overhaul (late Fri; $107B cut 2028-37, ~60% of plans lower per Raymond James) on top of RADV (~$90B) and Sanders M4A. CVS is the cleanest short: -9.7% under its 200-day (death cross: sma20 86.30 < sma50 87.77), -1.3% today vs SPY +4.9%, volume above its 10.7M/day average, and intraday flow net -$33.9M (big -$13.3M) while it bounced +2.6% off 77.72 to 80.37 and stalled. Submitted: catalyst_momentum short 79.75 / stop 81.35 / target 78.15 -> score 100, 1 ticket (SELL 361, $577.60 risk, 24.99% of equity).",
-   "playbook": "catalyst_momentum"
-  },
-  {
-   "symbol": "UNH",
-   "why": "Same dated healthcare catalyst and the most exposed MA book, but it bounced +4.9% off its low with retail buying and only scores 10 on trend (no death cross); the fade would be entry-versus-high risk, so CVS was chosen over it. TD Cowen moved UNH to Buy (PT 455) and HSBC raised its PT, which also blunts the short case.",
-   "playbook": "catalyst_momentum"
-  },
-  {
-   "symbol": "TXN",
-   "why": "Opening-run ticket still live: opening_range_break BUY 96 @294.30, stop 285.80, target 302.80, score 84 (held pending owner approval - ticket 2026-11-23-C-TXN-ab252d in state/held_orders.json). Do not duplicate it in the midday book.",
-   "playbook": "opening_range_break"
-  },
-  {
-   "symbol": "NVDA",
-   "why": "Board reinstated Jensen Huang as CEO before the open; NVDA +32%, SOX +14%, SPY +4.9%. Hard dated bull catalyst but NVDA is ~5.9 ATR BELOW its 200-day, so the long location gate rejects it and there is no honest short against a +32% squeeze.",
-   "playbook": "catalyst_momentum"
-  },
-  {
-   "symbol": "SPY",
-   "why": "+4.9% to 723.67 but still ~0.39 ATR BELOW its 200-day (730.48): the rule-based core is gated off (0 weights, 0 tickets) and a long is a hard reject. A close above ~730 is the unlock.",
-   "playbook": "catalyst_momentum"
-  },
-  {
-   "symbol": "BURL",
-   "why": "Earnings Tuesday 24 Nov (pre-open). Put-scan candidate from the failed-rally list but no contract in the 5-9 DTE window today (11/27 = 4 days, 12/4 = 11 days) so no options idea.",
-   "playbook": "failed_rally_put"
-  },
-  {
-   "symbol": "MU",
-   "why": "Best of the semi squeeze but 0.88 ATR BELOW its 200-day -> long location gate reject; no dated stock-specific catalyst.",
-   "playbook": "catalyst_momentum"
-  },
-  {
-   "symbol": "AMD",
-   "why": "+0.56 ATR over sma200 but the cushion is under the 1.0-ATR gate -> reject; no dated catalyst of its own.",
-   "playbook": "catalyst_momentum"
-  }
- ]
+  "day": "2026-11-23",
+  "notes": [
+    {
+      "symbol": "CVS",
+      "why": "CLOSING pick. CMS proposed Medicare Advantage Star Ratings overhaul late Friday ($107B payment cut 2028-37, ~60% of plans lower per Raymond James) plus the RADV upcoding rule. CVS/Aetna is the weakest MA name: -1.06% today while SPY +4.9%, below its 200-day (-10.5%), death cross (20d 86.31 < 50d 88.12), daily flow net -$45M today and negative for 8 of the last 10 sessions. The bounce off 77.72 stalled at 80.37. Submitted swing short 80.00 / stop 81.55 (0.51 ATR) / target 78.45 -> score 94, SELL 360 ($558 risk, 25.0% of equity).",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "AAPL",
+      "why": "CLOSING pick. Mega-cap rebound after the NVDA CEO reinstatement (Nasdaq +6.7%, SPY +4.9%). AAPL +2.4% to 350.75, the strongest large-cap trend (20d 347.82 > 50d 342.16 > 200d 303.60, +6.3 ATR above the 200-day) after testing the 20-day at 345.44 and closing back above it. Swing long 350.75 / stop 343.20 (1.01 ATR, under the day low) / target 358.30 -> score 88, BUY 82 ($619 risk).",
+      "playbook": "trend_continuation"
+    },
+    {
+      "symbol": "AMZN",
+      "why": "Runner-up, not submitted: 257.20 sits right at its 20-day (257.83) inside a 50>200 uptrend and is +1.14 ATR above the 200-day, the Black Friday/e-commerce theme (27 Nov half day) is the freshest retail catalyst. Skipped because only two catalyst slots exist and the 30% catalyst-gross cap lets one 25% position through, not two.",
+      "playbook": "trend_continuation"
+    },
+    {
+      "symbol": "NVDA",
+      "why": "Jensen Huang reinstated as CEO before the open; NVDA +31.7% to 164.88 on 653M shares (volume ratio 1.77), the biggest one-day move since 2003. The cleanest catalyst of the day but NOT tradeable: NVDA is -2.35 ATR BELOW its 200-day (203.24) and the 1.0-ATR long location gate is a hard reject. No short against a +32% squeeze.",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "MU",
+      "why": "+18.7% to 705.78 (HBM/AI read-through) but -0.97 ATR under its 200-day (774.10): long location gate rejects. AMAT (+14.3%, -3.69 ATR) and ORCL (+12.5%, -4.61 ATR) fail the same gate. TSLA (+11.9%) is only +0.29 ATR above its 200-day, also a reject.",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "UNH",
+      "why": "Same CMS catalyst, but it opened 322.80, bottomed 319.13 and closed 334.71 (-1.5%) - a +4.9% intraday recovery, and TD Cowen upgraded it to Buy (PT 455) with HSBC raising its PT on Friday. The short case is already faded; no position.",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "ELV",
+      "why": "Weakest insurer on the day (-2.9%) but still +0.33 ATR above its 200-day and RSI(2) 12.5 - a long fails the cushion gate and a short has no room to a target. Watch only.",
+      "playbook": "failed_rally_put"
+    },
+    {
+      "symbol": "BURL",
+      "why": "Q3 earnings Tuesday 24 Nov pre-open (8:30 ET call; GlobeNewswire 10 Nov). In a downtrend (-6.3 ATR under the 200-day) and -3.3% today. No position: an overnight earnings gap is outside the desk's two-session swing model; the failed-rally put has no 5-9 DTE contract (11/27 = 4 days, 12/4 = 11 days).",
+      "playbook": "failed_rally_put"
+    },
+    {
+      "symbol": "SPY",
+      "why": "+4.9% to 723.86 but still 1.24% BELOW its 200-day (732.92): the rule-based dip sleeve is gated off (0 weights, 0 tickets). A close above ~733 unlocks it. Light holiday-week volume (57% of the 20-day average).",
+      "playbook": "pullback_bounce"
+    }
+  ]
 }

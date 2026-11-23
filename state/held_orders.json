@@ -1,28 +1,28 @@
 [
   {
-    "id": "2026-11-23-C-CVS-231811",
+    "id": "2026-11-23-C-CVS-7ed8ef",
     "day": "2026-11-23",
     "sleeve": "catalyst",
     "action": "open",
-    "idea_id": "2026-11-23-CVS-ma-stars-short",
+    "idea_id": "2026-11-23-CVS-star-ratings-short",
     "symbol": "CVS",
     "underlying": "CVS",
     "instrument": "stock",
     "side": "SELL",
     "position_side": "short",
     "qty": 350,
-    "limit": 79.75,
+    "limit": 80.0,
     "order_type": "LIMIT",
     "tif": "DAY",
     "session": "regular",
-    "horizon": "intraday",
-    "stop": 81.35,
-    "target": 78.15,
-    "underlying_stop": 81.35,
-    "underlying_target": 78.15,
-    "money_at_risk": 560.0,
-    "score": 100,
-    "reason": "CMS published a proposed overhaul of Medicare Advantage Star Ratings late Friday: the government estimates a $107B cut to MA payments over 2028-37 and Raymond James says about 60% of plans would receive lower ratings; it follows last week's RADV upcoding proposal (~$90B) and the Sanders Medicare-for-All outline. CVS (Aetna is a top-3 MA book) is the second-most exposed name: -9.7% under its 200-day, its 20-day (86.30) has crossed under its 50-day (87.77), and it is down again today (-1.3% vs SPY +4.9%) on volume slightly above its 10.7M/day average. Intraday capital flow is a net -$33.9M (big orders -$13.3M) while the stock bounced +2.6% off its 77.72 low to 80.37 and stalled: a weak bounce under the 200-day on a dated bearish catalyst. Stop above today's high and 0.52 ATR up; 1R target 78.15. Counter-evidence acknowledged: TD Cowen moved UNH to Buy (PT 455) and HSBC raised UNH's PT on Friday, and Mizuho argues the Star Ratings impact is likely less severe than headline because plans have time to improve; a reclaim of 80.37 that holds kills the fade.",
+    "horizon": "swing",
+    "stop": 81.55,
+    "target": 78.45,
+    "underlying_stop": 81.55,
+    "underlying_target": 78.45,
+    "money_at_risk": 542.5,
+    "score": 94,
+    "reason": "CMS late-Friday proposed Medicare Advantage Star Ratings overhaul ($107B payment cut 2028-37, ~60% of plans rated lower per Raymond James) on top of the RADV upcoding rule; CVS/Aetna is the weakest of the MA names - -1.06% today while SPY rose 4.9%, -9.7% under its 200-day, death cross (20d 86.31 < 50d 88.12), persistent daily outflow (-$45M today). Fade the bounce that stalled at 80.37.",
     "playbook": "catalyst_momentum",
     "playbook_rules": {
       "sessions": [
@@ -46,14 +46,13 @@
     },
     "atr": 3.061,
     "sources": [
-      "https://news.futunn.com/post/1005354856",
-      "https://news.futunn.com/post/1000745848"
+      "https://news.futunn.com/post/1005354856"
     ],
-    "est_value": 27912.5,
+    "est_value": 28000.0,
     "status": "held",
-    "held": "no owner approval for today: the desk proposes, the owner approves (approvals.json is dated 2026-11-20)",
-    "risk_officer_shrink": "361 -> 350 shares. 361 x 79.75 = $28,789.75 = 24.994% of equity 115,212.87: only $13.47 of headroom, so a fill 2 cents higher (79.77) or a 0.5% adverse mark puts the position over the owner's hard 25% ceiling, and at its own stop 361 x 81.35 = $29,367.35 = 25.49%. 350 x 79.75 = $27,912.50 = 24.23% of equity; at the stop 350 x 81.35 = $28,472.50 = 24.71% (under 25% for the whole life of the trade), and a fill up to 82.29 (+3.19%) still fits. Risk $560.00 = 0.486% of equity (per-trade cap 0.75% = $864.10); 354 sh is the maximum that stays under 25% at the stop, 350 leaves a buffer.",
-    "risk_review": "Verdict: approve on risk merits at 350 sh, but HELD - state/approvals.json is still dated 2026-11-20, so there is no owner approval for CVS today (execution.require_owner_approval, D37). Checks: universe name; short allowed (catalyst.allow_short); score 100 >= 70; R:R 1.0 (band 0.6-1.5); stop 0.52 ATR (band 0.5-1.5); below the 200-day (88.34, -9.7%) with 20d 86.30 < 50d 87.77; money at risk 0.486% < 0.75%; catalyst gross 24.2% < 30%; total gross 24.2% < 98%; open catalyst risk 0.486% < 2%; 1 position < 6; catalyst slots 0/2; 0/4 new today; limit 79.75 within 0.01% of last 79.755; entry at 12:37 ET is before the 15:10 intraday flat-by. Flags: (1) shorting into an RSI(2) of 16 after a +2.6% bounce is squeeze-prone - the 0.52 ATR stop is tight, so the 15:10 flat-by is the real exit; (2) a short freezes ~160% collateral ($44.7k of $115.2k cash) - affordable, but the account is instantly half committed; (3) intraday exit also needs the owner's approval (D37), so the stop is a recommendation, not an order.",
-    "held_reason": "no owner approval for today: approvals.json has no 2026-11-23 entry - the desk proposes, the owner approves"
+    "held": "no owner approval for today: the desk proposes, the owner approves",
+    "risk_officer_shrink": "360 -> 350 shares. 360 x 80.00 = $28,800.00 = 24.997% of equity 115,212.86: only $3.22 under the owner's hard 25% line ($28,803.22), and at its own stop 360 x 81.55 = $29,358.00 = 25.48%. The same treatment as the midday review (361 -> 350). 353 sh is the max that stays under 25% at the stop (353 x 81.55 = $28,787.15 = 24.99%); 350 leaves a buffer: $28,000.00 = 24.30% at entry, $28,542.50 = 24.77% at the stop, risk $542.50 = 0.471% of equity (cap 0.75% = $864.10).",
+    "risk_review": "Verdict: risk-merit PASS at 350 sh, but HELD - state/approvals.json is dated 2026-11-20 (TSLA/SPCX/NVDA/ANT/TQQQ); no symbol is approved for 2026-11-23, and execution.require_owner_approval gates every ticket, so the Executor gets nothing. Checks: CVS in universe; short allowed (catalyst.allow_short, D13 experiment); score 94 >= 70; R:R 1.00 (1.55 risk / 1.55 reward) inside catalyst_momentum 0.6-1.5 (D37; D28 keeps the 2:1 floor for intraday/options, not swings); stop 0.51 ATR (1.55/3.061) inside band 0.5-1.5; swing horizon in playbook horizons and session regular allowed at 15:26 ET (the 15:10 flat-by binds intraday only); money at risk 0.471% < 0.75%; catalyst gross 24.30% <= 30%; total gross 24.30% <= 98%; open catalyst risk 0.471% <= 2%; positions 1/6, stock slots 1/3, catalyst slots 1/2, 0 new today -> 1/4; us_large_beta bucket 0%; limit 80.00 is 0.025% above last 79.98 (band 3%); cash 115,212.86 covers the ~160% short collateral (~$44.8k of $115.2k).",
+    "held_reason": "no owner approval for today: approvals.json is dated 2026-11-20 - the desk proposes, the owner approves (D37)"
   }
 ]

@@ -1,28 +1,80 @@
 [
   {
-    "id": "2026-11-23-C-CVS-231811",
+    "id": "2026-11-23-C-AAPL-be6da9",
     "day": "2026-11-23",
     "sleeve": "catalyst",
     "action": "open",
-    "idea_id": "2026-11-23-CVS-ma-stars-short",
+    "idea_id": "2026-11-23-AAPL-trend",
+    "symbol": "AAPL",
+    "underlying": "AAPL",
+    "instrument": "stock",
+    "side": "BUY",
+    "position_side": "long",
+    "qty": 82,
+    "limit": 350.75,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "session": "regular",
+    "horizon": "swing",
+    "stop": 343.2,
+    "target": 358.3,
+    "underlying_stop": 343.2,
+    "underlying_target": 358.3,
+    "money_at_risk": 619.1,
+    "score": 88,
+    "reason": "Mega-cap rebound led by the NVDA CEO reinstatement (Nasdaq +6.7%, SPY +4.9%); AAPL +2.4% to 350.75, the strongest big-cap trend (20d 347.82 > 50d 342.16 > 200d 303.60, 6.3 ATR above the 200-day) after testing the 20-day at 345.44 and closing back above it. Swing continuation with a stop under the day's low.",
+    "playbook": "trend_continuation",
+    "playbook_rules": {
+      "sessions": [
+        "pre",
+        "regular"
+      ],
+      "horizons": [
+        "intraday",
+        "swing"
+      ],
+      "min_reward_risk": 0.6,
+      "breakeven_at_r": 1.0,
+      "trail_atr": 2.0,
+      "stop_atr": [
+        0.5,
+        2.0
+      ],
+      "profit_lock_at_r": 0.75,
+      "profit_lock_keep_r": 0.25
+    },
+    "atr": 7.4802,
+    "sources": [
+      "https://news.futunn.com/post/1005375751"
+    ],
+    "est_value": 28761.5,
+    "rejected": "catalyst gross would exceed 30%",
+    "risk_officer": "Rejected on the catalyst gross cap, not on its own numbers. 82 x 350.75 = $28,761.50 = 24.96% of equity, under the 25% ceiling (24.43% at its stop 343.20), risk $619.10 = 0.537% < 0.75%, score 88, R:R 1.00 inside trend_continuation 0.6-1.5, stop 1.01 ATR inside 0.5-2.0, 6.3 ATR above the 200-day, swing/regular/session OK. But the CVS short reviewed first already takes catalyst gross to 24.30%, so adding AAPL makes 49.27% (as submitted: 25.00% + 24.96% = 49.96%) against the 30% catalyst gross cap (catalyst.max_gross; D05/D21). Only one ~25% catalyst ticket fits and the first-listed ticket takes the slot. AAPL would also be held by the owner gate (no 2026-11-23 approval on file)."
+  },
+  {
+    "id": "2026-11-23-C-CVS-7ed8ef",
+    "day": "2026-11-23",
+    "sleeve": "catalyst",
+    "action": "open",
+    "idea_id": "2026-11-23-CVS-star-ratings-short",
     "symbol": "CVS",
     "underlying": "CVS",
     "instrument": "stock",
     "side": "SELL",
     "position_side": "short",
-    "qty": 361,
-    "limit": 79.75,
+    "qty": 360,
+    "limit": 80.0,
     "order_type": "LIMIT",
     "tif": "DAY",
     "session": "regular",
-    "horizon": "intraday",
-    "stop": 81.35,
-    "target": 78.15,
-    "underlying_stop": 81.35,
-    "underlying_target": 78.15,
-    "money_at_risk": 577.6,
-    "score": 100,
-    "reason": "CMS published a proposed overhaul of Medicare Advantage Star Ratings late Friday: the government estimates a $107B cut to MA payments over 2028-37 and Raymond James says about 60% of plans would receive lower ratings; it follows last week's RADV upcoding proposal (~$90B) and the Sanders Medicare-for-All outline. CVS (Aetna is a top-3 MA book) is the second-most exposed name: -9.7% under its 200-day, its 20-day (86.30) has crossed under its 50-day (87.77), and it is down again today (-1.3% vs SPY +4.9%) on volume slightly above its 10.7M/day average. Intraday capital flow is a net -$33.9M (big orders -$13.3M) while the stock bounced +2.6% off its 77.72 low to 80.37 and stalled: a weak bounce under the 200-day on a dated bearish catalyst. Stop above today's high and 0.52 ATR up; 1R target 78.15. Counter-evidence acknowledged: TD Cowen moved UNH to Buy (PT 455) and HSBC raised UNH's PT on Friday, and Mizuho argues the Star Ratings impact is likely less severe than headline because plans have time to improve; a reclaim of 80.37 that holds kills the fade.",
+    "horizon": "swing",
+    "stop": 81.55,
+    "target": 78.45,
+    "underlying_stop": 81.55,
+    "underlying_target": 78.45,
+    "money_at_risk": 558.0,
+    "score": 94,
+    "reason": "CMS late-Friday proposed Medicare Advantage Star Ratings overhaul ($107B payment cut 2028-37, ~60% of plans rated lower per Raymond James) on top of the RADV upcoding rule; CVS/Aetna is the weakest of the MA names - -1.06% today while SPY rose 4.9%, -9.7% under its 200-day, death cross (20d 86.31 < 50d 88.12), persistent daily outflow (-$45M today). Fade the bounce that stalled at 80.37.",
     "playbook": "catalyst_momentum",
     "playbook_rules": {
       "sessions": [
@@ -46,13 +98,12 @@
     },
     "atr": 3.061,
     "sources": [
-      "https://news.futunn.com/post/1005354856",
-      "https://news.futunn.com/post/1000745848"
+      "https://news.futunn.com/post/1005354856"
     ],
-    "est_value": 28789.75,
+    "est_value": 28800.0,
     "status": "held",
     "held": "no owner approval for today: the desk proposes, the owner approves",
     "rejected": "no owner approval for today: the desk proposes, the owner approves",
-    "risk_officer": "held by the owner-approval gate (approvals.json dated 2026-11-20) and shrunk 361 -> 350 sh on the hard 25% ceiling; see held_orders.json risk_officer_shrink. Nothing is approved to place: approved.json is empty."
+    "risk_officer": "HELD, not approved: no owner approval dated 2026-11-23 (approvals.json is 2026-11-20). Also shrunk 360 -> 350 sh on the hard 25% ceiling (360 x 80.00 = 24.997% with $3.22 of headroom; 360 x 81.55 at the stop = 25.48%). approved.json is empty; the 350-share proposal sits in held_orders.json."
   }
 ]

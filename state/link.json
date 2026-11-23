@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-23T20:16:15+00:00",
+  "ts": "2026-11-23T20:23:38+00:00",
   "ok": true,
   "tool": "quote_market_snapshot",
   "error": "",
-  "note": "15:15 ET guard refresh",
+  "note": "closing run snapshot 164 names ok",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-23T20:16:15+00:00",
-  "account_as_of": "2026-11-23T20:16:07+00:00"
+  "last_ok": "2026-11-23T20:23:38+00:00",
+  "account_as_of": "2026-11-23T20:21:23+00:00"
 }
