@@ -1,56 +1,66 @@
 {
- "as_of": "2026-11-23T10:16:31-05:00",
+ "as_of": "2026-11-23T11:17:07-05:00",
  "profile": "active",
- "equity": 114180.8,
- "cash": 76378.91,
- "frozen_cash": 39146.79,
+ "equity": 114898.24,
+ "cash": 76641.31,
+ "frozen_cash": 55319.53,
  "start_equity": 100000.0,
- "contest_return": 0.14181,
- "day_pnl": 0.02735,
+ "contest_return": 0.14898,
+ "day_pnl": 0.03381,
  "mode": "normal",
- "peak_equity": 114180.80000000002,
+ "peak_equity": 114898.23999999999,
  "drawdown": 0.0,
  "stop_file": false,
  "positions": [
   {
-   "symbol": "ANT",
-   "qty": -90,
-   "price": 88.99,
-   "value": -8009.1,
-   "weight": -0.0701,
-   "sleeve": "core",
+   "symbol": "SNDK",
+   "qty": -120,
+   "price": 91.8,
+   "value": -11016.0,
+   "weight": -0.0959,
+   "sleeve": "owner",
+   "entry": 80.789,
+   "stop": null,
+   "target": null,
+   "entry_date": "2026-11-20",
+   "reason": "owner hand trade: BUY 130 @80.80 filled @80.789 (order 3315210, 12:26 ET) after his earlier short attempt 120 @84.5 (3314864) was cancelled unfilled. Resting sell 130 @82.00 (order 3315335) working at 15:30 ET, qty_avbl 0. Mark 79.76 = -1.029/sh = -133.77 unrealized. First day after the 1-for-8 split; -15.5% on the day. The desk records and marks it, never exits it",
+   "horizon": "owner's own trade: the desk records and marks it, never exits it",
+   "unrealized": -1321.32,
    "at_risk": 0.0,
-   "entry_reason": null
+   "unrealized_pct": -13.63,
+   "entry_reason": "",
+   "playbook": null,
+   "entry_at": "12:26"
   },
   {
-   "symbol": "NVDA",
-   "qty": 40,
-   "price": 166.605,
-   "value": 6664.2,
-   "weight": 0.0584,
+   "symbol": "SOXL",
+   "qty": -140,
+   "price": 43.19,
+   "value": -6046.6,
+   "weight": -0.0526,
    "sleeve": "core",
    "at_risk": 0.0,
    "entry_reason": null
   }
  ],
  "link": {
-  "ts": "2026-11-23T15:16:31+00:00",
+  "ts": "2026-11-23T16:17:02+00:00",
   "ok": true,
-  "tool": "quote_market_snapshot",
+  "tool": "sim_trade_position_list",
   "error": "",
-  "note": "",
+  "note": "guard refresh 11:15 ET ok (cash, positions, snapshot)",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-23T15:16:31+00:00",
+  "last_ok": "2026-11-23T16:17:02+00:00",
   "account_as_of": "2026-11-23T15:16:23+00:00"
  },
  "positions_summary": {
   "count": 2,
-  "value": -1344.9,
-  "cost": null,
-  "unrealized": 0,
-  "unrealized_pct": null,
+  "value": -17062.6,
+  "cost": -9694.68,
+  "unrealized": -1321.32,
+  "unrealized_pct": 13.63,
   "day_pnl": null,
-  "weight": -0.01178
+  "weight": -0.1485
  },
  "owner_override": {
   "day": "2026-11-17",
@@ -59,11 +69,11 @@
   "at": "2026-11-17T11:54:26+00:00"
  },
  "broker": {
-  "equity": 114180.8,
-  "cash": 76378.91,
-  "long_mv": 6664.2,
-  "short_mv": -8009.1,
-  "as_of": "2026-11-23T15:16:23+00:00",
+  "equity": 114898.24,
+  "cash": 76641.31,
+  "long_mv": 0,
+  "short_mv": -17062.6,
+  "as_of": "2026-11-23T16:17:03+00:00",
   "source": "moomoo MCP"
  },
  "approvals": {
@@ -194,7 +204,7 @@
     "vs200": -18.89,
     "atr_pct": null,
     "last": null,
-    "held": true,
+    "held": false,
     "status": "armed",
     "trigger": "buy a 5-9 DTE put, strike within 2% of spot; underlying stop 180.31, target 125.53"
    },
@@ -882,8 +892,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": 49.4,
-   "unrealized": 576.0
+   "mark": 49.24,
+   "unrealized": 537.6
   },
   {
    "symbol": "TQQQ",
@@ -896,8 +906,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": 49.4,
-   "unrealized": 470.0
+   "mark": 49.24,
+   "unrealized": 454.0
   },
   {
    "symbol": "SNDK",
@@ -910,8 +920,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": null,
-   "unrealized": null
+   "mark": 91.8,
+   "unrealized": 1431.43
   }
  ],
  "trade_stats": {
@@ -1091,6 +1101,15 @@
     "2026-11-23-C-TXN-ab252d"
    ],
    "why": "Opening-chain risk-check at 09:55-10:00 ET (14:55Z). VERDICT: VETO - 0 approved, 1 rejected; nothing for the Executor. state/approved.json = [], state/rejected.json = the single TXN ticket. No sells exist to keep (book is flat), so this is a clean veto of the one buy rather than a partial.\nDATA/ACCOUNT (clean): account-check ok:true, paper 5829963, no problems. account.json as_of 09:54 ET, snapshot.json 09:51 ET - both fresh inside the 20-minute rule. equity 114,021.48 = cash 114,021.48, 0 positions (broker re-ingest; the 08:50 TQQQ line was stale), matching plan.json equity exactly. Mode normal, book flat: 0 of 6 positions, 0 of 3 stock slots, us_large_beta bucket 0%.\nCORE (plan.json): 0 weights, 0 tickets, missing_data []. SPY 719.40 is below its 200-day (~730.3) so the dip sleeves stay gated off. Correct; nothing to approve.\nCATALYST TICKET 2026-11-23-C-TXN-ab252d (BUY 97 TXN LIMIT 294.30, stop 285.80, target 302.80, opening_range_break, score 84, intraday). MERIT CHECK PASSES ON ITS OWN NUMBERS: limit 294.30 is 1.78 ATR above SMA200 264.5 and the stop 285.80 is 1.27 ATR above it (location gate >=1.0 ATR / <=0.25 ATR under satisfied); stop distance 0.507 ATR inside the playbook band [0.3,1.2]; R:R 1.00 inside opening_range_break 0.6-1.2 (the 2:1 floor was relaxed to 0.6 by the owner on 19 Nov in config/active.yaml; config wins over the skill table, and 2.5:1 still governs leveraged/options); money at risk $824.50 = 0.723% <= 0.75% cap; limit 0.37% under last 295.38 (band 3%); catalyst gross 25.0% <= 30%; positions 1/6; stock slots 1/3; catalyst slots 1/2; new/day 1/4; score 84 >= 70; intraday flat-by 15:10 not reached. Snapshot confirms the print (TXN 295.38, range 287.00-295.98, 1.37M shares; NVDA +31.2% vs prev close).\nTWO BLOCKERS. (1) OWNER APPROVAL GATE (execution.require_owner_approval: true): state/approvals.json is dated 2026-11-20 (TSLA/SPCX/NVDA/ANT/TQQQ), not today, so risk-check returns the ticket as HELD - no symbol is approved for 2026-11-23 and the Executor cannot place it. That alone is decisive; I will not approve around the owner gate. (2) SIZE: 97 x 294.30 = $28,547.10 = 25.04% of equity, $41.73 over the hard 25% ceiling ($28,505.37) because it was sized on pre-TQQQ-sale equity. I shrunk it to 96 shares = $28,252.80 (24.78%), risk $816.00 (0.716%), and recorded that on the held ticket in state/held_orders.json. The Executor must place nothing today. If the owner wants this trade, he must add TXN to state/approvals.json for 2026-11-23 (and re-create the ticket: risk-check consumed state/catalyst_tickets.json), and the Executor then places 96, never 97. Flag only: the 294.30 limit sits ~0.4% under the 09:51 bid 294.91, so it is passive and may not fill on a continuation; that is the Strategist's/owner's call, not a risk breach."
+  },
+  {
+   "ts": "2026-11-23T15:16:55+00:00",
+   "day": "2026-11-23",
+   "role": "risk",
+   "kind": "guard",
+   "run": "10:15 ET hourly guard",
+   "verdict": "no_action",
+   "why": "Guard refresh + check, 10:16 ET. REFRESH OK (read-only moomoo MCP, paper 5829963, market 100): sim_trade_cash_info -> balance 76,378.914, hold 26,328.98, total_asset 114,180.804; sim_trade_position_list -> ANT -90 @89.498 cost (cur 88.99, mv -8,009.10) and NVDA 40 @163.861 (cur 166.605, mv 6,664.20), TQQQ/SNDK rows qty 0; quote_market_snapshot 164/164 names (BRK.B accepted) with ticks 15:16:07Z. ingest-account wrote state/account.json as_of 15:16:23Z cash 76,378.91 / frozen 39,146.79 / equity 114,180.80; ingest-snapshot wrote state/snapshot.json (164 symbols, today). [1m] `python -m ballast guard` -> mode normal, equity 114,180.80, drawdown 0.0, day P&L +2.735% (day_start 111,141.04), kill_tickets [], exit_tickets [], held_kills [], held_exits [], trail_moves [], catalyst_open {}, guided_open {}, attention null. No kill and no soft stop near: -2% soft = 108,918, -3% day = 107,807, -6% dd = 107,330 vs 114,181. CAUTION: the book is NOT flat as the 09:54 ingest recorded. The owner bought/opened by hand after that read: ANT short 90 (pstn 744791, cur 88.99, +45.72 so far) and NVDA long 40 (pstn 744786, 163.861 -> 166.605, +109.76). The desk's catalyst_book and guided.json are empty and owner_book.json has no open row for either (its TQQQ 340 and SNDK 130 rows are now flat per the broker, TQQQ sold ~48.3 and SNDK sold 130 @86 overnight), so owner_book needs a record-fills/owner update; I did not write outside my guard scope. RISK NOTES: positions 2/6, gross risk 12.85% ((6,664.20 + 8,009.10)/114,180.80), single-name max NVDA 5.8%, us_large_beta bucket 0%, cash 66.9% + frozen 34.3%. (1) ANT is outside config/active.yaml, so no desk sleeve owns it: guard never writes an exit for it (it is a short and not core) and 160% of its mv (~12,813) is frozen out of balance - the ~12.8k gap between hold 26,328.98 and the 39,146.79 reconciled freeze. It has no desk stop. (2) NVDA 40 IS in the universe and not in owner_book, so core_positions() counts it as core: a future kill_day/kill_dd would emit a SELL 40 NVDA against the owner's hand trade. Flag only, mode is normal. (3) TXN held ticket 2026-11-23-C-TXN-ab252d (96 @294.30, shrunk from 97) is still held for lack of an owner approval dated today; TXN is 296.415 last vs the 294.30 limit (0.71% band, inside 3%) and the opening_range_break flat-by 15:10 is still ahead - not the guard's action. (4) Snapshot SPY 723.03 is still ~1.0% below the 200-day (~730.3), so the core dip sleeves stay gated off; plan.json is unchanged (0 core tickets). Nothing actionable: no ticket, nothing for the Executor. No order placed, modified or cancelled; no commit (orchestrator commits)."
   }
  ],
  "agents": {
@@ -1099,20 +1118,20 @@
    "what": "do not reconcile the dashboard off stale account.json again: the 15:11 read is the source of truth, equity $107,442.66."
   },
   "strategist": {
-   "ts": "2026-11-23T15:16:23+00:00",
-   "what": "account ingested: cash $76,378.91, equity $114,180.80, 2 positions, short MV $-8,009.10"
+   "ts": "2026-11-23T16:17:03+00:00",
+   "what": "account ingested: cash $76,641.31, equity $114,898.24, 2 positions, short MV $-17,062.60"
   },
   "risk-officer": {
    "ts": "2026-11-19T20:18:14+00:00",
    "what": "moomoo link down: sim_trade_cash_info MCP error -32603 after 15:10:40 ET"
   },
   "orchestrator": {
-   "ts": "2026-11-23T15:16:23+00:00",
+   "ts": "2026-11-23T16:17:03+00:00",
    "what": "equity"
   },
   "risk": {
-   "ts": "2026-11-23T14:56:27+00:00",
-   "what": "veto"
+   "ts": "2026-11-23T15:16:55+00:00",
+   "what": "no_action"
   },
   "executor": {
    "ts": "2026-11-23T14:55:34+00:00",
@@ -1167,8 +1186,8 @@
   },
   {
    "day": "2026-11-23",
-   "equity": 114180.8,
-   "benchmark": 723.03
+   "equity": 114898.24,
+   "benchmark": 723.45
   }
  ],
  "limits": {

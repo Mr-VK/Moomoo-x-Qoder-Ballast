@@ -1,39 +1,5 @@
 {
   "_day": "2026-11-23",
-  "SPY": {
-    "last": 723.03,
-    "open": 723.99,
-    "high": 724.81,
-    "low": 713.54,
-    "volume": 21379558.0,
-    "prev_close": 689.81,
-    "pre": 723.93,
-    "after": 697.49,
-    "overnight": 708.81,
-    "update_time": 1795446967488,
-    "lot_size": 1,
-    "name": "SPDR S&P 500 ETF",
-    "bid": 723.03,
-    "ask": 723.05,
-    "data_date": "2026-11-23"
-  },
-  "QQQ": {
-    "last": 652.46,
-    "open": 656.0,
-    "high": 656.25,
-    "low": 641.9501,
-    "volume": 31687984.0,
-    "prev_close": 608.45,
-    "pre": 653.79,
-    "after": 617.72,
-    "overnight": 630.46,
-    "update_time": 1795446967288,
-    "lot_size": 1,
-    "name": "Invesco QQQ Trust",
-    "bid": 652.37,
-    "ask": 652.44,
-    "data_date": "2026-11-23"
-  },
   "IWM": {
     "last": 264.46,
     "open": 265.55,
@@ -47,9 +13,9 @@
     "update_time": 1795446967526,
     "lot_size": 1,
     "name": "iShares Russell 2000 ETF",
-    "bid": 264.47,
-    "ask": 264.48,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "DIA": {
     "last": 495.1,
@@ -64,9 +30,9 @@
     "update_time": 1795446965259,
     "lot_size": 1,
     "name": "State Street\u00ae SPDR\u00ae Dow Jones Industrial Average\u00ae ETF Trust",
-    "bid": 495.04,
-    "ask": 495.1,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "GLD": {
     "last": 335.845,
@@ -81,9 +47,9 @@
     "update_time": 1795446965250,
     "lot_size": 1,
     "name": "SPDR Gold ETF",
-    "bid": 335.8,
-    "ask": 335.85,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "TLT": {
     "last": 81.385,
@@ -98,26 +64,9 @@
     "update_time": 1795446965374,
     "lot_size": 1,
     "name": "iShares 20+ Year Treasury Bond ETF",
-    "bid": 81.38,
-    "ask": 81.39,
-    "data_date": "2026-11-23"
-  },
-  "XLK": {
-    "last": 163.28,
-    "open": 163.9,
-    "high": 164.56,
-    "low": 159.9,
-    "volume": 5958239.0,
-    "prev_close": 149.01,
-    "pre": 163.97,
-    "after": 151.8433,
-    "overnight": 155.08,
-    "update_time": 1795446967177,
-    "lot_size": 1,
-    "name": "The Technology Select Sector SPDR\u00ae Fund",
-    "bid": 163.23,
-    "ask": 163.26,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "XLF": {
     "last": 55.62,
@@ -132,9 +81,9 @@
     "update_time": 1795446966561,
     "lot_size": 1,
     "name": "Financial Select Sector SPDR Fund",
-    "bid": 55.62,
-    "ask": 55.63,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "XLE": {
     "last": 60.565,
@@ -149,9 +98,9 @@
     "update_time": 1795446964961,
     "lot_size": 1,
     "name": "Energy Select Sector SPDR Fund",
-    "bid": 60.57,
-    "ask": 60.58,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "XLV": {
     "last": 179.63,
@@ -166,9 +115,9 @@
     "update_time": 1795446966613,
     "lot_size": 1,
     "name": "The Health Care Select Sector SPDR\u00ae Fund",
-    "bid": 179.59,
-    "ask": 179.64,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "XLP": {
     "last": 89.875,
@@ -183,9 +132,9 @@
     "update_time": 1795446967544,
     "lot_size": 1,
     "name": "Consumer Staples Select Sector SPDR Fund",
-    "bid": 89.87,
-    "ask": 89.88,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "XLU": {
     "last": 42.94,
@@ -200,9 +149,9 @@
     "update_time": 1795446960305,
     "lot_size": 1,
     "name": "Utilities Select Sector SPDR Fund",
-    "bid": 42.94,
-    "ask": 42.95,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "XLY": {
     "last": 117.09,
@@ -217,9 +166,9 @@
     "update_time": 1795446966742,
     "lot_size": 1,
     "name": "Consumer Discretionary Select Sector SPDR Fund",
-    "bid": 117.08,
-    "ask": 117.09,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "XLI": {
     "last": 161.69,
@@ -234,9 +183,9 @@
     "update_time": 1795446966230,
     "lot_size": 1,
     "name": "Industrial Select Sector SPDR Fund",
-    "bid": 161.65,
-    "ask": 161.69,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "AAPL": {
     "last": 348.845,
@@ -251,9 +200,9 @@
     "update_time": 1795446967348,
     "lot_size": 1,
     "name": "Apple",
-    "bid": 348.82,
-    "ask": 348.91,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "MSFT": {
     "last": 504.57,
@@ -268,26 +217,9 @@
     "update_time": 1795446967054,
     "lot_size": 1,
     "name": "Microsoft",
-    "bid": 504.51,
-    "ask": 504.64,
-    "data_date": "2026-11-23"
-  },
-  "NVDA": {
-    "last": 166.57,
-    "open": 167.08,
-    "high": 169.56,
-    "low": 156.93,
-    "volume": 321853851.0,
-    "prev_close": 125.53,
-    "pre": 166.99,
-    "after": 130.01,
-    "overnight": 135.39,
-    "update_time": 1795446967649,
-    "lot_size": 1,
-    "name": "NVIDIA",
-    "bid": 166.58,
-    "ask": 166.62,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "AMZN": {
     "last": 256.5598,
@@ -302,9 +234,9 @@
     "update_time": 1795446967548,
     "lot_size": 1,
     "name": "Amazon",
-    "bid": 256.55,
-    "ask": 256.61,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "GOOGL": {
     "last": 280.58,
@@ -319,9 +251,9 @@
     "update_time": 1795446967431,
     "lot_size": 1,
     "name": "Alphabet-A",
-    "bid": 280.57,
-    "ask": 280.59,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "META": {
     "last": 589.14,
@@ -336,9 +268,9 @@
     "update_time": 1795446966726,
     "lot_size": 1,
     "name": "Meta Platforms",
-    "bid": 589.02,
-    "ask": 589.26,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "BRK.B": {
     "last": 572.3,
@@ -353,9 +285,9 @@
     "update_time": 1795446966634,
     "lot_size": 1,
     "name": "Berkshire Hathaway-B",
-    "bid": 572.08,
-    "ask": 572.3,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "AVGO": {
     "last": 311.205,
@@ -370,9 +302,9 @@
     "update_time": 1795446966827,
     "lot_size": 1,
     "name": "Broadcom",
-    "bid": 311.1,
-    "ask": 311.31,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "TSLA": {
     "last": 390.338,
@@ -387,9 +319,9 @@
     "update_time": 1795446967418,
     "lot_size": 1,
     "name": "Tesla",
-    "bid": 390.28,
-    "ask": 390.53,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "JPM": {
     "last": 317.94,
@@ -404,9 +336,9 @@
     "update_time": 1795446967449,
     "lot_size": 1,
     "name": "JPMorgan",
-    "bid": 317.92,
-    "ask": 318.04,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "LLY": {
     "last": 1374.2885,
@@ -421,9 +353,9 @@
     "update_time": 1795446966745,
     "lot_size": 1,
     "name": "Eli Lilly and Co",
-    "bid": 1373.88,
-    "ask": 1374.99,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "V": {
     "last": 409.8,
@@ -438,9 +370,9 @@
     "update_time": 1795446967185,
     "lot_size": 1,
     "name": "Visa",
-    "bid": 409.77,
-    "ask": 409.83,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "UNH": {
     "last": 334.925,
@@ -455,9 +387,9 @@
     "update_time": 1795446967374,
     "lot_size": 1,
     "name": "UnitedHealth",
-    "bid": 334.79,
-    "ask": 335.06,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "XOM": {
     "last": 158.68,
@@ -472,9 +404,9 @@
     "update_time": 1795446963970,
     "lot_size": 1,
     "name": "Exxon Mobil",
-    "bid": 158.61,
-    "ask": 158.67,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "MA": {
     "last": 635.34,
@@ -489,9 +421,9 @@
     "update_time": 1795446967479,
     "lot_size": 1,
     "name": "MasterCard",
-    "bid": 635.19,
-    "ask": 635.9,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "JNJ": {
     "last": 271.461,
@@ -506,9 +438,9 @@
     "update_time": 1795446966638,
     "lot_size": 1,
     "name": "Johnson & Johnson",
-    "bid": 271.46,
-    "ask": 271.51,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "PG": {
     "last": 169.51,
@@ -523,9 +455,9 @@
     "update_time": 1795446967525,
     "lot_size": 1,
     "name": "Procter & Gamble",
-    "bid": 169.51,
-    "ask": 169.59,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "HD": {
     "last": 345.3092,
@@ -540,9 +472,9 @@
     "update_time": 1795446967581,
     "lot_size": 1,
     "name": "Home Depot",
-    "bid": 345.24,
-    "ask": 345.38,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "COST": {
     "last": 1087.96,
@@ -557,9 +489,9 @@
     "update_time": 1795446959277,
     "lot_size": 1,
     "name": "Costco",
-    "bid": 1087.9,
-    "ask": 1088.55,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "ABBV": {
     "last": 290.15,
@@ -574,9 +506,9 @@
     "update_time": 1795446966675,
     "lot_size": 1,
     "name": "AbbVie",
-    "bid": 290,
-    "ask": 290.48,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "MRK": {
     "last": 135.505,
@@ -591,9 +523,9 @@
     "update_time": 1795446960233,
     "lot_size": 1,
     "name": "Merck & Co",
-    "bid": 135.46,
-    "ask": 135.56,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CVX": {
     "last": 207.26,
@@ -608,9 +540,9 @@
     "update_time": 1795446965614,
     "lot_size": 1,
     "name": "Chevron",
-    "bid": 207.21,
-    "ask": 207.3,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "WMT": {
     "last": 127.42,
@@ -625,9 +557,9 @@
     "update_time": 1795446966508,
     "lot_size": 1,
     "name": "Walmart",
-    "bid": 127.39,
-    "ask": 127.43,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "KO": {
     "last": 96.0801,
@@ -642,9 +574,9 @@
     "update_time": 1795446967468,
     "lot_size": 1,
     "name": "Coca-Cola",
-    "bid": 96.07,
-    "ask": 96.09,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "PEP": {
     "last": 139.465,
@@ -659,9 +591,9 @@
     "update_time": 1795446966550,
     "lot_size": 1,
     "name": "PepsiCo",
-    "bid": 139.46,
-    "ask": 139.5,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "BAC": {
     "last": 48.16,
@@ -676,9 +608,9 @@
     "update_time": 1795446966073,
     "lot_size": 1,
     "name": "Bank of America",
-    "bid": 48.14,
-    "ask": 48.15,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "ADBE": {
     "last": 221.59,
@@ -693,9 +625,9 @@
     "update_time": 1795446967087,
     "lot_size": 1,
     "name": "Adobe",
-    "bid": 221.4,
-    "ask": 221.72,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CRM": {
     "last": 184.05,
@@ -710,9 +642,9 @@
     "update_time": 1795446959656,
     "lot_size": 1,
     "name": "Salesforce",
-    "bid": 184.08,
-    "ask": 184.25,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "NFLX": {
     "last": 58.16,
@@ -727,9 +659,9 @@
     "update_time": 1795446967133,
     "lot_size": 1,
     "name": "Netflix",
-    "bid": 58.16,
-    "ask": 58.17,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "AMD": {
     "last": 453.8201,
@@ -744,9 +676,9 @@
     "update_time": 1795446967555,
     "lot_size": 1,
     "name": "Advanced Micro Devices",
-    "bid": 453.82,
-    "ask": 454.36,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "ORCL": {
     "last": 115.205,
@@ -761,9 +693,9 @@
     "update_time": 1795446964255,
     "lot_size": 1,
     "name": "Oracle",
-    "bid": 115.17,
-    "ask": 115.28,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "TMO": {
     "last": 687.705,
@@ -778,9 +710,9 @@
     "update_time": 1795446966104,
     "lot_size": 1,
     "name": "Thermo Fisher Scientific",
-    "bid": 687.38,
-    "ask": 688.23,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "ACN": {
     "last": 222.295,
@@ -795,9 +727,9 @@
     "update_time": 1795446954958,
     "lot_size": 1,
     "name": "Accenture",
-    "bid": 222.17,
-    "ask": 222.46,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "MCD": {
     "last": 273.62,
@@ -812,9 +744,9 @@
     "update_time": 1795446964087,
     "lot_size": 1,
     "name": "McDonald's",
-    "bid": 273.47,
-    "ask": 273.66,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CSCO": {
     "last": 96.34,
@@ -829,9 +761,9 @@
     "update_time": 1795446960965,
     "lot_size": 1,
     "name": "Cisco",
-    "bid": 96.31,
-    "ask": 96.36,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "ABT": {
     "last": 102.87,
@@ -846,9 +778,9 @@
     "update_time": 1795446964965,
     "lot_size": 1,
     "name": "Abbott Laboratories",
-    "bid": 102.85,
-    "ask": 102.9,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "LIN": {
     "last": 510.0,
@@ -863,9 +795,9 @@
     "update_time": 1795446966819,
     "lot_size": 1,
     "name": "Linde",
-    "bid": 509.83,
-    "ask": 510.09,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "DHR": {
     "last": 225.41,
@@ -880,9 +812,9 @@
     "update_time": 1795446960344,
     "lot_size": 1,
     "name": "Danaher",
-    "bid": 225.23,
-    "ask": 225.52,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "WFC": {
     "last": 80.135,
@@ -897,9 +829,9 @@
     "update_time": 1795446966546,
     "lot_size": 1,
     "name": "Wells Fargo & Co",
-    "bid": 80.08,
-    "ask": 80.15,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "INTC": {
     "last": 58.605,
@@ -914,9 +846,9 @@
     "update_time": 1795446967474,
     "lot_size": 1,
     "name": "Intel",
-    "bid": 58.61,
-    "ask": 58.63,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "TXN": {
     "last": 296.415,
@@ -931,9 +863,9 @@
     "update_time": 1795446967494,
     "lot_size": 1,
     "name": "Texas Instruments",
-    "bid": 296.33,
-    "ask": 296.5,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "DIS": {
     "last": 119.0,
@@ -948,9 +880,9 @@
     "update_time": 1795446964737,
     "lot_size": 1,
     "name": "Disney",
-    "bid": 118.97,
-    "ask": 119.02,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "VZ": {
     "last": 45.825,
@@ -965,9 +897,9 @@
     "update_time": 1795446967014,
     "lot_size": 1,
     "name": "Verizon",
-    "bid": 45.82,
-    "ask": 45.83,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "PM": {
     "last": 182.77,
@@ -982,9 +914,9 @@
     "update_time": 1795446966216,
     "lot_size": 1,
     "name": "Philip Morris International",
-    "bid": 182.7,
-    "ask": 182.84,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CMCSA": {
     "last": 24.3601,
@@ -999,9 +931,9 @@
     "update_time": 1795446961615,
     "lot_size": 1,
     "name": "Comcast",
-    "bid": 24.36,
-    "ask": 24.37,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "NEE": {
     "last": 83.04,
@@ -1016,9 +948,9 @@
     "update_time": 1795446956830,
     "lot_size": 1,
     "name": "NextEra Energy",
-    "bid": 83.01,
-    "ask": 83.02,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "AMGN": {
     "last": 449.035,
@@ -1033,9 +965,9 @@
     "update_time": 1795446964255,
     "lot_size": 1,
     "name": "Amgen",
-    "bid": 448.68,
-    "ask": 449.42,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "IBM": {
     "last": 233.43,
@@ -1050,9 +982,9 @@
     "update_time": 1795446964091,
     "lot_size": 1,
     "name": "IBM Corp",
-    "bid": 233.31,
-    "ask": 233.57,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "QCOM": {
     "last": 164.08,
@@ -1067,9 +999,9 @@
     "update_time": 1795446964178,
     "lot_size": 1,
     "name": "Qualcomm",
-    "bid": 163.96,
-    "ask": 164.18,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "HON": {
     "last": 218.035,
@@ -1084,9 +1016,9 @@
     "update_time": 1795446965043,
     "lot_size": 1,
     "name": "Honeywell",
-    "bid": 217.87,
-    "ask": 218.11,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "UNP": {
     "last": 289.65,
@@ -1101,9 +1033,9 @@
     "update_time": 1795446959957,
     "lot_size": 1,
     "name": "Union Pacific",
-    "bid": 289.59,
-    "ask": 289.81,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CAT": {
     "last": 546.145,
@@ -1118,9 +1050,9 @@
     "update_time": 1795446967593,
     "lot_size": 1,
     "name": "Caterpillar",
-    "bid": 545.6,
-    "ask": 546.5,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "GS": {
     "last": 824.27,
@@ -1135,9 +1067,9 @@
     "update_time": 1795446964769,
     "lot_size": 1,
     "name": "Goldman Sachs",
-    "bid": 823.74,
-    "ask": 824.95,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "LOW": {
     "last": 225.91,
@@ -1152,9 +1084,9 @@
     "update_time": 1795446967424,
     "lot_size": 1,
     "name": "Lowe's Companies",
-    "bid": 225.68,
-    "ask": 226,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "SPGI": {
     "last": 450.68,
@@ -1169,9 +1101,9 @@
     "update_time": 1795446952355,
     "lot_size": 1,
     "name": "S&P Global",
-    "bid": 450.95,
-    "ask": 451.23,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "INTU": {
     "last": 276.58,
@@ -1186,9 +1118,9 @@
     "update_time": 1795446960014,
     "lot_size": 1,
     "name": "Intuit",
-    "bid": 276.43,
-    "ask": 276.73,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "RTX": {
     "last": 192.85,
@@ -1203,9 +1135,9 @@
     "update_time": 1795446960740,
     "lot_size": 1,
     "name": "RTX Corp",
-    "bid": 192.77,
-    "ask": 192.86,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "BA": {
     "last": 160.8484,
@@ -1220,9 +1152,9 @@
     "update_time": 1795446966520,
     "lot_size": 1,
     "name": "Boeing",
-    "bid": 160.77,
-    "ask": 160.85,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "AMAT": {
     "last": 344.6475,
@@ -1237,9 +1169,9 @@
     "update_time": 1795446966888,
     "lot_size": 1,
     "name": "Applied Materials",
-    "bid": 344.22,
-    "ask": 344.62,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "ISRG": {
     "last": 413.295,
@@ -1254,9 +1186,9 @@
     "update_time": 1795446967259,
     "lot_size": 1,
     "name": "Intuitive Surgical",
-    "bid": 412.87,
-    "ask": 413.59,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "BKNG": {
     "last": 147.56,
@@ -1271,9 +1203,9 @@
     "update_time": 1795446966731,
     "lot_size": 1,
     "name": "Booking Holdings",
-    "bid": 147.57,
-    "ask": 147.65,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "MS": {
     "last": 172.825,
@@ -1288,9 +1220,9 @@
     "update_time": 1795446965927,
     "lot_size": 1,
     "name": "Morgan Stanley",
-    "bid": 172.57,
-    "ask": 172.86,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "BLK": {
     "last": 1146.78,
@@ -1305,9 +1237,9 @@
     "update_time": 1795446959940,
     "lot_size": 1,
     "name": "Blackrock",
-    "bid": 1144.28,
-    "ask": 1146.83,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "GE": {
     "last": 318.84,
@@ -1322,9 +1254,9 @@
     "update_time": 1795446967592,
     "lot_size": 1,
     "name": "GE Aerospace",
-    "bid": 318.42,
-    "ask": 319,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "SBUX": {
     "last": 105.22,
@@ -1339,9 +1271,9 @@
     "update_time": 1795446961713,
     "lot_size": 1,
     "name": "Starbucks",
-    "bid": 105.17,
-    "ask": 105.25,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "DE": {
     "last": 622.41,
@@ -1356,9 +1288,9 @@
     "update_time": 1795446964317,
     "lot_size": 1,
     "name": "Deere",
-    "bid": 622.57,
-    "ask": 622.96,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "PLD": {
     "last": 124.55,
@@ -1373,9 +1305,9 @@
     "update_time": 1795446964833,
     "lot_size": 1,
     "name": "Prologis",
-    "bid": 124.55,
-    "ask": 124.63,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "MDT": {
     "last": 99.92,
@@ -1390,9 +1322,9 @@
     "update_time": 1795446964841,
     "lot_size": 1,
     "name": "Medtronic",
-    "bid": 99.91,
-    "ask": 99.94,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "T": {
     "last": 22.055,
@@ -1407,9 +1339,9 @@
     "update_time": 1795446965601,
     "lot_size": 1,
     "name": "AT&T",
-    "bid": 22.05,
-    "ask": 22.06,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "AXP": {
     "last": 306.86,
@@ -1424,9 +1356,9 @@
     "update_time": 1795446959921,
     "lot_size": 1,
     "name": "American Express",
-    "bid": 306.82,
-    "ask": 306.99,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "ELV": {
     "last": 393.27,
@@ -1441,9 +1373,9 @@
     "update_time": 1795446961184,
     "lot_size": 1,
     "name": "Elevance Health",
-    "bid": 392.77,
-    "ask": 393.79,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "GILD": {
     "last": 169.84,
@@ -1458,9 +1390,9 @@
     "update_time": 1795446959897,
     "lot_size": 1,
     "name": "Gilead Sciences",
-    "bid": 169.84,
-    "ask": 169.98,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "LMT": {
     "last": 564.395,
@@ -1475,9 +1407,9 @@
     "update_time": 1795446959946,
     "lot_size": 1,
     "name": "Lockheed Martin",
-    "bid": 564.14,
-    "ask": 564.65,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "SYK": {
     "last": 311.19,
@@ -1492,9 +1424,9 @@
     "update_time": 1795446952475,
     "lot_size": 1,
     "name": "Stryker Corp",
-    "bid": 311.23,
-    "ask": 311.4,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "ADP": {
     "last": 300.055,
@@ -1509,9 +1441,9 @@
     "update_time": 1795446966851,
     "lot_size": 1,
     "name": "Automatic Data Processing",
-    "bid": 299.8,
-    "ask": 300.29,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "MDLZ": {
     "last": 65.57,
@@ -1526,9 +1458,9 @@
     "update_time": 1795446961804,
     "lot_size": 1,
     "name": "Mondelez International",
-    "bid": 65.56,
-    "ask": 65.58,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CVS": {
     "last": 80.065,
@@ -1543,9 +1475,9 @@
     "update_time": 1795446961405,
     "lot_size": 1,
     "name": "CVS Health",
-    "bid": 80.05,
-    "ask": 80.08,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "C": {
     "last": 114.42,
@@ -1560,9 +1492,9 @@
     "update_time": 1795446966566,
     "lot_size": 1,
     "name": "Citigroup",
-    "bid": 114.39,
-    "ask": 114.47,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "TJX": {
     "last": 139.425,
@@ -1577,9 +1509,9 @@
     "update_time": 1795446965435,
     "lot_size": 1,
     "name": "TJX Companies",
-    "bid": 139.37,
-    "ask": 139.48,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "MO": {
     "last": 73.47,
@@ -1594,9 +1526,9 @@
     "update_time": 1795446963034,
     "lot_size": 1,
     "name": "Altria",
-    "bid": 73.44,
-    "ask": 73.53,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "MMM": {
     "last": 183.035,
@@ -1611,9 +1543,9 @@
     "update_time": 1795446966150,
     "lot_size": 1,
     "name": "3M",
-    "bid": 182.98,
-    "ask": 183.03,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "SCHW": {
     "last": 91.55,
@@ -1628,9 +1560,9 @@
     "update_time": 1795446963203,
     "lot_size": 1,
     "name": "Charles Schwab",
-    "bid": 91.54,
-    "ask": 91.55,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CB": {
     "last": 368.99,
@@ -1645,9 +1577,9 @@
     "update_time": 1795446951699,
     "lot_size": 1,
     "name": "Chubb Ltd",
-    "bid": 368.93,
-    "ask": 369.43,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "USB": {
     "last": 57.23,
@@ -1662,9 +1594,9 @@
     "update_time": 1795446961256,
     "lot_size": 1,
     "name": "U.S. Bancorp",
-    "bid": 57.22,
-    "ask": 57.23,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "PYPL": {
     "last": 54.29,
@@ -1679,9 +1611,9 @@
     "update_time": 1795446960205,
     "lot_size": 1,
     "name": "PayPal",
-    "bid": 54.28,
-    "ask": 54.3,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "BMY": {
     "last": 59.17,
@@ -1696,9 +1628,9 @@
     "update_time": 1795446959045,
     "lot_size": 1,
     "name": "Bristol-Myers Squibb",
-    "bid": 59.14,
-    "ask": 59.18,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "COP": {
     "last": 134.7659,
@@ -1713,9 +1645,9 @@
     "update_time": 1795446960022,
     "lot_size": 1,
     "name": "ConocoPhillips",
-    "bid": 134.75,
-    "ask": 134.86,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "DUK": {
     "last": 128.402,
@@ -1730,9 +1662,9 @@
     "update_time": 1795446965197,
     "lot_size": 1,
     "name": "Duke Energy",
-    "bid": 128.36,
-    "ask": 128.43,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "SO": {
     "last": 92.51,
@@ -1747,9 +1679,9 @@
     "update_time": 1795446960752,
     "lot_size": 1,
     "name": "Southern",
-    "bid": 92.49,
-    "ask": 92.53,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CL": {
     "last": 97.445,
@@ -1764,9 +1696,9 @@
     "update_time": 1795446960550,
     "lot_size": 1,
     "name": "Colgate-Palmolive",
-    "bid": 97.42,
-    "ask": 97.47,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "EMR": {
     "last": 159.42,
@@ -1781,9 +1713,9 @@
     "update_time": 1795446959908,
     "lot_size": 1,
     "name": "Emerson Electric",
-    "bid": 159.38,
-    "ask": 159.6,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "F": {
     "last": 11.47,
@@ -1798,9 +1730,9 @@
     "update_time": 1795446962164,
     "lot_size": 1,
     "name": "Ford Motor",
-    "bid": 11.46,
-    "ask": 11.47,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "GM": {
     "last": 80.66,
@@ -1815,9 +1747,9 @@
     "update_time": 1795446966663,
     "lot_size": 1,
     "name": "General Motors",
-    "bid": 80.63,
-    "ask": 80.7,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "NKE": {
     "last": 33.395,
@@ -1832,9 +1764,9 @@
     "update_time": 1795446967448,
     "lot_size": 1,
     "name": "Nike",
-    "bid": 33.39,
-    "ask": 33.4,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "UPS": {
     "last": 106.96,
@@ -1849,9 +1781,9 @@
     "update_time": 1795446962494,
     "lot_size": 1,
     "name": "United Parcel Service",
-    "bid": 106.93,
-    "ask": 106.99,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "FDX": {
     "last": 309.68,
@@ -1866,9 +1798,9 @@
     "update_time": 1795446966266,
     "lot_size": 1,
     "name": "FedEx",
-    "bid": 309.49,
-    "ask": 309.69,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "MU": {
     "last": 707.77,
@@ -1883,9 +1815,9 @@
     "update_time": 1795446967656,
     "lot_size": 1,
     "name": "Micron Technology",
-    "bid": 707.49,
-    "ask": 708.18,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "NOW": {
     "last": 92.425,
@@ -1900,9 +1832,9 @@
     "update_time": 1795446967168,
     "lot_size": 1,
     "name": "ServiceNow",
-    "bid": 92.4,
-    "ask": 92.45,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "UBER": {
     "last": 65.17,
@@ -1917,9 +1849,9 @@
     "update_time": 1795446966785,
     "lot_size": 1,
     "name": "Uber Technologies",
-    "bid": 65.16,
-    "ask": 65.18,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "DECK": {
     "last": 80.73,
@@ -1934,9 +1866,9 @@
     "update_time": 1795446966214,
     "lot_size": 1,
     "name": "Deckers Outdoor",
-    "bid": 80.57,
-    "ask": 80.76,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "WSM": {
     "last": 214.92,
@@ -1951,9 +1883,9 @@
     "update_time": 1795446959824,
     "lot_size": 1,
     "name": "Williams-Sonoma",
-    "bid": 214.73,
-    "ask": 215.26,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "EME": {
     "last": 649.03,
@@ -1968,9 +1900,9 @@
     "update_time": 1795446967493,
     "lot_size": 1,
     "name": "EMCOR Group",
-    "bid": 647.6,
-    "ask": 649.32,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "FIX": {
     "last": 1148.225,
@@ -1985,9 +1917,9 @@
     "update_time": 1795446959562,
     "lot_size": 1,
     "name": "Comfort Systems USA",
-    "bid": 1145.64,
-    "ask": 1150.73,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CSL": {
     "last": 386.75,
@@ -2002,9 +1934,9 @@
     "update_time": 1795446941461,
     "lot_size": 1,
     "name": "Carlisle Companies",
-    "bid": 386.57,
-    "ask": 388.66,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "RS": {
     "last": 405.79,
@@ -2019,9 +1951,9 @@
     "update_time": 1795446960046,
     "lot_size": 1,
     "name": "Reliance",
-    "bid": 405.74,
-    "ask": 408,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "LII": {
     "last": 339.16,
@@ -2036,9 +1968,9 @@
     "update_time": 1795446967457,
     "lot_size": 1,
     "name": "Lennox International",
-    "bid": 339,
-    "ask": 339.98,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "TOL": {
     "last": 143.89,
@@ -2053,9 +1985,9 @@
     "update_time": 1795446953891,
     "lot_size": 1,
     "name": "Toll Brothers",
-    "bid": 143.56,
-    "ask": 143.9,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "OC": {
     "last": 112.73,
@@ -2070,9 +2002,9 @@
     "update_time": 1795446947541,
     "lot_size": 1,
     "name": "Owens-Corning",
-    "bid": 112.66,
-    "ask": 112.84,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "JBL": {
     "last": 244.29,
@@ -2087,9 +2019,9 @@
     "update_time": 1795446944760,
     "lot_size": 1,
     "name": "Jabil",
-    "bid": 244.29,
-    "ask": 245.44,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "WSO": {
     "last": 296.205,
@@ -2104,9 +2036,9 @@
     "update_time": 1795446956666,
     "lot_size": 1,
     "name": "Watsco",
-    "bid": 295.76,
-    "ask": 296.79,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "MANH": {
     "last": 246.425,
@@ -2121,9 +2053,9 @@
     "update_time": 1795446951598,
     "lot_size": 1,
     "name": "Manhattan Associates",
-    "bid": 246.19,
-    "ask": 247.04,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "SAIA": {
     "last": 327.04,
@@ -2138,9 +2070,9 @@
     "update_time": 1795446941629,
     "lot_size": 1,
     "name": "Saia",
-    "bid": 325.1,
-    "ask": 327.81,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CASY": {
     "last": 695.2,
@@ -2155,9 +2087,9 @@
     "update_time": 1795446959709,
     "lot_size": 1,
     "name": "Caseys General Stores",
-    "bid": 694,
-    "ask": 696.54,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "EXP": {
     "last": 173.41,
@@ -2172,9 +2104,9 @@
     "update_time": 1795446923541,
     "lot_size": 1,
     "name": "Eagle Materials",
-    "bid": 173.05,
-    "ask": 173.74,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "TXRH": {
     "last": 180.0,
@@ -2189,9 +2121,9 @@
     "update_time": 1795446965883,
     "lot_size": 1,
     "name": "Texas Roadhouse",
-    "bid": 179.95,
-    "ask": 180.28,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "RPM": {
     "last": 104.04,
@@ -2206,9 +2138,9 @@
     "update_time": 1795446953554,
     "lot_size": 1,
     "name": "RPM International",
-    "bid": 104.07,
-    "ask": 104.37,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "BURL": {
     "last": 243.64,
@@ -2223,9 +2155,9 @@
     "update_time": 1795446965790,
     "lot_size": 1,
     "name": "Burlington Stores",
-    "bid": 243.34,
-    "ask": 244.61,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CW": {
     "last": 463.245,
@@ -2240,9 +2172,9 @@
     "update_time": 1795446959720,
     "lot_size": 1,
     "name": "Curtiss-Wright",
-    "bid": 462,
-    "ask": 464.32,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "ITT": {
     "last": 212.25,
@@ -2257,9 +2189,9 @@
     "update_time": 1795446937152,
     "lot_size": 1,
     "name": "ITT Inc",
-    "bid": 212.09,
-    "ask": 212.56,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CHE": {
     "last": 547.91,
@@ -2274,9 +2206,9 @@
     "update_time": 1795446965105,
     "lot_size": 1,
     "name": "Chemed",
-    "bid": 544.77,
-    "ask": 547.99,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "GGG": {
     "last": 70.68,
@@ -2291,9 +2223,9 @@
     "update_time": 1795446954488,
     "lot_size": 1,
     "name": "Graco",
-    "bid": 70.67,
-    "ask": 70.73,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "NVT": {
     "last": 112.59,
@@ -2308,9 +2240,9 @@
     "update_time": 1795446962218,
     "lot_size": 1,
     "name": "nVent Electric",
-    "bid": 112.34,
-    "ask": 112.84,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "LECO": {
     "last": 260.08,
@@ -2325,9 +2257,9 @@
     "update_time": 1795446963380,
     "lot_size": 1,
     "name": "Lincoln Electric",
-    "bid": 259.86,
-    "ask": 260.59,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "FND": {
     "last": 48.44,
@@ -2342,9 +2274,9 @@
     "update_time": 1795446967078,
     "lot_size": 1,
     "name": "Floor & Decor",
-    "bid": 48.4,
-    "ask": 48.48,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "ONTO": {
     "last": 196.43,
@@ -2359,9 +2291,9 @@
     "update_time": 1795446963397,
     "lot_size": 1,
     "name": "Onto Innovation",
-    "bid": 195.85,
-    "ask": 196.82,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CELH": {
     "last": 29.5603,
@@ -2376,9 +2308,9 @@
     "update_time": 1795446966625,
     "lot_size": 1,
     "name": "Celsius Holdings",
-    "bid": 29.55,
-    "ask": 29.58,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "ELF": {
     "last": 109.37,
@@ -2393,9 +2325,9 @@
     "update_time": 1795446961002,
     "lot_size": 1,
     "name": "e.l.f. Beauty",
-    "bid": 109.25,
-    "ask": 109.45,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "DKS": {
     "last": 133.85,
@@ -2410,9 +2342,9 @@
     "update_time": 1795446967545,
     "lot_size": 1,
     "name": "Dick's Sporting Goods",
-    "bid": 133.75,
-    "ask": 133.95,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "CROX": {
     "last": 158.68,
@@ -2427,9 +2359,9 @@
     "update_time": 1795446955066,
     "lot_size": 1,
     "name": "Crocs",
-    "bid": 158.51,
-    "ask": 158.79,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "AYI": {
     "last": 322.3999,
@@ -2444,9 +2376,9 @@
     "update_time": 1795446860823,
     "lot_size": 1,
     "name": "Acuity",
-    "bid": 320.79,
-    "ask": 322.4,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "FLR": {
     "last": 45.955,
@@ -2461,9 +2393,9 @@
     "update_time": 1795446967504,
     "lot_size": 1,
     "name": "Fluor",
-    "bid": 45.91,
-    "ask": 46,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "MTZ": {
     "last": 159.34,
@@ -2478,9 +2410,9 @@
     "update_time": 1795446949177,
     "lot_size": 1,
     "name": "MasTec",
-    "bid": 159.19,
-    "ask": 160.15,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "AAON": {
     "last": 81.1438,
@@ -2495,9 +2427,9 @@
     "update_time": 1795446941730,
     "lot_size": 1,
     "name": "AAON Inc",
-    "bid": 80.62,
-    "ask": 81.35,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "WING": {
     "last": 147.0,
@@ -2512,9 +2444,9 @@
     "update_time": 1795446962737,
     "lot_size": 1,
     "name": "Wingstop",
-    "bid": 146.72,
-    "ask": 147.2,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "UFPI": {
     "last": 79.805,
@@ -2529,9 +2461,9 @@
     "update_time": 1795446956569,
     "lot_size": 1,
     "name": "UFP Industries",
-    "bid": 79.47,
-    "ask": 79.94,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "KNSL": {
     "last": 393.71,
@@ -2546,9 +2478,9 @@
     "update_time": 1795446967017,
     "lot_size": 1,
     "name": "Kinsale Capital",
-    "bid": 392.65,
-    "ask": 394.3,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "RGA": {
     "last": 268.945,
@@ -2563,9 +2495,9 @@
     "update_time": 1795446912030,
     "lot_size": 1,
     "name": "Reinsurance Group of America",
-    "bid": 268.7,
-    "ask": 269.48,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "EWBC": {
     "last": 123.97,
@@ -2580,9 +2512,9 @@
     "update_time": 1795446960015,
     "lot_size": 1,
     "name": "East West Bancorp",
-    "bid": 123.66,
-    "ask": 123.99,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "FHN": {
     "last": 21.98,
@@ -2597,9 +2529,9 @@
     "update_time": 1795446957104,
     "lot_size": 1,
     "name": "First Horizon National",
-    "bid": 21.98,
-    "ask": 21.99,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "ALLY": {
     "last": 37.23,
@@ -2614,9 +2546,9 @@
     "update_time": 1795446965658,
     "lot_size": 1,
     "name": "Ally Financial",
-    "bid": 37.23,
-    "ask": 37.24,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "EHC": {
     "last": 134.11,
@@ -2631,9 +2563,9 @@
     "update_time": 1795446960074,
     "lot_size": 1,
     "name": "Encompass Health",
-    "bid": 133.97,
-    "ask": 134.48,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "THC": {
     "last": 269.68,
@@ -2648,9 +2580,9 @@
     "update_time": 1795446907482,
     "lot_size": 1,
     "name": "Tenet Healthcare",
-    "bid": 268.71,
-    "ask": 270.49,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "USFD": {
     "last": 107.655,
@@ -2665,9 +2597,9 @@
     "update_time": 1795446905676,
     "lot_size": 1,
     "name": "US Foods Holding",
-    "bid": 107.64,
-    "ask": 107.99,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "PFGC": {
     "last": 108.92,
@@ -2682,26 +2614,9 @@
     "update_time": 1795446853179,
     "lot_size": 1,
     "name": "Performance Food",
-    "bid": 108.67,
-    "ask": 109.02,
-    "data_date": "2026-11-23"
-  },
-  "TQQQ": {
-    "last": 49.4,
-    "open": 50.0,
-    "high": 50.17,
-    "low": 47.305,
-    "volume": 67243829.0,
-    "prev_close": 41.2,
-    "pre": 50.02,
-    "after": 42.74,
-    "overnight": 44.99,
-    "update_time": 1795446967488,
-    "lot_size": 1,
-    "name": "ProShares UltraPro QQQ ETF",
-    "bid": 49.4,
-    "ask": 49.41,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "UPRO": {
     "last": 120.15,
@@ -2716,9 +2631,9 @@
     "update_time": 1795446964752,
     "lot_size": 1,
     "name": "ProShares UltraPro S&P500 ETF",
-    "bid": 120.02,
-    "ask": 120.07,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "TNA": {
     "last": 47.705,
@@ -2733,9 +2648,9 @@
     "update_time": 1795446967488,
     "lot_size": 1,
     "name": "Direxion Daily Small Cap Bull 3X ETF",
-    "bid": 47.7,
-    "ask": 47.71,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "TECL": {
     "last": 118.955,
@@ -2750,9 +2665,9 @@
     "update_time": 1795446962728,
     "lot_size": 1,
     "name": "Direxion Daily Technology Bull 3X Shares ETF",
-    "bid": 118.7,
-    "ask": 119.01,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "FAS": {
     "last": 153.54,
@@ -2767,9 +2682,9 @@
     "update_time": 1795446947515,
     "lot_size": 1,
     "name": "Direxion Daily Financial Bull 3X Shares ETF",
-    "bid": 153.58,
-    "ask": 153.91,
-    "data_date": "2026-11-23"
+    "bid": null,
+    "ask": null,
+    "data_date": null
   },
   "SGOV": {
     "last": 100.65,
@@ -2784,8 +2699,144 @@
     "update_time": 1795446966521,
     "lot_size": 1,
     "name": "iShares 0-3 Month Treasury Bond ETF",
-    "bid": 100.64,
-    "ask": 100.65,
+    "bid": null,
+    "ask": null,
+    "data_date": null
+  },
+  "SOXL": {
+    "last": 43.11,
+    "open": 44.7,
+    "high": 44.84,
+    "low": 40.68,
+    "volume": 274856980.0,
+    "prev_close": 30.88,
+    "pre": 44.82,
+    "after": 33.36,
+    "overnight": 36.15,
+    "update_time": 1795450605785,
+    "lot_size": 1,
+    "name": "Direxion Daily Semiconductor Bull 3x Shares ETF",
+    "bid": 43.11,
+    "ask": 43.12,
+    "data_date": "2026-11-23"
+  },
+  "SNDK": {
+    "last": 91.75,
+    "open": 98.01,
+    "high": 99.0,
+    "low": 88.3,
+    "volume": 64216570.0,
+    "prev_close": 79.24,
+    "pre": 97.56,
+    "after": 81.4,
+    "overnight": 85.41,
+    "update_time": 1795450605223,
+    "lot_size": 1,
+    "name": "SanDisk",
+    "bid": 91.73,
+    "ask": 91.76,
+    "data_date": "2026-11-23"
+  },
+  "SPY": {
+    "last": 723.45,
+    "open": 723.99,
+    "high": 727.98,
+    "low": 713.54,
+    "volume": 32713764.0,
+    "prev_close": 689.81,
+    "pre": 723.93,
+    "after": 697.49,
+    "overnight": 708.81,
+    "update_time": 1795450605787,
+    "lot_size": 1,
+    "name": "SPDR S&P 500 ETF",
+    "bid": 723.43,
+    "ask": 723.49,
+    "data_date": "2026-11-23"
+  },
+  "QQQ": {
+    "last": 651.57,
+    "open": 656.0,
+    "high": 657.5025,
+    "low": 641.9501,
+    "volume": 44613734.0,
+    "prev_close": 608.45,
+    "pre": 653.79,
+    "after": 617.72,
+    "overnight": 630.46,
+    "update_time": 1795450605785,
+    "lot_size": 1,
+    "name": "Invesco QQQ Trust",
+    "bid": 651.58,
+    "ask": 651.65,
+    "data_date": "2026-11-23"
+  },
+  "NVDA": {
+    "last": 166.67,
+    "open": 167.08,
+    "high": 171.5,
+    "low": 156.93,
+    "volume": 439525373.0,
+    "prev_close": 125.53,
+    "pre": 166.99,
+    "after": 130.01,
+    "overnight": 135.39,
+    "update_time": 1795450605786,
+    "lot_size": 1,
+    "name": "NVIDIA",
+    "bid": 166.68,
+    "ask": 166.7,
+    "data_date": "2026-11-23"
+  },
+  "TQQQ": {
+    "last": 49.24,
+    "open": 50.0,
+    "high": 50.4374,
+    "low": 47.305,
+    "volume": 94659289.0,
+    "prev_close": 41.2,
+    "pre": 50.02,
+    "after": 42.74,
+    "overnight": 44.99,
+    "update_time": 1795450605786,
+    "lot_size": 1,
+    "name": "ProShares UltraPro QQQ ETF",
+    "bid": 49.24,
+    "ask": 49.25,
+    "data_date": "2026-11-23"
+  },
+  "ANT": {
+    "last": 87.7,
+    "open": 93.37,
+    "high": 94.24,
+    "low": 84.79,
+    "volume": 126068776.0,
+    "prev_close": 88.91,
+    "pre": 93.62,
+    "after": 87.8,
+    "overnight": 91.79,
+    "update_time": 1795450605738,
+    "lot_size": 1,
+    "name": "Anthropic",
+    "bid": 87.69,
+    "ask": 87.71,
+    "data_date": "2026-11-23"
+  },
+  "XLK": {
+    "last": 162.5,
+    "open": 163.9,
+    "high": 165.06,
+    "low": 159.9,
+    "volume": 9690646.0,
+    "prev_close": 149.01,
+    "pre": 163.97,
+    "after": 151.8433,
+    "overnight": 155.08,
+    "update_time": 1795450600848,
+    "lot_size": 1,
+    "name": "The Technology Select Sector SPDR Fund",
+    "bid": 162.53,
+    "ask": 162.56,
     "data_date": "2026-11-23"
   }
 }

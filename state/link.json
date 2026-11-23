@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-23T15:16:31+00:00",
+  "ts": "2026-11-23T16:17:02+00:00",
   "ok": true,
-  "tool": "quote_market_snapshot",
+  "tool": "sim_trade_position_list",
   "error": "",
-  "note": "",
+  "note": "guard refresh 11:15 ET ok (cash, positions, snapshot)",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-23T15:16:31+00:00",
+  "last_ok": "2026-11-23T16:17:02+00:00",
   "account_as_of": "2026-11-23T15:16:23+00:00"
 }
