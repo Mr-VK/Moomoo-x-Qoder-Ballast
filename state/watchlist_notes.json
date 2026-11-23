@@ -1,11 +1,15 @@
 {
- "day": "2026-11-20",
+ "day": "2026-11-23",
  "notes": [
-  "Rotation: AI/semi unwind (AVGO -11.4% pre-9 Dec earnings, MU -12.6%, AMD -10.9%, AMAT -9.2%, ONTO -12.8%, NVDA -6.9%, ORCL -6.9%, INTU -8.8%) funding defensives - UNH +4.1% (TD Cowen Hold->Buy, PT 402->455), ELV +3.5%, T +3.6%, CVS +2.4%, VZ +2.4%, WMT +3.0%, HD +1.9%, IBM +2.8%, ACN +3.3%. SPY -2.0% and QQQ -3.6%, both under their 200-day.",
-  "Taken as catalyst ideas: WMT, HD (both score 94, catalyst_momentum, intraday, flat by 15:10).",
-  "Blocked: UNH long (below sma200, location gate), ELV long (below sma20/sma50, trend 0), semi puts (gap-down chase; failed_rally_put needs a failed rally after an extended run, not a -11% open).",
-  "Owner-held, no desk idea: ANT (new 130 @84, day-2 -13%, outside universe), SNDK (new 130 @80.79, caught in the memory selloff), PLTR (100 @146, -4.3%), TQQQ (340 @46.32, -11% today, leveraged).",
-  "WMT overlap: held 10:10 ticket 209 @129.30 for owner approval; today's 210 @129.79 is the same trade - one position only.",
-  "Data: bars to 2026-11-19 for WMT/HD/XLP/ELV/UNH/SPY/QQQ; the rest of the 165-file universe is still seeded to 2026-11-16 (stale, no score without fresh bars). Economic calendar hot list returned empty for 2026-11-20."
+  "Setup: violent oversold bounce after the worst one-week slide of the year (S&P -8%, Nasdaq-100 -10%, SOX -17%, VIX +92% to 30+). SPY ~706.4 pre (+2.4% vs Fri 694.41), QQQ ~+3%, but every momentum name is still far below its 200-day: NVDA -5.1 ATR, GOOGL -5.1, MU -2.3, AVGO -2.0, QQQ -2.5, TQQQ -4.1. SPY itself is ~5.5% below its 200-day (694.41 vs sma200 730.29), so the core pullback sleeve is gated OFF (require_benchmark_uptrend) and the long location gate (entry >=1.0 ATR above sma200) rejects every oversold bounce name. That is why the plan produces 0 tickets today.",
+  "IndexETF: IWM/DIA/GLD/TLT/XLE/XLV/XLP/XLU/XLI/XLV/XLF refreshed. TLT is back under its 200-day and above the 20-day (not a clean failed_rally_put). Gold GLD was sold -3.8% on Friday (forced deleveraging, not a haven bid) - no clean direction.",
+  "AI/semis (NVDA, GOOGL, AVGO, MU, AMD, TSLA): all in a deep drawdown. Pre-market bounce is real (+4-9%) but location gate fails -> any long is a chase of a dead-cat bounce, not a scored setup. AVGO short is NOT confirmed by price (+4.8% pre). Watch, do not ticket.",
+  "Health insurers (UNH -6.3% pre, ELV -3.8% pre, CVS): dated bearish catalyst = CMS proposed Medicare Advantage Star Ratings methodology change (cuts 2027 quality bonuses). This is the one dated bearish catalyst of the day, but a short is a gap-down chase INTO a market-wide +2.4% bounce - bad entry, mechanical score would be inflated by the gap. Not submitted. Revisit only if the bounce fades and UNH fails back under Friday's low.",
+  "Gate-passers with NO dated catalyst: XLP, MSFT, XLF, XLV are among the few names >=1.0 ATR above their 200-day (or close), but none has a fresh dated catalyst today. Submitting them would be score padding, explicitly rejected.",
+  "Dated earnings this week (Thanksgiving-shortened): DE (Deere) and MDT (Medtronic) report in the week per the Seeking Alpha 'week ahead' article (news_id 1005284131, 2026-11-22); exact report dates NOT confirmed in the truncated payload - treat as unverified until the calendar confirms.",
+  "Macro today: Williams (NY Fed) keynote + US flash PMIs (S&P Global). moomoo quote_economic_calendar_hot and _search return EMPTY for 2026-11-23 and for US data keywords -> macro times unverified.",
+  "Calendar: 26 Nov CLOSED (Thanksgiving), 27 Nov HALF DAY (13:00 ET close, already in config half_days). 25 Nov is the last full session before the holiday.",
+  "STALENESS: only 39/164 universe symbols carry fresh daily bars (last 2026-11-20): SPY, 14 risk_assets, TQQQ, 24 large caps, and the 10 watchlist names. The remaining ~125 files are still seeded to 2026-11-16 (4 sessions stale) and were NOT used for any idea or ticket. No bulk daily-bar endpoint exists; refreshing all 164 is per-symbol and was out of scope for this run. watchlist.json armed names (LMT 2.1, MMM 2.5, MSFT 2.8, TMO 6.5, EMR 7.1, ITT 8.5) are fresh but all blocked by the SPY benchmark gate.",
+  "Decision: 0 catalyst ideas submitted. Every long fails the 1.0-ATR location gate, the only dated bearish catalyst (UNH) is a bounce-day gap-down chase, and gate-passing defensives lack a dated catalyst. Honest 0 per skill allowance."
  ]
 }
