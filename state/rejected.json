@@ -1,1 +1,52 @@
-[]
+[
+  {
+    "id": "2026-11-23-C-TXN-ab252d",
+    "day": "2026-11-23",
+    "sleeve": "catalyst",
+    "action": "open",
+    "idea_id": "2026-11-23-TXN-orb",
+    "symbol": "TXN",
+    "underlying": "TXN",
+    "instrument": "stock",
+    "side": "BUY",
+    "position_side": "long",
+    "qty": 97,
+    "limit": 294.3,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "session": "regular",
+    "horizon": "intraday",
+    "stop": 285.8,
+    "target": 302.8,
+    "underlying_stop": 285.8,
+    "underlying_target": 302.8,
+    "money_at_risk": 824.5,
+    "score": 84,
+    "reason": "Semis squeeze on the hard, dated NVDA headline: the board reinstated Jensen Huang as CEO before the open (company announcement + Trump statement), NVDA +31%, SOX +14%, XLK +8.6%. TXN +11.6% with 1.4M shares traded in 24 minutes (above its 5-6M daily average) is the only semiconductor already >=1 ATR above its 200-day (294.3 vs sma200 264.5, ATR 16.75), so it is the one gate-passing way to be long the theme. Opening 15-minute range 287.00-295.00; price is testing the range high (295.98 print) after holding the range low. Stop sits under the range low; 1R target with the playbook bank at +0.75R.",
+    "playbook": "opening_range_break",
+    "playbook_rules": {
+      "sessions": [
+        "regular"
+      ],
+      "horizons": [
+        "intraday"
+      ],
+      "min_reward_risk": 0.6,
+      "stop_atr": [
+        0.3,
+        1.2
+      ],
+      "profit_lock_at_r": 0.75,
+      "profit_lock_keep_r": 0.25
+    },
+    "atr": 16.7505,
+    "sources": [
+      "https://news.futunn.com/post/1005361715",
+      "https://news.futunn.com/post/1005359398"
+    ],
+    "est_value": 28547.1,
+    "status": "held",
+    "held": "no owner approval for today: the desk proposes, the owner approves",
+    "rejected": "no owner approval for today: the desk proposes, the owner approves"
+  }
+]

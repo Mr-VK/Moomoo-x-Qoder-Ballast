@@ -1,15 +1,40 @@
 {
  "day": "2026-11-23",
  "notes": [
-  "Setup: violent oversold bounce after the worst one-week slide of the year (S&P -8%, Nasdaq-100 -10%, SOX -17%, VIX +92% to 30+). SPY ~706.4 pre (+2.4% vs Fri 694.41), QQQ ~+3%, but every momentum name is still far below its 200-day: NVDA -5.1 ATR, GOOGL -5.1, MU -2.3, AVGO -2.0, QQQ -2.5, TQQQ -4.1. SPY itself is ~5.5% below its 200-day (694.41 vs sma200 730.29), so the core pullback sleeve is gated OFF (require_benchmark_uptrend) and the long location gate (entry >=1.0 ATR above sma200) rejects every oversold bounce name. That is why the plan produces 0 tickets today.",
-  "IndexETF: IWM/DIA/GLD/TLT/XLE/XLV/XLP/XLU/XLI/XLV/XLF refreshed. TLT is back under its 200-day and above the 20-day (not a clean failed_rally_put). Gold GLD was sold -3.8% on Friday (forced deleveraging, not a haven bid) - no clean direction.",
-  "AI/semis (NVDA, GOOGL, AVGO, MU, AMD, TSLA): all in a deep drawdown. Pre-market bounce is real (+4-9%) but location gate fails -> any long is a chase of a dead-cat bounce, not a scored setup. AVGO short is NOT confirmed by price (+4.8% pre). Watch, do not ticket.",
-  "Health insurers (UNH -6.3% pre, ELV -3.8% pre, CVS): dated bearish catalyst = CMS proposed Medicare Advantage Star Ratings methodology change (cuts 2027 quality bonuses). This is the one dated bearish catalyst of the day, but a short is a gap-down chase INTO a market-wide +2.4% bounce - bad entry, mechanical score would be inflated by the gap. Not submitted. Revisit only if the bounce fades and UNH fails back under Friday's low.",
-  "Gate-passers with NO dated catalyst: XLP, MSFT, XLF, XLV are among the few names >=1.0 ATR above their 200-day (or close), but none has a fresh dated catalyst today. Submitting them would be score padding, explicitly rejected.",
-  "Dated earnings this week (Thanksgiving-shortened): DE (Deere) and MDT (Medtronic) report in the week per the Seeking Alpha 'week ahead' article (news_id 1005284131, 2026-11-22); exact report dates NOT confirmed in the truncated payload - treat as unverified until the calendar confirms.",
-  "Macro today: Williams (NY Fed) keynote + US flash PMIs (S&P Global). moomoo quote_economic_calendar_hot and _search return EMPTY for 2026-11-23 and for US data keywords -> macro times unverified.",
-  "Calendar: 26 Nov CLOSED (Thanksgiving), 27 Nov HALF DAY (13:00 ET close, already in config half_days). 25 Nov is the last full session before the holiday.",
-  "STALENESS: only 39/164 universe symbols carry fresh daily bars (last 2026-11-20): SPY, 14 risk_assets, TQQQ, 24 large caps, and the 10 watchlist names. The remaining ~125 files are still seeded to 2026-11-16 (4 sessions stale) and were NOT used for any idea or ticket. No bulk daily-bar endpoint exists; refreshing all 164 is per-symbol and was out of scope for this run. watchlist.json armed names (LMT 2.1, MMM 2.5, MSFT 2.8, TMO 6.5, EMR 7.1, ITT 8.5) are fresh but all blocked by the SPY benchmark gate.",
-  "Decision: 0 catalyst ideas submitted. Every long fails the 1.0-ATR location gate, the only dated bearish catalyst (UNH) is a bounce-day gap-down chase, and gate-passing defensives lack a dated catalyst. Honest 0 per skill allowance."
+  {
+   "symbol": "NVDA",
+   "why": "Board reinstated Jensen Huang as CEO before the open; stock +31% (open 167.08, low 156.93, back to ~165). Hard dated catalyst but the name is ~5.9 ATR BELOW its 200-day (sma200 203.10 vs 125.53 Friday close) so the long location gate rejects it. No ticket.",
+   "playbook": "catalyst_momentum"
+  },
+  {
+   "symbol": "TXN",
+   "why": "Semis squeeze: +11.6% on the NVDA headline with volume well above average; the only semi that is already >1 ATR above its 200-day (entry 294.4 vs sma200 264.5, ATR 16.75). 15-min range 287.00-295.00; submitted as an opening_range_break.",
+   "playbook": "opening_range_break"
+  },
+  {
+   "symbol": "UNH",
+   "why": "CMS proposed Medicare Advantage Star Ratings reform pre-market (cuts up to $107B of payments 2028-37); UNH -3.8% while SPY +4.3%, -17.6% over five sessions, sma20 390 < price 327. Submitted as a catalyst_momentum short with the stop above today's 330.18 high.",
+   "playbook": "catalyst_momentum"
+  },
+  {
+   "symbol": "MSFT",
+   "why": "Gate-passer (+3.5 ATR over sma200) and an AI read-through, but no MSFT-specific dated catalyst and price is inside the opening range -> score padding, not submitted.",
+   "playbook": "catalyst_momentum"
+  },
+  {
+   "symbol": "GLD",
+   "why": "Gold +4.1% on the Israel/Iran strike report, but GLD is ~7 ATR BELOW its 200-day (407.96 vs 354.15 last seed close) and inside its opening range -> no setup.",
+   "playbook": "catalyst_momentum"
+  },
+  {
+   "symbol": "SPY",
+   "why": "+4.3% gap to 719.40 but still 0.7 ATR BELOW its 200-day (730.31): the core pullback sleeve stays gated off and a long is a hard reject.",
+   "playbook": "catalyst_momentum"
+  },
+  {
+   "symbol": "TQQQ",
+   "why": "Owner's 340-share position was sold this morning (broker shows qty 0, cash 114,021.48, realized +400). Book is flat; no desk stop needed.",
+   "playbook": "catalyst_momentum"
+  }
  ]
 }
