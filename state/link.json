@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-23T20:23:38+00:00",
+  "ts": "2026-11-23T21:11:23+00:00",
   "ok": true,
   "tool": "quote_market_snapshot",
   "error": "",
-  "note": "closing run snapshot 164 names ok",
+  "note": "EOD report refresh 16:10 ET post-close; sim_trade_cash_info + sim_trade_position_list + quote_market_snapshot (164/164) ok on paper 5829963",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-23T20:23:38+00:00",
-  "account_as_of": "2026-11-23T20:21:23+00:00"
+  "last_ok": "2026-11-23T21:11:23+00:00",
+  "account_as_of": "2026-11-23T21:11:14+00:00"
 }
