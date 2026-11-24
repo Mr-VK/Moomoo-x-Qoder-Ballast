@@ -1,6 +1,6 @@
 {
   "day": "2026-11-24",
-  "equity": 116081.11,
+  "equity": 115700.85,
   "mode": "normal",
   "risk_notes": [],
   "weights": {
@@ -16,7 +16,7 @@
     "regime_notes": [
       "SPY 20d vol 32% > 25%: risk x1.0",
       "SPY below 200-day average: risk x1.0",
-      "event next session (Day before Thanksgiving (markets closed 26 Nov); pre-holiday session, calendar.sessions overlay on SPY): risk x1.0"
+      "event next session (Day before Thanksgiving (26 Nov closed; 27 Nov half day, close 13:00 ET). Dated risk: DE Q4 before the open (options price ~+/-7%), plus MDT/BBY/DLTR pre-open; after today's 24 Nov close DELL (+/-12.7% implied), HPQ, WDAY, ADSK, NTNX, URBN report - read-through to XLK/QQQ. No US macro print left this week. calendar.sessions overlay: SPY 10% pre-holiday hold into this close): risk x1.0"
     ],
     "risk_scale": 1.0,
     "gross_risk": 0.1,

@@ -1,19 +1,72 @@
 [
   {
-    "id": "2026-11-24-SPY-6d0033",
+    "id": "2026-11-24-SPY-69aec0",
     "day": "2026-11-24",
     "symbol": "SPY",
     "side": "BUY",
     "qty": 16,
-    "limit": 719.74,
+    "limit": 716.64,
     "order_type": "LIMIT",
     "tif": "DAY",
-    "est_value": 11510.08,
+    "est_value": 11460.48,
     "target_weight": 0.1,
     "sleeve": "core",
     "action": "open",
     "playbook": "",
     "reason": "pre-holiday hold into 2026-11-25",
+    "status": "held",
+    "held": "no owner approval for today: the desk proposes, the owner approves",
+    "rejected": "no owner approval for today: the desk proposes, the owner approves"
+  },
+  {
+    "id": "2026-11-24-C-XLV-85e96a",
+    "day": "2026-11-24",
+    "sleeve": "catalyst",
+    "action": "open",
+    "idea_id": "2026-11-24-XLV-trend",
+    "symbol": "XLV",
+    "underlying": "XLV",
+    "instrument": "stock",
+    "side": "BUY",
+    "position_side": "long",
+    "qty": 156,
+    "limit": 184.77,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "session": "regular",
+    "horizon": "swing",
+    "stop": 181.2,
+    "target": 189.8,
+    "underlying_stop": 181.2,
+    "underlying_target": 189.8,
+    "money_at_risk": 556.92,
+    "score": 88,
+    "reason": "Defensive rotation accelerated on the 15:00 ET CB Consumer Confidence beat (103.3 vs 92.4 est, 91.9 prior): XLV +2.98% to 184.77 on the session, reclaiming its 20-day (184.63) after a 4-session pullback from 191.33 (177.24 low on 20 Nov), holding 6.8 ATR above its 200-day (160.29) with the 20-day above the 50-day. XLP +1.5% while XLK -3.8% and QQQ -2.4% confirm the rotation, not a single-print blip. No name-specific headline, so catalyst strength 1.",
+    "playbook": "trend_continuation",
+    "playbook_rules": {
+      "sessions": [
+        "pre",
+        "regular"
+      ],
+      "horizons": [
+        "intraday",
+        "swing"
+      ],
+      "min_reward_risk": 0.6,
+      "breakeven_at_r": 1.0,
+      "trail_atr": 2.0,
+      "stop_atr": [
+        0.5,
+        2.0
+      ],
+      "profit_lock_at_r": 0.75,
+      "profit_lock_keep_r": 0.25
+    },
+    "atr": 3.5774,
+    "sources": [
+      "https://news.moomoo.com/new-calendar/detail?show_bottom_bar=1&indicatorId=48"
+    ],
+    "est_value": 28824.12,
     "status": "held",
     "held": "no owner approval for today: the desk proposes, the owner approves",
     "rejected": "no owner approval for today: the desk proposes, the owner approves"

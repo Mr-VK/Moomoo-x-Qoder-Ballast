@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-24T19:15:59+00:00",
+  "ts": "2026-11-24T20:28:36+00:00",
   "ok": true,
-  "tool": "quote_market_snapshot",
+  "tool": "quote_stock_quote",
   "error": "",
-  "note": "guard run 14:15 ET: cash, positions, 32-symbol quote refresh; account ingested 19:15:54Z",
+  "note": "closing risk-check 15:27 ET: sim_trade_account_list (binding 5829963 = contest type 2; blocked 1506464 never touched), sim_trade_cash_info 85,467.332 / total_asset 115,640.811, sim_trade_position_list SOXL 380 / SNDK 120 / TQQQ 190 all qty_avbl 0, quote_stock_quote SPY 716.22 / XLV 184.85 - all ok",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-24T19:15:59+00:00",
-  "account_as_of": "2026-11-24T19:15:54+00:00"
+  "last_ok": "2026-11-24T20:28:36+00:00",
+  "account_as_of": "2026-11-24T20:22:09+00:00"
 }

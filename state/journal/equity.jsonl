@@ -9,4 +9,4 @@
 {"ts": "2026-11-20T21:14:35+00:00", "day": "2026-11-20", "equity": 111141.04, "cash": 86691.48, "positions": {"TQQQ": 340, "SNDK": 130}, "gross_risk": 0.22, "mode": "normal", "benchmark_close": 690.87}
 {"ts": "2026-11-23T21:11:14+00:00", "day": "2026-11-23", "equity": 115212.86, "cash": 115212.86, "positions": {}, "gross_risk": 0.0, "mode": "normal", "benchmark_close": 722.51}
 {"ts": "2026-11-23T21:11:25+00:00", "day": "2026-11-23", "equity": 115212.86, "cash": 115212.86, "positions": {}, "gross_risk": 0.0, "mode": "normal", "benchmark_close": 722.51}
-{"ts": "2026-11-24T19:15:54+00:00", "day": "2026-11-24", "equity": 116146.06, "cash": 84611.36, "positions": {"SOXL": 400, "SNDK": 120, "TQQQ": 190}, "gross_risk": 0.2716, "mode": "normal", "benchmark_close": 718.535}
+{"ts": "2026-11-24T20:22:09+00:00", "day": "2026-11-24", "equity": 115751.96, "cash": 85467.33, "positions": {"SOXL": 380, "SNDK": 120, "TQQQ": 190}, "gross_risk": 0.2616, "mode": "normal", "benchmark_close": null}

@@ -2,39 +2,39 @@
   "day": "2026-11-24",
   "notes": [
     {
-      "symbol": "BURL",
-      "why": "GAP-AND-HOLD, NOT A FADE (09:53 ET, 23 min into the session). +8.0% gap on the Q3 print (EPS in line, sales miss, soft Q4 guide, +$750M buyback): opened 245.00, 15-min range 244.09-256.31, ran to 256.54 at 09:44, then held 253-256 and is 253.8 now (bid 253.12/ask 254.47). A gap_fill_fade short needs the gap to STALL and reject; this one keeps being bought 1% off its high. Long is a hard reject anyway (-4.24 ATR below the 200-day 302.89). No idea submitted at the opening run; re-check at 12:30 only if it loses 250 on volume (then 245.3 = 20-day / target).",
-      "playbook": "gap_fill_fade"
-    },
-    {
-      "symbol": "DKS",
-      "why": "+13.8% gap on a real beat (Q3 adj EPS $1.94 vs $1.41 est, FY26 adj EPS guide raised) and it is HOLDING it: 152.0 vs prior close 133.67, 15-min range 148.76-155.78, above its 20-day (143.01) and 50-day (138.81), vol_ratio 10.5. That is gap-and-go behaviour, not exhaustion, and a short scores trend 0 (price above both averages) - exactly the coin-flip the desk should not take. Long is a hard reject (-4.46 ATR below the 200-day 185.13). Watch only.",
-      "playbook": "gap_fill_fade"
-    },
-    {
-      "symbol": "NVDA",
-      "why": "Semis follow-through is DOWN, not up: -5.2% to 156.4 (vol_ratio 2.6), 15-min range 155.38-159.92, price is back inside the range (no breakdown of the OR low). -2.88 ATR below the 200-day so a long is rejected; a short after Monday's +31.5% squeeze then -5% is whipsaw. MU -7.1%, AMD -7.9%, TECL -7.0% same picture. No trade.",
-      "playbook": "opening_range_break"
+      "symbol": "XLV",
+      "why": "CLOSING RUN IDEA (took a ticket, score 88, trend_continuation, swing): +2.98% to 184.77 reclaimed the 20-day (184.63) after a 4-session pullback from 191.33, on the 15:00 ET CB Consumer Confidence beat (103.3 vs 92.4 est) and a genuine defensive rotation (XLP +1.5%, TJX +3.2%, WMT +1.7% vs XLK -3.8%, QQQ -2.4%). 6.8 ATR above its 200-day (160.29), 20-day above 50-day, $2.5B ADV. Stop 181.20 (1.0 ATR), target 189.80 (1.4R). Owner gate: not in approvals.json, so the ticket is HELD, not placed.",
+      "playbook": "trend_continuation"
     },
     {
       "symbol": "WMT",
-      "why": "The only liquid long above its 200-day with an opening-range test: +1.2% to 131.21, 15-min range 129.74-131.29, made 131.39 at 09:50 on ~1.25x average volume. That is a 0.08% 'break', not a break on volume, and the only driver is the Black Friday-week theme - no dated headline naming WMT today. A theme is not a catalyst (no padding). Watch above 131.40 on 2x volume for the midday run.",
-      "playbook": "opening_range_break"
+      "why": "Watched, NOT submitted: +1.74% to 131.84, RSI(2) 94.6, 4.6 ATR above its 200-day and 5 up days in a row into Black Friday week. There is a theme but no dated, name-specific headline today; a long here is chasing an extended print, so no idea (no padding). Re-look for a pullback to the 20-day (126.42) or a dated catalyst.",
+      "playbook": "trend_continuation"
     },
     {
-      "symbol": "XLV",
-      "why": "Defensive rotation is the day's real theme: XLV +1.8% to 182.6 (+6.6 ATR above its 200-day 160.27) but still BELOW its 20-day (184.52), XLP +1.1%, XLE +0.8%, XLF +0.7% while XLK -2.4%. No dated catalyst and no fresh headline, so no trend_continuation idea. Watch for a close above the 20-day.",
+      "symbol": "COST",
+      "why": "Watched: -0.8% to 1089.51 after a 1068 low that tagged its 20-day (1066.79), still 5.8 ATR above its 200-day and 20-day above 50-day. RSI(2) 16.7 is not the <10 dip trigger and there is no headline, so neither sleeve fires. A 25 Nov reclaim of 1100 would be the cleaner trend_continuation entry.",
       "playbook": "trend_continuation"
+    },
+    {
+      "symbol": "DE",
+      "why": "Dated catalyst 25 Nov pre-open (Q4, options imply ~+/-7%) but NOT tradeable as a desk long: 610.73 is -0.12 ATR below its 200-day (613.11) and under its 20/50-day, so the location gate rejects it (needs 1.0 ATR of air above the line). No pre-earnings position from this desk.",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "NVDA",
+      "why": "Semis round-tripped: -7.4% to 152.86 after Monday's +31.5% squeeze; 3.0 ATR BELOW its 200-day (202.80). A long is a hard reject; a short after a two-way squeeze is whipsaw. MU -11.8%, AMD -9.2% same picture. No trade.",
+      "playbook": "catalyst_momentum"
     },
     {
       "symbol": "SPY",
-      "why": "719.0 (-0.5%), 15-min range 712.14-719.38, high 720.34. Still 1.6% / 0.65 ATR BELOW its 200-day (730.62), so the rule-based dip sleeve stays gated off. The pre-holiday 10% SPY overlay ticket from the 08:45 run is owner-gated in held_orders.json - not a strategist decision today.",
+      "why": "716.28 (-0.81%) at -0.81 ATR below its 200-day (730.61), 20-day below 50-day: the rule-based dip sleeve stays gated off. The 10% pre-holiday SPY overlay ticket (16 sh) is still owner-gated in held_orders.json - the desk does not place it.",
       "playbook": "pullback_bounce"
     },
     {
-      "symbol": "PYPL",
-      "why": "+2.3% to 56.50 and 3.7 ATR above its 200-day, but below its 20-day (57.90) and there is no verified headline for the move (moomoo news returns nothing dated today). Without a named catalyst the score fails; with a guess it would be padding. No trade.",
-      "playbook": "trend_continuation"
+      "symbol": "TQQQ",
+      "why": "OWNER EXPOSURE, do not touch: broker holds 190 @46.778 (45.635 last, -2.4%) and SOXL 380 @35.522 (32.63, -8.1%) and SNDK 120 @79 (76.76, -2.8%), all qty_avbl 0 (owner sell orders working). Desk universe exposure is 0; the desk can only propose its own sleeve tickets. SOXL is a 3x semis ETF and the largest owner risk (~$12.4k, 10.7% of equity).",
+      "playbook": "catalyst_momentum"
     }
   ]
 }
