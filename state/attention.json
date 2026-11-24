@@ -1,7 +1,1 @@
-{
-  "day": "2026-11-24",
-  "as_of": "12:16",
-  "kind": "manual_override",
-  "best_score": 0,
-  "detail": "No 70+ setup by 12:16 ET (best 0). To approve a 55+ idea: python -m ballast override --idea-id <id> --note '<why>'."
-}
+{}

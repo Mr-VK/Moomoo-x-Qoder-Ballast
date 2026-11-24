@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-24T17:16:56+00:00",
+  "ts": "2026-11-24T19:15:59+00:00",
   "ok": true,
   "tool": "quote_market_snapshot",
   "error": "",
-  "note": "guard run 12:15 ET: cash, positions, 28-symbol quote refresh; account ingested 17:16:08Z",
+  "note": "guard run 14:15 ET: cash, positions, 32-symbol quote refresh; account ingested 19:15:54Z",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-24T17:16:56+00:00",
-  "account_as_of": "2026-11-24T17:16:08+00:00"
+  "last_ok": "2026-11-24T19:15:59+00:00",
+  "account_as_of": "2026-11-24T19:15:54+00:00"
 }
