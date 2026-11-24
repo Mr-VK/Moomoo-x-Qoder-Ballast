@@ -658,3 +658,41 @@ manually between runs (19 Nov: ANT day-1 IPO, PLTR, two SPCX round trips, NVDA 1
 - Found: the book is **not** flat. Broker holds the owner's ANT 130 @83.70, SOXL 210 @38.051, TQQQ 190 @46.778 (23.6% of equity, all qty_avbl 0 with resting sells above market), matching account.json and owner_book.json after the Strategist's refresh. Equity 115,610.00 journal vs 115,531.32 broker = mark drift. Mode normal, day +0.34%, drawdown 0.
 - Next: owner must add SPY to `state/approvals.json` for 2026-11-24 to act on the proposal (proposed hard stop ~670 / 20 Nov low 686.75 recommended before approval). Open interpretation recorded for the owner: literal D28 prose ("a new core long needs the close >= 1 ATR above its 200-day") reads against the pre-holiday calendar overlay ticket, though the gate is coded only on dip sleeves and catalyst.
 - Evidence: `reports/suggestions/2026-11-24-pre-market.md`, `state/owner_suggestions.json`, `state/held_orders.json`, `state/rejected.json`, `state/approved.json` [], `state/plan.json`, `state/journal/notes.jsonl`.
+
+### 2026-11-24T17:17Z risk officer (guard run, 12:15 ET)
+- Did: refreshed `state/account.json` (as_of 17:16:08Z) and `state/snapshot.json` (28 names, 12:16:08Z) read-only
+  from paper contest 5829963 via `sim_trade_cash_info`, `sim_trade_position_list` and `quote_market_snapshot`
+  (raw payloads `raw/cash_20261124_1215.json`, `raw/positions_20261124_1215.json`,
+  `raw/quotes_20261124_1215.json`); recorded the link (`link-check` ok, `quote_market_snapshot` 17:16:07Z);
+  `account-check --require-contest` ok; ran `python -m ballast guard`; read today's broker order book. No orders
+  placed, no approvals touched, no commit.
+- Found (guard): **mode normal, no tickets.** Equity **$115,593.87** (cash 59,666.38 + frozen 16,917.68 + long MV
+  39,009.80 = broker `total_asset` 115,593.868 to the cent), day P&L **+0.33%** vs 115,212.86, drawdown **-0.26%**
+  from peak 115,890.16; the -2% soft, -3% daily and -6% drawdown lines are untouched. `kill_tickets.json` **[]**,
+  `exit_tickets.json` **[]**, `held_kills` **[]**, `held_exits` **[]**, `trail_moves` **[]**, `catalyst_open` **{}**,
+  `guided_open` **{}** — `catalyst_book.json` and `guided.json` are empty, so the desk holds nothing and there is no
+  desk stop, target, ladder or trail action to take. `attention.json` written at 12:16 (`kind: manual_override`,
+  `best_score: 0`, no 70+ setup).
+- Found (book, owner hand trades — desk never touches): SOXL 400 @35.889 cost / 32.77 mark, mv $13,108 (11.3% eq),
+  **-8.69% / -$1,247.60**, `qty_avbl` 400 so **no resting exit** (his SOXL sell 210 @40.50 was cancelled 10:29 ET);
+  SNDK 120 @79 / 77.48, $9,297.60 (8.0%), -1.92%, all reserved by sell 120 @80.25; TQQQ 190 @46.778 / 46.08,
+  $8,755.20 (7.6%), -1.49%, reserved by sell 190 @47.50; ANT 100 @75.94 / 78.49, $7,849 (6.8%), +3.36% (+$255),
+  reserved by sell 100 @81.00. Gross 33.8% of equity; leveraged SOXL+TQQQ 18.9%. No stop exists on any of them
+  (owner "no stops" rule) — SOXL is the one live, unprotected risk and a 3x semis name.
+- Found (order flow / flags): all 18 owner orders today are extended-hours type 2. Working now: **TQQQ BUY 210 @44.50
+  (3319942)** and **SNDK BUY 100 @75.00 (3319939)** placed 11:30-11:31 ET, below market, reserving the $16,845
+  `hold`; if both fill the book is TQQQ 400 / SNDK 220 / SOXL 400 / ANT 100 (~56% gross). Trades today: NVDA in
+  110 @154 / 80 @155 out 110 @159.07 (+$557.70) and a short 80 @162; ANT 130 @83.70 out 130 @85.812, bought 200
+  @79.50; SNDK 120 @79; SOXL 230 @38.50 + 190 @33.50; TQQQ 210 @47. The broker position list is unchanged since
+  the 11:15 refresh and is the authority for marks, but it does **not** fully reconcile to today's fills
+  (SOXL +420 bought vs 400 held; ANT +200 bought vs 100 held after the 130 sale) and `owner_book.json` still
+  records SOXL 210 / ANT 130 / SNDK 130 — owner-side ledger drift, recorded, no desk action.
+- Next: Executor has nothing to place at 12:15 (no kill, no exit, no approval). 13:15 ET guard re-reads the four
+  owner positions and the two resting AH buys; the 15:20 closing chain needs bars ingested before plan/risk-check.
+- Blocked: none for the guard. Caveat: `data/bars` is absent in this checkout (`check-data` 164/164 missing), which
+  the guard does not need (every mark came from the 12:16 broker read + snapshot) but the closing chain does.
+- Evidence: `raw/*_20261124_1215.json`; `state/account.json` as_of 17:16:08Z; `state/snapshot.json` 28 names
+  `_day` 2026-11-24; `state/kill_tickets.json` [], `state/exit_tickets.json` [], `state/held_kills.json` [],
+  `state/held_exits.json` [], `state/attention.json` (12:16, manual_override, best_score 0); `state/state.json`
+  last_check {equity 115,593.86, dd -0.0256, day +0.0331, normal}; broker orders 3319167-3319942 (18);
+  `state/journal/notes.jsonl` 17:16:35Z risk guard + data-quality rows.

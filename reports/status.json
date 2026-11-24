@@ -1,23 +1,23 @@
 {
- "as_of": "2026-11-24T11:16:30-05:00",
+ "as_of": "2026-11-24T12:17:06-05:00",
  "profile": "active",
- "equity": 113876.62,
- "cash": 76513.36,
- "frozen_cash": 3.06,
+ "equity": 115593.86,
+ "cash": 59666.38,
+ "frozen_cash": 16917.68,
  "start_equity": 100000.0,
- "contest_return": 0.13877,
- "day_pnl": -0.0116,
+ "contest_return": 0.15594,
+ "day_pnl": 0.00331,
  "mode": "normal",
  "peak_equity": 115890.15999999999,
- "drawdown": -0.01737,
+ "drawdown": -0.00256,
  "stop_file": false,
  "positions": [
   {
    "symbol": "ANT",
    "qty": 100,
-   "price": 76.273,
-   "value": 7627.3,
-   "weight": 0.067,
+   "price": 78.49,
+   "value": 7849.0,
+   "weight": 0.0679,
    "sleeve": "owner",
    "entry": 83.7,
    "stop": null,
@@ -25,17 +25,17 @@
    "entry_date": "2026-11-23",
    "reason": "owner hand trade, refreshed 2026-11-24 08:49 ET: 130 @83.70, qty_avbl 0 (resting owner sell). Anthropic, not a desk universe symbol",
    "horizon": "owner's own trade: the desk records and marks it, never exits it",
-   "unrealized": -742.7,
+   "unrealized": -521.0,
    "at_risk": 0.0,
-   "unrealized_pct": -8.87,
+   "unrealized_pct": -6.22,
    "entry_reason": "owner hand trade, refreshed 2026-11-24 08:49 ET: 130 @83.70, qty_avbl 0 (resting owner sell). Anthropic, not a desk universe symbol"
   },
   {
    "symbol": "SNDK",
    "qty": 120,
-   "price": 75.77,
-   "value": 9092.4,
-   "weight": 0.0798,
+   "price": 77.48,
+   "value": 9297.6,
+   "weight": 0.0804,
    "sleeve": "core",
    "at_risk": 0.0,
    "entry_reason": "",
@@ -43,15 +43,15 @@
    "entry_at": "12:26",
    "entry": 80.789,
    "entry_date": "2026-11-20",
-   "unrealized": -602.28,
-   "unrealized_pct": -6.21
+   "unrealized": -397.08,
+   "unrealized_pct": -4.1
   },
   {
    "symbol": "SOXL",
    "qty": 400,
-   "price": 30.345,
-   "value": 12138.0,
-   "weight": 0.1066,
+   "price": 32.77,
+   "value": 13108.0,
+   "weight": 0.1134,
    "sleeve": "owner",
    "entry": 38.051,
    "stop": null,
@@ -59,17 +59,17 @@
    "entry_date": "2026-11-21",
    "reason": "owner hand trade, refreshed 2026-11-24 08:49 ET: 210 @38.051 (broker cost_price, buy_avg 38.50), qty_avbl 0 (resting owner sell). Not a desk universe symbol (3x semis) - desk never touches it",
    "horizon": "owner's own trade: the desk records and marks it, never exits it",
-   "unrealized": -3082.4,
+   "unrealized": -2112.4,
    "at_risk": 0.0,
-   "unrealized_pct": -20.25,
+   "unrealized_pct": -13.88,
    "entry_reason": "owner hand trade, refreshed 2026-11-24 08:49 ET: 210 @38.051 (broker cost_price, buy_avg 38.50), qty_avbl 0 (resting owner sell). Not a desk universe symbol (3x semis) - desk never touches it"
   },
   {
    "symbol": "TQQQ",
    "qty": 190,
-   "price": 44.75,
-   "value": 8502.5,
-   "weight": 0.0747,
+   "price": 46.08,
+   "value": 8755.2,
+   "weight": 0.0757,
    "sleeve": "owner",
    "entry": 46.778,
    "stop": null,
@@ -77,32 +77,32 @@
    "entry_date": "2026-11-20",
    "reason": "owner hand trade, refreshed 2026-11-24 08:49 ET from sim_trade_position_list: 190 @46.778 (broker cost_price), qty_avbl 0 (resting owner sell). Prior 340-share lot was partly sold by the owner on 23 Nov. The desk records and marks it, never exits it and never duplicates it",
    "horizon": "owner's own trade: the desk records and marks it, never exits it",
-   "unrealized": -385.32,
+   "unrealized": -132.62,
    "at_risk": 0.0,
-   "unrealized_pct": -4.34,
+   "unrealized_pct": -1.49,
    "entry_reason": "",
    "playbook": null,
    "entry_at": "11:32"
   }
  ],
  "link": {
-  "ts": "2026-11-24T16:16:30+00:00",
+  "ts": "2026-11-24T17:16:56+00:00",
   "ok": true,
   "tool": "quote_market_snapshot",
   "error": "",
-  "note": "guard run 11:15 ET: cash, positions, 28-symbol quote refresh",
+  "note": "guard run 12:15 ET: cash, positions, 28-symbol quote refresh; account ingested 17:16:08Z",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-24T16:16:30+00:00",
-  "account_as_of": "2026-11-24T16:16:04+00:00"
+  "last_ok": "2026-11-24T17:16:56+00:00",
+  "account_as_of": "2026-11-24T17:16:08+00:00"
  },
  "positions_summary": {
   "count": 4,
-  "value": 37360.2,
+  "value": 39009.8,
   "cost": 42172.9,
-  "unrealized": -4812.7,
-  "unrealized_pct": -11.41,
+  "unrealized": -3163.1,
+  "unrealized_pct": -7.5,
   "day_pnl": null,
-  "weight": 0.32808
+  "weight": 0.33747
  },
  "owner_override": {
   "day": "2026-11-17",
@@ -111,11 +111,11 @@
   "at": "2026-11-17T11:54:26+00:00"
  },
  "broker": {
-  "equity": 113857.92,
-  "cash": 76513.36,
-  "long_mv": 37360.2,
+  "equity": 115593.87,
+  "cash": 59666.38,
+  "long_mv": 39009.8,
   "short_mv": 0,
-  "as_of": "2026-11-24T16:16:04+00:00",
+  "as_of": "2026-11-24T17:16:08+00:00",
   "source": "moomoo MCP"
  },
  "approvals": {
@@ -901,8 +901,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": 44.75,
-   "unrealized": -540.0
+   "mark": 46.08,
+   "unrealized": -220.8
   },
   {
    "symbol": "TQQQ",
@@ -915,8 +915,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": 44.75,
-   "unrealized": 5.0
+   "mark": 46.08,
+   "unrealized": 138.0
   },
   {
    "symbol": "SNDK",
@@ -929,8 +929,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": 75.77,
-   "unrealized": -652.47
+   "mark": 77.48,
+   "unrealized": -430.17
   }
  ],
  "trade_stats": {
@@ -996,10 +996,10 @@
  ],
  "attention": {
   "day": "2026-11-24",
-  "as_of": "11:16",
+  "as_of": "12:16",
   "kind": "manual_override",
   "best_score": 0,
-  "detail": "No 70+ setup by 11:16 ET (best 0). To approve a 55+ idea: python -m ballast override --idea-id <id> --note '<why>'."
+  "detail": "No 70+ setup by 12:16 ET (best 0). To approve a 55+ idea: python -m ballast override --idea-id <id> --note '<why>'."
  },
  "orders_today": [
   {
@@ -1075,6 +1075,36 @@
    "role": "risk",
    "kind": "data quality flag",
    "note": "data/bars is absent in this checkout at 10:17 ET: check-data shows 164/164 missing, even though the 09:50 ET strategist note recorded seed-bars + 12 quote_history_kline pulls. The guard verdict is unaffected (equity is marked from the broker account read + a fresh 19-symbol snapshot; core/catalyst/guided books are empty, so no bar-driven exit exists), but the 15:20 ET closing chain must re-ingest bars before plan/risk-check or it will be planning on no data."
+  },
+  {
+   "ts": "2026-11-24T16:17:00+00:00",
+   "day": "2026-11-24",
+   "role": "risk",
+   "kind": "guard 11:15 ET",
+   "verdict": "normal",
+   "why": "Refreshed account+snapshot from MCP at 11:15-11:16 ET: cash $76,513.36, frozen $3.06, positions SOXL 400 / SNDK 120 / TQQQ 190 / ANT 100, long MV $37,360.20, equity_of $113,876.62 (broker total_asset $113,857.92; $18.70 mark drift). guard: mode normal, day P&L -1.16% vs 115,212.86, drawdown -1.74% from peak 115,890.16, no soft (-2%) / daily (-3%) / drawdown (-6%) trigger. kill_tickets [], exit_tickets [], held_kills [], held_exits [], no trail moves. catalyst_book {} and guided {} are empty; all four positions are owner hand trades outside the desk universe (SNDK/ANT/TQQQ/SOXL), so core_positions is empty and no desk exit exists. attention.json written (manual_override, no 70+ setup by 11:16 ET). No orders, no approvals."
+  },
+  {
+   "ts": "2026-11-24T16:17:05+00:00",
+   "day": "2026-11-24",
+   "role": "risk",
+   "kind": "data quality flag",
+   "note": "(1) data/bars still absent in this checkout (check-data: 164/164 missing), same as the 10:17 ET flag; the guard verdict is unaffected (no core/catalyst/guided position, equity marked from the fresh broker read + snapshot) but the 15:20 ET closing chain must ingest bars before plan/risk-check. (2) owner_book.json is stale vs the broker: it records SOXL 210 / ANT 130 / TQQQ 190, the account reads SOXL 400 / ANT 100 / SNDK 120 / TQQQ 190 (owner hand trades overnight and intraday). Owner-only, outside the universe, so no desk action; recorded for the ledger."
+  },
+  {
+   "ts": "2026-11-24T17:16:35+00:00",
+   "day": "2026-11-24",
+   "role": "risk",
+   "kind": "guard 12:15 ET",
+   "verdict": "normal",
+   "why": "Refreshed account+snapshot read-only from paper 5829963 at 12:16 ET: cash $59,666.38, frozen $16,917.68, positions SOXL 400 / SNDK 120 / TQQQ 190 / ANT 100, long MV $39,009.80, equity $115,593.87 (broker total_asset matches to the cent). guard: mode normal, day P&L +0.33% vs 115,212.86, drawdown -0.26% from peak 115,890.16, no soft (-2%) / daily (-3%) / drawdown (-6%) trigger. kill_tickets [], exit_tickets [], held_kills [], held_exits [], trail_moves [], catalyst_book {} and guided {} empty: all four positions are owner hand trades outside the desk books, so no desk exit exists. attention.json written (manual_override, no 70+ setup by 12:16 ET). No orders, no approvals, no commit."
+  },
+  {
+   "ts": "2026-11-24T17:16:35+00:00",
+   "day": "2026-11-24",
+   "role": "risk",
+   "kind": "data quality flag",
+   "note": "(1) data/bars is still absent in this checkout (check-data: 164/164 missing). guard is unaffected (equity marked from the fresh account read + 28-symbol snapshot, no desk position needs a bar), but the 15:20 ET closing chain must ingest bars before plan/risk-check/catalyst scoring - SPY 200-day gating is unavailable. (2) owner_book.json is stale vs the broker: it records SOXL 210 @38.051 / ANT 130 @83.70 / SNDK 130 @80.789 / TQQQ 190; the account reads SOXL 400 @35.889 / ANT 100 @75.94 / SNDK 120 @79 / TQQQ 190 @46.778. Owner-only hand trades, outside the desk universe and books; recorded for the ledger. (3) two owner extended-hours BUY orders are resting below market and reserve $16,845: TQQQ 210 @44.50 (3319942) and SNDK 100 @75.00 (3319939); if both fill the book is TQQQ 400 / SNDK 220 (~56% gross). No desk action."
   }
  ],
  "agents": {
@@ -1083,20 +1113,20 @@
    "what": "do not reconcile the dashboard off stale account.json again: the 15:11 read is the source of truth, equity $107,442.66."
   },
   "strategist": {
-   "ts": "2026-11-24T16:16:04+00:00",
-   "what": "account ingested: cash $76,513.36, equity $113,857.92, 4 positions"
+   "ts": "2026-11-24T17:16:08+00:00",
+   "what": "account ingested: cash $59,666.38, equity $115,593.87, 4 positions"
   },
   "risk-officer": {
    "ts": "2026-11-19T20:18:14+00:00",
    "what": "moomoo link down: sim_trade_cash_info MCP error -32603 after 15:10:40 ET"
   },
   "orchestrator": {
-   "ts": "2026-11-24T16:16:04+00:00",
+   "ts": "2026-11-24T17:16:08+00:00",
    "what": "equity"
   },
   "risk": {
-   "ts": "2026-11-24T15:17:20+00:00",
-   "what": "data/bars is absent in this checkout at 10:17 ET: check-data shows 164/164 missing, even though the 09:50 ET strategist note recorded seed-bars + 12 quote_history_kline pulls. The guard verdict is unaffected (equity is marked from the broker account read + a fresh 19-symbol snapshot; core/catalyst/guided books are empty, so no bar-driven exit exists), but the 15:20 ET closing chain must re-ingest bars before plan/risk-check or it will be planning on no data."
+   "ts": "2026-11-24T17:16:35+00:00",
+   "what": "normal"
   },
   "executor": {
    "ts": "2026-11-24T13:55:57+00:00",
@@ -1161,8 +1191,8 @@
   },
   {
    "day": "2026-11-24",
-   "equity": 113857.92,
-   "benchmark": 713.12
+   "equity": 115593.87,
+   "benchmark": 717.84
   }
  ],
  "limits": {
