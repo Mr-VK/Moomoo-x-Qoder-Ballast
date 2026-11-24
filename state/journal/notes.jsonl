@@ -689,3 +689,34 @@
 {"ts": "2026-11-24T17:16:08+00:00", "role": "strategist", "note": "snapshot ingested: 28 symbols"}
 {"ts": "2026-11-24T17:16:35+00:00", "day": "2026-11-24", "role": "risk", "kind": "guard 12:15 ET", "verdict": "normal", "why": "Refreshed account+snapshot read-only from paper 5829963 at 12:16 ET: cash $59,666.38, frozen $16,917.68, positions SOXL 400 / SNDK 120 / TQQQ 190 / ANT 100, long MV $39,009.80, equity $115,593.87 (broker total_asset matches to the cent). guard: mode normal, day P&L +0.33% vs 115,212.86, drawdown -0.26% from peak 115,890.16, no soft (-2%) / daily (-3%) / drawdown (-6%) trigger. kill_tickets [], exit_tickets [], held_kills [], held_exits [], trail_moves [], catalyst_book {} and guided {} empty: all four positions are owner hand trades outside the desk books, so no desk exit exists. attention.json written (manual_override, no 70+ setup by 12:16 ET). No orders, no approvals, no commit."}
 {"ts": "2026-11-24T17:16:35+00:00", "day": "2026-11-24", "role": "risk", "kind": "data quality flag", "note": "(1) data/bars is still absent in this checkout (check-data: 164/164 missing). guard is unaffected (equity marked from the fresh account read + 28-symbol snapshot, no desk position needs a bar), but the 15:20 ET closing chain must ingest bars before plan/risk-check/catalyst scoring - SPY 200-day gating is unavailable. (2) owner_book.json is stale vs the broker: it records SOXL 210 @38.051 / ANT 130 @83.70 / SNDK 130 @80.789 / TQQQ 190; the account reads SOXL 400 @35.889 / ANT 100 @75.94 / SNDK 120 @79 / TQQQ 190 @46.778. Owner-only hand trades, outside the desk universe and books; recorded for the ledger. (3) two owner extended-hours BUY orders are resting below market and reserve $16,845: TQQQ 210 @44.50 (3319942) and SNDK 100 @75.00 (3319939); if both fill the book is TQQQ 400 / SNDK 220 (~56% gross). No desk action."}
+{"ts": "2026-11-24T17:32:41+00:00", "role": "strategist", "note": "bars ingested: SPY 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:42+00:00", "role": "strategist", "note": "bars ingested: QQQ 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:42+00:00", "role": "strategist", "note": "bars ingested: IWM 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:42+00:00", "role": "strategist", "note": "bars ingested: DIA 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:43+00:00", "role": "strategist", "note": "bars ingested: GLD 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:43+00:00", "role": "strategist", "note": "bars ingested: TLT 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:43+00:00", "role": "strategist", "note": "bars ingested: XLK 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:44+00:00", "role": "strategist", "note": "bars ingested: XLF 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:44+00:00", "role": "strategist", "note": "bars ingested: XLE 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:44+00:00", "role": "strategist", "note": "bars ingested: XLV 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:45+00:00", "role": "strategist", "note": "bars ingested: XLP 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:45+00:00", "role": "strategist", "note": "bars ingested: XLU 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:45+00:00", "role": "strategist", "note": "bars ingested: XLY 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:46+00:00", "role": "strategist", "note": "bars ingested: XLI 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:46+00:00", "role": "strategist", "note": "bars ingested: NVDA 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:46+00:00", "role": "strategist", "note": "bars ingested: MU 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:47+00:00", "role": "strategist", "note": "bars ingested: AMD 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:47+00:00", "role": "strategist", "note": "bars ingested: WMT 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:47+00:00", "role": "strategist", "note": "bars ingested: DKS 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:48+00:00", "role": "strategist", "note": "bars ingested: BURL 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:48+00:00", "role": "strategist", "note": "bars ingested: TSLA 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:48+00:00", "role": "strategist", "note": "bars ingested: NKE 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:48+00:00", "role": "strategist", "note": "bars ingested: PYPL 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:49+00:00", "role": "strategist", "note": "bars ingested: AMZN 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:49+00:00", "role": "strategist", "note": "bars ingested: GOOGL 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:49+00:00", "role": "strategist", "note": "bars ingested: AVGO 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:32:50+00:00", "role": "strategist", "note": "bars ingested: META 506 rows, last 2026-11-24"}
+{"ts": "2026-11-24T17:33:27+00:00", "role": "strategist", "note": "snapshot ingested: 32 symbols"}
+{"ts": "2026-11-24T17:33:35+00:00", "role": "strategist", "note": "account ingested: cash $67,766.40, equity $116,064.01, 3 positions"}
+{"day": "2026-11-24", "role": "strategist", "thesis": "Risk-off, semis-led tape with SPY 0.63 ATR below its 200-day: no long clears D28's 1-ATR cushion with a real dated catalyst (AMZN 0.82, TSLA 0.12; DKS/BURL/NKE/NVDA/MU/AMD all below the 200-day), def/retail winners (XLV 6.7, XLP 5.5, WMT 4.7 ATR over) are RSI2 96-100 and chase-priced, and no put name has a genuine bearish catalyst. Zero catalyst ideas; only the calendar SPY pre-holiday overlay ticket exists and the owner gate is closed (approvals day 2026-11-20).", "invalidation": "A 70+ idea appears only if a name with a dated catalyst holds >=1 ATR over its 200-day with a non-chasing entry (RSI2 <90) and R:R in band; the overlay ticket is void if the owner does not approve SPY for 2026-11-24.", "changes": "ideas.json empty (0 scored, 0 tickets); plan.json written with SPY 16sh @719.74 pre-holiday overlay ticket (held pending owner approval); events.json midday read added; bars 27 fresh at 2026-11-24, 137 stale at 2026-11-16."}
+{"ts": "2026-11-24T17:37:26+00:00", "day": "2026-11-24", "role": "risk", "verdict": "held", "why": "risk-check: 1 ticket reviewed, 0 approved, 1 held, 0 risk-rejected. SPY 16 @719.74 overlay passes every limit (post weight 9.92% vs 25%, 4 positions vs 6, cash 48.5% vs 5% floor, gross 37.0% vs 95%, us_large_beta 9.9% vs 35%, limit +0.05% vs 3% band); blocked only by the owner gate because state/approvals.json day is 2026-11-20, not today. Plan/account/snapshot all 2026-11-24 (snapshot 17:33Z, ~4 min old), account-check ok, no catalyst tickets, no kill. Owner-reserved SOXL/SNDK/TQQQ untouched; approved.json is []."}

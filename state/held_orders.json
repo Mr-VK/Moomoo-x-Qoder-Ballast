@@ -1,14 +1,14 @@
 [
   {
-    "id": "2026-11-24-SPY-47c466",
+    "id": "2026-11-24-SPY-6d0033",
     "day": "2026-11-24",
     "symbol": "SPY",
     "side": "BUY",
     "qty": 16,
-    "limit": 722.65,
+    "limit": 719.74,
     "order_type": "LIMIT",
     "tif": "DAY",
-    "est_value": 11556.64,
+    "est_value": 11510.08,
     "target_weight": 0.1,
     "sleeve": "core",
     "action": "open",
