@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-24T15:16:57+00:00",
+  "ts": "2026-11-24T16:16:30+00:00",
   "ok": true,
-  "tool": "sim_trade_cash_info",
+  "tool": "quote_market_snapshot",
   "error": "",
-  "note": "guard run 10:15 ET: cash, positions, 19-symbol quote refresh",
+  "note": "guard run 11:15 ET: cash, positions, 28-symbol quote refresh",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-24T15:16:57+00:00",
-  "account_as_of": "2026-11-24T15:16:48+00:00"
+  "last_ok": "2026-11-24T16:16:30+00:00",
+  "account_as_of": "2026-11-24T16:16:04+00:00"
 }
