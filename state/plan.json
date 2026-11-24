@@ -1,21 +1,26 @@
 {
-  "day": "2026-11-23",
-  "equity": 115212.86,
+  "day": "2026-11-24",
+  "equity": 115610.0,
   "mode": "normal",
   "risk_notes": [],
-  "weights": {},
-  "reasons": {},
+  "weights": {
+    "SPY": 0.1
+  },
+  "reasons": {
+    "SPY": "pre-holiday hold into 2026-11-25"
+  },
   "diagnostics": {
     "mode": "normal",
     "trend_candidates": [],
     "unscaled_portfolio_vol": 0.0,
     "regime_notes": [
       "SPY 20d vol 32% > 25%: risk x1.0",
-      "SPY below 200-day average: risk x1.0"
+      "SPY below 200-day average: risk x1.0",
+      "event next session (Day before Thanksgiving (markets closed 26 Nov); pre-holiday session, calendar.sessions overlay on SPY): risk x1.0"
     ],
     "risk_scale": 1.0,
-    "gross_risk": 0,
-    "positions": 0
+    "gross_risk": 0.1,
+    "positions": 1
   },
   "playbooks": {},
   "missing_data": [],

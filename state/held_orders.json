@@ -1,58 +1,20 @@
 [
   {
-    "id": "2026-11-23-C-CVS-7ed8ef",
-    "day": "2026-11-23",
-    "sleeve": "catalyst",
-    "action": "open",
-    "idea_id": "2026-11-23-CVS-star-ratings-short",
-    "symbol": "CVS",
-    "underlying": "CVS",
-    "instrument": "stock",
-    "side": "SELL",
-    "position_side": "short",
-    "qty": 350,
-    "limit": 80.0,
+    "id": "2026-11-24-SPY-47c466",
+    "day": "2026-11-24",
+    "symbol": "SPY",
+    "side": "BUY",
+    "qty": 16,
+    "limit": 722.65,
     "order_type": "LIMIT",
     "tif": "DAY",
-    "session": "regular",
-    "horizon": "swing",
-    "stop": 81.55,
-    "target": 78.45,
-    "underlying_stop": 81.55,
-    "underlying_target": 78.45,
-    "money_at_risk": 542.5,
-    "score": 94,
-    "reason": "CMS late-Friday proposed Medicare Advantage Star Ratings overhaul ($107B payment cut 2028-37, ~60% of plans rated lower per Raymond James) on top of the RADV upcoding rule; CVS/Aetna is the weakest of the MA names - -1.06% today while SPY rose 4.9%, -9.7% under its 200-day, death cross (20d 86.31 < 50d 88.12), persistent daily outflow (-$45M today). Fade the bounce that stalled at 80.37.",
-    "playbook": "catalyst_momentum",
-    "playbook_rules": {
-      "sessions": [
-        "pre",
-        "regular",
-        "post"
-      ],
-      "horizons": [
-        "intraday",
-        "swing"
-      ],
-      "min_reward_risk": 0.6,
-      "breakeven_at_r": 1.0,
-      "trail_atr": 1.5,
-      "stop_atr": [
-        0.5,
-        1.5
-      ],
-      "profit_lock_at_r": 0.75,
-      "profit_lock_keep_r": 0.25
-    },
-    "atr": 3.061,
-    "sources": [
-      "https://news.futunn.com/post/1005354856"
-    ],
-    "est_value": 28000.0,
+    "est_value": 11556.64,
+    "target_weight": 0.1,
+    "sleeve": "core",
+    "action": "open",
+    "playbook": "",
+    "reason": "pre-holiday hold into 2026-11-25",
     "status": "held",
-    "held": "no owner approval for today: the desk proposes, the owner approves",
-    "risk_officer_shrink": "360 -> 350 shares. 360 x 80.00 = $28,800.00 = 24.997% of equity 115,212.86: only $3.22 under the owner's hard 25% line ($28,803.22), and at its own stop 360 x 81.55 = $29,358.00 = 25.48%. The same treatment as the midday review (361 -> 350). 353 sh is the max that stays under 25% at the stop (353 x 81.55 = $28,787.15 = 24.99%); 350 leaves a buffer: $28,000.00 = 24.30% at entry, $28,542.50 = 24.77% at the stop, risk $542.50 = 0.471% of equity (cap 0.75% = $864.10).",
-    "risk_review": "Verdict: risk-merit PASS at 350 sh, but HELD - state/approvals.json is dated 2026-11-20 (TSLA/SPCX/NVDA/ANT/TQQQ); no symbol is approved for 2026-11-23, and execution.require_owner_approval gates every ticket, so the Executor gets nothing. Checks: CVS in universe; short allowed (catalyst.allow_short, D13 experiment); score 94 >= 70; R:R 1.00 (1.55 risk / 1.55 reward) inside catalyst_momentum 0.6-1.5 (D37; D28 keeps the 2:1 floor for intraday/options, not swings); stop 0.51 ATR (1.55/3.061) inside band 0.5-1.5; swing horizon in playbook horizons and session regular allowed at 15:26 ET (the 15:10 flat-by binds intraday only); money at risk 0.471% < 0.75%; catalyst gross 24.30% <= 30%; total gross 24.30% <= 98%; open catalyst risk 0.471% <= 2%; positions 1/6, stock slots 1/3, catalyst slots 1/2, 0 new today -> 1/4; us_large_beta bucket 0%; limit 80.00 is 0.025% above last 79.98 (band 3%); cash 115,212.86 covers the ~160% short collateral (~$44.8k of $115.2k).",
-    "held_reason": "no owner approval for today: approvals.json is dated 2026-11-20 - the desk proposes, the owner approves (D37)"
+    "held": "no owner approval for today: the desk proposes, the owner approves"
   }
 ]
