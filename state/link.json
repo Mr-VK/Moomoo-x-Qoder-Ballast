@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-23T21:11:23+00:00",
+  "ts": "2026-11-24T14:54:38+00:00",
   "ok": true,
   "tool": "quote_market_snapshot",
   "error": "",
-  "note": "EOD report refresh 16:10 ET post-close; sim_trade_cash_info + sim_trade_position_list + quote_market_snapshot (164/164) ok on paper 5829963",
+  "note": "opening run 09:50 ET: sim_trade_cash_info + sim_trade_position_list + quote_market_snapshot + quote_cur_kline + quote_history_kline (12 syms) + quote_trading_days ok on paper 5829963; news_search returned only stale items (no 11-24 article)",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-23T21:11:23+00:00",
-  "account_as_of": "2026-11-23T21:11:14+00:00"
+  "last_ok": "2026-11-24T14:54:38+00:00",
+  "account_as_of": "2026-11-24T14:52:37+00:00"
 }

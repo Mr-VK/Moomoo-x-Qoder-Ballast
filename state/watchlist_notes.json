@@ -2,49 +2,39 @@
   "day": "2026-11-24",
   "notes": [
     {
-      "symbol": "DKS",
-      "why": "TODAY'S REAL DATED CATALYST, NOT TRADEABLE. Q3 adj EPS $1.94 vs $1.41 est; FY26 adj EPS guide raised to $11.45-12.30 vs $11.43 est; sales guide raised. Pre-market 150.72 (+12.8% vs 133.67, pre volume 170k, pre turnover $26.2M). Long is a HARD REJECT on the location gate: even at 150.72 it is ~5.7 ATR BELOW its 200-day (186.96), and the close was -6.5 ATR. No short against a +13% earnings gap. Options: no 5-9 DTE expiry (11/27 = 3 days, 12/4 = 10 days). Watch only.",
-      "playbook": "catalyst_momentum"
+      "symbol": "BURL",
+      "why": "GAP-AND-HOLD, NOT A FADE (09:53 ET, 23 min into the session). +8.0% gap on the Q3 print (EPS in line, sales miss, soft Q4 guide, +$750M buyback): opened 245.00, 15-min range 244.09-256.31, ran to 256.54 at 09:44, then held 253-256 and is 253.8 now (bid 253.12/ask 254.47). A gap_fill_fade short needs the gap to STALL and reject; this one keeps being bought 1% off its high. Long is a hard reject anyway (-4.24 ATR below the 200-day 302.89). No idea submitted at the opening run; re-check at 12:30 only if it loses 250 on volume (then 245.3 = 20-day / target).",
+      "playbook": "gap_fill_fade"
     },
     {
-      "symbol": "BURL",
-      "why": "TODAY'S OTHER DATED CATALYST, NOT A PRE-MARKET TRADE. Q3 adj EPS $1.73 in line, sales $2.932B vs $2.97B est (miss), comp +1%, Q4 adj EPS guide $4.85-4.95 vs $5.18 est (soft), FY26 guide cut, +$750M buyback. Pre-market 239.00 (+1.6%; was +6.5% right after the release and has faded). Long fails the location gate (-6.4 ATR below the 200-day at 303.22). A gap_fill_fade SHORT (gap against the 20-day downtrend, fade toward prior close 245.34) is the chart, but gap_fill_fade cannot be written before 09:45 ET and the gap has already shrunk to 1.6% - re-check at the 09:50 opening-range run.",
+      "symbol": "DKS",
+      "why": "+13.8% gap on a real beat (Q3 adj EPS $1.94 vs $1.41 est, FY26 adj EPS guide raised) and it is HOLDING it: 152.0 vs prior close 133.67, 15-min range 148.76-155.78, above its 20-day (143.01) and 50-day (138.81), vol_ratio 10.5. That is gap-and-go behaviour, not exhaustion, and a short scores trend 0 (price above both averages) - exactly the coin-flip the desk should not take. Long is a hard reject (-4.46 ATR below the 200-day 185.13). Watch only.",
       "playbook": "gap_fill_fade"
     },
     {
       "symbol": "NVDA",
-      "why": "AI/semis gap down: NVDA 157.11 pre (-4.8%) after Monday's +31.5% squeeze. -2.3 ATR below the 200-day; long location gate rejects and shorting a name that just moved 31.5% then 19% in two sessions is whipsaw-chasing. Put-scan lists it as a weak bounce under the 200-day, but no 5-9 DTE option exists this week. No trade.",
-      "playbook": "catalyst_momentum"
-    },
-    {
-      "symbol": "MU",
-      "why": "660.07 pre (-6.7%), AMD 430.33 (-5.1%), AVGO 300.32 (-4.2%), AMAT 329.30 (-5.1%), TECL 106.80 (-8.7%). Driver: HPE -9% on FY27 cloud/AI segment margin guide-down to ~14% from 18.4%, plus a Korean memory selloff (KOSPI -3.25%) - the same AI-capex/ROI repricing that caused Friday's -3.7% S&P day. All are below their 200-day and fail the long location gate; no clean short after a -5 to -7% pre-market gap. No trade.",
-      "playbook": "catalyst_momentum"
-    },
-    {
-      "symbol": "XLV",
-      "why": "Defensive bid: XLV 180.53 pre (+0.62%), XLP +0.67%, XLE +0.40%, TLT +0.29% while XLK -2.99%. XLV is +5.95 ATR above its 200-day (160.13) but BELOW its 20-day (184.35), so a long would score trend 10 not 20, and there is no dated hard catalyst - only sector rotation. Not submitted as catalyst_momentum (a theme is not a dated catalyst). Watch for a base above the 20-day.",
-      "playbook": "trend_continuation"
-    },
-    {
-      "symbol": "XLF",
-      "why": "+1.94 ATR above the 200-day (53.76) and only -0.35% pre - the most resilient cyclical ETF. But no dated catalyst and it is below its 20-day (57.17). Watch only.",
-      "playbook": "trend_continuation"
+      "why": "Semis follow-through is DOWN, not up: -5.2% to 156.4 (vol_ratio 2.6), 15-min range 155.38-159.92, price is back inside the range (no breakdown of the OR low). -2.88 ATR below the 200-day so a long is rejected; a short after Monday's +31.5% squeeze then -5% is whipsaw. MU -7.1%, AMD -7.9%, TECL -7.0% same picture. No trade.",
+      "playbook": "opening_range_break"
     },
     {
       "symbol": "WMT",
-      "why": "Black Friday-week retail theme, +3.97 ATR above the 200-day (118.68) and above a rising 20/50-day, 129.31 pre (-0.21%). Theme only, no dated catalyst today (DKS/BURL are the dated retail prints and both fail the long location gate). Watch for a holiday-sales headline with volume.",
+      "why": "The only liquid long above its 200-day with an opening-range test: +1.2% to 131.21, 15-min range 129.74-131.29, made 131.39 at 09:50 on ~1.25x average volume. That is a 0.08% 'break', not a break on volume, and the only driver is the Black Friday-week theme - no dated headline naming WMT today. A theme is not a catalyst (no padding). Watch above 131.40 on 2x volume for the midday run.",
+      "playbook": "opening_range_break"
+    },
+    {
+      "symbol": "XLV",
+      "why": "Defensive rotation is the day's real theme: XLV +1.8% to 182.6 (+6.6 ATR above its 200-day 160.27) but still BELOW its 20-day (184.52), XLP +1.1%, XLE +0.8%, XLF +0.7% while XLK -2.4%. No dated catalyst and no fresh headline, so no trend_continuation idea. Watch for a close above the 20-day.",
       "playbook": "trend_continuation"
     },
     {
-      "symbol": "CVS",
-      "why": "The 11-23 CMS Star Ratings short thesis is intact on the chart (79.65 close vs 20d 86.30 / 50d 87.77 / 200d 88.34, -2.84 ATR) but there is no fresh catalyst today and it is +0.82% pre (bouncing with XLV). A swing short only if the 80.3-80.4 retest fails with volume; not a pre-market entry. No idea submitted.",
-      "playbook": "catalyst_momentum"
+      "symbol": "SPY",
+      "why": "719.0 (-0.5%), 15-min range 712.14-719.38, high 720.34. Still 1.6% / 0.65 ATR BELOW its 200-day (730.62), so the rule-based dip sleeve stays gated off. The pre-holiday 10% SPY overlay ticket from the 08:45 run is owner-gated in held_orders.json - not a strategist decision today.",
+      "playbook": "pullback_bounce"
     },
     {
-      "symbol": "SPY",
-      "why": "722.29 close, 713.69 pre (-1.19%). Still BELOW the 200-day (730.47, -0.47 ATR), so the rule-based dip sleeve stays gated off. The config pre-holiday calendar overlay (sessions: 2026-11-25, SPY 10%) is the only source of a core ticket today; it is owner-gated.",
-      "playbook": "pullback_bounce"
+      "symbol": "PYPL",
+      "why": "+2.3% to 56.50 and 3.7 ATR above its 200-day, but below its 20-day (57.90) and there is no verified headline for the move (moomoo news returns nothing dated today). Without a named catalyst the score fails; with a guess it would be padding. No trade.",
+      "playbook": "trend_continuation"
     }
   ]
 }
