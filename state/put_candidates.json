@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-24",
+  "as_of": "2026-11-25",
   "count": 12,
   "rows": [
     {
@@ -32,45 +32,31 @@
     },
     {
       "symbol": "TJX",
-      "close": 143.84,
-      "rsi2": 92.9,
-      "sma20_gap_pct": 4.33,
-      "sma200_gap_pct": -3.42,
-      "atr10": 4.73,
-      "adv_musd": 1081,
+      "close": 143.86,
+      "rsi2": 92.6,
+      "sma20_gap_pct": 4.08,
+      "sma200_gap_pct": -3.38,
+      "atr10": 4.92,
+      "adv_musd": 1069,
       "setup": "breakdown under the 200-day",
-      "underlying_entry": 143.84,
-      "underlying_stop": 148.57,
-      "underlying_target": 132.0,
+      "underlying_entry": 143.86,
+      "underlying_stop": 148.78,
+      "underlying_target": 131.57,
       "why": "under the 200-day with RSI(2) 93: the bounce is weak"
     },
     {
       "symbol": "DKS",
-      "close": 155.39,
-      "rsi2": 90.8,
-      "sma20_gap_pct": 8.53,
-      "sma200_gap_pct": -16.07,
-      "atr10": 7.61,
-      "adv_musd": 297,
+      "close": 153.17,
+      "rsi2": 90.0,
+      "sma20_gap_pct": 6.48,
+      "sma200_gap_pct": -17.17,
+      "atr10": 8.25,
+      "adv_musd": 324,
       "setup": "breakdown under the 200-day",
-      "underlying_entry": 155.39,
-      "underlying_stop": 163.0,
-      "underlying_target": 136.36,
-      "why": "under the 200-day with RSI(2) 91: the bounce is weak"
-    },
-    {
-      "symbol": "TLT",
-      "close": 81.64,
-      "rsi2": 88.7,
-      "sma20_gap_pct": 0.86,
-      "sma200_gap_pct": -1.15,
-      "atr10": 0.71,
-      "adv_musd": 3086,
-      "setup": "breakdown under the 200-day",
-      "underlying_entry": 81.64,
-      "underlying_stop": 82.35,
-      "underlying_target": 79.86,
-      "why": "under the 200-day with RSI(2) 89: the bounce is weak"
+      "underlying_entry": 153.17,
+      "underlying_stop": 161.42,
+      "underlying_target": 132.56,
+      "why": "under the 200-day with RSI(2) 90: the bounce is weak"
     },
     {
       "symbol": "SCHW",
@@ -85,20 +71,6 @@
       "underlying_stop": 95.8,
       "underlying_target": 87.56,
       "why": "under the 200-day with RSI(2) 81: the bounce is weak"
-    },
-    {
-      "symbol": "BURL",
-      "close": 249.68,
-      "rsi2": 73.0,
-      "sma20_gap_pct": 1.82,
-      "sma200_gap_pct": -17.57,
-      "atr10": 12.56,
-      "adv_musd": 353,
-      "setup": "breakdown under the 200-day",
-      "underlying_entry": 249.68,
-      "underlying_stop": 262.24,
-      "underlying_target": 218.27,
-      "why": "under the 200-day with RSI(2) 73: the bounce is weak"
     },
     {
       "symbol": "CASY",
@@ -129,6 +101,34 @@
       "why": "under the 200-day with RSI(2) 70: the bounce is weak"
     },
     {
+      "symbol": "XLU",
+      "close": 43.4,
+      "rsi2": 70.2,
+      "sma20_gap_pct": -0.22,
+      "sma200_gap_pct": -1.17,
+      "atr10": 0.62,
+      "adv_musd": 1104,
+      "setup": "breakdown under the 200-day",
+      "underlying_entry": 43.4,
+      "underlying_stop": 44.02,
+      "underlying_target": 41.85,
+      "why": "under the 200-day with RSI(2) 70: the bounce is weak"
+    },
+    {
+      "symbol": "DIA",
+      "close": 499.74,
+      "rsi2": 69.6,
+      "sma20_gap_pct": -2.62,
+      "sma200_gap_pct": -1.11,
+      "atr10": 10.13,
+      "adv_musd": 2077,
+      "setup": "breakdown under the 200-day",
+      "underlying_entry": 499.74,
+      "underlying_stop": 509.87,
+      "underlying_target": 474.42,
+      "why": "under the 200-day with RSI(2) 70: the bounce is weak"
+    },
+    {
       "symbol": "AAON",
       "close": 79.21,
       "rsi2": 69.0,
@@ -143,20 +143,6 @@
       "why": "under the 200-day with RSI(2) 69: the bounce is weak"
     },
     {
-      "symbol": "DIA",
-      "close": 498.49,
-      "rsi2": 68.9,
-      "sma20_gap_pct": -2.89,
-      "sma200_gap_pct": -1.36,
-      "atr10": 9.47,
-      "adv_musd": 2134,
-      "setup": "breakdown under the 200-day",
-      "underlying_entry": 498.49,
-      "underlying_stop": 507.96,
-      "underlying_target": 474.8,
-      "why": "under the 200-day with RSI(2) 69: the bounce is weak"
-    },
-    {
       "symbol": "MCD",
       "close": 276.17,
       "rsi2": 68.2,
@@ -168,6 +154,20 @@
       "underlying_entry": 276.17,
       "underlying_stop": 283.87,
       "underlying_target": 256.91,
+      "why": "under the 200-day with RSI(2) 68: the bounce is weak"
+    },
+    {
+      "symbol": "TLT",
+      "close": 81.49,
+      "rsi2": 67.9,
+      "sma20_gap_pct": 0.55,
+      "sma200_gap_pct": -1.35,
+      "atr10": 0.72,
+      "adv_musd": 3012,
+      "setup": "breakdown under the 200-day",
+      "underlying_entry": 81.49,
+      "underlying_stop": 82.21,
+      "underlying_target": 79.7,
       "why": "under the 200-day with RSI(2) 68: the bounce is weak"
     }
   ],

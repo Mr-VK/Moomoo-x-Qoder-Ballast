@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-24T21:12:49+00:00",
+  "ts": "2026-11-25T13:56:55+00:00",
   "ok": true,
-  "tool": "quote_market_snapshot",
+  "tool": "sim_trade_history_order_list",
   "error": "",
-  "note": "EOD report refresh 16:10 ET, 43 symbols",
+  "note": "2 pages pulled (23-25 Nov 36 rows, 25 Nov 0 rows) for owner book reconcile; last MCP call of the 25 Nov pre-market run",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-24T21:12:49+00:00",
-  "account_as_of": "2026-11-24T21:12:45+00:00"
+  "last_ok": "2026-11-25T13:56:55+00:00",
+  "account_as_of": "2026-11-25T13:49:12+00:00"
 }

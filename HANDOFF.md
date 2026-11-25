@@ -696,3 +696,29 @@ manually between runs (19 Nov: ANT day-1 IPO, PLTR, two SPCX round trips, NVDA 1
   `state/held_exits.json` [], `state/attention.json` (12:16, manual_override, best_score 0); `state/state.json`
   last_check {equity 115,593.86, dd -0.0256, day +0.0331, normal}; broker orders 3319167-3319942 (18);
   `state/journal/notes.jsonl` 17:16:35Z risk guard + data-quality rows.
+
+### 2026-11-25T14:05Z orchestrator (pre-market chain, 08:45 ET — STOPPED on data integrity)
+- Did: session setup (`session-info` 25 Nov full session, pre-market; `account-check --require-contest` ok on paper
+  5829963), then the Strategist refreshed MCP data (46-symbol snapshot, 40 of 165 bar files to 2026-11-24, calendar,
+  events), scored two catalysts (DE short 96, XLV long 78), ran `plan` (0 core tickets, SPY 0.67 ATR under its
+  200-day), `put-scan` and `watchlist`. **Chain stopped before risk-check; no orders anywhere.**
+- Found (why stopped): broker cash/equity do not reconcile. 24 Nov close: cash 87,167.01, equity 115,999.90, book
+  SNDK 100 / SOXL 380 / TQQQ 190. 25 Nov 08:49 ET: cash **125,403.82 (+38,236.81)**, equity **145,325.20
+  (+29,325.30, +25.3%)**, book SNDK 20 / SOXL 380 / TQQQ 190. The only position change is 80 SNDK (~$5.8k) and the
+  25 Nov order window returned 0 rows, so ~$32k of cash credit is unexplained. Corroborating broker anomalies:
+  SNDK `cost_price` -1522.976 / `profit` 31,908.52, an order row with a 399.394 fill on a $72 stock, `max_power_long`
+  270,725 (margin, which the desk does not model). Risk sizing, the 25% ceiling and the kill switches all key off
+  equity, so nothing can be sized until this ties out.
+- Found (also): `state/approvals.json` still reads day 2026-11-20, so every entry/exit is held at the owner gate by
+  design; 125 of 165 symbols still carry 2026-11-16 bars (MDT, ADBE, T, SCHW, CASY, UBER, AAON, MCD, EMR, GM, ITT and
+  all leveraged except TQQQ) and were excluded from every idea; no 5-9 DTE option expiry this week (27 Nov = 3 DTE).
+  `reports/status.json` now carries the unreconciled equity (peak 145,325.20, day +25.28%, contest +45.3%) — the
+  16:10 report run must verify against the broker before it publishes those numbers.
+- Next: owner/desk must reconcile the $38,236.81 cash credit and the SNDK lot with the broker (order history for
+  24 Nov is incomplete); re-score DE/XLV and re-size them on a reconciled equity (on ~116k they are ~49 DE / ~157
+  XLV, not the 61/197 sized on 145.3k); then risk-check on a fresh `state/approvals.json` for 2026-11-25.
+- Blocked: the two held catalyst tickets. `state/approved.json` is `[]` and the Executor has nothing to place.
+- Evidence: `state/account.json` as_of 13:49:12Z, `state/journal/equity.jsonl` (24 Nov vs 25 Nov rows),
+  `raw/cash_20261125_0850.json`, `raw/positions_20261125_0850.json`, `raw/orders_20261124_25_extract.json`,
+  `state/catalyst_tickets.json` (DE, XLV), `state/rejected.json`, `reports/suggestions/2026-11-25-pre-market.md`,
+  `state/journal/notes.jsonl` 14:05Z orchestrator row.

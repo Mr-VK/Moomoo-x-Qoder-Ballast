@@ -1,75 +1,106 @@
 {
-  "day": "2026-11-24",
-  "generated_at": "2026-11-24T13:56:00Z",
+  "day": "2026-11-25",
+  "generated_at": "2026-11-25T14:05:00Z",
   "prepared_by": "strategist",
-  "session": "pre-market 08:45-09:25 ET (entries from 09:30; no new intraday entries after 15:10)",
-  "status": "1 owner-gated proposal, 0 catalyst ideas above the 70 bar",
-  "headline": "The only thing the desk wants to do today is the mechanical calendar overlay: 10% SPY, pre-holiday hold into 2026-11-25. Everything else is a near-miss, documented below, not a proposal.",
+  "session": "pre-market 08:45-09:25 ET (entries from 09:30; no new intraday entries after 15:10; 27 Nov half day: 12:10)",
+  "status": "2 proposals, both HELD (approvals.json is stale at 2026-11-20); 2 catalyst ideas cleared the 70 bar honestly (96 and 78)",
+  "headline": "Two scored catalyst tickets exist - a DE short on its Q4 miss and an XLV long on the defensive rotation - but nothing can be placed: state/approvals.json still says day 2026-11-20, so the executor holds both. The bigger issue is the account itself: broker equity jumped to $145,325.20 with no matching order or cash row, and the owner's own book is 380 SOXL at -22% into a -15% pre-market gap.",
   "session_context": {
-    "equity": 115610.0,
-    "cash": 88247.03,
-    "frozen_cash": 6.97,
-    "long_market_value": 27356.0,
+    "equity": 145325.2,
+    "cash": 125403.82,
+    "frozen_cash": 4.38,
+    "long_market_value": 19917.0,
+    "equity_source": "moomoo sim_trade_cash_info at 2026-11-25T13:49Z (08:49 ET). UNRECONCILED: cash was 87,167.01 at the 24 Nov 21:13 UTC close and is 125,403.82 now (+38,236.81) while SNDK only fell 100 -> 20 shares and no order row exists for those 80 shares (sim_trade_history_order_list for 2026-11-25 returned 0 rows). Treat equity as inflated and do not size new risk off it; at the last tied-out equity (~116,000) the same 25% ceiling is ~$29,000, not $36,300.",
     "positions": {
-      "ANT": {"qty": 130, "cost": 83.70, "mark": 83.61, "owner_exit_working": "qty_avbl 0 - resting owner sell"},
-      "SOXL": {"qty": 210, "cost": 38.051, "mark": 36.88, "owner_exit_working": "qty_avbl 0 - resting owner sell"},
-      "TQQQ": {"qty": 190, "cost": 46.778, "mark": 46.01, "owner_exit_working": "qty_avbl 0 - resting owner sell"}
+      "SOXL": {"qty": 380, "cost": 35.522, "mark": 27.64, "unrealized_pct": -22.19, "owner_exit_working": "3320607 SELL 380 @37.00; qty_avbl 0"},
+      "TQQQ": {"qty": 190, "cost": 46.778, "mark": 41.92, "unrealized_pct": -10.39, "owner_exit_working": "3320606 SELL 190 @47.50; qty_avbl 0"},
+      "SNDK": {"qty": 20, "cost": 79.0, "mark": 72.45, "owner_exit_working": "3320619 SELL 20 @80.50; qty_avbl 0"}
     },
-    "excluded_symbols": ["TQQQ", "SOXL", "ANT", "NVDA"],
-    "excluded_reason": "owner positions / owner hand trades; desk marks them in state/owner_book.json and never touches them",
-    "regime": "risk-off give-back of the 23 Nov snapback. Pre-market 08:4x ET: SPY 713.69 -1.19%, QQQ 637.53 -2.07%, IWM -0.82%, DIA -0.62%, XLK 157.52 -2.99%, TECL -8.73%, TQQQ -6.19%, UPRO -3.75%. Semis gap down again (NVDA -4.81%, MU -6.73%, AMD -5.10%, AMAT -5.07%, AVGO -4.22%, QCOM -2.89%) on a Korean memory selloff (KOSPI -3.25%). Defensives bid: XLV +0.62%, XLP +0.67%, XLE +0.40%, TLT +0.29%, JNJ +1.10%, ABBV +0.95%, MRK +0.96%, LLY +0.86%, CVS +0.82%. SPY 722.29 close is 0.44 ATR below its 200-day (730.47) -> the dip sleeve stays hard-blocked.",
-    "event_calendar": "Thanksgiving week: 24 Nov is a normal session, 25 Nov is the pre-holiday session, 26 Nov closed, 27 Nov half day (13:00 ET). No US macro prints today. Calendar overlay in config targets SPY for 2026-11-25 with 0.10 extra weight.",
-    "liquidity_warning": "Pre-Thanksgiving tape. Volume thins through the week, spreads widen, gaps do not get retested. Any entry today is judged on 24-25 Nov only."
+    "excluded_symbols": ["SOXL", "TQQQ", "SNDK", "ANT", "NVDA"],
+    "excluded_reason": "owner hand trades; the desk records them in state/owner_book.json, marks them and never sizes, exits or duplicates them. ANT and NVDA are flat after owner round trips on 24 Nov",
+    "regime": "Risk-off into Thanksgiving. 08:30 ET macro printed hot (core PCE 3.3% vs 3.2% est, Q3 GDP 4.3% vs 3.4%, claims 189K vs 201K) and AI/semis are gapping down for a second day (pre-market vs 24 Nov close: NVDA -5.9%, AMD -6.6%, MU -7.8%, AVGO -4.8%, SOXL -15.1%, TQQQ -9.2%, XLK -3.8%, QQQ -3.0%, SPY 704.45 -2.0%). Defensives hold but only mildly (XLP +0.5%, WMT +0.4%, COST +0.4%, XLV -0.2%). Overhang: USTR report on 16 trade partners paving the way for tariffs; Nikkei -2.78%, Shanghai tech -5%.",
+    "blocked_sleeves": "SPY closed 718.78 at 0.67 ATR BELOW its 200-day (730.62) and is -2.0% pre-market. Both rule-based dip sleeves require SPY above its 200-day, so `python -m ballast plan` emitted 0 core tickets (state/tickets.json = []). No override is staged: state/override.json still holds the 17 Nov NVDA exception, which is expired.",
+    "data_freshness": "40 of 165 symbols have bars to 2026-11-24, of which 39 are scorable (PFE holds only 6 rows); 125 are stale at 2026-11-16 (all leveraged except TQQQ, plus ADBE, T, SCHW, CASY, UBER, AAON, MCD, EMR, GM, ITT, MDT...). No idea may be built on a stale symbol. The stale set invalidates 9 of the 12 put-scan rows (ADBE, T, SCHW, CASY, UBER, AAON, MCD, TLT, DIA read stale RSI(2))."
   },
   "suggestions": [
     {
-      "symbol": "SPY",
-      "side": "BUY",
-      "qty": 16,
-      "entry": 722.65,
+      "symbol": "DE",
+      "side": "SHORT",
+      "qty": 61,
+      "entry": 590.0,
       "entry_type": "LIMIT",
-      "entry_note": "Plan limit 722.65 = 23 Nov close +0.05%. With SPY 713.69 pre-market, a 722.65 buy limit fills at the open near 713-714, i.e. better than the plan basis. Do not raise the limit above 722.65.",
-      "est_value": 11556.64,
-      "target_weight": 0.1,
-      "sleeve": "core (calendar overlay)",
-      "playbook": "calendar_overlay (strategy.py calendar.sessions -> SPY)",
-      "reason": "pre-holiday hold into 2026-11-25: config calendar.sessions contains 2026-11-25, so the strategy adds 0.10 SPY to the book for the session before Thanksgiving. Mechanical, not discretionary.",
-      "proposed_exit": "Hold through the 2026-11-25 session and exit by the 25 Nov close (2-session max, before the 26 Nov holiday). Risk stop 3 ATR below fill (~659 on an 18.45 ATR) = 0.75% equity at 10% weight; if 25 Nov closes green, take the whole position off into the holiday rather than carry it to 27 Nov half-day.",
-      "risk": "10% of equity in one ETF; total equity risk at the 3-ATR stop is ~$885 = 0.77%, inside the 0.75-0.8% per-trade budget after rounding.",
-      "owner_action": "Add SPY to state/approvals.json for day 2026-11-24 if you want the desk to place it. Today's approvals.json is still day 2026-11-20 with TSLA/SPCX/NVDA/ANT/TQQQ, so nothing is approved for SPY today.",
-      "desk_will_not": "The strategist has not placed anything and will not place anything. The risk officer approves/shrinks/vetoes; the executor places. Without SPY in approvals.json this ticket is not actionable."
+      "stop": 602.0,
+      "target": 572.6,
+      "horizon": "intraday",
+      "playbook": "catalyst_momentum",
+      "score": 96,
+      "score_parts": {"reward_risk": 40, "trend": 20, "catalyst": 20, "liquidity": 6, "stop_sanity": 10},
+      "reward_risk": 1.45,
+      "stop_atr": 0.55,
+      "est_value": 35990.0,
+      "money_at_risk": 732.0,
+      "reason": "DE reported Q4 before the open: EPS 3.89 vs 4.07 est, net sales 10.51B vs 10.38B est but down YoY. Pre-market 591.37 vs the 613.76 close (-3.7%), pre range 581.60-612.50, bid 588/ask 592.90. The 24 Nov close already sits ON its 200-day (613.18) with the 20/50-day falling (659.22/661.46): a dated miss into a broken trend, so the desk takes the short side and the long location gate does not apply.",
+      "proposed_exit": "Stop 602, target 572.60, profit lock at +0.75R (keep +0.25R), 1.5 ATR trail, flat by 15:10 ET. Do not carry it into the 26 Nov holiday.",
+      "risk": "0.55 ATR stop, $732 at risk = 0.50% of the reported equity (0.63% of the last tied-out equity). 24.8% of reported equity at the 590 limit - above 25% of the realistic ~116k book, so cut to ~49 shares if you use the real number.",
+      "owner_action": "Add DE to state/approvals.json for day 2026-11-25 (with side SHORT and the 602 stop) if you want the desk to place it. The desk cannot place, modify or cancel anything.",
+      "gate": "HELD by execution.require_owner_approval + stale approvals.json (day 2026-11-20)"
+    },
+    {
+      "symbol": "XLV",
+      "side": "BUY",
+      "qty": 197,
+      "entry": 184.4,
+      "entry_type": "LIMIT",
+      "stop": 180.76,
+      "target": 189.86,
+      "horizon": "swing",
+      "playbook": "trend_continuation",
+      "score": 78,
+      "score_parts": {"reward_risk": 40, "trend": 10, "catalyst": 8, "liquidity": 10, "stop_sanity": 10},
+      "reward_risk": 1.5,
+      "stop_atr": 0.91,
+      "est_value": 36326.8,
+      "money_at_risk": 717.08,
+      "reason": "Healthcare is the only sector holding while the AI/semis complex gaps down for a second day: XLV closed +2.95% on 24 Nov at 184.72, exactly on its 20-day (184.72) inside a rising 50/200-day (177.08/160.30), 6.1 ATR above the 200-day; pre-market 184.30 is flat while QQQ is -3.0%. Hot PCE/GDP reinforces the defensive bid.",
+      "proposed_exit": "Stop 180.76, target 189.86, breakeven at +1R then a 2 ATR trail, loser cut at the next session, winner 5 sessions max, flat trade out at 2. Note 27 Nov is a 13:00 close.",
+      "risk": "0.91 ATR stop, $717 at risk = 0.49% of reported equity. 25.0% of reported equity at the 184.40 limit - again above 25% of the realistic ~116k book; ~157 shares on the real number.",
+      "owner_action": "Add XLV to state/approvals.json for day 2026-11-25 if you want the desk to place it.",
+      "gate": "HELD by execution.require_owner_approval + stale approvals.json (day 2026-11-20)"
     }
   ],
   "near_misses": [
     {
+      "symbol": "MU",
+      "catalyst": "second leg of the semis unwind: 580.78 pre-market, -7.8% vs the 629.79 close after -11.8% on 24 Nov",
+      "why_not": "far below its 200-day, so a long is a hard reject; a short is chasing a two-day collapse in a name that rose 19% on 23 Nov. No dated MU-specific catalyst today - the move is the sector's. Not a scored setup, so nothing written."
+    },
+    {
       "symbol": "DKS",
-      "catalyst": "Q3 beat + FY raise (real dated catalyst, pre-market +12.76% to 150.72 on 169,754 shares)",
-      "why_not": "Long location gate: 23 Nov close 133.67 is 7.80 ATR BELOW its 200-day (185.36) after a -28% month. config long_min_cushion_atr = 1.0 -> hard reject. Cannot short into a +13% gap. No 5-9 DTE option (27 Nov = 3 days, 4 Dec = 10 days).",
-      "what_would_change_it": "Nothing today. If the gap holds above ~145 into next week and the 200-day stops falling, revisit as a trend repair, not a catalyst."
+      "catalyst": "+14.3% on 24 Nov on earnings, -0.3% pre-market",
+      "why_not": "the move is spent, no fresh dated catalyst today, and a 14% post-earnings print at its high is a chase. Not written."
     },
     {
-      "symbol": "BURL",
-      "catalyst": "Q3 in line EPS, sales miss, soft Q4 guide, +$750M buyback (pre-market +1.63% to 239.00, faded from the 249 high)",
-      "why_not": "23 Nov close 235.16 is 5.94 ATR below its 200-day (303.22). Long hard-rejected by the same location gate. A gap_fill_fade short is a regular-session playbook with entry_after 09:45, so it cannot be written pre-market; and the gap already faded to +1.6%, so the edge is gone.",
-      "what_would_change_it": "If BURL re-pops to ~247-250 after 09:45 and rolls over, a gap_fill_fade short toward the 235 gap-fill becomes writeable at the 09:50 run - only if the risk officer is willing to short a retailer into a holiday week."
+      "symbol": "MDT",
+      "catalyst": "reported FY27Q2 on 24 Nov and sold 4.6% to 96.13 on 20.0M shares (vs 6-9M normal), under its 250-day (101.97)",
+      "why_not": "data/bars/MDT.csv stops at 2026-11-16. Stale bars cannot be scored, so MDT is excluded, not rejected. Ingest 17-24 Nov bars and it becomes a candidate short on the next run."
     },
     {
-      "symbol": "CVS",
-      "catalyst": "23 Nov CMS/Medicare short thesis still intact on the chart (2.25 ATR below 200-day, prior failed bounce), but no fresh dated catalyst today; +0.82% pre-market",
-      "why_not": "A failed_rally_put needs a weak bounce into resistance; price is 80.30 pre and the trigger is an 80.3-80.4 retest that fails. No 5-9 DTE option exists this week, so the put is untradeable even if the chart sets up.",
-      "what_would_change_it": "Nothing this week on the options side. Revisit after 4 Dec when a 5-9 DTE chain exists."
+      "symbol": "COST / WMT / TJX / LOW / HD",
+      "catalyst": "holiday-week defensive retail bid (COST 1095.50 +0.35%, WMT 132.88 +0.43%, LOW 230.01 -0.45%, HD 353.47 -0.1%)",
+      "why_not": "theme, not a dated name catalyst; RSI(2) is already extended on WMT/COST after 5 up days, so a long is a chase. Nothing written."
     },
     {
-      "symbol": "NVDA / MU / AMD / TECL",
-      "catalyst": "Semis gap down on the Korean memory selloff (KOSPI -3.25%)",
-      "why_not": "All below their 200-day (NVDA -2.43 ATR, MU -0.89 ATR). No clean short structure (they snapped back +31% / +19% yesterday), and no 5-9 DTE options. Buying a falling semi into a holiday week is not a catalyst trade.",
-      "what_would_change_it": "A failed bounce toward the 20-day after 09:45 would make a failed_rally_put scoreable - but not before a 5-9 DTE chain exists."
+      "symbol": "put-scan (ADBE, T, TJX, DKS, SCHW, CASY, UBER, XLU, DIA, AAON, MCD, TLT)",
+      "catalyst": "failed rallies / weak bounces under the 200-day",
+      "why_not": "9 of the 12 read stale 16 Nov bars, and the playbook needs a 5-9 DTE put: 27 Nov is 3 days and 4 Dec is 10 days, so nothing is even certifiable today. Not actionable."
     }
   ],
   "what_would_change_this": [
-    "SPY reclaims its 200-day (730.47) and holds it -> the dip sleeve gates back on; the RSI(2)<10 names above their own 200-day become core tickets on the next plan run.",
-    "A liquid name inside an uptrend prints a hard dated catalyst (earnings/FDA/contract) -> catalyst_momentum above the 70 bar.",
-    "The owner approves SPY for 2026-11-24 -> the calendar-overlay ticket above becomes executable at the open."
+    "The owner writes state/approvals.json with day 2026-11-25 -> the held DE and XLV tickets become placeable at the limits above.",
+    "The owner reconciles the $38,236.81 unexplained cash credit -> the desk can size off a believable equity instead of 145,325.20.",
+    "SPY reclaims its 200-day (730.62) -> the rule-based dip sleeves gate back on (currently 0 tickets).",
+    "MDT/ADBE/T/SCHW/CASY/UBER/AAON/MCD/EMR/GM/ITT bars are ingested to 2026-11-24 -> 9 put-scan rows and MDT become certifiable.",
+    "A liquid name inside a 200-day uptrend prints a hard dated catalyst -> a third catalyst idea above 70."
   ],
-  "notes": "Zero catalyst ideas were submitted because zero cleared the gates honestly; `python -m ballast ideas` returned scored: [] and an empty ticket list. `python -m ballast plan` produced exactly one ticket - the SPY calendar overlay - because SPY is below its 200-day and the dip sleeve is gated off. The put-scanner's 12 names (TLT, T, TJX, SCHW, NVDA, CASY, AAON, MCD, MU, XLK, XLU, NEE) are all breakdown/weak-bounce candidates with no 5-9 DTE expiry available (27 Nov = 3 days, 4 Dec = 10 days), so nothing is actionable. The desk's discipline today is: one mechanical pre-holiday hold, nothing else."
+  "notes": "Ideas were written honestly, not padded: DE 96 (dated Q4 miss, broken trend, 1.45R, 0.55 ATR stop) and XLV 78 (sector rotation inside an uptrend, 1.5R). `python -m ballast ideas` took both (61 DE shares, 197 XLV shares) and wrote state/catalyst_tickets.json; the override mechanism was not used (state/override.json is the expired 17 Nov NVDA note). `python -m ballast plan` emitted 0 core tickets because SPY closed below its 200-day and is -2.0% pre-market. `put-scan` found 12 names, none actionable (stale bars or no 5-9 DTE expiry). The desk places nothing: approvals.json is stale, and per the owner's rule the desk never touches SOXL/TQQQ/SNDK/ANT."
 }

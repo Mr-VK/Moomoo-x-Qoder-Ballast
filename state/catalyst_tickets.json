@@ -1,1 +1,105 @@
-[]
+[
+  {
+    "id": "2026-11-25-C-DE-37851c",
+    "day": "2026-11-25",
+    "sleeve": "catalyst",
+    "action": "open",
+    "idea_id": "2026-11-25-DE-short",
+    "symbol": "DE",
+    "underlying": "DE",
+    "instrument": "stock",
+    "side": "SELL",
+    "position_side": "short",
+    "qty": 61,
+    "limit": 590.0,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "session": "pre",
+    "horizon": "intraday",
+    "stop": 602.0,
+    "target": 572.6,
+    "underlying_stop": 602.0,
+    "underlying_target": 572.6,
+    "money_at_risk": 732.0,
+    "score": 96,
+    "reason": "DE Q4 pre-open: EPS 3.89 vs 4.07 est, net sales 10.51B vs 10.38B est but down YoY, FY guide soft; -4.0% pre-market (589.03, pre range 581.60-612.50 on the 633.03 prior close) with close 613.76 already lost on the 200-day (613.18) and 20/50-day falling (659/661)",
+    "playbook": "catalyst_momentum",
+    "playbook_rules": {
+      "sessions": [
+        "pre",
+        "regular",
+        "post"
+      ],
+      "horizons": [
+        "intraday",
+        "swing"
+      ],
+      "min_reward_risk": 0.6,
+      "breakeven_at_r": 1.0,
+      "trail_atr": 1.5,
+      "stop_atr": [
+        0.5,
+        1.5
+      ],
+      "profit_lock_at_r": 0.75,
+      "profit_lock_keep_r": 0.25
+    },
+    "atr": 21.8179,
+    "sources": [
+      "https://news.futunn.com/post/1005613147",
+      "https://news.futunn.com/notice/1005609554"
+    ],
+    "est_value": 35990.0
+  },
+  {
+    "id": "2026-11-25-C-XLV-234f73",
+    "day": "2026-11-25",
+    "sleeve": "catalyst",
+    "action": "open",
+    "idea_id": "2026-11-25-XLV-long",
+    "symbol": "XLV",
+    "underlying": "XLV",
+    "instrument": "etf",
+    "side": "BUY",
+    "position_side": "long",
+    "qty": 197,
+    "limit": 184.4,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "session": "pre",
+    "horizon": "swing",
+    "stop": 180.76,
+    "target": 189.86,
+    "underlying_stop": 180.76,
+    "underlying_target": 189.86,
+    "money_at_risk": 717.08,
+    "score": 78,
+    "reason": "Defensive rotation into healthcare while AI/semis gap down again (QQQ -3.0% pre, NVDA -5.9%, SOXL -15.1%): XLV closed +2.95% at 184.72, sitting exactly on its 20-day (184.72) inside a rising 50/200-day (177.08/160.30), with the 25 Nov risk-off macro print (core PCE 3.3% vs 3.2%) reinforcing the bid for defensives",
+    "playbook": "trend_continuation",
+    "playbook_rules": {
+      "sessions": [
+        "pre",
+        "regular"
+      ],
+      "horizons": [
+        "intraday",
+        "swing"
+      ],
+      "min_reward_risk": 0.6,
+      "breakeven_at_r": 1.0,
+      "trail_atr": 2.0,
+      "stop_atr": [
+        0.5,
+        2.0
+      ],
+      "profit_lock_at_r": 0.75,
+      "profit_lock_keep_r": 0.25
+    },
+    "atr": 3.9835,
+    "sources": [
+      "https://wallstreetcn.com/articles/3786560",
+      "https://www.gelonghui.com/live/2778664"
+    ],
+    "est_value": 36326.8
+  }
+]

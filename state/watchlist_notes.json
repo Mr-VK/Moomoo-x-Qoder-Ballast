@@ -1,39 +1,59 @@
 {
-  "day": "2026-11-24",
+  "day": "2026-11-25",
   "notes": [
     {
+      "symbol": "DE",
+      "why": "IDEA, took a ticket (score 96, catalyst_momentum, pre/intraday, short): Q4 before the open, EPS 3.89 vs 4.07 est and sales 10.51B vs 10.38B est but down YoY. Pre-market 591.37 vs the 613.76 (24 Nov) close = -3.7%, pre range 581.60-612.50, bid 588/ask 592.90. Close 613.76 already sits ON its 200-day (613.18) with the 20/50-day falling (659.22/661.46): a short, not a long, so the long location gate does not apply. Entry 590, stop 602 (0.55 ATR), target 572.60 (1.45R), 61 shares, $732 at risk. Approvals are stale (2026-11-20), so the ticket is HELD for the owner, not placed.",
+      "playbook": "catalyst_momentum"
+    },
+    {
       "symbol": "XLV",
-      "why": "CLOSING RUN IDEA (took a ticket, score 88, trend_continuation, swing): +2.98% to 184.77 reclaimed the 20-day (184.63) after a 4-session pullback from 191.33, on the 15:00 ET CB Consumer Confidence beat (103.3 vs 92.4 est) and a genuine defensive rotation (XLP +1.5%, TJX +3.2%, WMT +1.7% vs XLK -3.8%, QQQ -2.4%). 6.8 ATR above its 200-day (160.29), 20-day above 50-day, $2.5B ADV. Stop 181.20 (1.0 ATR), target 189.80 (1.4R). Owner gate: not in approvals.json, so the ticket is HELD, not placed.",
+      "why": "IDEA, took a ticket (score 78, trend_continuation, pre/swing, long): +2.95% on 24 Nov to 184.72, exactly on its 20-day (184.72) inside a rising 50/200-day (177.08/160.30). Pre-market 184.30 is flat while QQQ is -3.0% and SOXL -15.1%, i.e. the defensive bid holds during the AI/semis gap. Entry 184.40, stop 180.76 (0.91 ATR), target 189.86 (1.5R), 197 shares, $717 at risk. Not in approvals.json -> HELD.",
       "playbook": "trend_continuation"
     },
     {
-      "symbol": "WMT",
-      "why": "Watched, NOT submitted: +1.74% to 131.84, RSI(2) 94.6, 4.6 ATR above its 200-day and 5 up days in a row into Black Friday week. There is a theme but no dated, name-specific headline today; a long here is chasing an extended print, so no idea (no padding). Re-look for a pullback to the 20-day (126.42) or a dated catalyst.",
+      "symbol": "SPY",
+      "why": "704.45 pre-market = -2.0% vs the 718.78 (24 Nov) close, and 718.78 was already 0.67 ATR BELOW its 200-day (730.62) with the 20-day under the 50-day. Both rule-based dip sleeves require SPY above its 200-day, so the core is hard-blocked (plan.json: 0 tickets). The 25 Nov pre-holiday SPY overlay was an entry for 24 Nov and is not re-emitted; the 27 Nov close is 13:00 ET.",
+      "playbook": "pullback_bounce"
+    },
+    {
+      "symbol": "SOXL",
+      "why": "OWNER EXPOSURE, do not touch: broker holds 380 @35.522 (-22.2% on the 24 Nov 27.64 mark; pre-market 27.67 is -15.1% vs that mark, so the loss is worse live). qty_avbl 0 - the owner's working sell 3320607 @37.00 reserves the whole lot. Nasdaq/SOX semis open is the single biggest risk in the account; the desk never sizes or exits it. No stop, per owner rule.",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "TQQQ",
+      "why": "OWNER EXPOSURE, do not touch: 190 @46.778 (-10.4% on the 41.92 mark; pre-market 41.94). qty_avbl 0 - owner working sell 3320606 @47.50 reserves it, a limit 13% above the 24 Nov close and far above the pre-market price. Neither owner exit can fill into this gap.",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "SNDK",
+      "why": "OWNER EXPOSURE, do not touch: 20 @79.00 left (was 100 at the 24 Nov close; the 80-share difference has no order row - see raw/orders_20261124_25_extract.json). 24 Nov close 77.95, pre-market 72.45 (-7.1%); owner working sell 3320619 @80.50 is above the market. The broker's cost_price (-1522.976) is corrupt.",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "MU",
+      "why": "Watched, rejected: 580.78 pre-market = -7.8% vs the 629.79 (24 Nov) close, straight after -11.8% on 24 Nov; deep below its 200-day. A long is a hard reject and a short here is chasing a two-day collapse into a falling tape. AMD -6.6%, NVDA -5.9%, AVGO -4.8%, XLK -3.8%: the whole AI/semis complex is the gap, not one name.",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "DKS",
+      "why": "Watched, rejected: +14.3% on 24 Nov to 153.17 (earnings) and only -0.3% pre-market. The move is spent and there is no fresh dated catalyst today; buying a 14% post-earnings print at the high is chasing. Re-look only on a pullback holding the 20-day.",
       "playbook": "trend_continuation"
     },
     {
       "symbol": "COST",
-      "why": "Watched: -0.8% to 1089.51 after a 1068 low that tagged its 20-day (1066.79), still 5.8 ATR above its 200-day and 20-day above 50-day. RSI(2) 16.7 is not the <10 dip trigger and there is no headline, so neither sleeve fires. A 25 Nov reclaim of 1100 would be the cleaner trend_continuation entry.",
+      "why": "Watched: 1095.50 pre-market (+0.35% vs the 24 Nov 1091.71 close after +2.58% on 24 Nov), extending a defensive retail bid with WMT 132.88 (+0.43%) and XLP 92.38 (+0.54%). No dated name-specific catalyst today, so no idea: a long is a chase, not a scored setup.",
       "playbook": "trend_continuation"
     },
     {
-      "symbol": "DE",
-      "why": "Dated catalyst 25 Nov pre-open (Q4, options imply ~+/-7%) but NOT tradeable as a desk long: 610.73 is -0.12 ATR below its 200-day (613.11) and under its 20/50-day, so the location gate rejects it (needs 1.0 ATR of air above the line). No pre-earnings position from this desk.",
-      "playbook": "catalyst_momentum"
+      "symbol": "WMT",
+      "why": "Watched: 132.88 pre-market (+0.43%), a 5th up day into Black Friday week with RSI(2) already extended. Theme only, no dated headline - no idea. Needs a pullback to the 20-day or a dated print.",
+      "playbook": "trend_continuation"
     },
     {
-      "symbol": "NVDA",
-      "why": "Semis round-tripped: -7.4% to 152.86 after Monday's +31.5% squeeze; 3.0 ATR BELOW its 200-day (202.80). A long is a hard reject; a short after a two-way squeeze is whipsaw. MU -11.8%, AMD -9.2% same picture. No trade.",
-      "playbook": "catalyst_momentum"
-    },
-    {
-      "symbol": "SPY",
-      "why": "716.28 (-0.81%) at -0.81 ATR below its 200-day (730.61), 20-day below 50-day: the rule-based dip sleeve stays gated off. The 10% pre-holiday SPY overlay ticket (16 sh) is still owner-gated in held_orders.json - the desk does not place it.",
-      "playbook": "pullback_bounce"
-    },
-    {
-      "symbol": "TQQQ",
-      "why": "OWNER EXPOSURE, do not touch: broker holds 190 @46.778 (45.635 last, -2.4%) and SOXL 380 @35.522 (32.63, -8.1%) and SNDK 120 @79 (76.76, -2.8%), all qty_avbl 0 (owner sell orders working). Desk universe exposure is 0; the desk can only propose its own sleeve tickets. SOXL is a 3x semis ETF and the largest owner risk (~$12.4k, 10.7% of equity).",
+      "symbol": "MDT",
+      "why": "EXCLUDED - STALE BARS: reported FY27Q2 on 24 Nov (consensus 9.479B rev / 1.020 EPS) and sold off 4.6% to 96.13 on 20.0M shares, but data/bars/MDT.csv stops at 2026-11-16 (500 rows). No idea may be written on stale bars, so MDT is skipped until its 17-24 Nov bars are ingested.",
       "playbook": "catalyst_momentum"
     }
   ]
