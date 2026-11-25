@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-25T15:17:08+00:00",
+  "ts": "2026-11-25T16:16:17+00:00",
   "ok": true,
   "tool": "quote_market_snapshot",
   "error": "",
-  "note": "guard refresh 10:16 ET: cash_info + position_list + 166-symbol market snapshot (BRK-B invalid) + today's order rows; account+snapshot re-ingested",
+  "note": "guard refresh 11:16 ET: cash_info + position_list + 166-symbol market snapshot + account/snapshot re-ingested",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-25T15:17:08+00:00",
-  "account_as_of": "2026-11-25T15:16:17+00:00"
+  "last_ok": "2026-11-25T16:16:17+00:00",
+  "account_as_of": "2026-11-25T16:16:05+00:00"
 }
