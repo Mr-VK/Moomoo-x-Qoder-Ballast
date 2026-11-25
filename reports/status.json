@@ -1,23 +1,23 @@
 {
- "as_of": "2026-11-25T14:17:08-05:00",
+ "as_of": "2026-11-25T15:16:01-05:00",
  "profile": "active",
- "equity": 148755.35,
- "cash": 90543.43,
- "frozen_cash": 49728.1,
+ "equity": 148867.47,
+ "cash": 110384.37,
+ "frozen_cash": 29894.42,
  "start_equity": 100000.0,
- "contest_return": 0.48755,
- "day_pnl": 0.28233,
+ "contest_return": 0.48867,
+ "day_pnl": 0.2833,
  "mode": "normal",
- "peak_equity": 148755.35,
+ "peak_equity": 148867.46999999997,
  "drawdown": 0.0,
  "stop_file": false,
  "positions": [
   {
    "symbol": "ANT",
    "qty": -140,
-   "price": 85.685,
-   "value": -11995.9,
-   "weight": -0.0806,
+   "price": 83.758,
+   "value": -11726.12,
+   "weight": -0.0788,
    "sleeve": "core",
    "at_risk": 0.0,
    "entry_reason": null
@@ -25,9 +25,9 @@
   {
    "symbol": "SOXL",
    "qty": 380,
-   "price": 31.29,
-   "value": 11890.2,
-   "weight": 0.0799,
+   "price": 31.045,
+   "value": 11797.1,
+   "weight": 0.0792,
    "sleeve": "owner",
    "entry": 35.522,
    "stop": null,
@@ -35,17 +35,17 @@
    "entry_date": "2026-11-21",
    "reason": "owner hand trade, refreshed 2026-11-25 08:49 ET: 380 @35.522 cost (buy_avg 36.125), -22.2% on the 24 Nov mark. qty_avbl 0 => all 380 reserved by working owner sell 3320607 @37.00. 3x semis, not a desk universe symbol; the 25 Nov pre-market gap (SOXL -15.1%) deepens the loss. No stop, per owner rule",
    "horizon": "owner's own trade: the desk records and marks it, never exits it",
-   "unrealized": -1608.16,
+   "unrealized": -1701.26,
    "at_risk": 0.0,
-   "unrealized_pct": -11.91,
+   "unrealized_pct": -12.6,
    "entry_reason": "owner hand trade, refreshed 2026-11-25 08:49 ET: 380 @35.522 cost (buy_avg 36.125), -22.2% on the 24 Nov mark. qty_avbl 0 => all 380 reserved by working owner sell 3320607 @37.00. 3x semis, not a desk universe symbol; the 25 Nov pre-market gap (SOXL -15.1%) deepens the loss. No stop, per owner rule"
   },
   {
    "symbol": "TQQQ",
    "qty": 190,
-   "price": 45.208,
-   "value": 8589.52,
-   "weight": 0.0577,
+   "price": 44.83,
+   "value": 8517.7,
+   "weight": 0.0572,
    "sleeve": "owner",
    "entry": 46.778,
    "stop": null,
@@ -53,32 +53,32 @@
    "entry_date": "2026-11-20",
    "reason": "owner hand trade, refreshed 2026-11-25 08:49 ET: 190 @46.778 cost (buy_avg 47), -10.4% on the 24 Nov mark. qty_avbl 0 => all 190 reserved by working owner sell 3320606 @47.50 - a limit 13% above the 24 Nov close and further from the pre-market 41.92",
    "horizon": "owner's own trade: the desk records and marks it, never exits it",
-   "unrealized": -298.3,
+   "unrealized": -370.12,
    "at_risk": 0.0,
-   "unrealized_pct": -3.36,
+   "unrealized_pct": -4.16,
    "entry_reason": "",
    "playbook": null,
    "entry_at": "11:32"
   }
  ],
  "link": {
-  "ts": "2026-11-25T19:16:10+00:00",
+  "ts": "2026-11-25T20:16:01+00:00",
   "ok": true,
   "tool": "sim_trade_cash_info",
   "error": "",
-  "note": "guard refresh 14:16 ET ok",
+  "note": "guard refresh 15:15 ET ok",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-25T19:16:10+00:00",
-  "account_as_of": "2026-11-25T19:16:05+00:00"
+  "last_ok": "2026-11-25T20:16:01+00:00",
+  "account_as_of": "2026-11-25T20:15:56+00:00"
  },
  "positions_summary": {
   "count": 3,
-  "value": 8483.82,
+  "value": 8588.68,
   "cost": 22386.18,
-  "unrealized": -1906.46,
-  "unrealized_pct": -8.52,
+  "unrealized": -2071.38,
+  "unrealized_pct": -9.25,
   "day_pnl": null,
-  "weight": 0.05703
+  "weight": 0.05769
  },
  "owner_override": {
   "day": "2026-11-17",
@@ -87,11 +87,11 @@
   "at": "2026-11-17T11:54:26+00:00"
  },
  "broker": {
-  "equity": 148755.36,
-  "cash": 90543.43,
-  "long_mv": 20479.72,
-  "short_mv": -11995.9,
-  "as_of": "2026-11-25T19:16:05+00:00",
+  "equity": 148867.47,
+  "cash": 110384.37,
+  "long_mv": 20314.8,
+  "short_mv": -11726.12,
+  "as_of": "2026-11-25T20:15:56+00:00",
   "source": "moomoo MCP"
  },
  "approvals": {
@@ -929,8 +929,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": 45.208,
-   "unrealized": -430.08
+   "mark": 44.83,
+   "unrealized": -520.8
   },
   {
    "symbol": "TQQQ",
@@ -943,8 +943,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": 45.208,
-   "unrealized": 50.8
+   "mark": 44.83,
+   "unrealized": 13.0
   },
   {
    "symbol": "SNDK",
@@ -1259,6 +1259,14 @@
    "kind": "guard run 14:15 ET",
    "verdict": "no action (normal)",
    "why": "Refreshed read-only from paper account 5829963 (sim_trade_cash_info + sim_trade_position_list) and quote_market_snapshot: cash_available 90,543.43, broker hold 30,545.05, long MV 20,470.60, short MV -11,993.80 (ANT -140 only; SPCX short and SNDK are flat now), broker total_asset 148,755.36. Snapshot 166/167 symbols as_of 14:15:49 ET (US.BRK-B invalid_symbol). guard: mode normal, day_pnl +28.23%, drawdown 0.00% on the broker figure; kill_tickets [] exit_tickets [] held_kills [] held_exits [] trail_moves [] (catalyst_book and guided.json empty), attention.json {} (14:15 ET is past the 10:00-14:00 window). No desk orders, no new risk. DO NOT TRUST the equity/mode numbers for sizing: total_asset exceeds balance+hold+long+short (90,543.43+30,545.05+20,470.60-11,993.80 = 129,565.28) by 19,190.08 = exactly 1.60x |ANT short MV|, the same short-collateral double count the 12:15 run logged at 1.60x |SPCX+ANT short MV|; ingest folds it into frozen_cash (49,728.10 vs broker hold 30,545.05). Real equity is ~129.57k, so true day P&L is ~+11.7% and gross risk 32,475.62/129,565.28 = 25.1%, not 21.8%. state.json peak_equity was ratcheted again by this run to 148,755.35 (was 146,919.15): the -6% kill line now sits at ~139,830, so the moment the ANT short is bought back the phantom term vanishes and the next guard run reads ~129.6k against a 148.8k peak = a spurious -12.9% drawdown kill for one session. Owner must reconcile cash/short collateral and reset peak_equity before any sizing or mode logic. Also: data/bars is empty in this sandbox (check-data 0/164 present) - harmless for this guard (no guided/catalyst book, owner hand positions are excluded from core) but plan/risk-check will hard-fail at the 15:20 close until bars are restored. Positions SOXL 380, TQQQ 190, ANT -140 are owner hand trades (qty_avbl 0, reserved by working owner sells); desk holds no stop on them. No tickets written, nothing for the Executor."
+  },
+  {
+   "day": "2026-11-25",
+   "ts": "2026-11-25T19:17:13+00:00",
+   "role": "orchestrator",
+   "kind": "guard run 14:15 ET",
+   "verdict": "chain complete, no orders",
+   "why": "session-info ok (14:15 ET, market open), account-check ok. Risk Officer refreshed account/snapshot and ran guard: kill_tickets [] and exit_tickets [] (and held_* empty), attention.json {} - so the Executor step was skipped (nothing approved/queued). Flagged for the owner, not fixed by the desk: (1) broker total_asset 148,755.36 overstates equity by 19,190.08 = 1.60x |ANT short MV| (short-collateral double count); reconciled equity ~129,565.28; (2) state.json peak_equity ratcheted to 148,755.35, so buying back ANT would trigger a spurious -6% kill_dd on the next guard; owner must reconcile and reset peak_equity; (3) data/bars empty (check-data 0/164) - the 15:20 close plan/risk-check will fail until bars are restored; (4) owner_book.json stale (SNDK, ANT); (5) state/approvals.json stuck at 2026-11-20 so any future exit/kill ticket would be held, not executable."
   }
  ],
  "agents": {
@@ -1267,15 +1275,15 @@
    "what": "do not reconcile the dashboard off stale account.json again: the 15:11 read is the source of truth, equity $107,442.66."
   },
   "strategist": {
-   "ts": "2026-11-25T19:16:05+00:00",
-   "what": "account ingested: cash $90,543.43, equity $148,755.36, 3 positions, short MV $-11,995.90"
+   "ts": "2026-11-25T20:15:56+00:00",
+   "what": "account ingested: cash $110,384.37, equity $148,867.47, 3 positions, short MV $-11,726.12"
   },
   "risk-officer": {
    "ts": "2026-11-25T17:18:45+00:00",
    "what": "no action - guard normal, zero tickets; equity/mode NOT trustworthy (short-collateral inflation)"
   },
   "orchestrator": {
-   "ts": "2026-11-25T19:16:05+00:00",
+   "ts": "2026-11-25T20:15:56+00:00",
    "what": "equity"
   },
   "risk": {
@@ -1325,8 +1333,8 @@
   },
   {
    "day": "2026-11-25",
-   "equity": 148755.36,
-   "benchmark": 716.97
+   "equity": 148867.47,
+   "benchmark": 715.9
   }
  ],
  "limits": {
