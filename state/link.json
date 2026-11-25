@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-25T13:56:55+00:00",
+  "ts": "2026-11-25T15:17:08+00:00",
   "ok": true,
-  "tool": "sim_trade_history_order_list",
+  "tool": "quote_market_snapshot",
   "error": "",
-  "note": "2 pages pulled (23-25 Nov 36 rows, 25 Nov 0 rows) for owner book reconcile; last MCP call of the 25 Nov pre-market run",
+  "note": "guard refresh 10:16 ET: cash_info + position_list + 166-symbol market snapshot (BRK-B invalid) + today's order rows; account+snapshot re-ingested",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-25T13:56:55+00:00",
-  "account_as_of": "2026-11-25T13:49:12+00:00"
+  "last_ok": "2026-11-25T15:17:08+00:00",
+  "account_as_of": "2026-11-25T15:16:17+00:00"
 }
