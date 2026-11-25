@@ -49,7 +49,7 @@ def prices_now(cfg: Cfg, bars: dict[str, pd.DataFrame], acct: dict, day: pd.Time
         acct_ts = 0.0
     for s, q in snapshot_for(day or today_et()).items():
         v = q.get("last") or q.get("price") or q.get("close")
-        ts = float(q.get("update_time") or 0) / 1000.0
+        ts = data.epoch_ms(q.get("update_time")) / 1000.0
         if v and (s not in acct.get("prices", {}) or ts >= acct_ts):
             px[s] = float(v)
     return px

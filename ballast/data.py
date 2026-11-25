@@ -6,6 +6,7 @@ The moomoo MCP returns daily bars with both `date` (YYYYMMDD) and `time_key` (ep
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -160,6 +161,24 @@ def ingest_bars(folder: str | Path, symbol: str, raw) -> tuple[pd.DataFrame, Pat
     return merged, save_symbol(folder, symbol, merged)
 
 
+def epoch_ms(value) -> float:
+    """A quote timestamp as epoch milliseconds. MCP sends ms ints; a hand-merged quote may carry an ISO
+    string (25 Nov: three re-quoted names crashed prices_now with float('2026-11-25T15:32:00-05:00'))."""
+    if value in (None, ""):
+        return 0.0
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        pass
+    try:
+        ts = dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return 0.0
+    if ts.tzinfo is None:
+        ts = ts.replace(tzinfo=dt.timezone.utc)
+    return ts.timestamp() * 1000.0
+
+
 def normalize_snapshot(raw) -> dict[str, dict]:
     """quote_market_snapshot / quote_stock_quote -> {SYM: quote} for state/snapshot.json."""
     rows = rows_of(raw, "snapshot_list", "snapshots", "quotes", "data")
@@ -182,7 +201,7 @@ def normalize_snapshot(raw) -> dict[str, dict]:
              "pre": float(_first(r, "pre_price", "premarket_price", default=pre.get("price", last))),
              "after": float(_first(r, "after_price", "afterhours_price", default=after.get("price", last))),
              "overnight": float(_first(r, "overnight_price", default=(r.get("overnight") or {}).get("price", last))),
-             "update_time": _first(r, "update_time", "data_time", "timestamp", "time"),
+             "update_time": epoch_ms(_first(r, "update_time", "data_time", "timestamp", "time")),
              "lot_size": _first(r, "lot_size", "lot"),
              "name": _first(r, "name", "stock_name"),
              "bid": _first(r, "bid_price", "bid"),

@@ -124,9 +124,17 @@ Security and contest constraints that remain in force:
 | D10 | Dashboard hosting: public `BallastStatus` repo + Qoder Sites/GH Pages, or private session files | public mirror implemented; owner adds `STATUS_MIRROR_TOKEN` and enables Pages |
 | D15 | Contest account ID/title/equity | no contest trading until bound |
 | D39 | **20 Nov: approve today's 3 suggestions** — WMT long 200 sh @127.60 (stop 124.73, target 130.47, score 94); INTU short 95 @281.50 (needs a live re-price after 09:30, risk officer veto: squeeze/collateral/3rd-slot); XLP long 297 @90.75 (risk officer holds it behind WMT — 30% catalyst cap). Detail in `reports/suggestions/2026-11-20-pre-market.md`. Approve by putting the symbols in `state/approvals.json` for 2026-11-20 | no orders today (`require_owner_approval`) |
+| D40 | **25 Nov: certify the contest equity base.** Broker total_asset reads 148,799.36; the balance-sheet identity (available cash 110,758.45 + hold 11,133.07 + long MV 20,012.70 − short MV 11,491.90) gives 130,412.32, and the gap is exactly 1.600x the ANT short MV. Separately, ~$32k of cash appeared between the 24 Nov close and the 25 Nov open with no short in the book, 80 SNDK shares gone and no order row. Owner must confirm whether the 160% short collateral sits inside or outside available cash, and whether a deposit/transfer occurred; then peak_equity and day_start_equity are reset off his answer. Until then risk-check certifies no sizing base and vetoes new risk | nothing sized or approved; desk book stays as-is |
 
 ## 4. Questions and blockers
 
+- **OPEN (25 Nov): contest equity does not reconcile — see D40.** Every sizing path, the daily P&L and the
+  −6% drawdown kill rest on `equity`, and there are two defensible numbers 14% apart (130.4k identity vs
+  148.8k broker) plus ~$32k of unexplained cash between the 24 and 25 Nov reads. The risk officer vetoed all
+  new risk on 25 Nov for this reason, and `state/peak_equity` / `day_start_equity` are still derived from
+  the unreconciled curve, so a correction downward could fire a spurious kill switch. Owner input needed
+  before the next sizing run. The desk still does not own any of the book (SOXL +380, TQQQ +190, ANT −140
+  are all hand trades).
 - **Practice account cleanup: done (16 Nov).** The retired SGOV sleeve (6,959 shares, 70% of equity) was
   sold at 100.571 and the proceeds went into the approved 4 x 15% dip book. No margin used, cash reserve
   $402k. A 100-share GDHG leftover from earlier practice experiments remains; it is not a Ballast
@@ -293,6 +301,13 @@ Do not edit another agent's files. If two threads need the same file, the Orches
 - A live-account credential or a secret is never loaded, printed or committed.
 
 ### 7.1 Notes
+
+### 2026-11-25T20:45Z orchestrator (closing chain)
+- Did: ran the closing chain at 15:20 ET. Strategist refreshed bars (163 symbols, last 2026-11-25, `check-data` missing none), snapshot (166 names, 3 re-quoted live) and the account (15:30 ET), then built the plan: 0 core tickets (SPY 714.62 vs 200-day 730.80) and 2 catalyst tickets (GILD 210 @176.40 score 94 `catalyst_momentum`; SYK 109 @332.23 score 88 `trend_continuation`). Risk officer ran `risk-check` and vetoed: SYK rejected (catalyst gross > 30%), GILD held (no owner approval for today). Executor skipped, `approved.json` empty. No orders.
+- Found: equity does not reconcile — balance-sheet identity 130,412.32 vs broker total_asset 148,799.36, gap exactly 1.600x|short MV|, plus ~$32k of cash appearing between the 24 Nov close and the 25 Nov open with 80 SNDK shares gone and no order row (D40). `peak_equity` and `day_start_equity` are still built on that curve. Also fixed `data.epoch_ms`: an ISO `update_time` written by a hand-merged quote crashed `prices_now` (and therefore `plan`, `risk-check`, `guard`); 122 tests pass.
+- Next: owner answers D40 (collateral semantics + the cash credit), then reset peak/day-start, then the 27 Nov half-day pre-market chain. approvals.json is still the 20 Nov set, so nothing can execute without a fresh approval.
+- Blocked: no certifiable sizing base → risk veto stands.
+- Evidence: `state/journal/notes.jsonl`, `state/rejected.json`, `state/held_orders.json`, `state/plan.json`.
 
 ### 2026-11-16T17:50Z orchestrator
 - Did: placed the owner-approved five-ticket paper set through the Executor (SGOV sell, then EMR/GM/ITT/XLY buys), journaled the fills, re-ingested the account, ran `eod`, `guard`, `status`, rebuilt the dashboard; probed Massive.

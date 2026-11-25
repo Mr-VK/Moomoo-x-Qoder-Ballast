@@ -192,7 +192,7 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         acct_ts = 0.0
     for s, q in L.snapshot_for(pd.Timestamp(today)).items():
         v = q.get("last")
-        ts = float(q.get("update_time") or 0) / 1000.0
+        ts = L.data.epoch_ms(q.get("update_time")) / 1000.0
         if v and (s not in px or ts >= acct_ts):
             px[s] = float(v)
     eq = L.equity_of(acct, px)
