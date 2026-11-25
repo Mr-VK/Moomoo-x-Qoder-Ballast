@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-25T17:17:25+00:00",
+  "ts": "2026-11-25T17:34:45+00:00",
   "ok": true,
   "tool": "quote_market_snapshot",
   "error": "",
-  "note": "guard refresh 12:15 ET: cash_info + position_list + 16-row 25 Nov order history + 167-symbol snapshot; account/snapshot re-ingested; two short positions (SPCX -120, ANT -140) new since 11:16",
+  "note": "midday strategist 12:30 ET: cash_info + position_list + 25 Nov order window + 166-symbol snapshot (12:31:55 ET) + 27 daily kline pulls; account/snapshot/bars re-ingested; no orders",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-25T17:17:25+00:00",
-  "account_as_of": "2026-11-25T17:17:18+00:00"
+  "last_ok": "2026-11-25T17:34:45+00:00",
+  "account_as_of": "2026-11-25T17:32:12+00:00"
 }
