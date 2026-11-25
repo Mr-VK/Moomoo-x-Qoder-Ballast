@@ -722,3 +722,35 @@ manually between runs (19 Nov: ANT day-1 IPO, PLTR, two SPCX round trips, NVDA 1
   `raw/cash_20261125_0850.json`, `raw/positions_20261125_0850.json`, `raw/orders_20261124_25_extract.json`,
   `state/catalyst_tickets.json` (DE, XLV), `state/rejected.json`, `reports/suggestions/2026-11-25-pre-market.md`,
   `state/journal/notes.jsonl` 14:05Z orchestrator row.
+
+### 2026-11-25T15:00Z strategist (opening run, 09:50 ET)
+- Did: reconciled the 24->25 Nov broker jump (no tie-out: DO NOT SIZE), refreshed 23 of 164 universe symbols to 2026-11-25 plus account/snapshot/calendar/events, re-scored DE and XLV (both discarded), wrote 1 idea -> `python -m ballast ideas` 1 ticket (XLP 94), ran `plan` / `put-scan` / `watchlist`, updated events.json and watchlist_notes.json.
+- Found: zero filled order rows explain neither the +$38,236.81 cash credit nor SNDK 100->20; only three working SELLs exist (3320606 TQQQ 190@47.50, 3320607 SOXL 380@37, 3320619 SNDK 20@72, all cum_qty 0, created 23:26-23:28 ET). The 8-for-1 SNDK split (ex 20 Nov, 755.16->79.24) is real but would leave 12.5 shares, not 20, and never moves cash. Best-supported equity $105,864.51 (ledger cash 87,167.01 + the broker's 20 SNDK) to $111,410.91 (ledger cash + 100 SNDK); the broker's $144,140.19 is rejected. DE opened 590.00, printed 580.51 then 621.13 (last 612.08) - the 602 stop is breached; XLV printed 184.60 then 181.71 (182.52), back under its 20-day. XLP's 91.86-92.48 opening range is the only clean opening-range follow-through; semis OR shorts rejected as chasing.
+- Next: owner reconciles the cash credit and the SNDK lot with moomoo, then writes state/approvals.json for 2026-11-25; on reconciled equity the XLP ticket must be re-sized to 286 sh (25% ceiling), not the 389 the scorer emitted on 144.1k. Re-check DE only if it loses 613.76/580.51 on volume.
+- Blocked: 1 catalyst ticket, **re-emitted 15:15Z at 286 sh** (XLP BUY 286 @92.50, stop 91.78, target 93.22, $205.92 at risk = 0.19%, 24.95% of the $106,030.61 conservative base; the scorer's 389 was 25.0% of the inflated 144,140.19) held at the owner gate (approvals day 2026-11-20); core plan hard-blocked (SPY 2.1 ATR below its 200-day); 141 of 164 universe symbols still carry 2026-11-16 bars and were excluded from every idea (3 armed watchlist names EMR/GM/ITT are stale).
+- Evidence: raw/quotes_20261125_0950.json, raw/cash_20261125_0950.json, raw/positions_20261125_0950.json, state/catalyst_tickets.json (XLP only), state/put_candidates.json (6 names, 4 on stale bars), state/watchlist.json, state/events.json, state/watchlist_notes.json, state/journal/ideas.jsonl (XLP parts 40/20/14/10/10 = 94).
+
+### 2026-11-25T15:25Z orchestrator (opening chain, 09:50 ET - STOPPED on data integrity, 2nd run today)
+- Did: session setup (`session-info` 25 Nov full session, market open 09:50 ET; `account-check --require-contest`
+  ok on paper 5829963), then the Strategist re-read the broker, refreshed 23/164 universe symbols to 2026-11-25,
+  re-scored DE (discarded, gap redeemed through the 602 stop) and XLV (discarded, back under its 20-day), and
+  left one ticket: XLP BUY 286 @92.50 (opening_range_break, score 94, stop 91.78, target 93.22, $205.92 at risk).
+  **Chain stopped before risk-check; no orders anywhere.**
+- Found (why stopped, unchanged from 08:45): the 24->25 Nov jump still does not reconcile - cash 87,167.01 ->
+  125,403.82 (+38,236.81) with SNDK 100 -> 20 and **zero filled order rows** between the two reads; a new
+  intraday anomaly (cash read 95,784.83 with a 29,640.26 frozen bucket matching neither the working sells nor
+  the equity jump). Broker equity 144,140.19 / 145,325.20 is rejected; the desk sizes off the conservative
+  **$106,030.61** base (ledger cash 87,167.01 + broker's 20 SNDK + SOXL 380 + TQQQ 190 at 09:53 marks).
+- Found (consequence to action): on that conservative base the day is **about -8.6%** against the 24 Nov close of
+  116,003.70 - past the -3% day and -6% drawdown kill lines - while `state.json` still carries peak 145,325.20 and
+  day +24.3% and the dashboard reports them. Mode, peak, day P&L and every kill figure must be recomputed after
+  the owner reconciles and re-ingests. The desk holds nothing (the book is owner hand trades), so no kill/exit
+  ticket was due; the owner's three working sells (TQQQ 47.50 / SOXL 37.00 / SNDK 72.00) are his.
+- Next: owner must (1) reconcile the $38,236.81 credit and the SNDK lot with moomoo and re-ingest cash/positions,
+  (2) write `state/approvals.json` for 2026-11-25 if he wants the XLP opening-range trade. Then risk-check on the
+  reconciled equity, and re-emit the ticket only if it still fits the 25% ceiling on that base (286 sh = 24.95%).
+  `/data/bars` was reseeded this run (164 present) but 141 names are still 2026-11-16-stale and excluded.
+- Blocked: the XLP ticket is at the owner gate; `state/approved.json` is `[]` so the Executor had nothing to place.
+- Evidence: `reports/suggestions/2026-11-25-opening.md`, `state/catalyst_tickets.json` (XLP 286 only),
+  `state/journal/notes.jsonl` 15:25Z orchestrator row, `state/account.json` (unreconciled), `state/state.json`
+  (invalid peak), `reports/status.json` + `reports/dashboard.html` (rebuilt, numbers still unreconciled).

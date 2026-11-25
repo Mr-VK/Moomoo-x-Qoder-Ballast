@@ -2,58 +2,78 @@
   "day": "2026-11-25",
   "notes": [
     {
+      "symbol": "XLP",
+      "why": "IDEA, took a ticket (score 94, opening_range_break, regular/intraday, long): the only clean opening-range follow-through on the 09:50 tape. Q4's biggest defensive rotation in 25 years (staples/health/utilities +13% avg since 1 Oct vs Nasdaq 100 -13%; Benzinga 17 Nov) plus today's hot 08:30 print (Core PCE 3.3% vs 3.2% est, GDP 4.3% vs 3.4%) against the AI/semis unwind (QQQ -4.3%, XLK -4.9%). XLP is +0.1% vs SPY -2.9%, +5.9% over 20 sessions, above its 20/50/200-day (90.86/86.85/85.08). Opening 15-min range 91.86-92.48; entry 92.50 (break of the range high on volume), stop 91.78 (back under the range low, 0.52 ATR), target 93.22 (1R), 389 shares / $35,982 (25.0% of the broker's 144,140.19) and $280 at risk. CONDITIONAL: it is 0.5% below the range high, so no fill means no trade - never chase it. APPROVALS STALE (2026-11-20): HELD at the owner gate. On reconciled equity (~105.9k) the 25% cap makes it 286 shares, not 389.",
+      "playbook": "opening_range_break"
+    },
+    {
+      "symbol": "WMT",
+      "why": "Watched alternate to XLP, no separate idea (WMT is ~10% of XLP, so the two are one trade). Opening range 131.87-133.19; a break of 133.25 with stop 131.82 / target 134.68 would score the same 94, but the catalyst_gross cap (30%) allows only one of the two, and Benzinga flags 132 as the resistance it is now pressing. +11.2% over 20 sessions, above all three averages.",
+      "playbook": "opening_range_break"
+    },
+    {
+      "symbol": "KO",
+      "why": "Watched, no idea: 97.735 (+0.12%) inside a 97.49-98.36 opening range, above all three averages and +6.5% over 20 sessions. A break of 98.42 / stop 97.44 / target 99.40 would score 94 as well, but it is a third expression of the same staples trade; one is enough.",
+      "playbook": "opening_range_break"
+    },
+    {
       "symbol": "DE",
-      "why": "IDEA, took a ticket (score 96, catalyst_momentum, pre/intraday, short): Q4 before the open, EPS 3.89 vs 4.07 est and sales 10.51B vs 10.38B est but down YoY. Pre-market 591.37 vs the 613.76 (24 Nov) close = -3.7%, pre range 581.60-612.50, bid 588/ask 592.90. Close 613.76 already sits ON its 200-day (613.18) with the 20/50-day falling (659.22/661.46): a short, not a long, so the long location gate does not apply. Entry 590, stop 602 (0.55 ATR), target 572.60 (1.45R), 61 shares, $732 at risk. Approvals are stale (2026-11-20), so the ticket is HELD for the owner, not placed.",
+      "why": "IDEA DISCARDED (was the 96-score short from the pre-market run). It opened 590.00, printed a 580.51 low, then reversed to 621.13 and is 612.08 (-0.3% vs the 613.76 close): the 602 stop is breached and the post-earnings weakness is fully absorbed. Re-emitting it would be a short into a redeemed gap.",
       "playbook": "catalyst_momentum"
     },
     {
       "symbol": "XLV",
-      "why": "IDEA, took a ticket (score 78, trend_continuation, pre/swing, long): +2.95% on 24 Nov to 184.72, exactly on its 20-day (184.72) inside a rising 50/200-day (177.08/160.30). Pre-market 184.30 is flat while QQQ is -3.0% and SOXL -15.1%, i.e. the defensive bid holds during the AI/semis gap. Entry 184.40, stop 180.76 (0.91 ATR), target 189.86 (1.5R), 197 shares, $717 at risk. Not in approvals.json -> HELD.",
+      "why": "IDEA DISCARDED (was the 78-score long from the pre-market run). Opened 184.13, printed 184.60, then sold to 181.71 and is 182.52 (-1.2%): back under its 20-day (184.78) and the weakest of the defensives today, so the healthcare leg of the rotation is not confirming. No fresh setup exists.",
       "playbook": "trend_continuation"
     },
     {
+      "symbol": "NVDA",
+      "why": "Watched, rejected as a short: -8.3% at 142.57 after -33% in 20 sessions and an 8-session Nasdaq losing streak, opening range 141.17-145.03. An opening-range short below 141.10 with a stop at the range high would score ~84, but it is chasing a two-and-a-half-week collapse with no fresh dated catalyst today - the AI-unwind headline is the same one that has driven the last eight sessions. Poor location, not a setup.",
+      "playbook": "opening_range_break"
+    },
+    {
+      "symbol": "MU",
+      "why": "Watched, rejected: -10.3% at 564.94 after -11.8% on 24 Nov, 42% below its 20-day, ATR 70 points (12% of price). Any stop that respects the range is 4%+ wide on a name already in capitulation; no short, and a long is a hard reject under the 200-day.",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "TLT",
+      "why": "put-scan candidate (breakdown under the 200-day, RSI(2) 92.1), no idea: it is +1.2% today at 82.47 and IS the flight-to-safety bid. A put idea has no bearish source, would score ~45 on reward:risk 2.5 (15 pts) + trend 10 + catalyst 0 + liquidity 10 + stop 10, and no 5-9 DTE expiry exists this week (27 Nov is a 3-DTE half day).",
+      "playbook": "failed_rally_put"
+    },
+    {
+      "symbol": "XLU",
+      "why": "put-scan candidate (breakdown under the 200-day, RSI(2) 71.6), no idea: flat at 43.41 and part of the defensive bid being bought today. Same scoring problem as TLT (~45) and no source.",
+      "playbook": "failed_rally_put"
+    },
+    {
+      "symbol": "T",
+      "why": "EXCLUDED - STALE BARS (last 2026-11-16). put-scan flagged it (RSI(2) 98.5, 5.3% under the 200-day) but no idea may be written on stale bars. Same for TJX, DKS and BURL.",
+      "playbook": "failed_rally_put"
+    },
+    {
       "symbol": "SPY",
-      "why": "704.45 pre-market = -2.0% vs the 718.78 (24 Nov) close, and 718.78 was already 0.67 ATR BELOW its 200-day (730.62) with the 20-day under the 50-day. Both rule-based dip sleeves require SPY above its 200-day, so the core is hard-blocked (plan.json: 0 tickets). The 25 Nov pre-holiday SPY overlay was an entry for 24 Nov and is not re-emitted; the 27 Nov close is 13:00 ET.",
+      "why": "697.91 = -2.9%, 2.1 ATR below its 200-day (733.08) with the 20-day (739.48) under the 50-day (757.55): both rule-based dip sleeves require SPY above its 200-day, so `plan` is hard-blocked (0 tickets, weights {}). 27 Nov is a 13:00 ET half day (no new intraday entries after 12:10).",
       "playbook": "pullback_bounce"
     },
     {
       "symbol": "SOXL",
-      "why": "OWNER EXPOSURE, do not touch: broker holds 380 @35.522 (-22.2% on the 24 Nov 27.64 mark; pre-market 27.67 is -15.1% vs that mark, so the loss is worse live). qty_avbl 0 - the owner's working sell 3320607 @37.00 reserves the whole lot. Nasdaq/SOX semis open is the single biggest risk in the account; the desk never sizes or exits it. No stop, per owner rule.",
+      "why": "OWNER EXPOSURE, do not touch: 380 @35.522, marked 25.86 (-27.2%) and -20.7% today. Owner working sell 3320607 @37.00. Not a desk position and not covered by the desk's stop rules.",
       "playbook": "catalyst_momentum"
     },
     {
       "symbol": "TQQQ",
-      "why": "OWNER EXPOSURE, do not touch: 190 @46.778 (-10.4% on the 41.92 mark; pre-market 41.94). qty_avbl 0 - owner working sell 3320606 @47.50 reserves it, a limit 13% above the 24 Nov close and far above the pre-market price. Neither owner exit can fill into this gap.",
+      "why": "OWNER EXPOSURE, do not touch: 190 @46.778, marked 40.24 (-14.0%), -12.9% today. Owner working sell 3320606 @47.50 is far above the market.",
       "playbook": "catalyst_momentum"
     },
     {
       "symbol": "SNDK",
-      "why": "OWNER EXPOSURE, do not touch: 20 @79.00 left (was 100 at the 24 Nov close; the 80-share difference has no order row - see raw/orders_20261124_25_extract.json). 24 Nov close 77.95, pre-market 72.45 (-7.1%); owner working sell 3320619 @80.50 is above the market. The broker's cost_price (-1522.976) is corrupt.",
+      "why": "OWNER EXPOSURE, do not touch: 20 shares marked 69.56 (-10.8% today); the 80 shares that left the book between 24 Nov and 25 Nov still have no fill row. Broker cost_price (-1522.976) and profit (31,846.62) are corrupt - do not use them.",
       "playbook": "catalyst_momentum"
     },
     {
-      "symbol": "MU",
-      "why": "Watched, rejected: 580.78 pre-market = -7.8% vs the 629.79 (24 Nov) close, straight after -11.8% on 24 Nov; deep below its 200-day. A long is a hard reject and a short here is chasing a two-day collapse into a falling tape. AMD -6.6%, NVDA -5.9%, AVGO -4.8%, XLK -3.8%: the whole AI/semis complex is the gap, not one name.",
-      "playbook": "catalyst_momentum"
-    },
-    {
-      "symbol": "DKS",
-      "why": "Watched, rejected: +14.3% on 24 Nov to 153.17 (earnings) and only -0.3% pre-market. The move is spent and there is no fresh dated catalyst today; buying a 14% post-earnings print at the high is chasing. Re-look only on a pullback holding the 20-day.",
-      "playbook": "trend_continuation"
-    },
-    {
-      "symbol": "COST",
-      "why": "Watched: 1095.50 pre-market (+0.35% vs the 24 Nov 1091.71 close after +2.58% on 24 Nov), extending a defensive retail bid with WMT 132.88 (+0.43%) and XLP 92.38 (+0.54%). No dated name-specific catalyst today, so no idea: a long is a chase, not a scored setup.",
-      "playbook": "trend_continuation"
-    },
-    {
-      "symbol": "WMT",
-      "why": "Watched: 132.88 pre-market (+0.43%), a 5th up day into Black Friday week with RSI(2) already extended. Theme only, no dated headline - no idea. Needs a pullback to the 20-day or a dated print.",
-      "playbook": "trend_continuation"
-    },
-    {
-      "symbol": "MDT",
-      "why": "EXCLUDED - STALE BARS: reported FY27Q2 on 24 Nov (consensus 9.479B rev / 1.020 EPS) and sold off 4.6% to 96.13 on 20.0M shares, but data/bars/MDT.csv stops at 2026-11-16 (500 rows). No idea may be written on stale bars, so MDT is skipped until its 17-24 Nov bars are ingested.",
+      "symbol": "ACCT",
+      "why": "RECONCILIATION: DO NOT SIZE on the broker total_asset. Between 24 Nov 16:12 ET (cash 87,167.01, SNDK 100, tied out) and 25 Nov 08:49 ET (cash 125,403.82, SNDK 20) there are zero filled order rows; only three working SELLs created 23:26-23:28 ET (TQQQ 190 @47.50, SOXL 380 @37.00, SNDK 20 @72) with cum_qty 0. The SNDK 8-for-1 split ex 2026-11-20 is real but would leave 12.5 shares, not 20, and never moves cash. Best-supported equity: ~111.4k (ledger cash 87,167.01 + 100 SNDK) or ~105.9k (ledger cash + the broker's 20 SNDK); NOT 144.1k. peak_equity 145,325.20 and day_pnl +25.3% in state.json are invalid.",
       "playbook": "catalyst_momentum"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "day": "2026-11-25",
-  "equity": 145325.2,
+  "equity": 144140.19,
   "mode": "normal",
   "risk_notes": [],
   "weights": {},
@@ -10,7 +10,7 @@
     "trend_candidates": [],
     "unscaled_portfolio_vol": 0.0,
     "regime_notes": [
-      "SPY 20d vol 32% > 25%: risk x1.0",
+      "SPY 20d vol 33% > 25%: risk x1.0",
       "SPY below 200-day average: risk x1.0",
       "event next session (Black Friday half day: US markets close 13:00 ET (plan run 12:20, no new intraday entries after 12:10)): risk x1.0"
     ],
