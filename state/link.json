@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-25T20:33:05+00:00",
+  "ts": "2026-11-25T21:12:05+00:00",
   "ok": true,
-  "tool": "sim_trade_cash_info",
+  "tool": "quote_market_snapshot",
   "error": "",
-  "note": "",
+  "note": "post-close report refresh 16:10 ET (cash+positions+snapshot), read-only",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-25T20:33:05+00:00",
-  "account_as_of": "2026-11-25T20:30:51+00:00"
+  "last_ok": "2026-11-25T21:12:05+00:00",
+  "account_as_of": "2026-11-25T21:11:28+00:00"
 }
