@@ -24,8 +24,8 @@ Two headlines are reported on purpose. The broker's own `total_asset` includes a
 | Metric | Value | How it is computed |
 |---|---|---|
 | Max drawdown (closes) | −0.86% | peak-to-trough of the verified daily equity line |
-| Max drawdown (intraday) | **−1.23%** | verified trough 25 Nov 04:33 ET (113,796) vs prior peak 115,213 |
-| Calmar (return / max DD) | **14.1×** | 17.40% ÷ 1.23% |
+| Max drawdown (intraday) | **−3.74%** | verified trough 25 Nov 11:12 ET (111,733) vs prior peak 116,071 |
+| Calmar (return / max DD) | **4.7×** | 17.40% ÷ 3.74% |
 | Mean session return | +2.76% | 6 session returns, verified basis |
 | Session σ | 3.40% | sample stdev of the same 6 |
 | Information ratio, per session | **0.81** | mean ÷ σ |
@@ -41,7 +41,7 @@ were owner-approved rather than automatic.
 
 ## Broker activity, from the full order history (128 records, `has_more: false`)
 
-- **128 tickets placed, 85 filled, 43 cancelled or expired un-filled** — 34% of tickets were killed
+- **128 orders placed, 85 filled, 43 cancelled or expired un-filled** — 34% of orders were killed
   before execution, by the owner or by day-end expiry. That is the approval gate working, not noise.
 - **19 distinct symbols**: SPY DIA XLY XLF (index) · AMZN DIS DE ACN CRM AMGN NVDA AMD PLTR SNDK (single
   stocks, 6 sectors) · ANT SPCX (private-market proxies, new listings) · TQQQ SOXL (3×) · TSLA.
@@ -75,20 +75,21 @@ cash column had already absorbed the phantom proceeds. Every earned-return figur
 This is also the reason the desk now re-marks positions against the instrument's own high/low before
 accepting a broker price: see `docs/DECISIONS.md` D38 and the reconciliation rule in `README.md`.
 
-## $2,000 loss cap
+## Daily loss limit: 2% of the day's opening equity
 
-Owner's standing limit: total loss may not exceed $2,000 measured from the 24 Nov close (148,129.99).
+Owner's standing limit: the day's loss may not exceed 2% of that day's opening equity (fill-verified basis).
+On 25 Nov the day opened at 116,071.30 (24 Nov verified close), so the limit was **−$2,321.43**.
 
-| When | vs baseline | State |
+| When | Day P&L | State |
 |---|---|---|
-| 25 Nov open (overnight gap) | −4,338 | breached by the gap, before the session began |
-| 25 Nov 04:33 ET | **−2,275** | worst point; SOXL 380 was 70% of it |
-| 25 Nov 14:35 ET | **+683** | recovered intraday |
-| 25 Nov close | **+1,326.86** | clear of the cap |
+| 25 Nov 04:33 ET (pre-market) | −2,275 | inside the limit by $46; SOXL 380 was 70% of it |
+| 25 Nov 11:12 ET | **−4,338** | **breached** (−3.74%), after the 09:46 SOXL/TQQQ adds |
+| 25 Nov 14:35 ET | +683 | recovered intraday |
+| 25 Nov close | **+1,326.86** | closed green |
 
-One breach, caused by a gap through a limit-only book (the SIM account has no STOP order type — a limit
-above the tape is a profit target, not protection). Mitigation after that day: the cap is re-anchored to
-`total_asset` each read, and the guard agent escalates on cap distance rather than on P&L.
+One breach, intraday, on a limit-only book (the SIM account has no STOP order type — a limit above the tape is
+a profit target, not protection). Mitigation after that day: the limit is re-anchored to each day's opening
+equity and the guard agent escalates on distance to the limit rather than on P&L.
 
 ## Backtest (the strategy before the live window)
 

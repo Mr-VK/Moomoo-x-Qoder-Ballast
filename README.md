@@ -17,7 +17,7 @@ predict live results. Not investment advice.
 | SPY, same dates | — | −2.15% |
 
 Five of six sessions closed green, the worst close was **−0.86%**, the worst intraday drawdown
-**−1.23%** (Calmar 14.1×), across **19 symbols** in both directions with **128 tickets written and 43
+**−3.74%** (Calmar 4.7×), across **19 symbols** in both directions with **128 orders written and 43
 never executed**. The gap between the two headlines is one broker record we could not reproduce and
 therefore excluded — see [`docs/RESULTS.md`](docs/RESULTS.md) §4. Slides:
 [`deck/Ballast_Submission.pptx`](deck/Ballast_Submission.pptx). Judging map: [`SUBMISSION.md`](SUBMISSION.md).

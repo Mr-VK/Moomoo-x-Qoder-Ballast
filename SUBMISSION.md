@@ -1,7 +1,7 @@
 # Ballast — submission package
 
 **Contest:** Moomoo × Qoder AI Trading Agent Challenge · **Account:** moomoo paper `5829963` (US, `market=100`)
-**Trading window:** 17–27 Nov 2026 (7 sessions run, 26 Nov closed) · **Start balance:** $100,000
+**Trading window:** 17–27 Nov 2026 (6 sessions traded to 25 Nov, 26 Nov closed) · **Start balance:** $100,000
 **Figures read:** 26 Nov 2026, 08:12 ET, straight from the broker (SIM order list + `total_asset`)
 **Deliverables:** [`deck/Ballast_Submission.pptx`](deck/Ballast_Submission.pptx) (10 slides, light theme, speaker notes timed for a five-minute talk) + this runnable package
 
@@ -13,9 +13,9 @@
   Analyst. One of them can place an order, and it may only place a ticket a human approved in writing.
 - **Return: +17.40% fill-verified** over the sessions traded, against **SPY −2.15%**. The moomoo app reports
   **+49.46%**; slide 3 explains why we do not claim it.
-- **Risk taken: −1.23%** worst intraday drawdown on a $100k book, worst losing session **−0.86%**, five of six
-  sessions closed green, and every green session came *after* the first two lost money.
-- **Breadth: 19 symbols, 128 tickets, 85 fills, 43 killed at the gate**, long and short, across index ETFs,
+- **Risk taken: −3.74%** worst intraday drawdown on a $100k book, worst losing session **−0.86%**, five of six
+  sessions closed green, and the only losing close was the first full session (18 Nov).
+- **Breadth: 19 symbols, 128 orders, 85 fills, 43 killed at the gate**, long and short, across index ETFs,
   single names and new listings. No single position above 25% of equity.
 - **Process: the desk was rewritten four times inside the window** (D28–D32, D35, D37, D38). Every change was
   about sizing, entry location or who controls the exit — none was a new prediction.
@@ -81,7 +81,7 @@ python -m ballast eod                  # rebuilds reports/status.json + dashboar
 ```
 
 - Daily equity, both bases and per-session returns: `reports/deck_data.json`
-- Order and fill counts (128 / 85 / 43 across 19 symbols): rebuilt from the broker's
+- Order and fill counts (128 orders / 85 fills / 43 unfilled across 19 symbols): rebuilt from the broker's
   `sim_trade_history_order_list`, paged until `has_more: false` — not from our own journal, which re-bases
   cost after partial sells.
 - Backtest figures quoted in the deck (502 simulated contest windows, 45.8% positive against SPY's 63.4%,
@@ -91,9 +91,8 @@ python -m ballast eod                  # rebuilds reports/status.json + dashboar
 
 ## 6. The two things we got wrong, published anyway
 
-1. **A $2,000 loss cap was breached on 25 Nov.** It was −$4,338 on an open basis at the prior close, reached
-   its worst point of −$2,275 at 04:33 ET, and closed **+ $1,326.86 inside the limit**. The cause was a single
-   380-share SOXL entry, and the reason it was visible at all is that shorts and `total_asset` were added to
+1. **The daily loss limit (2% of opening equity, −$2,321 that day) was breached on 25 Nov.** The day reached
+   −$4,338 (−3.74%) at 11:12 ET and closed **+$1,326.86**. The cause was the oversized SOXL position, and the reason it was visible at all is that shorts and `total_asset` were added to
    the dashboard the same morning (D38). Timeline: `docs/RESULTS.md` §6.
 2. **We reported a return we could not defend, then corrected it.** The +49.46% figure comes from a broker
    field, not from fills. The desk now treats a broker field as a claim rather than a fact: a fill outside the
