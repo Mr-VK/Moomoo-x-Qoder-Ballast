@@ -3,7 +3,7 @@
 **Contest:** Moomoo × Qoder AI Trading Agent Challenge · **Account:** moomoo paper `5829963` (US, `market=100`)
 **Trading window:** 17–27 Nov 2026 (7 sessions run, 26 Nov closed) · **Start balance:** $100,000
 **Figures read:** 26 Nov 2026, 08:12 ET, straight from the broker (SIM order list + `total_asset`)
-**Deliverables:** [`deck/Ballast_Submission.pptx`](deck/Ballast_Submission.pptx) (16 slides, speaker notes on every page) + this runnable package
+**Deliverables:** [`deck/Ballast_Submission.pptx`](deck/Ballast_Submission.pptx) (10 slides, light theme, speaker notes timed for a five-minute talk) + this runnable package
 
 ---
 
@@ -41,10 +41,10 @@ order (`3319677`) whose own `cum_qty` is 0. It is disclosed on the returns slide
 
 | Criterion | Weight | Slides | Repo evidence |
 |---|---|---|---|
-| Risk-adjusted return | 25% | 3 two headlines, 4 per-session chart, 5 session table, 6 risk metrics | `docs/RESULTS.md` §2–3, `reports/deck_data.json` |
-| Qoder & Cloud Agent usage | 30% | 1 cover, 2 judging map, 8 setup flow, 9 agent roster, 10 sources, 16 closing | `qoder/desk.yaml`, `qoder/analyst.json`, `qoder/skills/`, `scripts/qoder_deploy.py`, `tests/test_qoder.py`, `docs/QODER_BUILD.md` |
-| Strategy & risk design | 30% | 7 diversification, 11 iteration arc, 12 playbooks and limits, 15 control page | `config/active.yaml`, `docs/SPEC.md`, `ballast/risk.py`, `docs/DECISIONS.md` |
-| Reusability & documentation | 15% | 13 issues and fixes, 14 run-it-in-minutes, plus every page's speaker notes | `QUICKSTART.md`, `SKILLS.md`, `docs/PORTING.md`, `seed/`, `tests/`, `docs/RESULTS.md` |
+| Risk-adjusted return | 25% | 2 two headlines, 3 per-session chart and risk metrics, 4 breadth | `docs/RESULTS.md` §2–3, `reports/deck_data.json` |
+| Qoder & Cloud Agent usage | 30% | 1 cover, 5 setup flow, 6 agent roster and sources, 10 closing | `qoder/desk.yaml`, `qoder/analyst.json`, `qoder/skills/`, `scripts/qoder_deploy.py`, `tests/test_qoder.py`, `docs/QODER_BUILD.md` |
+| Strategy & risk design | 30% | 7 iteration arc, 8 playbooks and limits | `config/active.yaml`, `docs/SPEC.md`, `ballast/risk.py`, `docs/DECISIONS.md` |
+| Reusability & documentation | 15% | 9 issues and fixes, 10 run-it-in-minutes, plus speaker notes on every page | `QUICKSTART.md`, `SKILLS.md`, `docs/PORTING.md`, `seed/`, `tests/`, `docs/RESULTS.md` |
 
 ---
 
@@ -56,13 +56,13 @@ order (`3319677`) whose own `cum_qty` is 0. It is disclosed on the returns slide
 
 | Required | Where |
 |---|---|
-| Qoder-generated deck | `deck/Ballast_Submission.pptx` — 16 slides built page by page in Qoder with the Presentations plugin, including the two native editable tables and speaker notes on every slide |
-| Strategy explanation | slides 11–12 · `config/active.yaml` (`playbooks`, seven of them) · `docs/RESEARCH.md` |
-| Risk limits | slide 12 (bottom strip) · `config/active.yaml` (`portfolio`, `risk`, `catalyst`) · `ballast/risk.py` |
+| Qoder-generated deck | `deck/Ballast_Submission.pptx` — 10 slides built page by page in Qoder with the Presentations plugin, including two native tables and timed speaker notes |
+| Strategy explanation | slides 7–8 · `config/active.yaml` (`playbooks`, seven of them) · `docs/RESEARCH.md` |
+| Risk limits | slide 8 (top strip) · `config/active.yaml` (`portfolio`, `risk`, `catalyst`) · `ballast/risk.py` |
 | Log of trading decisions | `docs/DECISIONS.md` (D1–D38, dated) · `state/journal/ideas.jsonl` · `state/journal/notes.jsonl` |
 | Trade fills | `state/journal/fills.jsonl` · `state/journal/orders.jsonl` · rebuilt from the broker's own order list in `docs/RESULTS.md` §5 |
 | Results | `docs/RESULTS.md` · `reports/status.json` · `reports/summary.json` · `reports/daily/` |
-| What worked / what failed / why | slides 11, 13, 15 · `state/journal/notes.jsonl` (vetoed and expired tickets) · `reports/backtest/gate_active.json` (`"pass": false` on three criteria) |
+| What worked / what failed / why | slides 7, 9 · `state/journal/notes.jsonl` (vetoed and expired tickets) · `reports/backtest/gate_active.json` (`"pass": false` on three criteria) |
 | Runnable package | `QUICKSTART.md` · `python -m pytest -q` · `seed/` daily bars so it plans with no broker connection |
 | Live demo surface | `reports/dashboard.html`, `scripts/dash_server.py` (owner-side desk view with the approval queue) |
 
@@ -123,7 +123,7 @@ moomoo paper API has no STOP order type, so an automated exit is a limit order n
 ## 8. Package contents
 
 ```
-deck/Ballast_Submission.pptx   the 16-slide submission deck (editable, native tables, speaker notes)
+deck/Ballast_Submission.pptx   the 10-slide submission deck (light theme, editable, timed speaker notes)
 docs/RESULTS.md                the audit document behind every number in the deck
 docs/DECISIONS.md              D1–D38, dated, with the owner's input recorded verbatim where it changed us
 docs/{PRD,SPEC,AGENTS,SOURCES,RESEARCH,PORTING,JUDGING}.md
