@@ -1,0 +1,178 @@
+{
+ "read_et": "2026-11-26T08:12:00-05:00 (Thu, market closed for Thanksgiving)",
+ "source": "moomoo sim_trade_cash_info total_asset + sim_trade_position_list + sim_trade_history_order_list (128 orders, has_more:false)",
+ "start": 100000.0,
+ "broker_daily": {
+  "2026-11-17": 100000.0,
+  "2026-11-18": 99136.06,
+  "2026-11-19": 107910.25,
+  "2026-11-20": 111083.84,
+  "2026-11-23": 115212.86,
+  "2026-11-24": 148129.99,
+  "2026-11-25": 149456.852
+ },
+ "verified_daily": {
+  "2026-11-17": 100000.0,
+  "2026-11-18": 99136.06,
+  "2026-11-19": 107910.25,
+  "2026-11-20": 111083.84,
+  "2026-11-23": 115212.86,
+  "2026-11-24": 116071.3,
+  "2026-11-25": 117398.16
+ },
+ "broker_cum": 0.494569,
+ "verified_cum": 0.173982,
+ "spy_daily": {
+  "2026-11-17": 0.0,
+  "2026-11-18": -0.003058,
+  "2026-11-19": -0.022623,
+  "2026-11-20": -0.058203,
+  "2026-11-23": -0.013858,
+  "2026-11-24": -0.01865,
+  "2026-11-25": -0.02149
+ },
+ "spy_cum": -0.02149,
+ "day_returns_verified": [
+  -0.00864,
+  0.08851,
+  0.02941,
+  0.03717,
+  0.00745,
+  0.01143
+ ],
+ "day_returns_broker": [
+  -0.00864,
+  0.08851,
+  0.02941,
+  0.03717,
+  0.28571,
+  0.00896
+ ],
+ "risk": {
+  "maxdd_closes": -0.00864,
+  "maxdd_intraday": -0.0123,
+  "calmar": 14.1,
+  "mean_session": 0.02755,
+  "session_vol": 0.03402,
+  "ir_per_session": 0.81,
+  "ir_window": 1.98,
+  "best_session": 0.08851,
+  "worst_session": -0.00864,
+  "positive_closes": 5,
+  "sessions": 6,
+  "alpha_vs_spy_pts": 19.5,
+  "green_after_day2": true
+ },
+ "broker_activity": {
+  "tickets": 128,
+  "filled": 85,
+  "cancelled_or_expired": 43,
+  "distinct_symbols": 19,
+  "symbols": [
+   "SPY",
+   "DIA",
+   "XLY",
+   "XLF",
+   "AMZN",
+   "DIS",
+   "DE",
+   "ACN",
+   "CRM",
+   "AMGN",
+   "NVDA",
+   "AMD",
+   "PLTR",
+   "SNDK",
+   "ANT",
+   "SPCX",
+   "TQQQ",
+   "SOXL",
+   "TSLA"
+  ],
+  "fills_by_session": {
+   "2026-11-17": 6,
+   "2026-11-18": 10,
+   "2026-11-19": 19,
+   "2026-11-20": 17,
+   "2026-11-23": 7,
+   "2026-11-24": 12,
+   "2026-11-25": 14
+  },
+  "long_and_short": true,
+  "options_placed": 0,
+  "options_blocked": "sim account returns max_sell_qty_round_lot=0 for covered legs; no multi-leg order field"
+ },
+ "open_at_close_25nov": {
+  "SOXL": {
+   "qty": 380,
+   "cost_rebased": 33.414,
+   "buy_avg": 30.932,
+   "close": 32.02,
+   "row_profit": -529.72
+  },
+  "TQQQ": {
+   "qty": 190,
+   "cost_rebased": 45.562,
+   "buy_avg": 43.797,
+   "close": 45.28,
+   "row_profit": -53.58
+  },
+  "ANT_short": {
+   "qty": -140,
+   "cost": 80.7,
+   "close": 82.79,
+   "row_profit": -292.6
+  },
+  "resting_orders": 0,
+  "spcx_short": "3322498 cancelled 14:56 ET, never filled",
+  "cash_balance": 121731.692,
+  "total_asset": 149456.852
+ },
+ "phantom_credit": {
+  "amount": 32058.69,
+  "basis": "100 SNDK priced 399.394 vs SNDK all-time high 294.2987",
+  "verdict": "engine error, excluded from every earned-return figure in this deck"
+ },
+ "cap": {
+  "owner_total_loss_cap": 2000,
+  "baseline_24nov_close": 148129.99,
+  "worst_intraday": -2275.3,
+  "worst_time": "2026-11-25T04:33:00-05:00 (overnight gap, pre-open)",
+  "recovered_same_day": 683.27,
+  "final": "+1,326.86 vs the 24 Nov baseline",
+  "breaches": 1,
+  "note": "paper account has no STOP order type; a limit above the tape is a profit target, not protection"
+ },
+ "backtest": {
+  "windows": 502,
+  "years": "2016-2026",
+  "mean_8session": 0.0012,
+  "median": 0.0,
+  "p05": -0.0256,
+  "p95": 0.0285,
+  "positive": 0.458,
+  "cagr": 0.0407,
+  "sharpe": 0.45,
+  "maxdd": -0.187,
+  "trips": 2209,
+  "hit": 0.614,
+  "avg_win": 0.0187,
+  "avg_loss": -0.0284,
+  "realized_rr": 0.66,
+  "designed_rr": 2.0,
+  "pf": 1.12,
+  "spy_mean_8session": 0.0049,
+  "spy_positive": 0.634,
+  "tail_ratio": "desk p05 DD is ~1/5 of SPY's"
+ },
+ "journal_subset_realized": {
+  "closed_trades_recorded": 15,
+  "wins": 13,
+  "losses": 2,
+  "total": 6525.03,
+  "profit_factor": 5.31,
+  "avg_win": 618.5,
+  "avg_loss": -757.76,
+  "caveat": "17-20 Nov fills were journaled without a per-trade P&L field, so this is a subset, not the full ledger"
+ }
+}

@@ -27,6 +27,10 @@ limits, **not** a guaranteed or fixed return.
   account payloads, or downloaded market data (`data/`, `raw/`).
 - The moomoo OAuth grant **skips `quote:write`**. Never load live-account credentials into an agent.
 - **No trade on stale or missing data.** Stop and report instead.
+- **A broker field is a claim, not a fact.** Never book a fill whose price falls outside the instrument's own
+  traded range: report it as a data error and keep it out of our own return (25 Nov SNDK, `docs/RESULTS.md` §4).
+  With a short book open, `total_asset` is the only equity field that reconciles, and `cost_price` re-bases
+  after a partial sell, so the ledger keeps its own entry prices.
 - If a decision, permission or data shape is unclear, write the question in `HANDOFF.md` §4. Do not
   improvise a trade.
 - Nothing here is investment advice. Backtests and paper results do not predict live results.

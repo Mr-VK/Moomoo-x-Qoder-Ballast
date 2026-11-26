@@ -1,13 +1,348 @@
 {
-  "day": "2026-11-20",
-  "symbols": ["TSLA", "SPCX", "NVDA", "ANT", "TQQQ"],
-  "source": "owner message in desk chat, 20 Nov premarket: exact prices, no stop losses, follow only his inputs",
-  "tickets": [
-    {"symbol": "TSLA", "side": "SELL_SHORT", "qty": 35, "entry_limit": 370.0, "profit_lock": 364.0, "stop": null, "expected_pnl": 210.0},
-    {"symbol": "SPCX", "side": "BUY", "qty": 120, "entry_limit": 128.0, "profit_lock": null, "stop": null, "expected_pnl": null, "note": "owner cancelled desk short 3313721 at 09:37 ET and placed his own extended-hours BUY 120 @128 (order 3313965); exit price not yet given by owner"},
-    {"symbol": "NVDA", "side": "BUY", "qty": 100, "entry_limit": 139.0, "profit_lock": 143.0, "stop": null, "expected_pnl": 400.0},
-    {"symbol": "ANT", "side": "BUY", "qty": 100, "entry_limit": 87.0, "profit_lock": 94.0, "stop": null, "expected_pnl": 700.0},
-    {"symbol": "TQQQ", "side": "BUY", "qty": 140, "entry_limit": 46.0, "profit_lock": 46.5, "stop": null, "expected_pnl": 70.0, "note": "owner re-priced entry 45 -> 46 in app at 09:36 ET (order 3313746); lock 46.5 unchanged"}
+ "day": "2026-11-24",
+ "symbols": [
+  "SOXL",
+  "TQQQ",
+  "NVDA",
+  "ANT"
+ ],
+ "source": "owner directive in desk chat 24 Nov pre-market: literal tickets, LIMIT orders ONLY, no stop / no take-profit; 'standing order' \u2014 fills only if the market reaches the limit; exits reviewed manually/separately. Pre-market eligibility via order_trade_time_type=2 (owner chose; after-hours coupled ON).",
+ "cap_status": "25 Nov 04:33 EST, pre-market. **$2,000 TOTAL-LOSS CAP IS BREACHED.** Equity 145,854.69 (owner app 145,809) vs the 24-Nov close mark 148,129.99 = -2275.30, i.e. ~$275-$321 past the line. Driver: SOXL 380 at 28.40 (-12.9% from the 32.60 close) = -1,596 of it; TQQQ 190 -587; SNDK 20 -92. Breach does NOT depend on the erroneous +32k credit - on the fill-derived book (116,071.30) the identical mark-to-market loss is still -2,275. All three longs carry resting owner exits ABOVE the tape, so they are profit-take levels, not floors; no downside protection exists. Wed 25 is the final session before the holiday. NOTHING placed/modified/canceled by the desk; no new ticket approved. Selling into the open requires his literal instruction.",
+ "live_exits_owner_placed": [
+  {
+   "order_id": "3320606",
+   "symbol": "TQQQ",
+   "side": "SELL",
+   "qty": 190,
+   "limit": 47.5,
+   "status": "resting",
+   "placed_by": "owner in-app"
+  },
+  {
+   "order_id": "3320607",
+   "symbol": "SOXL",
+   "side": "SELL",
+   "qty": 380,
+   "limit": 37.0,
+   "status": "resting",
+   "placed_by": "owner in-app"
+  },
+  {
+   "order_id": "3320619",
+   "symbol": "SNDK",
+   "side": "SELL",
+   "qty": 20,
+   "limit": 80.5,
+   "status": "resting",
+   "placed_by": "owner in-app"
+  }
+ ],
+ "execution": {
+  "placed_via": "fresh-chat executor e46dff2f (moomoo SIM 5829963 / market 100)",
+  "placed_at_et": "2026-11-24 ~04:56; reconciled ~05:54 ET pre-market",
+  "all_status": "3 FILLED (SOXL 3319167 @38.5, TQQQ 3319168 @47, ANT 3319170 @83.7) + 1 RESTING (NVDA short 3319169 @162, cum 0). Broker read-only via e46dff2f.",
+  "order_ids": {
+   "SOXL": "3319167",
+   "TQQQ": "3319168",
+   "NVDA": "3319169",
+   "ANT": "3319170"
+  }
+ },
+ "tickets": [
+  {
+   "symbol": "SOXL",
+   "instrument": "equity",
+   "action": "BUY",
+   "order_type": "LIMIT",
+   "limit_price": 38.5,
+   "qty": 230,
+   "notional": 8855.0,
+   "order_id": "3319167",
+   "status": "FILLED pre-market ~05:18 ET @38.5 (cum 230); long 230 @37.57 mark, unrealized -213.9",
+   "stop": null,
+   "take_profit": null,
+   "extended_hours": "pre_market + regular + after (order_trade_time_type=2)",
+   "note": "3x leveraged semis ETF. Fills only at 38.50 or better. Owner controls exit manually."
+  },
+  {
+   "symbol": "TQQQ",
+   "instrument": "equity",
+   "action": "BUY",
+   "order_type": "LIMIT",
+   "limit_price": 47.0,
+   "qty": 210,
+   "notional": 9870.0,
+   "order_id": "3319168",
+   "status": "FILLED pre-market ~05:20 ET @47 (cum 210); long 210 @46.32 mark, unrealized -142.8",
+   "stop": null,
+   "take_profit": null,
+   "extended_hours": "pre_market + regular + after",
+   "note": "3x leveraged QQQ ETF. Do NOT market-fill above 47."
+  },
+  {
+   "symbol": "NVDA",
+   "instrument": "equity",
+   "action": "SELL_SHORT",
+   "order_type": "LIMIT",
+   "limit_price": 162.0,
+   "qty": 80,
+   "notional": 12960.0,
+   "order_id": "3319169",
+   "status": "PLACED \u2014 STILL RESTING (NVDA fell ~165->155 pre-market, never reached the 162 sell-short limit; cum 0, hedge did not fill)",
+   "stop": null,
+   "take_profit": null,
+   "extended_hours": "pre_market + regular + after",
+   "note": "Bear bet on a bounce, deliberately resting above market per owner's limit rule. Short margin OK on 5829963."
+  },
+  {
+   "symbol": "ANT",
+   "instrument": "equity",
+   "action": "BUY",
+   "order_type": "LIMIT",
+   "limit_price": 83.5,
+   "qty": 130,
+   "notional": 10855.0,
+   "order_id": "3319170",
+   "status": "FILLED pre-market ~05:22 ET @83.7 (cum 130) \u2014 FLAG: broker echoes order/fill price 83.7, ABOVE the 83.50 limit placed; long 130 @83.13 mark, unrealized -74.1",
+   "stop": null,
+   "take_profit": null,
+   "extended_hours": "pre_market + regular + after",
+   "note": "Anthropic = ANT ticker; 'positions' = shares."
+  }
+ ],
+ "superseded": {
+  "day": "2026-11-23",
+  "symbol": "QQQ",
+  "ticket": "Bear put spread 650/645P x18 @debit<=1.95",
+  "status": "APPROVED 23 Nov but NEVER PLACED. Not carried as a live instruction. Do not place unless owner re-approves."
+ },
+ "notes": "Four owner tickets PLACED as resting LIMITs on 24 Nov via executor e46dff2f. Reconcile fills and re-check the $2k cap when the market opens / any order fills. Never touch 1506464. | 25 Nov 03:05 EST re-verified against the complete broker order history. 3319754 ANT SELL 200 @81 FILLED @82.03 (+506); order 3319791 does not exist and that record is retracted. | 25 Nov 04:33: the unexplained +32,059 is IDENTIFIED as 100 SNDK filled at 399.394 (impossible - SNDK all-time high 294.2987). Cash reconciles to the broker within $0.98. Cap breached ~$275-321.",
+ "tickets_2026_11_25": [
+  {
+   "approved_at": "2026-11-25T11:09:00-05:00",
+   "source": "Karthik, literal message",
+   "verbatim": "Buy 130 Spacex stocks at 115.8$ and sell at 117.5$ and buy 230 Sandisk stocks at 67.5$ and sell at 69$",
+   "decoded": [
+    {
+     "leg": "BUY",
+     "symbol": "US.SPCX",
+     "qty": 130,
+     "price": 115.8,
+     "order_type": "LIMIT",
+     "session": "pre+regular+after"
+    },
+    {
+     "leg": "SELL",
+     "symbol": "US.SPCX",
+     "qty": 130,
+     "price": 117.5,
+     "hold_reason": "not placed: 0 SPCX held, a sell now would open a naked short of 130. Armed to submit the moment the buy fills."
+    },
+    {
+     "leg": "BUY",
+     "symbol": "US.SNDK",
+     "qty": 230,
+     "price": 67.5,
+     "order_type": "LIMIT",
+     "session": "pre+regular+after"
+    },
+    {
+     "leg": "SELL",
+     "symbol": "US.SNDK",
+     "qty": 230,
+     "price": 69.0,
+     "hold_reason": "not placed: only 20 SNDK held, a sell of 230 now would short 210. Armed to submit on fill of the buy."
+    }
+   ],
+   "no_stops_added": true,
+   "new_capital_committed_usd": 30579.0,
+   "cap_context": "owner $2,000 loss line already breached by ~$457 at the 06:55 read; these buys add long exposure while the semis complex is down again on the 25th.",
+   "executed": [
+    {
+     "order_id": "3321802",
+     "leg": "BUY SNDK 230 @ 67.50",
+     "result": "FILLED at 67.395"
+    },
+    {
+     "order_id": "3321803",
+     "leg": "SELL SNDK 230 @ 69.00",
+     "result": "placed resting - deferred until the buy filled so it would not short 210 shares"
+    },
+    {
+     "order_id": "3321801",
+     "leg": "BUY SPCX 130 @ 115.80",
+     "result": "resting, unfilled"
+    },
+    {
+     "leg": "SELL SPCX 130 @ 117.50",
+     "result": "NOT PLACED - 0 SPCX held, would open a naked short of 130. Armed for 3321801's fill."
+    }
+   ]
+  }
+ ],
+ "shorts_2026_11_25": {
+  "owner_message": "I cancelled spacex order, lets short it at 120$ for 120 positions and short Anthropic at 80.7$ for 140 positions",
+  "received_et": "2026-11-25T11:57:00-05:00",
+  "decoded": [
+   {
+    "symbol": "SPCX",
+    "side": "SELL (short)",
+    "qty": 120,
+    "price": 120.0,
+    "order_type": "limit"
+   },
+   {
+    "symbol": "ANT",
+    "side": "SELL (short)",
+    "qty": 140,
+    "price": 80.7,
+    "order_type": "limit"
+   }
   ],
-  "notes": "Profit locks are exit limits placed only after the entry fills. No stop-loss orders per owner. DIS not approved today; owner's own order 3311383 (SELL 132 @122.50) still reserves the position."
+  "no_stops_added": true,
+  "no_exit_prices": true,
+  "exits": "reviewed manually, separate instruction required",
+  "pretrade_checks": {
+   "spcx_buy_3321801": "CANCELLED by owner - verified: cash hold 15058.099 -> 3.109, balance 77710.98 -> 92765.97",
+   "spcx_last": "119.50 (bid 119.50 / ask 119.52) -> sell 120.00 is +0.42% above tape, rests until SPCX rallies",
+   "ant_last": "80.19 (bid 80.20 / ask 80.24) -> sell 80.70 is +0.64% above tape, rests until ANT rallies",
+   "spcx_short_capacity": "max_sell_short_qty 1648",
+   "ant_short_capacity": "max_sell_short_qty 2450",
+   "equity_before": "144542.53 (broker total_asset 11:57)",
+   "cap_before": "-3587.46 vs 24-Nov close = 179% of the 2000 line"
+  },
+  "conflicts_flagged": [
+   "Both legs are NEW naked short risk: -$120 per $1 SPCX rise, -$140 per $1 ANT rise, on top of an already-breached $2k cap.",
+   "Opposite of the owner's 'close everything, nothing over holiday' instruction unless both fill AND are bought back today.",
+   "ANT is shortable but listed 2026-11-20 with net_asset -149.9bn and lowest_history_price = today's low 73.85 -> a new-issue squeeze candidate.",
+   "US closed Thu 26: an unfilled 120.00/80.70 limit either fills Friday's 3.5h half-day or must be cancelled tonight."
+  ],
+  "executed": [
+   {
+    "order_id": "3322047",
+    "symbol": "SPCX",
+    "side": "SELL short",
+    "qty": 120,
+    "price": 120.0,
+    "status": "FILLED short 120 @ 120.00; now +3.12 at 119.974",
+    "placed_et": "11:58"
+   },
+   {
+    "order_id": "3322048",
+    "symbol": "ANT",
+    "side": "SELL short",
+    "qty": 140,
+    "price": 80.7,
+    "status": "FILLED short 140 @ 80.70; now -261.10 at 82.565",
+    "placed_et": "11:58"
+   }
+  ],
+  "followup_2026_11_25_1205": {
+   "owner_message": "Place a buy order for anthropic at 79.5$",
+   "decoded": {
+    "symbol": "ANT",
+    "side": "BUY",
+    "price": 79.5,
+    "qty": 140
+   },
+   "qty_inference": "owner gave no size; 140 chosen because it is exactly the open short 3322048, so the ticket can only close an existing position and cannot create new exposure. Flagged to owner for correction.",
+   "no_stop": "a buy limit at 79.50 is below the 80.75 tape - it is a target, not protection. Short keeps bleeding $140 per $1 of rise until it fills or is cancelled.",
+   "executed": {
+    "order_id": "3322072",
+    "status": "resting (verified: hold 3.109 -> 11,135.109 = 140 x 79.50 + fees; short row qty_avbl -140 -> 0)"
+   }
+  },
+  "spcx_cover_2026_11_25_1215": {
+   "owner_message": "Place the buy order on spaceX at 118$",
+   "decoded": {
+    "symbol": "SPCX",
+    "side": "BUY",
+    "price": 118.0,
+    "qty": 120
+   },
+   "qty_inference": "no size given; 120 = exactly the open short 3322047, so it can only close the position. Same convention the owner accepted for the ANT cover.",
+   "no_stop": "buy limit 118.00 sits 1.3% BELOW the 119.51 tape - a target, not protection. Short bleeds $120 per $1 of further rise until it fills or is cancelled.",
+   "if_filled": "locks 120 x (120.00 - 118.00) = +$240.00 and leaves the account flat SPCX"
+  }
+ },
+ "nvda_long_2026_11_25_1230": {
+  "owner_message": "Place a buy order on NVDA at 143 for 80 qty",
+  "decoded": {
+   "symbol": "NVDA",
+   "side": "BUY",
+   "price": 143.0,
+   "qty": 80,
+   "order_type": "limit"
+  },
+  "qty_given": true,
+  "exit_price_given": false,
+  "no_stops_added": true,
+  "no_exit_placed": "owner set no sell price for this leg - unlike the SNDK/SPCX tickets it is an open-ended long, so it can rest overnight into the holiday unfilled or unfloored",
+  "pretrade": {
+   "tape_1230": "NVDA last 144.00 (bid 143.98 / ask 144.00), prev close 155.38 = -7.3% today, day range 141.17-145.98",
+   "expected": "limit sits 0.68% BELOW the tape, so it rests and only fills on a dip to 143.00",
+   "notional": "80 x 143.00 = $11,440",
+   "free_cash": "balance 52,061.81 less 25,295.09 frozen for the two cover buys = $26,766.72 unencumbered",
+   "position": "account is flat NVDA (pstn 745710 qty 0, +71.60 realised), so this OPENS a new long rather than covering anything"
+  },
+  "conflicts_flagged": [
+   "4th AI/semi exposure on one book: SOXL 780 + TQQQ 400 + SNDK 230 + NVDA 80 - zero diversification, and NVDA is the heaviest weight on the index funds he already owns.",
+   "cap is at 121% (-$2,414) and this adds $80 of loss per $1 NVDA falls.",
+   "no exit price: conflicts with the standing 'flat before Thursday' goal unless he tickets a sell or it fills and he squares it by 16:00."
+  ],
+  "executed": {
+   "order_id": "3322171",
+   "status": "resting (NVDA 144.22, ticket is 0.85% below the tape)"
+  }
+ },
+ "spcx_short2_2026_11_25_1435": {
+  "owner_message_verbatim": "Short SpaceX at 128$ for 150 qty",
+  "received_et": "2026-11-25T14:34:00-05:00",
+  "decoded_leg": [
+   {
+    "action": "SELL SHORT",
+    "qty": 150,
+    "symbol": "US.SPCX",
+    "price": 128.0,
+    "order_type": "LIMIT",
+    "tif": "DAY"
+   }
+  ],
+  "no_stops_added": true,
+  "no_exit_price_given": true,
+  "tape_at_placement": {
+   "SPCX_last": 127.255,
+   "bid": 127.25,
+   "ask": 127.26,
+   "prev_close": 125.81,
+   "day_high": 128.183,
+   "day_low": 113.93
+  },
+  "distance_above_tape_pct": 0.59,
+  "broker_capacity": {
+   "max_sell_short_qty": "1616",
+   "max_sell_qty_round_lot": "0"
+  },
+  "prior_spcx": {
+   "short_120_at_120_00_order_3322047": "filled",
+   "cover_3322086": "filled 120 @ avg 117.27, realized +327.60",
+   "open_spcx_at_ticket": 0
+  },
+  "conflicts_flagged": [
+   "New naked short 150 = $19,200 notional, -$150 per $1 of further SPCX rise; SPCX beta 2.16 and 12.4% intraday amplitude today.",
+   "Owner rule 'nothing over holiday': order fills today at ~128 but no buy-back ticket exists, so a short can cross the Thanksgiving break.",
+   "Owner also placed two app orders in the last 75 min that were not routed through Ballast: SELL 140 ANT @ 86.25 (3322484, 14:30) and the SOXL 380 @ 36 / TQQQ 190 @ 47.5 exits."
+  ],
+  "executed": [
+   {
+    "order_id": "3322498",
+    "placed_et": "2026-11-25T14:34:48-05:00",
+    "side": "SELL_SHORT",
+    "qty": 150,
+    "symbol": "US.SPCX",
+    "price": 128.0,
+    "status_at_check": "2 resting, cum_qty 0"
+   }
+  ]
+ }
 }

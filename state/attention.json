@@ -1,1 +1,11 @@
-{}
+{
+ "kind": "info",
+ "detail": "Two open risks, both owner-side: (1) SPCX 3322498 is only 0.6% above the 127.255 tape so it will likely fill before the 16:00 close, creating a 150-share naked short (~$19.2k, -$150 per $1 up) with NO buy-back ticket - US is closed Thu and Fri is a half day, so 'nothing over holiday' needs a cover price from you today. (2) Your app order SELL 140 ANT @86.25 (3322484) stacks on the existing -140 ANT @80.70: if ANT tags 86.25 you are short 280, and the 79.50 cover (3322072) is 7% below a tape at 85.485 so it will not fill. SOXL 380 exit @36.00 and TQQQ 190 exit @47.50 are resting 14.7% and 5.3% above the tape.",
+ "secondary": [
+  "3 resting sells still under-cover the book: 400/780 SOXL, 210/400 TQQQ, 230/230 SNDK -> ~$17,400 of longs are unprotected if all fill.",
+  "SNDK 69.00 is +1.7% from tape, TQQQ 41.50 is +2.1%, SOXL 28.00 is +10.2%."
+ ],
+ "at": "2026-11-25T11:12:00-05:00",
+ "updated": "2026-11-25T12:31:00-05:00",
+ "headline": "Cap cleared: equity 148,813 = +683 vs the 24 Nov baseline. New SPCX short 150 @128 resting (3322498)."
+}

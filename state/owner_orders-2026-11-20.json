@@ -163,9 +163,80 @@
     "lock_absence_proof": "no NVDA/ANT/TQQQ profit-lock orders in the read; NVDA and ANT locks skipped (position closed / entry cancelled by owner); TQQQ lock placed once",
     "post_lock_position_read": {"symbol": "TQQQ", "qty": 240, "qty_avbl": 100, "note": "qty_avbl 100 confirms lock 3314520 reserves 140 of 240 shares"}
   },
-  "account_after_ingest": {"as_of": "2026-11-20T16:32:21+00:00", "equity": 109468.17, "cash": 79744.89, "cash_available": 79744.89, "frozen_cash": 5.08, "long_mv": 29718.2, "short_mv": 0, "broker_total_asset": 109468.169, "positions": {"TQQQ": 340, "PLTR": 100}, "raw": ["raw/cash-2026-11-20-1130.json", "raw/positions-2026-11-20-1130.json"]},
-  "realized_pnl_today": {"TSLA": 189.875, "NVDA": 300.0, "ANT_owner_manual": 1708.8, "DIS_owner_manual_19Nov": 229.68, "total_today": 2198.675},
+  "tqqq_integrity_check": {
+    "checked_at_et": "2026-11-20T11:40-05:00",
+    "question": "11:30 desk record (240 @47, order 3313746) vs cloud guard owner_book (240 @44.78, order 3313837)",
+    "verdict": "desk record CORRECT; cloud owner_book WRONG - order 3313837 does not exist in the broker's full 20 Nov order list for 5829963 (20 orders, has_more false)",
+    "fill_evidence": [
+      {"order_id": "3313746", "side": "BUY", "qty": 240, "limit": 47.0, "avg_fill_price": 47.0, "cum_qty": 240, "status": 4, "created_et": "2026-11-20T07:29:24-05:00", "filled_et": "2026-11-20T10:14:42-05:00"},
+      {"order_id": "3314678", "side": "BUY", "qty": 100, "limit": 44.7, "avg_fill_price": 44.7, "cum_qty": 100, "status": 4, "created_et": "2026-11-20T10:49:30-05:00", "filled_et": "2026-11-20T11:02:00-05:00"},
+      {"order_id": "3314520", "side": "SELL", "qty": 140, "limit": 46.5, "avg_fill_price": 0, "cum_qty": 0, "status": 5, "note": "desk lock, cancelled by owner 10:38:22 ET, never filled"},
+      {"order_id": "3314785", "side": "SELL", "qty": 340, "limit": 47.5, "avg_fill_price": 0, "cum_qty": 0, "status": 2, "created_et": "2026-11-20T11:03:11-05:00", "note": "owner exit, working"}
+    ],
+    "blended_cost": 46.3235,
+    "broker_position_cost_price": 46.323,
+    "mark_at_check": {"cur_price": 44.18, "broker_unrealized_profit": -728.62, "exact_unrealized_from_fills": -728.8, "note": "broker rounds cost to 46.323; exact (44.18*340 - 15750) = -728.80"},
+    "correction": "state/owner_book.json TQQQ entry 44.7625 -> 46.3235 with evidence note; owner_orders TQQQ record already matched broker truth",
+    "also_noted": "owner_book TSLA _closed note mislabels the short entry as order 3313886 (that is the cover); actual entry order is 3313718 - numbers in that row are correct"
+  },
+  "midday_check_1230_et": {
+    "read_at_et": "2026-11-20T12:30-05:00",
+    "owner_working_orders": {
+      "3314785": {"symbol": "TQQQ", "side": "SELL", "qty": 340, "limit": 47.5, "status": 2, "cum_qty": 0, "note": "working, reserves all 340 (qty_avbl 0)"},
+      "3314945": {"symbol": "PLTR", "side": "SELL", "qty": 100, "limit": 148.5, "status": 2, "cum_qty": 0, "note": "working, reserves all 100 (qty_avbl 0)"}
+    },
+    "owner_cancellations_since_1130": {
+      "3314130": {"symbol": "SPCX", "side": "SELL_SHORT", "qty": 150, "limit": 131.0, "cancelled_at_et": "2026-11-20T11:45:49-05:00", "cum_qty": 0},
+      "3314864": {"symbol": "SNDK", "side": "SELL_SHORT", "qty": 120, "limit": 84.5, "cancelled_at_et": "2026-11-20T11:46:06-05:00", "cum_qty": 0},
+      "3314878": {"symbol": "AMD", "side": "SELL_SHORT", "qty": 35, "limit": 447.0, "cancelled_at_et": "2026-11-20T11:46:19-05:00", "cum_qty": 0},
+      "3314869": {"symbol": "ANT", "side": "SELL_SHORT", "qty": 115, "limit": 90.5, "cancelled_at_et": "2026-11-20T12:25:26-05:00", "cum_qty": 0}
+    },
+    "new_fills_since_1130": [
+      {"order_id": "3315210", "symbol": "SNDK", "side": "BUY", "qty": 130, "limit": 80.8, "avg_fill": 80.789, "cum_qty": 130, "status": 4, "created_et": "2026-11-20T12:26:02-05:00", "filled_et": "2026-11-20T12:26:18-05:00", "session": "extended", "note": "new owner long; journaled owner-manual; added to owner_book"}
+    ],
+    "positions": [
+      {"symbol": "TQQQ", "qty": 340, "cost_price": 46.323, "cur_price": 43.38, "broker_unrealized": -1000.62, "exact_unrealized": -1000.8, "qty_avbl": 0},
+      {"symbol": "PLTR", "qty": 100, "cost_price": 146.0, "cur_price": 145.689, "broker_unrealized": -31.1, "qty_avbl": 0},
+      {"symbol": "SNDK", "qty": 130, "cost_price": 80.789, "cur_price": 80.65, "broker_unrealized": -18.07, "qty_avbl": 130}
+    ]
+  },
+  "afternoon_check_1400_et": {
+    "read_at_et": "2026-11-20T14:00-05:00",
+    "owner_working_orders": {
+      "3314785": {"symbol": "TQQQ", "side": "SELL", "qty": 340, "limit": 47.5, "status": 2, "cum_qty": 0, "note": "still working, reserves all 340 (qty_avbl 0)"},
+      "3315335": {"symbol": "SNDK", "side": "SELL", "qty": 130, "limit": 83.0, "status": 2, "cum_qty": 0, "placed_et": "2026-11-20T13:25:19-05:00", "note": "NEW owner SNDK exit, reserves all 130 (qty_avbl 0)"}
+    },
+    "new_fills_since_1230": [
+      {"order_id": "3315224", "symbol": "ANT", "side": "BUY", "qty": 130, "limit": 84.0, "avg_fill": 84.0, "status": 4, "created_et": "2026-11-20T12:32:06-05:00", "filled_et": "2026-11-20T12:39:06-05:00", "note": "new owner ANT long entry"},
+      {"order_id": "3315331", "symbol": "ANT", "side": "SELL", "qty": 130, "limit": 87.5, "avg_fill": 87.5, "status": 4, "created_et": "2026-11-20T13:24:44-05:00", "filled_et": "2026-11-20T13:55:30-05:00", "realized_pnl": 455.0, "note": "closes the 130 @84 long; broker position profit 455 confirms"},
+      {"order_id": "3314945", "symbol": "PLTR", "side": "SELL", "qty": 100, "limit": 148.0, "avg_fill": 148.0, "status": 4, "filled_et": "2026-11-20T13:56:06-05:00", "realized_pnl": 200.0, "note": "owner re-priced his exit 148.5 -> 148 in app (broker order price now 148); closes 100 @146; broker confirms +200"}
+    ],
+    "positions": [
+      {"symbol": "TQQQ", "qty": 340, "cost_price": 46.323, "cur_price": 43.695, "broker_unrealized": -893.52, "exact_unrealized": -893.69, "qty_avbl": 0},
+      {"symbol": "SNDK", "qty": 130, "cost_price": 80.789, "cur_price": 81.04, "broker_unrealized": 32.63, "qty_avbl": 0}
+    ],
+    "flat_symbols_realized_today": {"TSLA": 189.875, "NVDA": 300.0, "PLTR": 200.0, "ANT": 2163.8}
+  },
+  "preclose_check_1530_et": {
+    "read_at_et": "2026-11-20T15:30-05:00",
+    "owner_working_orders": {
+      "3314785": {"symbol": "TQQQ", "side": "SELL", "qty": 340, "limit": 47.5, "status": 2, "cum_qty": 0, "order_trade_time_type": 2, "time_in_force": 0, "tif_note": "DAY order, extended-hours validity; no GTC exists in sim; expires end of day - TQQQ 340 holds overnight with NO working exit if unfilled (mark 41.315, limit 15% above)"},
+      "3315335": {"symbol": "SNDK", "side": "SELL", "qty": 130, "limit": 82.0, "status": 2, "cum_qty": 0, "order_trade_time_type": 2, "time_in_force": 0, "repriced_et": "2026-11-20T14:13:52-05:00", "repriced_from": 83.0, "tif_note": "DAY order, extended-hours validity; expires end of day - SNDK 130 holds overnight with NO working exit if unfilled (mark 79.32)"}
+    },
+    "new_fills_since_1400": [
+      {"order_id": "3315379", "symbol": "NVDA", "side": "BUY", "qty": 140, "limit": 131.7, "avg_fill": 131.7, "status": 4, "created_et": "2026-11-20T14:17:30-05:00", "filled_et": "2026-11-20T14:19:03-05:00", "note": "new owner NVDA long entry"},
+      {"order_id": "3315380", "symbol": "NVDA", "side": "SELL", "qty": 140, "limit": 134.0, "avg_fill": 147.401, "status": 4, "created_et": "2026-11-20T14:19:27-05:00", "filled_et": "2026-11-20T14:39:27-05:00", "realized_pnl": 2198.14, "note": "sim filled far above his 134 limit at 147.401 (broker avg_fill is truth); closes 140 @131.7; broker position profit 2198.14 confirms"}
+    ],
+    "positions": [
+      {"symbol": "TQQQ", "qty": 340, "cost_price": 46.323, "cur_price": 41.315, "broker_unrealized": -1702.72, "exact_unrealized": -1702.89, "qty_avbl": 0},
+      {"symbol": "SNDK", "qty": 130, "cost_price": 80.789, "cur_price": 79.32, "broker_unrealized": -190.97, "qty_avbl": 0}
+    ],
+    "overnight_exposure_if_exits_expire": {"TQQQ": {"qty": 340, "mv": 14047.1, "note": "3x leveraged ETF, no stop (owner forbade), exit 47.5 far above mark"}, "SNDK": {"qty": 130, "mv": 10311.6}, "total_long_mv": 24358.7},
+    "flat_symbols_realized_today": {"TSLA": 189.875, "NVDA": 2498.14, "PLTR": 200.0, "ANT": 2163.8}
+  },
+  "account_after_ingest": {"as_of": "2026-11-20T20:31:19+00:00", "equity": 111083.84, "cash": 86691.48, "cash_available": 86691.48, "frozen_cash": 33.66, "long_mv": 24358.7, "short_mv": 0, "broker_total_asset": 111083.837, "positions": {"SNDK": 130, "TQQQ": 340}, "raw": ["raw/cash-2026-11-20-1530.json", "raw/positions-2026-11-20-1530.json"], "note": "equity matches broker total_asset; frozen 33.66 is the reconciliation residual absorbing the quote-timing gap between cash and position reads"},
+  "realized_pnl_today": {"TSLA": 189.875, "NVDA_owner_manual": 2498.14, "PLTR_owner_manual": 200.0, "ANT_owner_manual": 2163.8, "DIS_owner_manual_19Nov": 229.68, "total_today": 5051.815, "note": "NVDA today = morning +300 (139->142) + afternoon +2198.14 (131.7->147.401); ANT today = short +1708.80 + long +455; DIS +229.68 was 19 Nov, excluded from total_today"},
   "stop_losses": "none (owner forbade them today)",
   "dis": "closed 19 Nov by owner order 3311383 filled 132 @123.66; journaled; held_exits cleared",
-  "notes": "11:30 ET read-only check: ANT owner round trip closed +1708.80 (cover filled @86 after his re-price). TQQQ: owner cancelled desk lock 3314520, averaged down +100 @44.7, now 340 @46.323 with his own SELL 340 @47.5 working (above blended cost; desk lock question moot). SPCX short re-priced to 131, unfilled. New owner working short attempts: ANT 115 @90.5, SNDK 120 @84.5, AMD 35 @447; new PLTR +100 @146. Equity 109468.17 = broker total_asset. No desk orders, modifies or cancels this turn; no stops."
+  "notes": "15:30 ET pre-close: new owner NVDA round trip 140 @131.7 -> @147.401 = +2198.14 (3315379/3315380; sim filled far above his 134 sell limit). Owner re-priced SNDK exit 83->82 (14:13:52). TQQQ SELL 340 @47.5 and SNDK SELL 130 @82 both working 0 filled; both are DAY orders (extended-hours validity, no GTC in sim) and expire end of day -> if unfilled, TQQQ 340 (mark 41.315, -1702.89 exact) and SNDK 130 (mark 79.32, -190.97) hold overnight with NO working exit and no stops. Realized today +5051.815. Equity 111083.84 = broker total_asset. No desk orders/modifies/cancels."
 }

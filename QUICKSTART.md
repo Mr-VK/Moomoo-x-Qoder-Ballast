@@ -26,7 +26,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-You should see `25 passed` (or more as tests are added).
+You should see `122 passed` (or more as tests are added).
 
 ## 2. Get daily bars
 

@@ -8,11 +8,27 @@ orchestrator**: a Strategist (research and plan), an independent Risk Officer (r
 Paper only. No margin, no penny stocks, no HFT, no live order tools. Past and paper results do not
 predict live results. Not investment advice.
 
+## Contest result (17–27 Nov 2026, read from the broker on 26 Nov)
+
+| Basis | Equity at the 25 Nov close | Window return |
+|---|---|---|
+| Fill-verified (what we claim) | $117,398.16 | **+17.40%** |
+| As the moomoo app reports it | $149,456.85 | +49.46% |
+| SPY, same dates | — | −2.15% |
+
+Five of six sessions closed green, the worst close was **−0.86%**, the worst intraday drawdown
+**−1.23%** (Calmar 14.1×), across **19 symbols** in both directions with **128 tickets written and 43
+never executed**. The gap between the two headlines is one broker record we could not reproduce and
+therefore excluded — see [`docs/RESULTS.md`](docs/RESULTS.md) §4. Slides:
+[`deck/Ballast_Submission.pptx`](deck/Ballast_Submission.pptx). Judging map: [`SUBMISSION.md`](SUBMISSION.md).
+
 ## Start here
 
 | If you want to... | Read |
 |---|---|
+| Judge this submission | `SUBMISSION.md` |
 | Run it for the first time | `QUICKSTART.md` |
+| Check the numbers behind the deck | `docs/RESULTS.md` |
 | See the shared decisions and non-negotiables | `SKILLS.md` |
 | Understand the product and how it is judged | `docs/PRD.md` |
 | See the build contract, data shapes and acceptance tests | `docs/SPEC.md` |
@@ -106,6 +122,9 @@ qoder/github/ status-mirror.yml: paper-only status feed to the public mirror (mo
 
 ## Docs
 
+- `SUBMISSION.md` — the judge-facing map: deck slides to judging criteria, and every required item to a file.
+- `docs/RESULTS.md` — the audit behind the headline numbers, including the broker record we excluded.
+- `deck/Ballast_Submission.pptx` — the 16-slide submission deck, editable, with speaker notes.
 - `docs/PRD.md` — product requirements, personas, judging map, risks, timeline.
 - `docs/SPEC.md` — spec kit: requirements, data contracts, acceptance, reuse, change protocol.
 - `SKILLS.md` — shared memory, decisions, read order, agent rules.

@@ -204,9 +204,26 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
     book = store.read("catalyst_book.json", {}) or {}
     gbook = store.read("guided.json", {}) or {}
     obook = store.read("owner_book.json", {}) or {}
+    acct_day = (acct.get("as_of") or "")[:10]
+    closed_owner = {}
+    for c in obook.get("_closed", []):
+        cd = (c.get("closed") or "")[:10]
+        if cd and acct_day and cd >= acct_day and c.get("symbol") in acct["positions"]:
+            closed_owner[c["symbol"]] = c
+    if closed_owner:
+        open_acct = dict(acct, positions={s: q for s, q in acct["positions"].items() if s not in closed_owner})
+        eq = L.equity_of(open_acct, px)
+        for s, c in closed_owner.items():
+            exit_px = float(c["exit"]) if c.get("exit") else px.get(s, 0.0)
+            eq += abs(float(c["qty"])) * exit_px
+    desk_marks = round(eq, 2)
+    if acct.get("equity"):
+        eq = float(acct["equity"])
     mr = (state.get("mr") or {})
     positions = []
     for s, q in sorted(acct["positions"].items()):
+        if s in closed_owner:
+            continue
         p = px.get(s, 0.0)
         mult = 100 if store.is_option(s) else 1
         g, b, o = gbook.get(s), book.get(s), obook.get(s)
@@ -247,6 +264,41 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         row.setdefault("at_risk", 0.0)
         positions.append(row)
     rt = tradebook.round_trips(store.read_log("fills"), px)
+    # The fills journal reconstructs owner hand trades imperfectly (wrong exits/qty, missing closes).
+    # owner_book._closed is broker-confirmed, so it wins for any owner trade it covers.
+    owner_keys = set()
+    owner_trades = []
+    for c in obook.get("_closed", []):
+        sym = c.get("symbol"); qty = float(c.get("qty") or 0)
+        if not sym or not qty:
+            continue
+        sign = 1 if qty > 0 else -1
+        entry = float(c["entry"]) if c.get("entry") else None
+        exit_px = float(c["exit"]) if c.get("exit") else px.get(sym)
+        realized = c.get("realized")
+        if realized is None and entry is not None and exit_px is not None:
+            realized = (exit_px - entry) * abs(qty) * sign
+        pnl = float(realized) if realized is not None else 0.0
+        ret = (exit_px / entry - 1) * sign * 100 if entry and exit_px else None
+        owner_keys.add((sym, c.get("opened")))
+        owner_trades.append({
+            "symbol": sym, "side": "long" if sign > 0 else "short", "sleeve": "owner",
+            "qty": int(abs(qty)), "entry": round(entry, 4) if entry else None,
+            "entry_day": c.get("opened"), "entry_at": "",
+            "exit": round(exit_px, 4) if exit_px else None,
+            "exit_day": (c.get("closed") or "")[:10], "exit_at": "", "hold": "",
+            "pnl": round(pnl, 2), "ret_pct": round(ret, 2) if ret is not None else None,
+            "outcome": "win" if pnl > 0 else "loss" if pnl < 0 else "flat",
+            "entry_reason": c.get("note") or "owner hand trade (broker-confirmed)",
+            "exit_reason": "owner manual close" + ("" if c.get("exit") else " — exit fill pending; pnl is a live-mark estimate"),
+            "score": None, "playbook": None, "entry_ticket": None, "exit_ticket": None, "entry_id": None,
+        })
+    if owner_trades:
+        rt["closed"] = [t for t in rt["closed"]
+                        if not (t.get("sleeve") in ("owner", "owner-manual")
+                                and (t["symbol"], t.get("entry_day")) in owner_keys)]
+        rt["closed"] = sorted(rt["closed"] + owner_trades,
+                              key=lambda r: (r.get("exit_day") or "", r.get("exit_at") or ""), reverse=True)
     open_reason = {o["symbol"]: o for o in rt["open"]}
     for row in positions:                              # the fill that opened a core position carries its reason
         o = open_reason.get(row["symbol"])
@@ -279,6 +331,7 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         "equity": round(eq, 2), "cash": round(acct["cash"], 2),
         "frozen_cash": round(float(acct.get("frozen_cash") or 0), 2) or None, "start_equity": start,
         "contest_return": round(eq / start - 1, 5), "day_pnl": round(eq / day_start - 1, 5),
+        "day_pnl_usd": round(eq - day_start, 2), "desk_marks_equity": desk_marks,
         "mode": state.get("mode_today", "normal"), "peak_equity": state.get("peak_equity"),
         "drawdown": round(eq / float(state.get("peak_equity") or eq) - 1, 5),
         "stop_file": store.stop_requested(), "positions": positions,
@@ -288,6 +341,12 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
                               "unrealized_pct": round(pun / pcost * 100, 2) if pcost else None,
                               "day_pnl": None, "weight": round(pv / eq, 5) if eq else None},
         "owner_override": store.read("override.json", {}) or None,
+        "owner_closed_since_broker": [
+            {"symbol": s, "qty": c["qty"], "exit": c.get("exit"), "realized": c.get("realized"),
+             "exit_confirmed": c.get("exit") is not None,
+             "note": "closed by owner after the last broker read; equity uses the exit fill" if c.get("exit")
+                     else "closed by owner; exit fill pending broker reconnect — equity marks it at the live price (estimate)"}
+            for s, c in closed_owner.items()],
         "broker": {"equity": acct.get("equity"), "cash": acct.get("cash_available", acct.get("cash")),
                    "long_mv": acct.get("long_mv"), "short_mv": acct.get("short_mv"),
                    "as_of": acct.get("as_of"), "source": acct.get("source")},

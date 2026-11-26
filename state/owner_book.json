@@ -1,13 +1,15 @@
 {
-  "TQQQ": {
-    "qty": 340,
-    "entry": 46.3235,
-    "stop": null,
-    "target": null,
-    "opened": "2026-11-20",
-    "note": "owner hand trade: 240 @47.00 (order 3313746, filled 10:14:42 ET) + 100 @44.70 (order 3314678, filled 11:02:00 ET) = 340 @46.3235 blended, matches broker cost_price 46.323; resting sell 340 @47.50 (order 3314785). CORRECTED 20 Nov: prior entry 44.7625 cited order 3313837 @44.78 - that order does not exist in the broker's full 20 Nov order list for 5829963; cloud guard record was wrong. The desk records and marks it, never exits it"
-  },
   "_closed": [
+    {
+      "symbol": "TQQQ",
+      "qty": 340,
+      "entry": 46.3235,
+      "exit": 51.0041,
+      "realized": 1591.39,
+      "opened": "2026-11-20",
+      "closed": "2026-11-23",
+      "note": "owner hand trade: 240 @47.00 (order 3313746) + 100 @44.70 (order 3314678) = 340 @46.3235 blended, matches broker cost_price 46.323. 23 Nov: owner directive premarket — do NOT touch, let it run; opened 50.17, peaked ~50.44 (+$1,400). Owner reports CLOSED in app 23 Nov ~11:40 ET. DERIVED exit 51.0041 = (broker equity 115,212.86 - 23 Nov premarket cash 97,871.48)/340, realized +1,591.39. Pending broker fill confirmation on moomoo reconnect (exit slightly above regular-session high — likely extended-hours). The desk records and marks it, never exits it."
+    },
     {
       "symbol": "TSLA",
       "qty": -35,
@@ -27,14 +29,46 @@
       "opened": "2026-11-20",
       "closed": "2026-11-20",
       "note": "owner hand trade (OWNER-NVDA buy 100 @139, order 3313723) sold 100 @142 at 10:00 ET (order 3314118); booked here for audit only, never acted on by the desk"
+    },
+    {
+      "symbol": "PLTR",
+      "qty": 100,
+      "entry": 146.0,
+      "exit": 148.0,
+      "realized": 200.0,
+      "opened": "2026-11-20",
+      "closed": "2026-11-20",
+      "note": "owner hand trade: BUY 100 @146 (order 3314766, filled 11:28:27 ET) sold 100 @148 (order 3314945, filled 13:56:06 ET; owner re-priced his exit 148.5->148 in app); realized +200, broker position profit confirms; booked for audit only, never acted on by the desk"
+    },
+    {
+      "symbol": "ANT",
+      "qty": 130,
+      "entry": 84.0,
+      "exit": 87.5,
+      "realized": 455.0,
+      "opened": "2026-11-20",
+      "closed": "2026-11-20",
+      "note": "owner hand trade: BUY 130 @84 (order 3315224, filled 12:39:06 ET) sold 130 @87.5 (order 3315331, filled 13:55:30 ET); realized +455, broker confirms; separate from his earlier ANT short round trip (+1708.80); ANT realized today +2163.80; booked for audit only, never acted on by the desk"
+    },
+    {
+      "symbol": "NVDA",
+      "qty": 140,
+      "entry": 131.7,
+      "exit": 147.401,
+      "realized": 2198.14,
+      "opened": "2026-11-20",
+      "closed": "2026-11-20",
+      "note": "owner hand trade: BUY 140 @131.7 (order 3315379, filled 14:19:03 ET) sold 140 @147.401 (order 3315380, limit 134, sim filled far above limit at 14:39:27 ET; exit price is the broker avg_fill, not the limit); realized +2198.14, broker confirms; NVDA realized today +2498.14 incl. morning +300; booked for audit only, never acted on by the desk"
+    },
+    {
+      "symbol": "SNDK",
+      "qty": 130,
+      "entry": 80.789,
+      "exit": 85.996,
+      "realized": 677.42,
+      "opened": "2026-11-20",
+      "closed": "2026-11-21/23 (owner, in app)",
+      "note": "Owner: 'SNDK is already closed at $86'. Broker position list 23 Nov premarket: qty 0, profit +677.42 -> exit 85.996. Owner-reported $86."
     }
-  ],
-  "PLTR": {
-    "qty": 100,
-    "entry": 146.0,
-    "stop": null,
-    "target": null,
-    "opened": "2026-11-20",
-    "note": "owner hand trade (BUY 100 PLTR @146, order 3314766, filled 11:28:27 ET); the desk records and marks it, never exits it"
-  }
+  ]
 }

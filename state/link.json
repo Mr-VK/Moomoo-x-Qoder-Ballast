@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-20T16:32:23+00:00",
+  "ts": "2026-11-20T20:32:31+00:00",
   "ok": true,
-  "tool": "sim_trade_position_list",
+  "tool": "sim_trade_history_order_list",
   "error": "",
-  "note": "11:30 read-only check ok; ANT closed +1708.80; TQQQ 340 @46.323 with owner sell 47.5; equity 109468.17",
+  "note": "15:30 ET pre-close read-only check: single read of orders+positions+cash, ingest equity 111083.84 = broker total_asset; NVDA round trip journaled; no orders sent",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-20T16:32:23+00:00",
-  "account_as_of": "2026-11-20T16:32:21+00:00"
+  "last_ok": "2026-11-20T20:32:31+00:00",
+  "account_as_of": "2026-11-20T20:31:19+00:00"
 }

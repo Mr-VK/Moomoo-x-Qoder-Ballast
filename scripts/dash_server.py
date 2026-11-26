@@ -58,13 +58,18 @@ def quote(sym: str, key: str) -> dict | None:
     return q
 
 
-def broker_marks(max_age_min: float = 30.0) -> tuple[float, dict[str, float]]:
+def broker_marks(max_age_min: float = 0.0) -> tuple[float, dict[str, float]]:
     """The broker's own last price per symbol from the most recent account ingestion, with its timestamp.
 
     Finnhub used to be delayed on the free tier, so a delayed quote must never replace a fresher broker mark:
     on 17 Nov it showed CRM at the prior close and a $780 equity the account did not have. The reverse is
     just as wrong — an account read from three minutes ago is staler than a 24-second-old print, and holding
-    the older number is what makes the page look frozen. Each symbol takes whichever print is newer."""
+    the older number is what makes the page look frozen. Each symbol takes whichever print is newer.
+
+    No hard expiry: the per-symbol newness test below already hands the page to a live print the moment one
+    is genuinely newer, and an age cutoff threw the broker's marks away anyway. Twice on 25 Nov the page
+    reverted to yesterday's closes an hour after the read and hid a -$2.3k day, because after-hours there is
+    no fresher print to find. Pass max_age_min only to force the old behaviour for testing."""
     p = ROOT / "state" / "account.json"
     if not p.exists():
         return 0.0, {}
@@ -73,7 +78,7 @@ def broker_marks(max_age_min: float = 30.0) -> tuple[float, dict[str, float]]:
         as_of = dt.datetime.fromisoformat(a["as_of"]).timestamp()
     except (KeyError, TypeError, ValueError):
         return 0.0, {}
-    if dt.datetime.now(dt.timezone.utc).timestamp() - as_of > max_age_min * 60:
+    if max_age_min and dt.datetime.now(dt.timezone.utc).timestamp() - as_of > max_age_min * 60:
         return 0.0, {}
     return as_of, {s: float(v) for s, v in (a.get("prices") or {}).items() if v}
 
@@ -122,8 +127,9 @@ def build(live: bool) -> dict:
     broker_as_of, marks = broker_marks()
     broker_marked = 0
     rows = st["positions"] + (st.get("watchlist") or {}).get("rows", [])[:12]
+    closed_owner = st.get("owner_closed_since_broker", [])
     # One quote per symbol, fetched side by side: serially this took 10s a page load.
-    wanted = list(dict.fromkeys(r["symbol"] for r in rows))
+    wanted = list(dict.fromkeys([r["symbol"] for r in rows] + [c["symbol"] for c in closed_owner]))
     with ThreadPoolExecutor(max_workers=8) as pool:
         qs = dict(zip(wanted, pool.map(lambda s: quote(s, key), wanted)))
     for row in st["positions"]:
@@ -163,7 +169,35 @@ def build(live: bool) -> dict:
             row["unrealized_pct"] = round((price / row["entry"] - 1) * 100, 2)
         equity += row["value"]
         marked += 1
+    # Owner hand-closes after the last broker read: the stale cash doesn't include the sale proceeds,
+    # so add them back (confirmed exit fill, else a live-mark estimate flagged as pending).
+    for c in closed_owner:
+        qty = abs(float(c["qty"]))
+        if c.get("exit") is not None:
+            exit_px = float(c["exit"])
+        else:
+            q = qs.get(c["symbol"])
+            exit_px = float(q["c"]) if q else 0.0
+        equity += qty * exit_px
+        # Keep the pending owner trade's P&L on the same live mark as equity (report.py used a stale snapshot).
+        if c.get("exit") is None and exit_px:
+            for t in st.get("trades", []):
+                if t.get("sleeve") == "owner" and t["symbol"] == c["symbol"] and "pending" in (t.get("exit_reason") or ""):
+                    sign = 1 if float(c["qty"]) > 0 else -1
+                    entry = t.get("entry")
+                    t["exit"] = round(exit_px, 4)
+                    if entry:
+                        t["pnl"] = round((exit_px - entry) * qty * sign, 2)
+                        t["ret_pct"] = round((exit_px / entry - 1) * sign * 100, 2)
+                        t["outcome"] = "win" if t["pnl"] > 0 else "loss" if t["pnl"] < 0 else "flat"
+    # The sim engine's cash columns do not reconcile once a short is open, and the marked sum above has no
+    # short leg in it at all, so the app's own total assets is the only figure the cap and the judges read.
+    st["desk_marks_equity"] = round(equity, 2)
+    if (st.get("broker") or {}).get("equity"):
+        equity = float(st["broker"]["equity"])
     st["equity"] = round(equity, 2)
+    st["trade_stats"] = report.tradebook.stats(st.get("trades", []))
+    st["playbook_stats"] = report.tradebook.playbook_stats(st.get("trades", []))
     # Day P&L is the account's, not the open book's: yesterday's close equity to now, so realized gains the
     # owner banked by hand between agent runs still show (marking only open positions read -0.25% on a +8.4% day).
     today_iso = dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
