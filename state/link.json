@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-20T20:32:31+00:00",
+  "ts": "2026-11-25T21:12:05+00:00",
   "ok": true,
-  "tool": "sim_trade_history_order_list",
+  "tool": "quote_market_snapshot",
   "error": "",
-  "note": "15:30 ET pre-close read-only check: single read of orders+positions+cash, ingest equity 111083.84 = broker total_asset; NVDA round trip journaled; no orders sent",
+  "note": "post-close report refresh 16:10 ET (cash+positions+snapshot), read-only",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-20T20:32:31+00:00",
-  "account_as_of": "2026-11-20T20:31:19+00:00"
+  "last_ok": "2026-11-25T21:12:05+00:00",
+  "account_as_of": "2026-11-25T21:11:28+00:00"
 }

@@ -1,28 +1,28 @@
 [
   {
-    "id": "2026-11-20-C-WMT-1dac29",
-    "day": "2026-11-20",
+    "id": "2026-11-25-C-GILD-05e4fb",
+    "day": "2026-11-25",
     "sleeve": "catalyst",
     "action": "open",
-    "idea_id": "2026-11-20-WMT-momentum",
-    "symbol": "WMT",
-    "underlying": "WMT",
+    "idea_id": "2026-11-25-GILD-initiation",
+    "symbol": "GILD",
+    "underlying": "GILD",
     "instrument": "stock",
     "side": "BUY",
     "position_side": "long",
-    "qty": 209,
-    "limit": 129.3,
+    "qty": 210,
+    "limit": 176.4,
     "order_type": "LIMIT",
     "tif": "DAY",
     "session": "regular",
-    "horizon": "intraday",
-    "stop": 127.1,
-    "target": 131.5,
-    "underlying_stop": 127.1,
-    "underlying_target": 131.5,
-    "money_at_risk": 459.8,
+    "horizon": "swing",
+    "stop": 171.96,
+    "target": 181.73,
+    "underlying_stop": 171.96,
+    "underlying_target": 181.73,
+    "money_at_risk": 932.4,
     "score": 94,
-    "reason": "Walmart FY27 Q3 (19 Nov pre-market) beat: revenue $188.8B +5.2%, adj EPS $0.65 vs $0.62, FY sales guide raised; the stock was sold -1.0% into the risk-off tape and is now +2.3% at 129.25 with a 129.80 opening-range high, while DIA +0.8% and XLP +1.6% lead the rotation out of semis (MU -6.5%, AMD -5.1%, NVDA -3.7%). Holding above the 127.22 opening-range low on 4.7M shares.",
+    "reason": "William Blair initiated Outperform with a $200.21 target on 24 Nov; GILD closed +4.5% at 178.29 that day (52-week high, 9.3M shares vs 6M average), Mizuho lifted its target to $182. Today it is a 1.1% pullback on light volume holding above the 20-day.",
     "playbook": "catalyst_momentum",
     "playbook_rules": {
       "sessions": [
@@ -44,38 +44,14 @@
       "profit_lock_at_r": 0.75,
       "profit_lock_keep_r": 0.25
     },
-    "atr": 2.5012,
+    "atr": 4.4408,
     "sources": [
-      "https://news.futunn.com/post/1005178160000",
-      "https://news.futunn.com/post/1005205073",
-      "https://news.futunn.com/post/1005175640",
-      "raw/quotes_20261120_0951.json (WMT 129.25 vs prev close 126.04, OR 127.22-129.80)"
+      "https://news.futunn.com/post/1005507469",
+      "https://news.futunn.com/post/1005485046",
+      "https://news.futunn.com/post/1005366265"
     ],
-    "est_value": 27023.7,
+    "est_value": 37044.0,
     "status": "held",
-    "held": "no owner approval for today: the desk proposes, the owner approves",
-    "risk_review": {
-      "as_of_et": "2026-11-20 10:10",
-      "verdict": "hold \u2014 no state/approvals.json for 2026-11-20 (execution.require_owner_approval true); nothing sent to the Executor",
-      "independent_check": {
-        "equity_live": 108157.9,
-        "cash_live": 76290.36,
-        "weight_at_limit_209x129.30": "24.985% ($27,023.70 of $108,157.90; $15.8 of headroom under the 25% ceiling)",
-        "weight_at_last_129.61": "25.045% \u2014 over the owner's 25% ceiling at the 10:10 mark",
-        "catalyst_gross": "24.99% vs 30% cap ($5,412 headroom)",
-        "open_catalyst_risk": "0.425% of equity vs 0.75% per-trade / 2% open caps",
-        "cash_after": "$49,266.66 = 45.6% of equity (5% floor = $5,408); the owner's working buys ($24,059 hold) and $20,823 of TSLA 160% short collateral are already outside the $76,290 balance",
-        "reward_risk": "1.00 (limit 129.30, stop 127.10, target 131.50) vs playbook band 0.6-1.5",
-        "stop_band": "2.20 = 0.88 ATR (ticket ATR 2.5012) / 0.85 ATR (recomputed ATR10 2.594) vs [0.5, 1.5]",
-        "location": "entry 129.30 is 3.97 ATR above the 200-day (SMA200 118.99 on bars to 2026-11-19); stop 127.10 is 3.13 ATR above it, so the stop never sits inside the 200-day",
-        "score": "94 >= 70, no override needed",
-        "session": "regular, entered 10:10 ET (before the 15:10 flat-by); limit 129.30 is 0.24% below the 129.61 last, so it would rest until a pullback"
-      },
-      "shrink_recommendation": {
-        "qty": 200,
-        "why": "200 sh = $25,922 = 23.97% at the 129.61 mark, ~1% of cushion; 209 sh passes the coded cap only because check_orders compares the ticket limit, and it is 25.045% at the live mark"
-      },
-      "owner_note": "Approve by writing {\"day\": \"2026-11-20\", \"symbols\": [\"WMT\"]} to state/approvals.json; risk-check then re-runs and any approved ticket must be re-emitted at <= 200 sh"
-    }
+    "held": "no owner approval for today: the desk proposes, the owner approves"
   }
 ]

@@ -1,5 +1,51 @@
 {
+  "SNDK": {
+    "qty": 20,
+    "entry": 79.0,
+    "stop": null,
+    "target": null,
+    "mark": 72.45,
+    "mv": 1449.0,
+    "opened": "2026-11-24",
+    "note": "owner hand trade, refreshed 2026-11-25 08:49 ET from sim_trade_position_list: 20 @79.00 (buy_avg_price; broker cost_price -1522.976 is corrupt). qty_avbl 0 => the whole 20 is reserved by working owner sell 3320619 @80.50. Was 100 at the 24 Nov close: 80 shares left the account with no order row (see raw/orders_20261124_25_extract.json). Desk records and marks it, never exits it"
+  },
+  "SOXL": {
+    "qty": 380,
+    "entry": 35.522,
+    "stop": null,
+    "target": null,
+    "mark": 27.64,
+    "mv": 10503.2,
+    "unrealized": -2995.16,
+    "unrealized_pct": -22.19,
+    "opened": "2026-11-21",
+    "note": "owner hand trade, refreshed 2026-11-25 08:49 ET: 380 @35.522 cost (buy_avg 36.125), -22.2% on the 24 Nov mark. qty_avbl 0 => all 380 reserved by working owner sell 3320607 @37.00. 3x semis, not a desk universe symbol; the 25 Nov pre-market gap (SOXL -15.1%) deepens the loss. No stop, per owner rule"
+  },
+  "TQQQ": {
+    "qty": 190,
+    "entry": 46.778,
+    "stop": null,
+    "target": null,
+    "mark": 41.92,
+    "mv": 7964.8,
+    "unrealized": -923.02,
+    "unrealized_pct": -10.39,
+    "opened": "2026-11-20",
+    "note": "owner hand trade, refreshed 2026-11-25 08:49 ET: 190 @46.778 cost (buy_avg 47), -10.4% on the 24 Nov mark. qty_avbl 0 => all 190 reserved by working owner sell 3320606 @47.50 - a limit 13% above the 24 Nov close and further from the pre-market 41.92"
+  },
   "_closed": [
+    {
+      "symbol": "ANT",
+      "opened": "2026-11-24",
+      "closed": "2026-11-24",
+      "note": "owner hand trade, flat now: bought 130 @83.70 (3319170) + 200 @79.50 (3319666) + 90 @87.50 (3317725), sold 90 @89.498 (3317715), 130 @85.812 (3319216), 200 @82.03 (3319754). Desk booked for audit only"
+    },
+    {
+      "symbol": "NVDA",
+      "opened": "2026-11-24",
+      "closed": "2026-11-24",
+      "note": "owner hand trade, flat now: sold 80 @165.05 (3319169) and bought 80 @155.00 (3319261); sold 110 @159.07 (3319510) and bought 110 @154.00 (3319567); earlier 40 @171.00 (3317850). Broker rounds-trip profit, not desk P&L"
+    },
     {
       "symbol": "TQQQ",
       "qty": 340,
@@ -70,5 +116,39 @@
       "closed": "2026-11-21/23 (owner, in app)",
       "note": "Owner: 'SNDK is already closed at $86'. Broker position list 23 Nov premarket: qty 0, profit +677.42 -> exit 85.996. Owner-reported $86."
     }
-  ]
+  ],
+  "_working_owner_orders": [
+    {
+      "symbol": "TQQQ",
+      "order_id": "3320606",
+      "side": "SELL",
+      "qty": 190,
+      "limit": 47.5,
+      "placed": "2026-11-24 after hours",
+      "note": "owner exit order; qty_avbl 0 confirms it reserves the whole position. Desk never touches it"
+    },
+    {
+      "symbol": "SOXL",
+      "order_id": "3320607",
+      "side": "SELL",
+      "qty": 380,
+      "limit": 37.0,
+      "placed": "2026-11-24 after hours",
+      "note": "owner exit order; reserves the whole position"
+    },
+    {
+      "symbol": "SNDK",
+      "order_id": "3320619",
+      "side": "SELL",
+      "qty": 20,
+      "limit": 80.5,
+      "placed": "2026-11-24 after hours",
+      "note": "owner exit order; reserves the whole position"
+    }
+  ],
+  "_owner_today_orders_20261125": "none: sim_trade_history_order_list for 2026-11-25 00:00-09:30 ET returned 0 rows",
+  "_refreshed": "2026-11-25T13:49Z (08:49 ET) from sim_trade_position_list + sim_trade_history_order_list for 5829963, market 100",
+  "_prior_state": "2026-11-24 08:49 ET listed TQQQ 190 @46.778, SOXL 210 @38.051, ANT 130 @83.70; SOXL is now 380 and ANT 0, both by owner hand trades on 24 Nov",
+  "_reconcile_flag": "broker cash 87,167.01 (24 Nov 21:13 UTC) -> 125,403.82 (25 Nov 13:49 UTC) with SNDK 100 -> 20 and no order row for the 80 shares; equity 145,325.20 is inflated by an unexplained credit. Do not size new risk off it",
+  "_merge_note": "merged 26 Nov: open-position marks below are the 25 Nov 08:49 ET read; the 26 Nov 08:12 ET broker read (state/account.json) shows SOXL 380 / TQQQ 190 / ANT -140 only, SNDK and SPCX at 0, and deck open_at_close_25nov records resting_orders: 0 - the working owner sells listed under _working_owner_orders were no longer resting at the 25 Nov close"
 }
