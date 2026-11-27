@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-27T15:16:37+00:00",
+  "ts": "2026-11-27T16:56:19+00:00",
   "ok": true,
-  "tool": "sim_trade_position_list",
+  "tool": "quote_stock_quote",
   "error": "",
-  "note": "guard refresh ok",
+  "note": "guard 11:15 ET refresh: cash/positions/quotes ok",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-27T15:16:37+00:00",
-  "account_as_of": "2026-11-27T15:16:31+00:00"
+  "last_ok": "2026-11-27T16:56:19+00:00",
+  "account_as_of": "2026-11-27T16:54:43+00:00"
 }
