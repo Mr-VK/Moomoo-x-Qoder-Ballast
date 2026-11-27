@@ -1,35 +1,35 @@
 {
- "as_of": "2026-11-27T12:25:24-05:00",
+ "as_of": "2026-11-27T13:12:35-05:00",
  "profile": "active",
- "equity": 154093.62,
- "cash": 94917.43,
- "frozen_cash": 105724.27,
+ "equity": 153920.61,
+ "cash": 63600.44,
+ "frozen_cash": 149882.17,
  "start_equity": 100000.0,
- "contest_return": 0.54094,
- "day_pnl": 0.03102,
- "day_pnl_usd": 4636.77,
- "desk_marks_equity": 154093.62,
+ "contest_return": 0.53921,
+ "day_pnl": 0.02987,
+ "day_pnl_usd": 4463.76,
+ "desk_marks_equity": 153920.61,
  "mode": "normal",
  "peak_equity": 154288.37,
- "drawdown": -0.00126,
+ "drawdown": -0.00238,
  "stop_file": false,
  "positions": [
   {
    "symbol": "ANT",
    "qty": -280,
-   "price": 92.471,
-   "value": -25891.88,
-   "weight": -0.168,
+   "price": 91.55,
+   "value": -25634.0,
+   "weight": -0.1665,
    "sleeve": "core",
    "at_risk": 0.0,
    "entry_reason": null
   },
   {
    "symbol": "SNDK",
-   "qty": -120,
-   "price": 83.565,
-   "value": -10027.8,
-   "weight": -0.0651,
+   "qty": -240,
+   "price": 85.95,
+   "value": -20628.0,
+   "weight": -0.134,
    "sleeve": "owner",
    "entry": 79.0,
    "stop": null,
@@ -37,32 +37,28 @@
    "entry_date": "2026-11-24",
    "reason": "owner hand trade, refreshed 2026-11-25 08:49 ET from sim_trade_position_list: 20 @79.00 (buy_avg_price; broker cost_price -1522.976 is corrupt). qty_avbl 0 => the whole 20 is reserved by working owner sell 3320619 @80.50. Was 100 at the 24 Nov close: 80 shares left the account with no order row (see raw/orders_20261124_25_extract.json). Desk records and marks it, never exits it",
    "horizon": "owner's own trade: the desk records and marks it, never exits it",
-   "unrealized": -547.8,
+   "unrealized": -1668.0,
    "at_risk": 0.0,
-   "unrealized_pct": -5.78,
+   "unrealized_pct": -8.8,
    "entry_reason": "",
    "playbook": null,
    "entry_at": "11:12"
   },
   {
-   "symbol": "SOXL",
-   "qty": -300,
-   "price": 35.428,
-   "value": -10628.4,
-   "weight": -0.069,
-   "sleeve": "owner",
-   "entry": 35.522,
-   "stop": null,
-   "target": null,
-   "entry_date": "2026-11-21",
-   "reason": "owner hand trade, refreshed 2026-11-25 08:49 ET: 380 @35.522 cost (buy_avg 36.125), -22.2% on the 24 Nov mark. qty_avbl 0 => all 380 reserved by working owner sell 3320607 @37.00. 3x semis, not a desk universe symbol; the 25 Nov pre-market gap (SOXL -15.1%) deepens the loss. No stop, per owner rule",
-   "horizon": "owner's own trade: the desk records and marks it, never exits it",
-   "unrealized": 28.2,
+   "symbol": "SPCX",
+   "qty": -100,
+   "price": 133.0,
+   "value": -13300.0,
+   "weight": -0.0864,
+   "sleeve": "core",
    "at_risk": 0.0,
-   "unrealized_pct": 0.26,
    "entry_reason": "",
    "playbook": null,
-   "entry_at": "11:12"
+   "entry_at": "12:58",
+   "entry": 117.27,
+   "entry_date": "2026-11-25",
+   "unrealized": -1573.0,
+   "unrealized_pct": 13.41
   }
  ],
  "link": {
@@ -77,12 +73,12 @@
  },
  "positions_summary": {
   "count": 3,
-  "value": -46548.08,
-  "cost": -20136.6,
-  "unrealized": -519.6,
-  "unrealized_pct": 2.58,
+  "value": -59562.0,
+  "cost": -30687.0,
+  "unrealized": -3241.0,
+  "unrealized_pct": 10.56,
   "day_pnl": null,
-  "weight": -0.30208
+  "weight": -0.38697
  },
  "owner_override": {
   "day": "2026-11-17",
@@ -92,11 +88,11 @@
  },
  "owner_closed_since_broker": [],
  "broker": {
-  "equity": 154093.62,
-  "cash": 94917.43,
+  "equity": 153920.61,
+  "cash": 63600.44,
   "long_mv": 0,
-  "short_mv": -46548.08,
-  "as_of": "2026-11-27T17:23:30+00:00",
+  "short_mv": -59562.0,
+  "as_of": "2026-11-27T18:11:43+00:00",
   "source": "moomoo MCP"
  },
  "approvals": {
@@ -110,451 +106,7 @@
  },
  "watchlist": {
   "day": "2026-11-27",
-  "basis": "2026-11-25",
-  "benchmark": {
-   "symbol": "SPY",
-   "above200": false,
-   "vs200": -1.93
-  },
-  "events": [
-   {
-    "date": "2026-11-27",
-    "event": "Black Friday; US markets close 13:00 ET"
-   }
-  ],
   "rows": [
-   {
-    "symbol": "MU",
-    "theme": "AI, semis and hyperscalers",
-    "theme_watch": "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers",
-    "sleeve": "stock dip",
-    "setup": "news \u00b7 catalyst_momentum",
-    "playbook": "catalyst_momentum",
-    "price": 731.225,
-    "day_pct": -6.05,
-    "rsi2": 16.9,
-    "vs200": -4.66,
-    "atr_pct": 9.35,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "news",
-    "trigger": "REJECT (trend): memory re-pricing but 1.9 ATR BELOW the 200-day - D28 long gate fails; don't short a +6% squeeze"
-   },
-   {
-    "symbol": "AVGO",
-    "theme": "AI, semis and hyperscalers",
-    "theme_watch": "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers",
-    "sleeve": "stock dip",
-    "setup": "news \u00b7 catalyst_momentum",
-    "playbook": "catalyst_momentum",
-    "price": 332.145,
-    "day_pct": -4.28,
-    "rsi2": 25.3,
-    "vs200": -9.37,
-    "atr_pct": 6.8,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "news",
-    "trigger": "REJECT (trend): below the 200-day - long gate fails"
-   },
-   {
-    "symbol": "TSLA",
-    "theme": "",
-    "theme_watch": "",
-    "sleeve": "stock dip",
-    "setup": "news \u00b7 opening_range_break",
-    "playbook": "opening_range_break",
-    "price": 380.315,
-    "day_pct": -2.54,
-    "rsi2": 22.3,
-    "vs200": -0.57,
-    "atr_pct": 5.21,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "news",
-    "trigger": "REJECT (location): +2.8% on EU TAD vote Dec 15 / EMAG deal news but entry only 0.46 ATR above the 200-day - D28 long gate needs 1.0"
-   },
-   {
-    "symbol": "NVDA",
-    "theme": "AI, semis and hyperscalers",
-    "theme_watch": "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers",
-    "sleeve": "stock dip",
-    "setup": "news \u00b7 catalyst_momentum",
-    "playbook": "catalyst_momentum",
-    "price": 159.17,
-    "day_pct": -2.26,
-    "rsi2": 7.7,
-    "vs200": -21.88,
-    "atr_pct": 7.88,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "news",
-    "trigger": "REJECT (short impossible / long gate): -3.9%, under the 200-day; a 0.3-1.2 ATR stop is ~4-11% wide in a half day and the export-rule headline is not confirmed by a fresh breakdown"
-   },
-   {
-    "symbol": "META",
-    "theme": "AI, semis and hyperscalers",
-    "theme_watch": "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers",
-    "sleeve": "stock dip",
-    "setup": "news \u00b7 opening_range_break",
-    "playbook": "opening_range_break",
-    "price": 627.8,
-    "day_pct": -2.16,
-    "rsi2": 37.5,
-    "vs200": -0.28,
-    "atr_pct": 3.74,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "news",
-    "trigger": "REJECT (location): -0.13 ATR below the 200-day - long gate fails"
-   },
-   {
-    "symbol": "AMZN",
-    "theme": "AI, semis and hyperscalers",
-    "theme_watch": "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers",
-    "sleeve": "stock dip",
-    "setup": "news \u00b7 catalyst_momentum",
-    "playbook": "catalyst_momentum",
-    "price": 261.09,
-    "day_pct": -2.09,
-    "rsi2": 11.7,
-    "vs200": 6.7,
-    "atr_pct": 4.12,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "news",
-    "trigger": "REJECT (location): 0.33 ATR above the 200-day; also in the us_large_beta <=35% bucket"
-   },
-   {
-    "symbol": "COP",
-    "theme": "",
-    "theme_watch": "",
-    "sleeve": "stock dip",
-    "setup": "news \u00b7 opening_range_break",
-    "playbook": "opening_range_break",
-    "price": 140.5,
-    "day_pct": -1.25,
-    "rsi2": 51.8,
-    "vs200": 14.56,
-    "atr_pct": 3.06,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "news",
-    "trigger": "TICKET (80, opening_range_break): Gulf supply risk - Houthi strike on Saudi Jizan refinery + 20-30M bbl Iraqi Basra delay + OPEC+ holds Q1-27 targets; WTI ~$86. OR 135.72-137.61, now 138. Wires call the bounce fragile: intraday only"
-   },
-   {
-    "symbol": "DE",
-    "theme": "",
-    "theme_watch": "",
-    "sleeve": "stock dip",
-    "setup": "news \u00b7 opening_range_break",
-    "playbook": "opening_range_break",
-    "price": 665.54,
-    "day_pct": -1.19,
-    "rsi2": 8.5,
-    "vs200": 8.91,
-    "atr_pct": 2.94,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "news",
-    "trigger": "TICKET (70, opening_range_break): Jefferies PT 560->610 (26 Nov) + Q4/FY26 call; gap to 650.99, OR 645.26-651.79, now 658-659 on >1.5x volume. Under the 20d (659.1) and 50d (660.4) so trend=0 - needs the 660 break to confirm"
-   },
-   {
-    "symbol": "QCOM",
-    "theme": "AI, semis and hyperscalers",
-    "theme_watch": "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers",
-    "sleeve": "stock dip",
-    "setup": "news \u00b7 opening_range_break",
-    "playbook": "opening_range_break",
-    "price": 171.28,
-    "day_pct": -0.69,
-    "rsi2": 21.7,
-    "vs200": 1.18,
-    "atr_pct": 6.11,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "news",
-    "trigger": "REJECT (location): 0.28 ATR above the 200-day; no room if the 200d gives way"
-   },
-   {
-    "symbol": "AAPL",
-    "theme": "AI, semis and hyperscalers",
-    "theme_watch": "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers",
-    "sleeve": "stock dip",
-    "setup": "news \u00b7 catalyst_momentum",
-    "playbook": "catalyst_momentum",
-    "price": 354.74,
-    "day_pct": -0.43,
-    "rsi2": 50.5,
-    "vs200": 17.75,
-    "atr_pct": 2.71,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "news",
-    "trigger": "WATCH: only mega-cap at its 52-week high (Counterpoint 57% US share + Black Friday), but RSI2 84 and no pullback - no ORB trigger"
-   },
-   {
-    "symbol": "PYPL",
-    "theme": "Retail and e-commerce",
-    "theme_watch": "Black Friday week and holiday sales: guidance, traffic and promotions; 27 Nov is a half day",
-    "sleeve": "stock dip",
-    "setup": "news \u00b7 opening_range_break",
-    "playbook": "opening_range_break",
-    "price": 59.38,
-    "day_pct": 0.17,
-    "rsi2": 65.0,
-    "vs200": 18.74,
-    "atr_pct": 2.65,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "news",
-    "trigger": "TICKET (84, opening_range_break): Black Friday/Cyber Monday online-spend theme (Mastercard online +14.6%); OR 58.00-58.66, now 59.0 above a rising 20d (58.05)/50d (56.25). Theme-level catalyst (strength 1)"
-   },
-   {
-    "symbol": "EMR",
-    "theme": "",
-    "theme_watch": "",
-    "sleeve": "stock dip",
-    "setup": "stock dip \u00b7 pullback_bounce",
-    "playbook": "pullback_bounce",
-    "price": 162.69,
-    "day_pct": -2.22,
-    "rsi2": 6.4,
-    "vs200": 10.72,
-    "atr_pct": 3.6,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "armed",
-    "trigger": "RSI2 6.4 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
-   },
-   {
-    "symbol": "GM",
-    "theme": "Retail and e-commerce",
-    "theme_watch": "Black Friday week and holiday sales: guidance, traffic and promotions; 27 Nov is a half day",
-    "sleeve": "stock dip",
-    "setup": "stock dip \u00b7 pullback_bounce",
-    "playbook": "pullback_bounce",
-    "price": 84.95,
-    "day_pct": -1.22,
-    "rsi2": 7.3,
-    "vs200": 5.27,
-    "atr_pct": 3.32,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "armed",
-    "trigger": "RSI2 7.3 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
-   },
-   {
-    "symbol": "ITT",
-    "theme": "",
-    "theme_watch": "",
-    "sleeve": "stock dip",
-    "setup": "stock dip \u00b7 pullback_bounce",
-    "playbook": "pullback_bounce",
-    "price": 206.92,
-    "day_pct": -2.02,
-    "rsi2": 8.0,
-    "vs200": 3.46,
-    "atr_pct": 4.52,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "armed",
-    "trigger": "RSI2 8.0 < 10 inside the 200-day uptrend: the next plan run can buy a 20% slice if a slot is free"
-   },
-   {
-    "symbol": "MMM",
-    "theme": "",
-    "theme_watch": "",
-    "sleeve": "stock dip",
-    "setup": "stock dip \u00b7 pullback_bounce",
-    "playbook": "pullback_bounce",
-    "price": 183.55,
-    "day_pct": -0.06,
-    "rsi2": 11.0,
-    "vs200": 13.99,
-    "atr_pct": 3.04,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "near",
-    "trigger": "RSI2 11.0: needs < 10 to arm"
-   },
-   {
-    "symbol": "TMO",
-    "theme": "Healthcare and medical",
-    "theme_watch": "FDA decisions, trial read-outs, Medicare/policy headlines and managed-care guidance",
-    "sleeve": "stock dip",
-    "setup": "stock dip \u00b7 pullback_bounce",
-    "playbook": "pullback_bounce",
-    "price": 694.385,
-    "day_pct": -0.83,
-    "rsi2": 12.6,
-    "vs200": 25.04,
-    "atr_pct": 3.13,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "near",
-    "trigger": "RSI2 12.6: needs < 10 to arm"
-   },
-   {
-    "symbol": "LECO",
-    "theme": "",
-    "theme_watch": "",
-    "sleeve": "stock dip",
-    "setup": "stock dip \u00b7 pullback_bounce",
-    "playbook": "pullback_bounce",
-    "price": 279.24,
-    "day_pct": -1.28,
-    "rsi2": 12.9,
-    "vs200": 4.98,
-    "atr_pct": 3.13,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "near",
-    "trigger": "RSI2 12.9: needs < 10 to arm"
-   },
-   {
-    "symbol": "TXN",
-    "theme": "AI, semis and hyperscalers",
-    "theme_watch": "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers",
-    "sleeve": "stock dip",
-    "setup": "stock dip \u00b7 pullback_bounce",
-    "playbook": "pullback_bounce",
-    "price": 293.955,
-    "day_pct": -3.18,
-    "rsi2": 15.9,
-    "vs200": 11.85,
-    "atr_pct": 5.72,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "near",
-    "trigger": "RSI2 15.9: needs < 10 to arm"
-   },
-   {
-    "symbol": "LMT",
-    "theme": "",
-    "theme_watch": "",
-    "sleeve": "stock dip",
-    "setup": "stock dip \u00b7 pullback_bounce",
-    "playbook": "pullback_bounce",
-    "price": 589.33,
-    "day_pct": -1.13,
-    "rsi2": 16.3,
-    "vs200": 4.44,
-    "atr_pct": 3.5,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "near",
-    "trigger": "RSI2 16.3: needs < 10 to arm"
-   },
-   {
-    "symbol": "EWBC",
-    "theme": "",
-    "theme_watch": "",
-    "sleeve": "stock dip",
-    "setup": "stock dip \u00b7 pullback_bounce",
-    "playbook": "pullback_bounce",
-    "price": 130.26,
-    "day_pct": -0.72,
-    "rsi2": 18.1,
-    "vs200": 6.26,
-    "atr_pct": 2.35,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "near",
-    "trigger": "RSI2 18.1: needs < 10 to arm"
-   },
-   {
-    "symbol": "TECL",
-    "theme": "",
-    "theme_watch": "",
-    "sleeve": "leveraged (catalyst only)",
-    "setup": "leveraged (catalyst only) \u00b7 catalyst_momentum (2.5:1)",
-    "playbook": "catalyst_momentum (2.5:1)",
-    "price": 131.15,
-    "day_pct": -7.41,
-    "rsi2": 12.0,
-    "vs200": -23.98,
-    "atr_pct": 12.67,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "watch",
-    "trigger": "leveraged and single names: catalyst sleeve only"
-   },
-   {
-    "symbol": "TQQQ",
-    "theme": "",
-    "theme_watch": "",
-    "sleeve": "leveraged (catalyst only)",
-    "setup": "leveraged (catalyst only) \u00b7 catalyst_momentum (2.5:1)",
-    "playbook": "catalyst_momentum (2.5:1)",
-    "price": 54.25,
-    "day_pct": -5.95,
-    "rsi2": 12.5,
-    "vs200": -17.21,
-    "atr_pct": 9.07,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "watch",
-    "trigger": "leveraged and single names: catalyst sleeve only"
-   },
-   {
-    "symbol": "AMD",
-    "theme": "AI, semis and hyperscalers",
-    "theme_watch": "NVDA CEO transition (Jensen Huang resigned 12 Nov; Colette Kress interim CEO) and Q3 earnings 17 Nov after the close; read-through to AMD, AVGO, MU and the hyperscalers",
-    "sleeve": "stock dip",
-    "setup": "stock dip \u00b7 pullback_bounce",
-    "playbook": "pullback_bounce",
-    "price": 509.43,
-    "day_pct": -4.61,
-    "rsi2": 23.7,
-    "vs200": 20.01,
-    "atr_pct": 10.05,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "watch",
-    "trigger": "RSI2 23.7: no pullback signal"
-   },
-   {
-    "symbol": "ELV",
-    "theme": "Healthcare and medical",
-    "theme_watch": "FDA decisions, trial read-outs, Medicare/policy headlines and managed-care guidance",
-    "sleeve": "stock dip",
-    "setup": "stock dip \u00b7 pullback_bounce",
-    "playbook": "pullback_bounce",
-    "price": 444.6,
-    "day_pct": 3.47,
-    "rsi2": 97.0,
-    "vs200": 18.89,
-    "atr_pct": 3.11,
-    "last": "2026-11-16",
-    "held": false,
-    "event": "",
-    "status": "watch",
-    "trigger": "RSI2 97.0: no pullback signal"
-   },
    {
     "symbol": "ADBE",
     "theme": "",
@@ -658,6 +210,23 @@
     "trigger": "buy a 5-9 DTE put, strike within 2% of spot; underlying stop 512.76, target 472.54"
    },
    {
+    "symbol": "META",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "put watch",
+    "setup": "put \u00b7 failed_rally_put \u00b7 breakdown under the 200-day",
+    "playbook": "failed_rally_put",
+    "price": 609.89,
+    "day_pct": null,
+    "rsi2": 74.7,
+    "vs200": -2.77,
+    "atr_pct": null,
+    "last": null,
+    "held": false,
+    "status": "armed",
+    "trigger": "buy a 5-9 DTE put, strike within 2% of spot; underlying stop 638.13, target 539.28"
+   },
+   {
     "symbol": "CASY",
     "theme": "",
     "theme_watch": "",
@@ -690,10 +259,62 @@
     "held": false,
     "status": "armed",
     "trigger": "buy a 5-9 DTE put, strike within 2% of spot; underlying stop 72.7, target 64.48"
+   },
+   {
+    "symbol": "AAON",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "put watch",
+    "setup": "put \u00b7 failed_rally_put \u00b7 breakdown under the 200-day",
+    "playbook": "failed_rally_put",
+    "price": 79.21,
+    "day_pct": null,
+    "rsi2": 69.0,
+    "vs200": -17.74,
+    "atr_pct": null,
+    "last": null,
+    "held": false,
+    "status": "armed",
+    "trigger": "buy a 5-9 DTE put, strike within 2% of spot; underlying stop 86.82, target 60.16"
+   },
+   {
+    "symbol": "MCD",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "put watch",
+    "setup": "put \u00b7 failed_rally_put \u00b7 breakdown under the 200-day",
+    "playbook": "failed_rally_put",
+    "price": 276.17,
+    "day_pct": null,
+    "rsi2": 68.2,
+    "vs200": -0.91,
+    "atr_pct": null,
+    "last": null,
+    "held": false,
+    "status": "armed",
+    "trigger": "buy a 5-9 DTE put, strike within 2% of spot; underlying stop 283.87, target 256.91"
+   },
+   {
+    "symbol": "NEE",
+    "theme": "",
+    "theme_watch": "",
+    "sleeve": "put watch",
+    "setup": "put \u00b7 failed_rally_put \u00b7 breakdown under the 200-day",
+    "playbook": "failed_rally_put",
+    "price": 85.79,
+    "day_pct": null,
+    "rsi2": 65.6,
+    "vs200": -0.87,
+    "atr_pct": null,
+    "last": null,
+    "held": false,
+    "status": "armed",
+    "trigger": "buy a 5-9 DTE put, strike within 2% of spot; underlying stop 87.54, target 81.4"
    }
   ],
-  "shown": 32,
-  "total": 171
+  "error": "no bars in /data/workspace/ballast/data/bars",
+  "shown": 12,
+  "total": 12
  },
  "trades": [
   {
@@ -1459,8 +1080,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": null,
-   "unrealized": null
+   "mark": 133.0,
+   "unrealized": 170.0
   },
   {
    "symbol": "SPCX",
@@ -1473,8 +1094,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": null,
-   "unrealized": null
+   "mark": 133.0,
+   "unrealized": 1887.6
   },
   {
    "symbol": "TQQQ",
@@ -1487,8 +1108,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": null,
-   "unrealized": null
+   "mark": 48.85,
+   "unrealized": 55.5
   },
   {
    "symbol": "TQQQ",
@@ -1501,8 +1122,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": null,
-   "unrealized": null
+   "mark": 48.85,
+   "unrealized": 415.0
   },
   {
    "symbol": "TQQQ",
@@ -1515,8 +1136,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": null,
-   "unrealized": null
+   "mark": 48.85,
+   "unrealized": 388.5
   },
   {
    "symbol": "TQQQ",
@@ -1529,8 +1150,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": null,
-   "unrealized": null
+   "mark": 48.85,
+   "unrealized": 1669.5
   },
   {
    "symbol": "SNDK",
@@ -1543,8 +1164,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": 83.565,
-   "unrealized": 27.76
+   "mark": 85.95,
+   "unrealized": 51.61
   },
   {
    "symbol": "SNDK",
@@ -1557,8 +1178,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": 83.565,
-   "unrealized": 547.8
+   "mark": 85.95,
+   "unrealized": 834.0
   },
   {
    "symbol": "SNDK",
@@ -1571,8 +1192,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": 83.565,
-   "unrealized": 3719.1
+   "mark": 85.95,
+   "unrealized": 4267.65
   },
   {
    "symbol": "SOXL",
@@ -1585,8 +1206,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": 35.428,
-   "unrealized": 38.56
+   "mark": 36.8786,
+   "unrealized": 67.57
   },
   {
    "symbol": "SOXL",
@@ -1599,8 +1220,8 @@
    "entry_reason": "",
    "score": null,
    "playbook": null,
-   "mark": 35.428,
-   "unrealized": 3771.2
+   "mark": 36.8786,
+   "unrealized": 4351.44
   }
  ],
  "trade_stats": {
@@ -2048,12 +1669,38 @@
    "note": "12:15 ET guard (last scheduled guard before the 13:00 ET half-day close). Refreshed state/account.json (as_of 17:15:59Z / 12:15 ET) and state/snapshot.json (24 syms, quotes 12:15 ET) from moomoo SIM 5829963 market 100; account-check ok, link ok. Broker book changed again: NEW naked short SOXL -300 (was +400 long at 10:16, flat at 11:15), ANT -140 unchanged, SNDK -120 unchanged, TQQQ/SPCX flat. Cash 102,926.55, frozen 84,844.98, short MV -33,501.20, equity 154,270.33. guard: mode normal, drawdown -0.012% from peak, day P&L +3.221%; kill_tickets [], exit_tickets [], held_kills [], held_exits [], trail_moves [], attention {}. All three positions are shorts outside the config universe, so guard's core book is empty and no kill switch or stop can ticket them: owner action needed on SOXL -300 / ANT -140 / SNDK -120 before 13:00 ET. Equity caveat persists: total_asset still counts the 160% short collateral as an asset, so netted usable equity is ~$100.7k vs the $154.3k the engine sizes on. No orders placed by the Risk Officer."
   },
   {
+   "day": "2026-11-27",
+   "role": "orchestrator",
+   "ts": "2026-11-27T17:22:00Z",
+   "note": "Guard run 11:15 ET final (re-refreshed 12:13 ET because the owner kept hand-trading during the run). Final book: ANT -140, SNDK -120, SOXL -300 (all uncovered shorts, 21.6% of equity, no stops); TQQQ/SPCX flat. Cash 89,473.52, frozen 98,293.11, short MV -33,400.70, equity 154,365.93, drawdown 0.0% (new peak), day P&L +3.29%. guard: mode normal, kill_tickets [] exit_tickets [] held_kills [] held_exits [] attention {} -> nothing for the Executor, execution skipped. core_positions empty (all three are shorts outside the config universe), so no automatic stop is possible; approvals.json still dated 24 Nov so require_owner_approval would hold any exit anyway. Three further short orders were resting at 12:05 ET (ANT 140@92, SNDK 120@84.50, SPCX 100@132) plus a PLTR buy 80@171. Data gaps flagged: snapshot quotes 11:42 ET (marks use account prices), and no data/bars in this checkout (gitignored) so the 12:20 close chain must fetch/seed bars before check-data/plan. No orders placed by the desk."
+  },
+  {
+   "day": "2026-11-27",
+   "role": "risk-officer",
+   "kind": "guard",
+   "ts": "2026-11-27T17:20:55+00:00",
+   "note": "12:20 ET guard (11:15 schedule slot; last before 13:00 half-day close). Refreshed state/account.json (as_of 17:20:55Z) and state/snapshot.json (24 syms, quotes 0.6 min old) from moomoo SIM 5829963 market 100; account-check ok, link ok. Broker book at the read: ANT -280 (last 92.58, prev 82.79, buy_avg 87.925, qty_avbl -140), SOXL -300 (35.445), SNDK -120 (83.575); TQQQ/SPCX flat. Cash 94,864.63, frozen 105,782.39, short MV -46,586.40, equity 154,060.62, gross short 30.2% of equity. guard: mode normal, drawdown -0.15% (peak 154,288.37), day P&L +3.08% (day-start 149,456.85); kill_tickets [], exit_tickets [], held_kills [], held_exits [], trail_moves [], attention {}. attention is {} not ACTION REQUIRED because ideas scored >=70 today (AAPL 94, PYPL 84, COP 80, MU 74, DE 70). core_positions {}, catalyst_book {}, guided_book {} -> guard cannot SEE or TICKET any of the three: all are shorts outside the config universe (ANT/SNDK not in universe; SOXL leveraged, qty<0). No broker stops exist. Owner action required to cover before 13:00 ET. DISCREPANCY: the task brief quoted the 10:16 book (ANT -280 last 88.185 / TQQQ 150 / SPCX 60 / SOXL 400); live now is ANT -280 @92.58, SOXL -300, SNDK -120, TQQQ/SPCX flat. Also the claim that the prior Risk Officer session wrote nothing is inaccurate: notes at 17:04/17:16 and account.json at 17:13 were written; the owner kept hand-trading after them. I am the authoritative writer at this as_of. No orders placed by the Risk Officer."
+  },
+  {
+   "day": "2026-11-27",
+   "role": "orchestrator",
+   "ts": "2026-11-27T17:23:00Z",
+   "note": "Guard slot final (12:20 ET refresh, last before the 13:00 ET half-day close). Supersedes the 12:13/12:15 reads: account as_of 17:20:55Z, equity 154,060.62, cash 94,864.63, short MV -46,586.40; gross short ~30.2% of equity. Book is three naked shorts with no broker stops: ANT -280 (140 more filled @92; live 92.58, +11.8% today against it), SNDK -120 (live 83.575, +13.5%), SOXL -300 (live 35.445); TQQQ and SPCX now flat (owner sold). guard: mode normal, drawdown -0.15% from 154,288.37 peak, day P&L +3.08%; kill_tickets [] exit_tickets [] held_kills [] held_exits [] trail_moves [] attention {} -> Executor skipped, no orders. guard still cannot see/ticket any position (shorts outside the config universe), and approvals.json (24 Nov) would hold any desk exit anyway. Owner-directed cover needed before 13:00 ET. Close chain note: no data/bars in this checkout -> Strategist must fetch/seed bars before check-data/plan."
+  },
+  {
    "ts": "2026-11-27T17:24:04+00:00",
    "day": "2026-11-27",
    "role": "strategist",
    "thesis": "Half-day closing run (12:20 ET, market closes 13:00). The post-Thanksgiving bid held: SPY 727.01 (+1.44% vs 716.70) but it is still 0.55% / -0.21 ATR BELOW its 200-day (SMA200 731.00), so the rule sleeves take no new longs and the plan is empty. RSI(2) on SPY is 83 (extended), 20-day vol 32%. Nothing to add on a half day with the intraday window already closed at 12:10 ET and no dated catalyst before Mon 30 Nov. The book that matters is the owner's, not the desk's: three NAKED short positions (ANT -280, SNDK -120, SOXL -300) sit outside the config universe, so plan/guard cannot ticket them; they need owner cover/exits before 13:00 ET.",
    "invalidation": "Sleeves: any SPY close back above the 200-day (731.0) with breadth would re-arm the dip sleeves on the 30 Nov run. Book: a continued squeeze in ANT (last 92.47 vs 81.50 short avg, -2.5% on the SNDK leg too) keeps bleeding -$280 per $1 of ANT rise and -$120 per $1 SNDK with no stop. Data: the plan's only live dependency is the SPY 200-day gate, which is fresh; the 150 stale series below must be refreshed before any candidate scan.",
    "changes": "SANDBOX DATA LOSS: data/ and raw/ were absent at session start (gitignored); seed-bars restored 165 CSV series all ending 2026-11-16. Gap-filled to 2026-11-25 with quote_history_kline for the 14 risk_assets (SPY, QQQ, IWM, DIA, GLD, TLT, XLK, XLF, XLE, XLV, XLP, XLU, XLY, XLI) = 507 rows each; the 150 other series (143 stocks, 5 leveraged ETFs, SGOV) still end 2026-11-16 and were NOT evaluated (no 11-27 bar, so dip_sleeves skips them). Snapshot ingested 12:23 ET for 17 symbols (14 ETFs + SPY + ANT/SNDK/SOXL); account ingested 12:23 ET: cash 94,917.43, frozen 105,724.27, equity 154,093.62 (broker total_asset, INFLATED by the 160% short collateral: netted usable is ~79.6k off these numbers, ~100.7k at the 12:15 mark), positions ANT -280 / SNDK -120 / SOXL -300 (broker re-shorted ANT -140 -> -280 between 12:15 and 12:23; TQQQ/SPCX flat). Ideas: none written; `python -m ballast ideas` scored 0, tickets 0, flat_by 12:10 ET. Plan: weights {}, tickets [], missing_data 0, regime 'SPY below 200-day'."
+  },
+  {
+   "ts": "2026-11-27T17:25:34+00:00",
+   "day": "2026-11-27",
+   "role": "risk",
+   "verdict": "approved",
+   "why": "Half-day closing chain, 12:26 ET. `risk-check` on tickets.json [] + catalyst_tickets.json []: approved 0, rejected 0, mode normal (day +3.10%, drawdown -0.13% from peak 154,288.37). approved.json / rejected.json / held_orders.json now empty. Plan day 2026-11-27, equity 154,093.62 matches account to the cent, missing_data empty, weights {}, 0 positions: nothing to veto, nothing to shrink, no order. Caveats carried to the orchestrator, not acted on: (a) equity is broker total_asset inflated by the ~160% short collateral, so netted usable equity is materially below the $154.1k the engine sizes on (~$100.7k at the 12:15 mark); (b) three naked shorts outside the config universe (ANT -280, SNDK -120, SOXL -300) cannot be ticketed by plan/guard - owner cover needed before 13:00 ET; (c) data: only the 14 ETFs plus the 3 shorts were gap-filled to 2026-11-25, ~150 other series still end 2026-11-16 and were not scored, so the empty plan is partly a data limitation. Record note: this empty result replaced a stale opening-chain rejected.json (PYPL/COP/DE) that did not match state/journal/orders.jsonl (log: PYPL 642 + COP 275 rejected on the 30% catalyst gross cap, DE 57 held by the owner gate; the file said PYPL 641 held, COP rejected, DE vetoed). approved.json was [] in both cases and approvals.json is dated 2026-11-24, so no order could have been placed either way."
   }
  ],
  "agents": {
@@ -2062,20 +1709,20 @@
    "what": "do not reconcile the dashboard off stale account.json again: the 15:11 read is the source of truth, equity $107,442.66."
   },
   "strategist": {
-   "ts": "2026-11-27T17:24:04+00:00",
-   "what": "Half-day closing run (12:20 ET, market closes 13:00). The post-Thanksgiving bid held: SPY 727.01 (+1.44% vs 716.70) but it is still 0.55% / -0.21 ATR BELOW its 200-day (SMA200 731.00), so the rule sleeves take no new longs and the plan is empty. RSI(2) on SPY is 83 (extended), 20-day vol 32%. Nothing to add on a half day with the intraday window already closed at 12:10 ET and no dated catalyst before Mon 30 Nov. The book that matters is the owner's, not the desk's: three NAKED short positions (ANT -280, SNDK -120, SOXL -300) sit outside the config universe, so plan/guard cannot ticket them; they need owner cover/exits before 13:00 ET."
+   "ts": "2026-11-27T18:11:45+00:00",
+   "what": "snapshot ingested: 19 symbols"
   },
   "risk-officer": {
-   "ts": "2026-11-27T17:16:20+00:00",
-   "what": "12:15 ET guard (last scheduled guard before the 13:00 ET half-day close). Refreshed state/account.json (as_of 17:15:59Z / 12:15 ET) and state/snapshot.json (24 syms, quotes 12:15 ET) from moomoo SIM 5829963 market 100; account-check ok, link ok. Broker book changed again: NEW naked short SOXL -300 (was +400 long at 10:16, flat at 11:15), ANT -140 unchanged, SNDK -120 unchanged, TQQQ/SPCX flat. Cash 102,926.55, frozen 84,844.98, short MV -33,501.20, equity 154,270.33. guard: mode normal, drawdown -0.012% from peak, day P&L +3.221%; kill_tickets [], exit_tickets [], held_kills [], held_exits [], trail_moves [], attention {}. All three positions are shorts outside the config universe, so guard's core book is empty and no kill switch or stop can ticket them: owner action needed on SOXL -300 / ANT -140 / SNDK -120 before 13:00 ET. Equity caveat persists: total_asset still counts the 160% short collateral as an asset, so netted usable equity is ~$100.7k vs the $154.3k the engine sizes on. No orders placed by the Risk Officer."
+   "ts": "2026-11-27T17:20:55+00:00",
+   "what": "12:20 ET guard (11:15 schedule slot; last before 13:00 half-day close). Refreshed state/account.json (as_of 17:20:55Z) and state/snapshot.json (24 syms, quotes 0.6 min old) from moomoo SIM 5829963 market 100; account-check ok, link ok. Broker book at the read: ANT -280 (last 92.58, prev 82.79, buy_avg 87.925, qty_avbl -140), SOXL -300 (35.445), SNDK -120 (83.575); TQQQ/SPCX flat. Cash 94,864.63, frozen 105,782.39, short MV -46,586.40, equity 154,060.62, gross short 30.2% of equity. guard: mode normal, drawdown -0.15% (peak 154,288.37), day P&L +3.08% (day-start 149,456.85); kill_tickets [], exit_tickets [], held_kills [], held_exits [], trail_moves [], attention {}. attention is {} not ACTION REQUIRED because ideas scored >=70 today (AAPL 94, PYPL 84, COP 80, MU 74, DE 70). core_positions {}, catalyst_book {}, guided_book {} -> guard cannot SEE or TICKET any of the three: all are shorts outside the config universe (ANT/SNDK not in universe; SOXL leveraged, qty<0). No broker stops exist. Owner action required to cover before 13:00 ET. DISCREPANCY: the task brief quoted the 10:16 book (ANT -280 last 88.185 / TQQQ 150 / SPCX 60 / SOXL 400); live now is ANT -280 @92.58, SOXL -300, SNDK -120, TQQQ/SPCX flat. Also the claim that the prior Risk Officer session wrote nothing is inaccurate: notes at 17:04/17:16 and account.json at 17:13 were written; the owner kept hand-trading after them. I am the authoritative writer at this as_of. No orders placed by the Risk Officer."
   },
   "orchestrator": {
-   "ts": "2026-11-27T17:23:30+00:00",
+   "ts": "2026-11-27T18:12:35+00:00",
    "what": "equity"
   },
   "risk": {
-   "ts": "2026-11-27T15:07:17+00:00",
-   "what": "partial"
+   "ts": "2026-11-27T17:25:34+00:00",
+   "what": "approved"
   },
   "executor": {
    "ts": "2026-11-27T15:06:51+00:00",
@@ -2210,8 +1857,13 @@
   },
   {
    "day": "2026-11-27",
-   "equity": 154093.62,
-   "benchmark": 727.01
+   "equity": 153920.61,
+   "benchmark": 728.68
+  },
+  {
+   "day": "2026-11-27",
+   "equity": 153920.61,
+   "benchmark": 728.68
   }
  ],
  "limits": {
