@@ -1,57 +1,56 @@
 [
   {
-    "id": "2026-11-25-C-GILD-05e4fb",
-    "day": "2026-11-25",
+    "id": "2026-11-27-C-PYPL-632761",
+    "day": "2026-11-27",
     "sleeve": "catalyst",
     "action": "open",
-    "idea_id": "2026-11-25-GILD-initiation",
-    "symbol": "GILD",
-    "underlying": "GILD",
+    "idea_id": "2026-11-27-PYPL-orb",
+    "symbol": "PYPL",
+    "underlying": "PYPL",
     "instrument": "stock",
     "side": "BUY",
     "position_side": "long",
-    "qty": 210,
-    "limit": 176.4,
+    "qty": 641,
+    "limit": 59.0,
     "order_type": "LIMIT",
     "tif": "DAY",
     "session": "regular",
-    "horizon": "swing",
-    "stop": 171.96,
-    "target": 181.73,
-    "underlying_stop": 171.96,
-    "underlying_target": 181.73,
-    "money_at_risk": 932.4,
-    "score": 94,
-    "reason": "William Blair initiated Outperform with a $200.21 target on 24 Nov; GILD closed +4.5% at 178.29 that day (52-week high, 9.3M shares vs 6M average), Mizuho lifted its target to $182. Today it is a 1.1% pullback on light volume holding above the 20-day.",
-    "playbook": "catalyst_momentum",
+    "horizon": "intraday",
+    "stop": 58.0,
+    "target": 60.0,
+    "underlying_stop": 58.0,
+    "underlying_target": 60.0,
+    "money_at_risk": 641.0,
+    "score": 84,
+    "reason": "Black Friday / Cyber Monday online-spend theme: e-commerce is the growth engine of the holiday weekend (Mastercard SpendingPulse showed online +14.6% vs in-store +0.7% on Black Friday), making payment processors the direct volume beneficiary. PYPL is the cleanest ORB: first 15-min range 58.00-58.66, now 58.9-59.0 above the high, holding above a rising 20-day (58.05) and 50-day (56.25). Theme-level (strength 1) not a single-name headline.",
+    "playbook": "opening_range_break",
     "playbook_rules": {
       "sessions": [
-        "pre",
-        "regular",
-        "post"
+        "regular"
       ],
       "horizons": [
-        "intraday",
-        "swing"
+        "intraday"
       ],
       "min_reward_risk": 0.6,
-      "breakeven_at_r": 1.0,
-      "trail_atr": 1.5,
       "stop_atr": [
-        0.5,
-        1.5
+        0.3,
+        1.2
       ],
       "profit_lock_at_r": 0.75,
       "profit_lock_keep_r": 0.25
     },
-    "atr": 4.4408,
+    "atr": 1.7375,
     "sources": [
-      "https://news.futunn.com/post/1005507469",
-      "https://news.futunn.com/post/1005485046",
-      "https://news.futunn.com/post/1005366265"
+      "https://news.futunn.com/post/50674588"
     ],
-    "est_value": 37044.0,
+    "est_value": 37819.0,
+    "risk_officer": {
+      "decision": "approve, shrunk 642 -> 641",
+      "why": "Highest-scored ticket today (84, R:R 1.0, stop 0.58 ATR, entry 4.9 ATR above the 200-day so the D28 location gate passes). 642 shares = 25.04% of my independent equity read 151,493.89, i.e. above the owner's 25% single-position ceiling; 641 = 24.96% and risks $641 = 0.42% of equity (cap 0.79%). No order may be placed without an owner approval entry for PYPL dated 2026-11-27, so it is held, not approved.",
+      "weight_pct": 24.96,
+      "risk_pct": 0.423
+    },
     "status": "held",
-    "held": "no owner approval for today: the desk proposes, the owner approves"
+    "held": "no owner approval for today (state/approvals.json is dated 2026-11-24; execution.require_owner_approval is on). Owner can clear it by adding PYPL to state/approvals.json for 2026-11-27."
   }
 ]

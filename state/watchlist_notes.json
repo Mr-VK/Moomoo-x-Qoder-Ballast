@@ -1,35 +1,60 @@
 {
- "day": "2026-11-27",
- "notes": [
-  {
-   "symbol": "AAPL",
-   "why": "Counterpoint US share 57% + Black Friday promo; only mega-cap at its 52-week high; pre +0.9%, 6.8 ATR above the 200-day",
-   "playbook": "catalyst_momentum"
-  },
-  {
-   "symbol": "MU",
-   "why": "memory re-pricing (SNDK +10.7%, MU +6.0% pre) but 1.9 ATR BELOW the 200-day: D28 location gate rejects any long",
-   "playbook": "catalyst_momentum"
-  },
-  {
-   "symbol": "NVDA",
-   "why": "FT/Reuters: server shipments to Malaysia/Singapore/Thailand/Indonesia halted under new export rules, yet pre +2.4%: bearish catalyst not confirmed by price, and a 1-ATR short stop is 11% away - unreachable target in a half day",
-   "playbook": "catalyst_momentum"
-  },
-  {
-   "symbol": "DELL",
-   "why": "Q3 AI backlog record $132.3B, FY AI rev guide $78B, pre +4.2%; no daily bars in the repo and 297 vs a 594 52-week high (deep downtrend)",
-   "playbook": "catalyst_momentum"
-  },
-  {
-   "symbol": "SNDK",
-   "why": "+10.7% pre on the memory shortage; no daily bars and 73.6 vs 294 52-week high - below the 200-day, not tradeable long",
-   "playbook": "catalyst_momentum"
-  },
-  {
-   "symbol": "XLE",
-   "why": "WTI +1.66%, 1.3 ATR above the 200-day; scored 68 (below the 20-day, trend 0/20)",
-   "playbook": "catalyst_momentum"
-  }
- ]
+  "day": "2026-11-27",
+  "notes": [
+    {
+      "symbol": "DE",
+      "why": "TICKET (70, opening_range_break): Jefferies PT 560->610 (26 Nov) + Q4/FY26 call; gap to 650.99, OR 645.26-651.79, now 658-659 on >1.5x volume. Under the 20d (659.1) and 50d (660.4) so trend=0 - needs the 660 break to confirm",
+      "playbook": "opening_range_break"
+    },
+    {
+      "symbol": "PYPL",
+      "why": "TICKET (84, opening_range_break): Black Friday/Cyber Monday online-spend theme (Mastercard online +14.6%); OR 58.00-58.66, now 59.0 above a rising 20d (58.05)/50d (56.25). Theme-level catalyst (strength 1)",
+      "playbook": "opening_range_break"
+    },
+    {
+      "symbol": "COP",
+      "why": "TICKET (80, opening_range_break): Gulf supply risk - Houthi strike on Saudi Jizan refinery + 20-30M bbl Iraqi Basra delay + OPEC+ holds Q1-27 targets; WTI ~$86. OR 135.72-137.61, now 138. Wires call the bounce fragile: intraday only",
+      "playbook": "opening_range_break"
+    },
+    {
+      "symbol": "TSLA",
+      "why": "REJECT (location): +2.8% on EU TAD vote Dec 15 / EMAG deal news but entry only 0.46 ATR above the 200-day - D28 long gate needs 1.0",
+      "playbook": "opening_range_break"
+    },
+    {
+      "symbol": "QCOM",
+      "why": "REJECT (location): 0.28 ATR above the 200-day; no room if the 200d gives way",
+      "playbook": "opening_range_break"
+    },
+    {
+      "symbol": "AMZN",
+      "why": "REJECT (location): 0.33 ATR above the 200-day; also in the us_large_beta <=35% bucket",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "META",
+      "why": "REJECT (location): -0.13 ATR below the 200-day - long gate fails",
+      "playbook": "opening_range_break"
+    },
+    {
+      "symbol": "NVDA",
+      "why": "REJECT (short impossible / long gate): -3.9%, under the 200-day; a 0.3-1.2 ATR stop is ~4-11% wide in a half day and the export-rule headline is not confirmed by a fresh breakdown",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "MU",
+      "why": "REJECT (trend): memory re-pricing but 1.9 ATR BELOW the 200-day - D28 long gate fails; don't short a +6% squeeze",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "AVGO",
+      "why": "REJECT (trend): below the 200-day - long gate fails",
+      "playbook": "catalyst_momentum"
+    },
+    {
+      "symbol": "AAPL",
+      "why": "WATCH: only mega-cap at its 52-week high (Counterpoint 57% US share + Black Friday), but RSI2 84 and no pullback - no ORB trigger",
+      "playbook": "catalyst_momentum"
+    }
+  ]
 }

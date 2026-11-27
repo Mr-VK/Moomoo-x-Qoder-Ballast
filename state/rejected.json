@@ -1,111 +1,153 @@
 [
   {
-    "id": "2026-11-25-C-SYK-da1b0a",
-    "day": "2026-11-25",
+    "id": "2026-11-27-C-PYPL-632761",
+    "day": "2026-11-27",
     "sleeve": "catalyst",
     "action": "open",
-    "idea_id": "2026-11-25-SYK-pt-raise",
-    "symbol": "SYK",
-    "underlying": "SYK",
+    "idea_id": "2026-11-27-PYPL-orb",
+    "symbol": "PYPL",
+    "underlying": "PYPL",
     "instrument": "stock",
     "side": "BUY",
     "position_side": "long",
-    "qty": 109,
-    "limit": 332.23,
+    "qty": 641,
+    "limit": 59.0,
     "order_type": "LIMIT",
     "tif": "DAY",
     "session": "regular",
-    "horizon": "swing",
-    "stop": 322.0,
-    "target": 344.5,
-    "underlying_stop": 322.0,
-    "underlying_target": 344.5,
-    "money_at_risk": 1115.07,
-    "score": 88,
-    "reason": "Street targets stepped up (Leerink $340->$356, BTIG $304->$345, FactSet mean $342.96) and the stock broke to a four-week high today (+2.5% to 332.2) inside a 20/50-day uptrend. Analyst-driven, not a dated event, and today's volume is below the 20-day average.",
-    "playbook": "trend_continuation",
+    "horizon": "intraday",
+    "stop": 58.0,
+    "target": 60.0,
+    "underlying_stop": 58.0,
+    "underlying_target": 60.0,
+    "money_at_risk": 641.0,
+    "score": 84,
+    "reason": "Black Friday / Cyber Monday online-spend theme: e-commerce is the growth engine of the holiday weekend (Mastercard SpendingPulse showed online +14.6% vs in-store +0.7% on Black Friday), making payment processors the direct volume beneficiary. PYPL is the cleanest ORB: first 15-min range 58.00-58.66, now 58.9-59.0 above the high, holding above a rising 20-day (58.05) and 50-day (56.25). Theme-level (strength 1) not a single-name headline.",
+    "playbook": "opening_range_break",
     "playbook_rules": {
       "sessions": [
-        "pre",
         "regular"
       ],
       "horizons": [
-        "intraday",
-        "swing"
+        "intraday"
       ],
       "min_reward_risk": 0.6,
-      "breakeven_at_r": 1.0,
-      "trail_atr": 2.0,
       "stop_atr": [
-        0.5,
-        2.0
+        0.3,
+        1.2
       ],
       "profit_lock_at_r": 0.75,
       "profit_lock_keep_r": 0.25
     },
-    "atr": 10.2287,
+    "atr": 1.7375,
     "sources": [
-      "https://news.futunn.com/post/1005050617",
-      "https://news.futunn.com/post/1004911016",
-      "https://news.futunn.com/post/1005043738"
+      "https://news.futunn.com/post/50674588"
     ],
-    "est_value": 36213.07,
-    "rejected": "catalyst gross would exceed 30%"
+    "est_value": 37819.0,
+    "risk_officer": {
+      "decision": "approve, shrunk 642 -> 641",
+      "why": "Highest-scored ticket today (84, R:R 1.0, stop 0.58 ATR, entry 4.9 ATR above the 200-day so the D28 location gate passes). 642 shares = 25.04% of my independent equity read 151,493.89, i.e. above the owner's 25% single-position ceiling; 641 = 24.96% and risks $641 = 0.42% of equity (cap 0.79%). No order may be placed without an owner approval entry for PYPL dated 2026-11-27, so it is held, not approved.",
+      "weight_pct": 24.96,
+      "risk_pct": 0.423
+    },
+    "status": "held",
+    "held": "no owner approval for today (state/approvals.json is dated 2026-11-24; execution.require_owner_approval is on). Owner can clear it by adding PYPL to state/approvals.json for 2026-11-27."
   },
   {
-    "id": "2026-11-25-C-GILD-05e4fb",
-    "day": "2026-11-25",
+    "id": "2026-11-27-C-COP-8bda8e",
+    "day": "2026-11-27",
     "sleeve": "catalyst",
     "action": "open",
-    "idea_id": "2026-11-25-GILD-initiation",
-    "symbol": "GILD",
-    "underlying": "GILD",
+    "idea_id": "2026-11-27-COP-orb",
+    "symbol": "COP",
+    "underlying": "COP",
     "instrument": "stock",
     "side": "BUY",
     "position_side": "long",
-    "qty": 210,
-    "limit": 176.4,
+    "qty": 275,
+    "limit": 137.91,
     "order_type": "LIMIT",
     "tif": "DAY",
     "session": "regular",
-    "horizon": "swing",
-    "stop": 171.96,
-    "target": 181.73,
-    "underlying_stop": 171.96,
-    "underlying_target": 181.73,
-    "money_at_risk": 932.4,
-    "score": 94,
-    "reason": "William Blair initiated Outperform with a $200.21 target on 24 Nov; GILD closed +4.5% at 178.29 that day (52-week high, 9.3M shares vs 6M average), Mizuho lifted its target to $182. Today it is a 1.1% pullback on light volume holding above the 20-day.",
-    "playbook": "catalyst_momentum",
+    "horizon": "intraday",
+    "stop": 135.72,
+    "target": 140.1,
+    "underlying_stop": 135.72,
+    "underlying_target": 140.1,
+    "money_at_risk": 602.25,
+    "score": 80,
+    "reason": "Gulf supply risk into the weekend: Houthi strike on Saudi Jizan refinery plus 20-30M bbl of Iraqi Basra crude loading delayed into early December, and OPEC+ agreeing in principle to hold Q1-2027 output targets; WTI ~$86. COP gapped to 136.29, first 15-min range 135.72-137.61, now 138 above the high. Caveat: wires call the oil bounce fragile (de-escalation headline risk), so keep it intraday with the stop at the range low.",
+    "playbook": "opening_range_break",
     "playbook_rules": {
       "sessions": [
-        "pre",
-        "regular",
-        "post"
+        "regular"
       ],
       "horizons": [
-        "intraday",
-        "swing"
+        "intraday"
       ],
       "min_reward_risk": 0.6,
-      "breakeven_at_r": 1.0,
-      "trail_atr": 1.5,
       "stop_atr": [
-        0.5,
-        1.5
+        0.3,
+        1.2
       ],
       "profit_lock_at_r": 0.75,
       "profit_lock_keep_r": 0.25
     },
-    "atr": 4.4408,
+    "atr": 3.6565,
     "sources": [
-      "https://news.futunn.com/post/1005507469",
-      "https://news.futunn.com/post/1005485046",
-      "https://news.futunn.com/post/1005366265"
+      "http://news.fx678.com/C/20261127/202611271606169094.shtml",
+      "https://news.futunn.com/flash/1005804318",
+      "https://news.futunn.com/post/1005837372"
     ],
-    "est_value": 37044.0,
-    "status": "held",
-    "held": "no owner approval for today: the desk proposes, the owner approves",
-    "rejected": "no owner approval for today: the desk proposes, the owner approves"
+    "est_value": 37925.25,
+    "rejected": "catalyst gross cap: the 30%-of-equity catalyst sleeve is 45,448 USD and a 25% position already uses 25.0%, so a second full-size catalyst (25.0%) would take the sleeve to 50.0% > 30%. PYPL (score 84) takes the one slot COP (score 80) would otherwise have. Also 275 x 137.91 = 25.03% of equity, above the 25% ceiling on my read (274 would fit). Quality was fine; this is a capacity reject, not a defect."
+  },
+  {
+    "id": "2026-11-27-C-DE-f7248c",
+    "day": "2026-11-27",
+    "sleeve": "catalyst",
+    "action": "open",
+    "idea_id": "2026-11-27-DE-orb",
+    "symbol": "DE",
+    "underlying": "DE",
+    "instrument": "stock",
+    "side": "BUY",
+    "position_side": "long",
+    "qty": 57,
+    "limit": 659.0,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "session": "regular",
+    "horizon": "intraday",
+    "stop": 645.26,
+    "target": 672.8,
+    "underlying_stop": 645.26,
+    "underlying_target": 672.8,
+    "money_at_risk": 783.18,
+    "score": 70,
+    "reason": "Overnight follow-through on Deere: Jefferies raised its PT to $610 from $560 on 26 Nov after the Q4/FY26 call (FY sales +4% to $47.7B, FY27 net-income guide $4.5-5.25B). Gap up to 650.99, first 15-min range 645.26-651.79, now 658-659 above the range high with volume (>1.5x). Intraday 1R target ~672.8. NOTE: price is still under the 20-day (659.1) and 50-day (660.4), so the trend legs score 0 - a break of 660 is the confirmation the trade needs.",
+    "playbook": "opening_range_break",
+    "playbook_rules": {
+      "sessions": [
+        "regular"
+      ],
+      "horizons": [
+        "intraday"
+      ],
+      "min_reward_risk": 0.6,
+      "stop_atr": [
+        0.3,
+        1.2
+      ],
+      "profit_lock_at_r": 0.75,
+      "profit_lock_keep_r": 0.25
+    },
+    "atr": 25.0794,
+    "sources": [
+      "https://news.futunn.com/post/1005700616",
+      "https://news.futunn.com/post/1005675824"
+    ],
+    "est_value": 37563.0,
+    "rejected": "veto. (1) Same 30% catalyst gross cap as COP - the sleeve cannot hold a second 25% position alongside PYPL. (2) On merit it is the weakest of the three: score exactly at the 70 floor with trend 0/20, price below the 20-day (658.99) and 50-day (660.34) and 20-day below 50-day; the idea's own note says a break of 660 is the confirmation and the entry at 659.00 is below it. (3) Ranked third on score; the Strategist also flagged it as the first to drop."
   }
 ]
