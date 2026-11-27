@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "id": "2026-11-27-C-AAPL-5a2bdb",
+    "day": "2026-11-27",
+    "sleeve": "catalyst",
+    "action": "open",
+    "idea_id": "2026-11-27-AAPL-cm",
+    "symbol": "AAPL",
+    "underlying": "AAPL",
+    "instrument": "stock",
+    "side": "BUY",
+    "position_side": "long",
+    "qty": 106,
+    "limit": 358.8,
+    "order_type": "LIMIT",
+    "tif": "DAY",
+    "session": "pre",
+    "horizon": "intraday",
+    "stop": 350.7,
+    "target": 366.9,
+    "underlying_stop": 350.7,
+    "underlying_target": 366.9,
+    "money_at_risk": 858.6,
+    "score": 94,
+    "reason": "AAPL is the only mega-cap making new highs while the Nasdaq ran 8 down sessions: Counterpoint puts its US smartphone share at 57% (vs 50% a year ago, the only major vendor without a shipment decline) and the Black Friday promo (up to $300 gift card, runs to 30 Nov) is live. Pre-market +0.9% with the futures +1.7%/$NDX +2.4%; the tape confirms the relative-strength leadership, not a squeeze.",
+    "playbook": "catalyst_momentum",
+    "playbook_rules": {
+      "sessions": [
+        "pre",
+        "regular",
+        "post"
+      ],
+      "horizons": [
+        "intraday",
+        "swing"
+      ],
+      "min_reward_risk": 0.6,
+      "breakeven_at_r": 1.0,
+      "trail_atr": 1.5,
+      "stop_atr": [
+        0.5,
+        1.5
+      ],
+      "profit_lock_at_r": 0.75,
+      "profit_lock_keep_r": 0.25
+    },
+    "atr": 8.6794,
+    "sources": [
+      "https://news.futunn.com/post/1005856199",
+      "https://www.counterpointresearch.com/insights/"
+    ],
+    "est_value": 38032.8
+  }
+]
