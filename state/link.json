@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-27T15:00:42+00:00",
+  "ts": "2026-11-27T15:16:37+00:00",
   "ok": true,
-  "tool": "quote_market_snapshot",
+  "tool": "sim_trade_position_list",
   "error": "",
-  "note": "universe snapshot 164 syms, account 5829963 read OK",
+  "note": "guard refresh ok",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-27T15:00:42+00:00",
-  "account_as_of": "2026-11-27T15:00:35+00:00"
+  "last_ok": "2026-11-27T15:16:37+00:00",
+  "account_as_of": "2026-11-27T15:16:31+00:00"
 }
