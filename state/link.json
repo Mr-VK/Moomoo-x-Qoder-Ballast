@@ -1,10 +1,10 @@
 {
-  "ts": "2026-11-27T17:16:04+00:00",
+  "ts": "2026-11-27T17:23:53+00:00",
   "ok": true,
-  "tool": "sim_trade_cash_info",
+  "tool": "sim_trade_position_list",
   "error": "",
-  "note": "",
+  "note": "12:23 ET closing-chain refresh; SIM 5829963 market 100",
   "since": "2026-11-17T15:26:24+00:00",
-  "last_ok": "2026-11-27T17:16:04+00:00",
-  "account_as_of": "2026-11-27T17:15:59+00:00"
+  "last_ok": "2026-11-27T17:23:53+00:00",
+  "account_as_of": "2026-11-27T17:23:30+00:00"
 }
