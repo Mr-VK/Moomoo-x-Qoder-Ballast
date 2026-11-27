@@ -7,9 +7,9 @@
   "mr": {},
   "history": [],
   "last_check": {
-    "equity": 154288.37,
-    "drawdown": 0.0,
-    "day_pnl": 0.03233,
+    "equity": 154270.33,
+    "drawdown": -0.00012,
+    "day_pnl": 0.03221,
     "mode": "normal"
   },
   "last_ingest": "2026-11-23T22:52:42-05:00"
