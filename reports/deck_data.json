@@ -272,7 +272,6 @@
     "file": "deck/Ballast_Submission.pdf",
     "slides": 10,
     "order": "summary (1) - approach (2-6) - results (7-9) - run it (10)",
-    "editable_source": "deck/Ballast_Submission.pptx (kept locally, not shipped)",
-    "speaker_notes": "docs/DECK.md, transcribed per slide"
+    "editable_source": "deck/Ballast_Submission.pptx (local, not shipped)"
   }
 }

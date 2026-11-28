@@ -125,7 +125,7 @@ qoder/github/ status-mirror.yml: paper-only status feed to the public mirror (mo
 
 - `SUBMISSION.md` — the judge-facing map: deck slides to judging criteria, and every required item to a file.
 - `docs/RESULTS.md` — the audit behind the headline numbers, including the broker record we excluded.
-- `deck/Ballast_Submission.pdf` — the 10-slide submission deck, light theme. The timed speaker notes are transcribed per slide in `docs/DECK.md`.
+- `deck/Ballast_Submission.pdf` — the 10-slide submission deck, light theme, built page by page in Qoder.
 - `docs/PRD.md` — product requirements, personas, judging map, risks, timeline.
 - `docs/SPEC.md` — spec kit: requirements, data contracts, acceptance, reuse, change protocol.
 - `SKILLS.md` — shared memory, decisions, read order, agent rules.

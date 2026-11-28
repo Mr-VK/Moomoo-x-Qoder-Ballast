@@ -4,8 +4,8 @@
 **Trading window:** 17–27 Nov 2026 (8 sessions run, 26 Nov closed) · **Start balance:** $100,000
 **Figures read:** 27 Nov 2026 13:26 ET for the session close and 28 Nov 04:01 ET for the carry, straight from
 the broker (`sim_trade_cash_info` + `sim_trade_position_list` + `sim_trade_history_order_list`)
-**Deliverables:** [`deck/Ballast_Submission.pdf`](deck/Ballast_Submission.pdf) (10 slides, light theme, exported from the deck built in Qoder; the timed
-speaker notes are transcribed in [`docs/DECK.md`](docs/DECK.md)) + this runnable package
+**Deliverables:** [`deck/Ballast_Submission.pdf`](deck/Ballast_Submission.pdf) (10 slides, light theme, exported from the deck built page by page in Qoder)
++ this runnable package
 
 ---
 
@@ -72,7 +72,7 @@ Derivations and the order census: [`docs/RESULTS.md`](docs/RESULTS.md) · machin
 | Risk-adjusted return | 25% | 7 per-session broker marks, 9 the risk model and backtest evidence, 1 cover | `docs/RESULTS.md`, `reports/deck_data.json` |
 | Qoder & Cloud Agent usage | 30% | 1 cover, 5 dashboard, 3 screening funnel, 8 iteration arc, 4 which source could move an order, 10 the clone path | `qoder/desk.yaml`, `qoder/analyst.json`, `qoder/skills/`, `scripts/qoder_deploy.py`, `tests/test_qoder.py`, `docs/QODER_BUILD.md` |
 | Strategy & risk design | 30% | 2 playbooks and limits, 3 screening gates, 6 options call, 8 iteration arc, 9 risk method | `config/active.yaml`, `docs/SPEC.md`, `ballast/risk.py`, `docs/DECISIONS.md` |
-| Reusability & documentation | 15% | 10 run-it-in-minutes, 5 the published dashboard, speaker notes on every page | `QUICKSTART.md`, `SKILLS.md`, `docs/PORTING.md`, `seed/`, `tests/`, `docs/RESULTS.md` |
+| Reusability & documentation | 15% | 10 run-it-in-minutes, 5 the published dashboard | `QUICKSTART.md`, `SKILLS.md`, `docs/PORTING.md`, `seed/`, `tests/`, `docs/RESULTS.md` |
 
 Deck order is a story: summary (1) → approach (2–6) → results (7–9) → how others run it (10).
 
@@ -86,7 +86,7 @@ Deck order is a story: summary (1) → approach (2–6) → results (7–9) → 
 
 | Required | Where |
 |---|---|
-| Qoder-generated deck | `deck/Ballast_Submission.pdf` — 10 slides built page by page in Qoder with the Presentations plugin, including a native playbooks-and-limits table; the speaker notes, timed for a five-minute talk, are transcribed per slide in `docs/DECK.md` |
+| Qoder-generated deck | `deck/Ballast_Submission.pdf` — 10 slides built page by page in Qoder with the Presentations plugin, including a native playbooks-and-limits table |
 | Strategy explanation | slides 2, 3, 6 and 8 · `config/active.yaml` (`playbooks`, seven of them) · `docs/RESEARCH.md` |
 | Risk limits | slides 2 and 9 · `config/active.yaml` (`portfolio`, `risk`, `catalyst`) · `ballast/risk.py` |
 | Log of trading decisions | `docs/DECISIONS.md` (D1–D38, dated) · `state/journal/ideas.jsonl` · `state/journal/notes.jsonl` |
@@ -159,7 +159,7 @@ moomoo paper API has no STOP order type, so an automated exit is a limit order n
 ## 9. Package contents
 
 ```
-deck/Ballast_Submission.pdf    the 10-slide submission deck, in story order: summary (1) · approach — playbooks, screening, sources, dashboard, options call (2-6) · results — broker marks, iteration, risk model (7-9) · run it yourself (10) (light theme, editable, timed speaker notes)
+deck/Ballast_Submission.pdf    the 10-slide submission deck, in story order: summary (1) · approach — playbooks, screening, sources, dashboard, options call (2-6) · results — broker marks, iteration, risk model (7-9) · run it yourself (10) (light theme)
 docs/RESULTS.md                the audit document behind every number in the deck
 docs/DECISIONS.md              D1–D38, dated, with the owner's input recorded verbatim where it changed us
 docs/{PRD,SPEC,AGENTS,SOURCES,RESEARCH,PORTING,JUDGING,DECK}.md

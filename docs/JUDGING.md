@@ -49,7 +49,7 @@ the contest window closed 27 Nov, so every "Contest" row below is now backed by 
 |---|---|---|
 | Reference-ready templates | `qoder/desk.yaml` + deploy script; one config file (`config/active.yaml`) | Done |
 | Reusable skills and scripts | 5 skills; one CLI with JSON output; `scripts/backtest_local.sh`; `QUICKSTART.md` | Done |
-| Slides or report | `deck/Ballast_Submission.pdf` - 10 slides, generated in Qoder from the `docs/DECK.md` outline, speaker notes timed for a five-minute talk and transcribed in that same file | Done |
+| Slides or report | `deck/Ballast_Submission.pdf` - 10 slides, generated in Qoder from the `docs/DECK.md` outline | Done |
 | Runnable package | `pip install -r requirements.txt`; 122 tests (`python -m pytest -q`); `QUICKSTART.md`; `seed/` bars so it plans with no broker connection | Done |
 | Log of decisions, fills, results | `docs/DECISIONS.md`, `state/journal/*.jsonl`, daily reports | Done |
 | Demo of what worked and what did not | `docs/RESULTS.md` (both bases, the order census, the one loss-cap breach), `docs/DECK.md` slide map, daily desk notes in `reports/daily/`, vetoed and expired orders in `state/journal/` | Done |

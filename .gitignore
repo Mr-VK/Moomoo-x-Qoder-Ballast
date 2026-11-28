@@ -17,3 +17,4 @@ deck/archive/
 # the deck ships as a PDF; the editable pptx and its build assets stay local
 deck/Ballast_Submission.pptx
 deck/assets/
+deck/speaker_notes.md
