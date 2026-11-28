@@ -244,9 +244,9 @@ scored 70 by 14:00 ET.
 **Execution:** marketable LIMIT orders at last +/- 5 bps, sells before buys, one re-price, tag every
 order with the ticket id. Paper orders have no STOP; the hourly Risk Officer `guard` is the stop.
 
-**Backtest (compliant geometry, 10 years, 2,245 simulated 8-session contests):** 49% positive, median
+**Backtest (compliant geometry, 10 years, 2,245 step-1 simulated 8-session contests):** 49% positive, median
 0.0%, 1-in-20 good +2.9%, 1-in-20 bad -2.8%, drawdown kill in 12% of windows, CAGR 4.1%, max drawdown
--18.7%, Sharpe 0.45, average gross 42%. The same windows for SPY: 63% positive, 5th percentile -4.6%.
+-18.7%, Sharpe 0.45, average gross 42%. The same windows for SPY: 63% positive, 5th percentile -4.6%. Desk-vs-SPY claims use the 2,245-window basis above; the 502-window step-5 contest sample of the same run gives 45.8% positive and is used only for the desk's own distribution (`reports/backtest/gate_active.json`).
 The old 10 x 8% + 70% SGOV book scored higher (Sharpe 0.71) but breaks the owner's limits. The catalyst
 sleeve has no historical intraday backtest and is judged live by hit rate and average R. Survivorship
 bias is present in the stock list.
@@ -336,7 +336,7 @@ For any feature or behaviour change, add a short spec to this file or a new file
 5. **Acceptance:** the test or checklist that proves it.
 6. **Decision:** link the `docs/DECISIONS.md` entry.
 
-Then update the PRD if the user-facing requirement changed, and `HANDOFF.md` if another agent must act.
+Then update the PRD if the user-facing requirement changed, and append to `state/journal/notes.jsonl` if another agent must act.
 
 ## 13. Glossary
 

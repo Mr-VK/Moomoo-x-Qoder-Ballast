@@ -3,7 +3,7 @@
 > **Update 17 Nov:** rows that use a 70% SGOV ballast or 10 x 8% slices describe the 15 Nov profile, which
 > the owner has since ruled out (D21: 6 positions, 25% ceiling, 3 stock + 2 plain-ETF slots at 15%, idle
 > money in cash, R:R 2:1). The compliant re-test on the same bars is in `docs/PRD.md` §8: Sharpe 0.45,
-> 49% of 2,245 eight-session windows positive, p05 -2.85%, drawdown kill in 12.4%. The research method
+> 49% of 2,245 step-1 eight-session windows positive, p05 -2.85%, drawdown kill in 12.4%. Desk-vs-SPY claims in the deck and `SUBMISSION.md` use this 2,245-window basis; the 502-window step-5 contest sample of the same run gives 45.8% positive and p05 -2.6%: `reports/backtest/gate_active.json`. The research method
 > below still applies; the "chosen by the owner" label on the 10 x 8% row is corrected here: that sizing
 > was the desk's own choice, not an owner instruction.
 

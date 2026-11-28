@@ -9,9 +9,9 @@ live or crypto order tool.
 
 | Agent | Job | Model tier | Skills | moomoo tools (always_allow) | Can place orders? |
 |---|---|---|---|---|---|
-| **ballast-strategist** | Data refresh, news/sentiment/fundamentals research, catalyst ideas (`ballast ideas` scores 0-100, only 70+ becomes a ticket), closing `ballast plan`, thesis and invalidation | standard | desk, catalyst, moomoo | account reads + quotes; research (`news_search`, calendars, community search); fundamentals (profile, statements, valuation, analyst consensus, earnings, corporate actions); sentiment/positioning (capital flow, short interest, insider/institutional changes, tape); screens/themes; own watchlist read | No |
-| **ballast-risk-officer** | Independent `ballast risk-check` (approve, shrink or veto, never add); hourly `guard` (kill/exit tickets); refreshes account/snapshot read-only on a guard run | standard | desk, risk, moomoo | account reads + quotes | No |
-| **ballast-executor** | Places exactly the approved (or kill/exit) tickets as LIMIT orders, sells first, one re-price; records fills | standard | desk, moomoo | account reads + quotes, **`sim_trade_input_order`, `sim_trade_modify_order`, `sim_trade_cancel_order`** | **Yes, paper only** |
+| **ballast-strategist** | Data refresh, news/sentiment/fundamentals research, catalyst ideas (`ballast ideas` scores 0-100, only 70+ becomes an order), closing `ballast plan`, thesis and invalidation | standard | desk, catalyst, moomoo | account reads + quotes; research (`news_search`, calendars, community search); fundamentals (profile, statements, valuation, analyst consensus, earnings, corporate actions); sentiment/positioning (capital flow, short interest, insider/institutional changes, tape); screens/themes; own watchlist read | No |
+| **ballast-risk-officer** | Independent `ballast risk-check` (approve, shrink or veto, never add); hourly `guard` (kill/exit orders); refreshes account/snapshot read-only on a guard run | standard | desk, risk, moomoo | account reads + quotes | No |
+| **ballast-executor** | Places exactly what the gate approved — entries, kills, exits — as LIMIT orders, sells first, one re-price; records fills | standard | desk, moomoo | account reads + quotes, **`sim_trade_input_order`, `sim_trade_modify_order`, `sim_trade_cancel_order`** | **Yes, paper only** |
 | **ballast-orchestrator** | Runs the pre-market, opening, midday and closing chains and the hourly guard; delegates in a fixed order; runs `eod`, the dashboard and the final package | cheap | desk, report | none | No |
 
 All agents have every other known moomoo tool disabled. The live-account order tools (`trading_order_place`,
@@ -23,7 +23,7 @@ Why one orchestrator: Qoder's multi-agent mode lets a coordinator delegate to ch
 with each child keeping its own prompt, model, tools and permissions in a shared sandbox. That gives:
 - **One chain session instead of five.** Hand-offs are files on the same disk, and there is one setup instead
   of five (fewer credits). It is also a visible "orchestration" story for the judges.
-- **Kill switch without a backdoor.** The Risk Officer writes kill/exit tickets but holds no order permission;
+- **Kill switch without a backdoor.** The Risk Officer writes kill/exit orders but holds no order permission;
   the orchestrator hands them to the Executor, which is the only thread that can call `sim_trade_input_order`.
 - Depth is 1 (children can't spawn children), which is all we need.
 
@@ -38,7 +38,7 @@ matters (Strategist, Risk Officer, Executor). Fill the real ids from `GET /api/v
 | ballast-premarket | 08:45, every contest day | Orchestrator -> Strategist (data + research + catalysts) -> Risk Officer -> Executor |
 | ballast-open | 09:50, every contest day | same chain: opening-range breaks, news follow-through |
 | ballast-midday | 12:30 (not 27 Nov) | same chain |
-| ballast-guard | :15 every hour, 10:15-15:15 (17-20, 23-25 Nov) | Orchestrator -> Risk Officer (refresh + guard) -> Executor only if tickets |
+| ballast-guard | :15 every hour, 10:15-15:15 (17-20, 23-25 Nov) | Orchestrator -> Risk Officer (refresh + guard) -> Executor only if orders exist |
 | ballast-guard-hd | :15 every hour, 10:15-12:15 on 27 Nov | same |
 | ballast-close | 15:20 (17-20, 23-25 Nov) | Orchestrator -> Strategist (snapshot + dip plan + swing catalysts) -> Risk Officer -> Executor |
 | ballast-close-hd | 12:20 on 27 Nov (close 13:00) | same |

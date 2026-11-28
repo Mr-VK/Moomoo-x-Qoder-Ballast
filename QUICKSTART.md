@@ -108,14 +108,14 @@ python -m ballast account-check --require-contest
 ```bash
 python -m ballast session-info        # is today a session? when is the plan?
 python -m ballast status              # binding, risk state, latest plan
-python -m ballast plan                # target weights + tickets
+python -m ballast plan                # target weights + orders
 python -m ballast risk-check          # approve/shrink/veto
 python -m ballast guard               # intraday kills/stops/flat-by
 python -m ballast eod                 # daily report + status.json
 ```
 
-The CLI produces the tickets. The **Executor** places them through the moomoo MCP as paper LIMIT orders,
-tagging each with the ticket id, and then reconciles fills. The Qoder deployments run the same steps in
+The CLI produces the orders. The **Executor** places them through the moomoo MCP as paper LIMIT orders,
+tagging each with its order id, and then reconciles fills. The Qoder deployments run the same steps in
 the scheduled chain.
 
 To stop new risk immediately:
@@ -154,12 +154,12 @@ not copy old state files into it.
 | Every decision, idea, order, fill, risk event | `state/journal/*.jsonl` |
 | Backtest and gate output | `reports/backtest/` |
 | Why a choice was made | `docs/DECISIONS.md` |
-| What is being built now | `HANDOFF.md` |
+| What the desk decided, and when | `docs/DECISIONS.md` |
 
 ## 9. Safety rules
 
 - **Paper only.** Never enable live `trading_order_*` or crypto order tools.
-- **Only the Executor places orders.** The Risk Officer writes kill/exit tickets; the Orchestrator hands them
+- **Only the Executor places orders.** The Risk Officer writes kill/exit orders; the Orchestrator hands them
   to the Executor; every other agent is read-only.
 - **No margin, no penny stocks, no HFT.**
 - **No secrets in the repo.** The GitHub token stays in the password manager; `.env`, `data/` and `raw/`

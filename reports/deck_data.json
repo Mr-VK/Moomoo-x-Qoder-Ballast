@@ -1,178 +1,278 @@
 {
- "read_et": "2026-11-26T08:12:00-05:00 (Thu, market closed for Thanksgiving)",
- "source": "moomoo sim_trade_cash_info total_asset + sim_trade_position_list + sim_trade_history_order_list (128 orders, has_more:false)",
- "start": 100000.0,
- "broker_daily": {
-  "2026-11-17": 100000.0,
-  "2026-11-18": 99136.06,
-  "2026-11-19": 107910.25,
-  "2026-11-20": 111083.84,
-  "2026-11-23": 115212.86,
-  "2026-11-24": 148129.99,
-  "2026-11-25": 149456.852
- },
- "verified_daily": {
-  "2026-11-17": 100000.0,
-  "2026-11-18": 99136.06,
-  "2026-11-19": 107910.25,
-  "2026-11-20": 111083.84,
-  "2026-11-23": 115212.86,
-  "2026-11-24": 116071.3,
-  "2026-11-25": 117398.16
- },
- "broker_cum": 0.494569,
- "verified_cum": 0.173982,
- "spy_daily": {
-  "2026-11-17": 0.0,
-  "2026-11-18": -0.003058,
-  "2026-11-19": -0.022623,
-  "2026-11-20": -0.058203,
-  "2026-11-23": -0.013858,
-  "2026-11-24": -0.01865,
-  "2026-11-25": -0.02149
- },
- "spy_cum": -0.02149,
- "day_returns_verified": [
-  -0.00864,
-  0.08851,
-  0.02941,
-  0.03717,
-  0.00745,
-  0.01143
- ],
- "day_returns_broker": [
-  -0.00864,
-  0.08851,
-  0.02941,
-  0.03717,
-  0.28571,
-  0.00896
- ],
- "risk": {
-  "maxdd_closes": -0.00864,
-  "maxdd_intraday": -0.0123,
-  "calmar": 14.1,
-  "mean_session": 0.02755,
-  "session_vol": 0.03402,
-  "ir_per_session": 0.81,
-  "ir_window": 1.98,
-  "best_session": 0.08851,
-  "worst_session": -0.00864,
-  "positive_closes": 5,
-  "sessions": 6,
-  "alpha_vs_spy_pts": 19.5,
-  "green_after_day2": true
- },
- "broker_activity": {
-  "tickets": 128,
-  "filled": 85,
-  "cancelled_or_expired": 43,
-  "distinct_symbols": 19,
-  "symbols": [
-   "SPY",
-   "DIA",
-   "XLY",
-   "XLF",
-   "AMZN",
-   "DIS",
-   "DE",
-   "ACN",
-   "CRM",
-   "AMGN",
-   "NVDA",
-   "AMD",
-   "PLTR",
-   "SNDK",
-   "ANT",
-   "SPCX",
-   "TQQQ",
-   "SOXL",
-   "TSLA"
+  "read_et": "2026-11-28T04:01:00-05:00 (Sat; contest window closed 27 Nov, book still open — all three cover orders expired unfilled at 20:01 ET Fri)",
+  "source": "moomoo sim_trade_cash_info total_asset + sim_trade_position_list + sim_trade_history_order_list (158 orders 17-27 Nov, paged to has_more:false, recounted 28 Nov)",
+  "start": 100000.0,
+  "broker_daily": {
+    "2026-11-17": 100000.0,
+    "2026-11-18": 99136.06,
+    "2026-11-19": 107910.25,
+    "2026-11-20": 111083.84,
+    "2026-11-23": 115212.86,
+    "2026-11-24": 148129.99,
+    "2026-11-25": 149456.852,
+    "2026-11-27": 154350.673
+  },
+  "verified_daily": {
+    "2026-11-17": 100000.0,
+    "2026-11-18": 99136.06,
+    "2026-11-19": 107910.25,
+    "2026-11-20": 111083.84,
+    "2026-11-23": 115212.86,
+    "2026-11-24": 116071.3,
+    "2026-11-25": 117398.16,
+    "2026-11-27": 122291.98
+  },
+  "broker_cum": 0.543507,
+  "verified_cum": 0.22292,
+  "spy_daily": {
+    "2026-11-17": 0.0,
+    "2026-11-18": -0.003058,
+    "2026-11-19": -0.022623,
+    "2026-11-20": -0.058203,
+    "2026-11-23": -0.013858,
+    "2026-11-24": -0.01865,
+    "2026-11-25": -0.02149,
+    "2026-11-27": -0.005625
+  },
+  "spy_cum": -0.005625,
+  "day_returns_verified": [
+    -0.00864,
+    0.08851,
+    0.02941,
+    0.03717,
+    0.00745,
+    0.01143,
+    0.041686
   ],
-  "fills_by_session": {
-   "2026-11-17": 6,
-   "2026-11-18": 10,
-   "2026-11-19": 19,
-   "2026-11-20": 17,
-   "2026-11-23": 7,
-   "2026-11-24": 12,
-   "2026-11-25": 14
+  "day_returns_broker": [
+    -0.00864,
+    0.08851,
+    0.02941,
+    0.03717,
+    0.28571,
+    0.00896,
+    0.032744
+  ],
+  "risk": {
+    "maxdd_closes": -0.00864,
+    "maxdd_intraday": -0.0123,
+    "calmar": 18.1,
+    "mean_session": 0.02957,
+    "session_vol": 0.03151,
+    "ir_per_session": 0.94,
+    "ir_window": 2.48,
+    "best_session": 0.08851,
+    "worst_session": -0.00864,
+    "positive_closes": 6,
+    "sessions": 8,
+    "alpha_vs_spy_pts": 22.85,
+    "green_after_day2": true,
+    "session_returns": 7,
+    "basis": "all metrics on the fill-verified (de-phantomed) series; the chart on slide 7 uses broker marks",
+    "green_bars": 6,
+    "red_bars": 1,
+    "flat_bars": 1
   },
-  "long_and_short": true,
-  "options_placed": 0,
-  "options_blocked": "sim account returns max_sell_qty_round_lot=0 for covered legs; no multi-leg order field"
- },
- "open_at_close_25nov": {
-  "SOXL": {
-   "qty": 380,
-   "cost_rebased": 33.414,
-   "buy_avg": 30.932,
-   "close": 32.02,
-   "row_profit": -529.72
+  "broker_activity": {
+    "orders_placed": 158,
+    "filled": 107,
+    "cancelled_or_expired": 51,
+    "distinct_symbols": 19,
+    "symbols": [
+      "SPY",
+      "DIA",
+      "XLY",
+      "XLF",
+      "AMZN",
+      "DIS",
+      "DE",
+      "ACN",
+      "CRM",
+      "AMGN",
+      "NVDA",
+      "AMD",
+      "PLTR",
+      "SNDK",
+      "ANT",
+      "SPCX",
+      "TQQQ",
+      "SOXL",
+      "TSLA"
+    ],
+    "fills_by_session": {
+      "2026-11-17": 6,
+      "2026-11-18": 10,
+      "2026-11-19": 19,
+      "2026-11-20": 17,
+      "2026-11-23": 7,
+      "2026-11-24": 12,
+      "2026-11-25": 14,
+      "2026-11-26": 0,
+      "2026-11-27": 22
+    },
+    "long_and_short": true,
+    "options_placed": 0,
+    "options_blocked": "sim account returns max_sell_qty_round_lot=0 for covered legs; no multi-leg order field",
+    "kill_rate": 0.323,
+    "census_note": "census from sim_trade_history_order_list, paged to has_more:false, 17-27 Nov inclusive; the broker order list is the ledger, not the local journal"
   },
-  "TQQQ": {
-   "qty": 190,
-   "cost_rebased": 45.562,
-   "buy_avg": 43.797,
-   "close": 45.28,
-   "row_profit": -53.58
+  "open_at_close_25nov": {
+    "SOXL": {
+      "qty": 380,
+      "cost_rebased": 33.414,
+      "buy_avg": 30.932,
+      "close": 32.02,
+      "row_profit": -529.72
+    },
+    "TQQQ": {
+      "qty": 190,
+      "cost_rebased": 45.562,
+      "buy_avg": 43.797,
+      "close": 45.28,
+      "row_profit": -53.58
+    },
+    "ANT_short": {
+      "qty": -140,
+      "cost": 80.7,
+      "close": 82.79,
+      "row_profit": -292.6
+    },
+    "resting_orders": 0,
+    "spcx_short": "3322498 cancelled 14:56 ET, never filled",
+    "cash_balance": 121731.692,
+    "total_asset": 149456.852
   },
-  "ANT_short": {
-   "qty": -140,
-   "cost": 80.7,
-   "close": 82.79,
-   "row_profit": -292.6
+  "phantom_credit": {
+    "amount": 32058.69,
+    "basis": "100 SNDK priced 399.394 vs SNDK all-time high 294.2987",
+    "verdict": "no fill behind the mark: order 3319677 is status 5 with cum_qty 0, and the price sits above SNDK's all-time high; excluded from every earned-return figure in this deck",
+    "order_id": "3319677"
   },
-  "resting_orders": 0,
-  "spcx_short": "3322498 cancelled 14:56 ET, never filled",
-  "cash_balance": 121731.692,
-  "total_asset": 149456.852
- },
- "phantom_credit": {
-  "amount": 32058.69,
-  "basis": "100 SNDK priced 399.394 vs SNDK all-time high 294.2987",
-  "verdict": "engine error, excluded from every earned-return figure in this deck"
- },
- "cap": {
-  "owner_total_loss_cap": 2000,
-  "baseline_24nov_close": 148129.99,
-  "worst_intraday": -2275.3,
-  "worst_time": "2026-11-25T04:33:00-05:00 (overnight gap, pre-open)",
-  "recovered_same_day": 683.27,
-  "final": "+1,326.86 vs the 24 Nov baseline",
-  "breaches": 1,
-  "note": "paper account has no STOP order type; a limit above the tape is a profit target, not protection"
- },
- "backtest": {
-  "windows": 502,
-  "years": "2016-2026",
-  "mean_8session": 0.0012,
-  "median": 0.0,
-  "p05": -0.0256,
-  "p95": 0.0285,
-  "positive": 0.458,
-  "cagr": 0.0407,
-  "sharpe": 0.45,
-  "maxdd": -0.187,
-  "trips": 2209,
-  "hit": 0.614,
-  "avg_win": 0.0187,
-  "avg_loss": -0.0284,
-  "realized_rr": 0.66,
-  "designed_rr": 2.0,
-  "pf": 1.12,
-  "spy_mean_8session": 0.0049,
-  "spy_positive": 0.634,
-  "tail_ratio": "desk p05 DD is ~1/5 of SPY's"
- },
- "journal_subset_realized": {
-  "closed_trades_recorded": 15,
-  "wins": 13,
-  "losses": 2,
-  "total": 6525.03,
-  "profit_factor": 5.31,
-  "avg_win": 618.5,
-  "avg_loss": -757.76,
-  "caveat": "17-20 Nov fills were journaled without a per-trade P&L field, so this is a subset, not the full ledger"
- }
+  "cap": {
+    "owner_rule": "max drawdown 2% of the day's equity floor (owner, 26 Nov: 'the 2k was 2% of 100k as allowed risk'; floor = day-start equity / prior close)",
+    "day_floor_25nov": 148129.99,
+    "limit_2pct": 2962.6,
+    "worst_intraday": -4338.41,
+    "worst_time": "2026-11-25T11:12:00-05:00 (mid-session, post owner 09:46 adds)",
+    "worst_intraday_pct_of_floor": -0.029284,
+    "preopen_low": -2275.3,
+    "preopen_time": "2026-11-25T04:33:00-05:00 (−1.54% of floor — inside the 2% limit; first published as 'the breach', corrected)",
+    "back_inside_at": "2026-11-25T12:08:00-05:00 (−2,414.33)",
+    "recovered_same_day": 683.27,
+    "final": "+1,326.86 vs the 24 Nov baseline",
+    "breaches": 1,
+    "correction_note": "the deck first called −2,275 at 04:33 the breach, using a flat $2,000 limit; owner corrected the rule on 26 Nov (2% of the day floor = 2,962.60, so 04:33 was inside) and the journal shows the true worst was −4,338.41 at 11:12 ET — still one breach, now published with the right number",
+    "note": "paper account has no STOP order type; a limit above the tape is a profit target, not protection"
+  },
+  "backtest": {
+    "years": "2016-2026",
+    "mean_8session": 0.0012,
+    "median": 0.0,
+    "p05": -0.0256,
+    "p95": 0.0285,
+    "cagr": 0.0407,
+    "sharpe": 0.45,
+    "maxdd": -0.187,
+    "trips": 2209,
+    "hit": 0.614,
+    "avg_win": 0.0187,
+    "avg_loss": -0.0284,
+    "realized_rr": 0.66,
+    "designed_rr": 2.0,
+    "pf": 1.12,
+    "spy_mean_8session": 0.0049,
+    "tail_ratio": "the -6% drawdown kill fires in 12.4% of the desk's windows against 30.6% of SPY's (0.4x); 5th-percentile drawdown -3.6% vs -6.1% (SPY 1.7x deeper)",
+    "windows_step5_contest": 502,
+    "positive_step5_contest": 0.458,
+    "windows_step1": 2245,
+    "step1_desk_vs_spy": {
+      "desk_positive": 0.494,
+      "spy_positive": 0.634,
+      "desk_p05_return": -0.0285,
+      "spy_p05_return": -0.0456,
+      "desk_p05_maxdd": -0.03562,
+      "spy_p05_maxdd": -0.06069,
+      "desk_dd_kill_rate": 0.1238,
+      "spy_dd_kill_rate": 0.3056,
+      "note": "every desk-vs-SPY comparison on slide 9 and in docs/RESULTS.md uses this step-1 basis so both sides are like-for-like; source reports/backtest/gate_active.json"
+    },
+    "worst_day_desk": -0.03722,
+    "worst_day_spy": -0.10942,
+    "maxdd_spy": -0.33717
+  },
+  "journal_subset_realized": {
+    "closed_trades_recorded": 15,
+    "wins": 13,
+    "losses": 2,
+    "total": 6525.03,
+    "profit_factor": 5.31,
+    "avg_win": 618.5,
+    "avg_loss": -757.76,
+    "caveat": "17-20 Nov fills were journaled without a per-trade P&L field, so this is a subset, not the full ledger"
+  },
+  "broker_daily_note": "27 Nov broker value is the 13:26 ET post-close read of sim_trade_cash_info; the regular session ended 13:00 (half day). Sat 28 Nov 04:01 ET re-read: 153,901.021 (overnight drift against the three open shorts).",
+  "verified_daily_note": "verified = broker total_asset minus the 32,058.69 phantom SNDK credit, which is still embedded in cash on the 27 Nov close and the 28 Nov re-read; no broker record removes it.",
+  "final_book_2026_11_27": {
+    "SNDK_short": {
+      "qty": -240,
+      "cost": 83.0,
+      "mark_27nov_close": 85.36,
+      "row_profit": -566.4
+    },
+    "SPCX_short": {
+      "qty": -100,
+      "cost": 132.0,
+      "mark_27nov_close": 133.59,
+      "row_profit": -159.0
+    },
+    "ANT_short": {
+      "qty": -280,
+      "cost_true_blended": 87.925,
+      "cost_engine_rebased": 90.885,
+      "mark_27nov_close": 91.88,
+      "row_profit_engine": -278.6,
+      "row_profit_true": -1107.4
+    },
+    "resting_orders": 0,
+    "covers_expired_unfilled": [
+      {
+        "order_id": "3325270",
+        "ticket": "BUY 100 SPCX 131.00",
+        "placed_et": "2026-11-27T12:51:22-05:00",
+        "expired_et": "2026-11-27T20:01:00-05:00"
+      },
+      {
+        "order_id": "3325147",
+        "ticket": "BUY 280 ANT 80.00",
+        "expired_et": "2026-11-27T20:01:00-05:00"
+      },
+      {
+        "order_id": "3324965",
+        "ticket": "BUY 240 SNDK 79.50",
+        "expired_et": "2026-11-27T20:01:00-05:00"
+      }
+    ],
+    "read_28nov_et": {
+      "total_asset": 153901.021,
+      "cash": 118157.941,
+      "short_mv": -59571.8,
+      "long_mv": 0
+    }
+  },
+  "qoder_usage": {
+    "credits_used": 1808,
+    "agents": 4,
+    "shared_skills": 5,
+    "cloud_deployments": 14,
+    "scheduled": 9,
+    "tests_passed": 122,
+    "note": "credits figure is the owner's read from the Qoder usage page, as printed on deck slide 1"
+  },
+  "deck": {
+    "file": "deck/Ballast_Submission.pdf",
+    "slides": 10,
+    "order": "summary (1) - approach (2-6) - results (7-9) - run it (10)",
+    "editable_source": "deck/Ballast_Submission.pptx (kept locally, not shipped)",
+    "speaker_notes": "docs/DECK.md, transcribed per slide"
+  }
 }

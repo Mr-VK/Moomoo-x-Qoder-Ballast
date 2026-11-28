@@ -1,26 +1,27 @@
 # Ballast
 
 A risk-first, multi-agent **paper-trading desk** for the **Moomoo x Qoder AI Trading Agent Challenge**
-(Singapore, Nov 2026). A $100,000 moomoo paper account is run by **three Qoder Cloud Agents plus an
-orchestrator**: a Strategist (research and plan), an independent Risk Officer (risk and guard), an Executor
-(orders), and a Desk Orchestrator (chains, reporting). A read-only Analyst answers questions in Forward mode.
+(Singapore, Nov 2026). A $100,000 moomoo paper account is run by **four Qoder Cloud Agents**: a Strategist
+(research and plan), an independent Risk Officer (risk and guard), an Executor (orders) and a Desk Orchestrator
+(chains and reporting). A fifth, read-only Analyst answers questions in Forward mode.
 
 Paper only. No margin, no penny stocks, no HFT, no live order tools. Past and paper results do not
 predict live results. Not investment advice.
 
-## Contest result (17–27 Nov 2026, read from the broker on 26 Nov)
+## Contest result (17–27 Nov 2026, read from the broker on 27 Nov at 13:26 ET, re-read 28 Nov 04:01 ET)
 
-| Basis | Equity at the 25 Nov close | Window return |
+| Basis | Equity at the 27 Nov close | Window return |
 |---|---|---|
-| Fill-verified (what we claim) | $117,398.16 | **+17.40%** |
-| As the moomoo app reports it | $149,456.85 | +49.46% |
-| SPY, same dates | — | −2.15% |
+| As the moomoo app reports it (the deck's bars) | $154,350.67 | **+54.35%** |
+| Fill-verified (every figure in `docs/RESULTS.md`) | $122,291.98 | **+22.29%** |
+| SPY, same dates | — | −0.56% |
 
-Five of six sessions closed green, the worst close was **−0.86%**, the worst intraday drawdown
-**−1.23%** (Calmar 14.1×), across **19 symbols** in both directions with **128 tickets written and 43
-never executed**. The gap between the two headlines is one broker record we could not reproduce and
-therefore excluded — see [`docs/RESULTS.md`](docs/RESULTS.md) §4. Slides:
-[`deck/Ballast_Submission.pptx`](deck/Ballast_Submission.pptx). Judging map: [`SUBMISSION.md`](SUBMISSION.md).
+**8 sessions run, 6 closes green** (one red, the opening bar flat), worst close **−0.86%**, worst intraday
+drawdown **−1.23%** (Calmar 18.1×), across **19 symbols** in both directions with **158 orders written, 107
+filled and 51 never executed**. The gap between the two headlines is one broker mark with no fill behind it,
+disclosed and excluded from the verified series — see [`docs/RESULTS.md`](docs/RESULTS.md) §"The 32 points between the two headlines".
+Slides: [`deck/Ballast_Submission.pdf`](deck/Ballast_Submission.pdf). Judging map:
+[`SUBMISSION.md`](SUBMISSION.md). **Qoder: 4 agents, 5 skills, 14 cloud deployments, 122 tests, 1,808 credits.**
 
 ## Start here
 
@@ -32,7 +33,7 @@ therefore excluded — see [`docs/RESULTS.md`](docs/RESULTS.md) §4. Slides:
 | See the shared decisions and non-negotiables | `SKILLS.md` |
 | Understand the product and how it is judged | `docs/PRD.md` |
 | See the build contract, data shapes and acceptance tests | `docs/SPEC.md` |
-| See what is in flight and who is doing what | `HANDOFF.md` |
+| See how a day is run, step by step | `docs/RUNBOOK.md` |
 | See why a choice was made | `docs/DECISIONS.md` |
 | Map the repo to Qoder | `docs/PORTING.md` |
 | See the agent/tool matrix | `docs/AGENTS.md` |
@@ -59,7 +60,7 @@ therefore excluded — see [`docs/RESULTS.md`](docs/RESULTS.md) §4. Slides:
   override instead of the desk silently sitting out.
 - **Risk.** Soft at -2% (half risk, no new entries), daily kill at -3%, drawdown kill at -6%: kill mode
   sells every risk position and holds cash. 40 orders/day, 3% price band, no margin. The Risk Officer
-  can only shrink or veto; only the Executor places orders; the Risk Officer writes kill/exit tickets
+  can only shrink or veto; only the Executor places orders; the Risk Officer writes kill/exit orders
   and the Orchestrator hands them over.
 - **Audit.** Every idea, score, risk verdict, order, fill, risk event and daily report is in
   `state/journal/` and `reports/`.
@@ -99,7 +100,7 @@ python -m ballast session-info   # is today a session, when is the plan (ET)
 python -m ballast plan           # Strategist -> state/plan.json, state/tickets.json
 python -m ballast risk-check     # Risk Officer -> state/approved.json, state/rejected.json
 python -m ballast record-fills   # Executor <- state/fills.json
-python -m ballast guard          # Risk Officer -> kill/exit tickets
+python -m ballast guard          # Risk Officer -> kill/exit orders
 python -m ballast eod            # Orchestrator -> reports/daily, reports/status.json, dashboard
 python -m ballast dashboard      # rebuild reports/dashboard.html from status.json
 python -m ballast stop | resume  # owner's manual kill switch
@@ -124,11 +125,11 @@ qoder/github/ status-mirror.yml: paper-only status feed to the public mirror (mo
 
 - `SUBMISSION.md` — the judge-facing map: deck slides to judging criteria, and every required item to a file.
 - `docs/RESULTS.md` — the audit behind the headline numbers, including the broker record we excluded.
-- `deck/Ballast_Submission.pptx` — the 10-slide submission deck, light theme, with timed speaker notes.
+- `deck/Ballast_Submission.pdf` — the 10-slide submission deck, light theme. The timed speaker notes are transcribed per slide in `docs/DECK.md`.
 - `docs/PRD.md` — product requirements, personas, judging map, risks, timeline.
 - `docs/SPEC.md` — spec kit: requirements, data contracts, acceptance, reuse, change protocol.
 - `SKILLS.md` — shared memory, decisions, read order, agent rules.
-- `HANDOFF.md` — owner input log, current state, cutover and daily runbooks.
+- `docs/RUNBOOK.md` — the daily chain, who runs what, and the operating exceptions.
 - `QUICKSTART.md` — layman path from clone to paper trading.
 - `docs/AGENTS.md` — agent roster, tools, schedule.
 - `docs/SOURCES.md` — news, sentiment, fundamentals, backtest/simulation sources and the copy-trading decision.

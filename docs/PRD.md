@@ -8,7 +8,7 @@
 | Status | Build baseline; 4-agent desk (3 workers + orchestrator); contest account pending |
 | Owner | Karthik |
 | Repo | `Mr-VK/Ballast` |
-| Related | `SKILLS.md` (decisions), `docs/SPEC.md` (build contract), `HANDOFF.md` (coordination), `docs/DECISIONS.md` (history) |
+| Related | `SKILLS.md` (decisions), `docs/SPEC.md` (build contract), `docs/RUNBOOK.md` (operations), `docs/DECISIONS.md` (history) |
 
 This PRD is the product contract. It is updated when a decision changes scope, requirements, success
 measures or a user-facing behaviour. The implementation details live in `docs/SPEC.md`; the live limits
@@ -168,7 +168,8 @@ no margin. The Risk Officer can only shrink or veto.
 **Execution.** Marketable LIMIT orders at last +/- 5 bps, sells before buys, one re-price, every order
 tagged with the ticket id. Paper orders have no STOP; the hourly Risk Officer `guard` is the stop.
 
-**Backtest (compliant geometry, 10 years, 2,245 simulated 8-session contests)**
+**Backtest (compliant geometry, 10 years, 2,245 step-1 simulated 8-session contests)**
+Desk-vs-SPY claims use this same 2,245-window basis. The 502-window step-5 contest sample of the same run gives 45.8% positive and p05 -2.6%; it is used only for the desk's own return distribution. Full JSON: `reports/backtest/gate_active.json`.
 
 | Metric | Result |
 |---|---|
@@ -299,7 +300,8 @@ owner is responsible for complying with the contest rules and with moomoo's term
 
 - `SKILLS.md`: shared memory and decisions.
 - `docs/SPEC.md`: build contract, interfaces, acceptance.
-- `HANDOFF.md`: current work, owner inbox, runbooks.
+- `docs/RUNBOOK.md`: the operating calendar and the exceptions log.
+- `state/journal/notes.jsonl`: the chronological owner inbox — every instruction and desk note, timestamped.
 - `docs/DECISIONS.md`: dated decision history.
 - `QUICKSTART.md`: layman path from clone to paper trading.
 - `docs/AGENTS.md`: agent roster, tools, schedule.

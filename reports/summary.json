@@ -1,27 +1,47 @@
 {
-  "as_of": "2026-11-26",
-  "equity": 149456.85,
-  "return": 0.49456849999999997,
+  "as_of": "2026-11-27",
+  "note": "contest close. two bases published side by side; risk metrics below are on the fill-verified series (see docs/RESULTS.md). annualised figures are omitted on purpose - eight sessions is not an annualisable sample.",
+  "equity": 154350.673,
+  "return": 0.54351,
+  "equity_verified": 122291.98,
+  "return_verified": 0.22292,
+  "carry_28nov": {
+    "equity": 153901.02,
+    "return": 0.53901,
+    "as_of": "2026-11-28T04:01:00-05:00",
+    "resting_orders": 0
+  },
+  "benchmark_spy_return": -0.00562,
+  "start_equity": 100000.0,
   "metrics": {
-    "days": 7,
-    "total_return": 0.49457,
-    "cagr": 1916767.61107,
-    "ann_vol": 1.63988,
-    "sharpe": 9.683,
-    "sharpe_excess": null,
-    "sortino": null,
+    "sessions": 8,
+    "trading_days": 7,
+    "total_return": 0.22292,
     "max_drawdown": -0.00864,
-    "calmar": 221863510.322,
-    "pct_days_up": 0.857,
+    "max_drawdown_intraday": -0.0123,
+    "calmar": 18.1,
     "worst_day": -0.00864,
-    "best_day": 0.28571
+    "best_day": 0.08851,
+    "mean_session": 0.02957,
+    "session_vol": 0.03151,
+    "information_ratio_window": 2.48,
+    "pct_days_up": 0.857,
+    "positive_closes": 6
+  },
+  "positions_at_close": {
+    "SNDK": -240,
+    "SPCX": -100,
+    "ANT": -280
+  },
+  "longs_at_close": "flat",
+  "orders": {
+    "placed": 158,
+    "filled": 107,
+    "cancelled_or_expired": 51,
+    "distinct_symbols": 19,
+    "options_placed": 0,
+    "source": "sim_trade_history_order_list, paged to has_more:false"
   },
   "mode": "normal",
-  "gross_risk": 0.0614,
-  "positions": {
-    "SOXL": 380,
-    "TQQQ": 190,
-    "ANT": -140
-  },
-  "days": 21
+  "days": 8
 }

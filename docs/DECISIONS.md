@@ -38,7 +38,9 @@ trades, long and short, options single-leg, enter only at a risk/reward score of
   bigger slices too often (engine v0-v4 in RESEARCH step 4). SGOV kept, 30% cash kept for catalyst trades.
 - **Gate result logged, two criteria failed:** CAGR 6.0%, Sharpe 0.59, max drawdown -18.5%, 66% of contests
   positive, median +0.13%, bad case -3.06%, bad-case drawdown -3.9%. Fails Sharpe > 1 and bad-case drawdown better
-  than -1.5%; accepted as the cost of the owner's higher-return choice.
+  than -1.5%; accepted as the cost of the owner's higher-return choice. (The gate re-run on the final config,
+  `reports/backtest/gate_active.json`, fails three of five: Sharpe 0.45, 45.8% of contests positive, p05 contest
+  drawdown -3.26%. It is filed as `"pass": false` and is still the desk's own record.)
 - **Catalyst sleeve added** (`ballast/catalyst.py`, skill `ballast-catalyst`): the Strategist finds news, theme and
   opening-range ideas (the owner's intraday study: only TSLA was positive), `ballast ideas` scores them 0-100 on
   reward:risk, trend, catalyst, liquidity and stop sanity, and only 70+ trades. 0.5% of equity at risk per trade,

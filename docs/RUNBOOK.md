@@ -32,11 +32,11 @@ Special days:
 ## After the window
 | When | What |
 |---|---|
-| Sat 28 - Sun 29 Nov | Orchestrator final summary; deck generated in Qoder from `docs/DECK.md` + `reports/summary.json`; record the demo |
+| Sat 28 Nov | Final summary, deck and every judge-facing document reconciled against the broker read — done, 28 Nov. Remaining: the owner's review and the submit itself |
 | Mon 30 Nov, before 23:59 SGT | Submit via the Alibaba Cloud survey link: deck, `ballast-submission.zip`, decision logs, demo |
 | Tue 8 Dec | Finals presentation if shortlisted |
 
-## Incidents
+## Operating exceptions
 | Problem | Action |
 |---|---|
 | A stage did not run / file stale | Downstream agents skip by design. Re-run the stage by hand (Qoder: run the deployment manually) before 15:50 ET |
