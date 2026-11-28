@@ -5,6 +5,10 @@ _Last updated: 17 Nov 2026, morning SGT. Owner: Karthik. Read `SKILLS.md` first.
 This is the single coordination ledger for every Ballast agent and human thread. Owner messages are
 logged in §1; current work is in §2; decisions waiting on the owner are in §3; the contest-account
 cutover and daily runbooks are in §5-§6. If you are an agent, append a note in §7 when you finish.
+Read this file and `docs/DECISIONS.md` before changing the desk. At the end of a session, log decisions
+in `docs/DECISIONS.md` (newest first; add a new entry, do not edit history), update this file, run
+`python -m pytest -q`, then commit and push. Re-test any strategy change with `python -m ballast gate`
+and log the result. Never commit secrets, `.env`, or downloaded market data (`data/`).
 
 ## 1. Owner input log (newest first)
 
