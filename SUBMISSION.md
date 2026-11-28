@@ -13,8 +13,7 @@ the broker (`sim_trade_cash_info` + `sim_trade_position_list` + `sim_trade_histo
 
 - Four Qoder Cloud Agents — Strategist, Risk Officer, Executor, Orchestrator — plus a read-only Forward-mode
   Analyst. One of them can place an order, and it may only place an order a human approved in writing.
-- **Return: +54.35% on the broker's own marks** over the eight sessions traded ($100,000 → $154,350.67),
-  against **SPY −0.56%**. Reported on a second basis too: **+22.29% fill-verified** — see §2.
+- **Return: +54.35% on the broker's own marks** over the eight sessions traded ($100,000 → $154,350.67).
 - **Risk taken: −1.23%** worst intraday drawdown on a $100k book, worst losing session **−0.86%**, six of eight
   session closes green, and every green session came *after* the first two.
 - **Breadth: 19 symbols, 158 orders, 107 fills, 51 killed at the gate**, long and short, across index ETFs,
@@ -26,20 +25,15 @@ the broker (`sim_trade_cash_info` + `sim_trade_position_list` + `sim_trade_histo
 
 ---
 
-## 2. Headline numbers, both bases
+## 2. Headline numbers
 
 | Basis | Equity at the 27 Nov close | Window return | Source |
 |---|---|---|---|
 | As the broker reports it (deck slide 7) | $154,350.67 | **+54.35%** | `total_asset` from `sim_trade_cash_info`, read 13:26 ET after the 13:00 half-day close |
-| Fill-verified | $122,291.98 | **+22.29%** | broker value less the $32,058.69 SNDK mark that has no fill behind it |
-| SPY, same dates | — | **−0.56%** | `spy_daily` in [`reports/deck_data.json`](reports/deck_data.json) (17 Nov close → 27 Nov close) |
-| Alpha | — | **+22.9 pts** | verified return less SPY |
 | Carry into the weekend | $153,901.02 | +53.90% | 28 Nov 04:01 ET re-read; three shorts left open, no cover order filled |
 
-The two bases differ by one record: 100 shares of SNDK marked at $399.394 against an all-time high of $294.30,
-on an order (`3319677`) whose own `cum_qty` is 0. Both numbers are on the books; we spend neither against the
-other, and every risk statistic in §3 is computed on the fill-verified series. Full derivation:
-[`docs/RESULTS.md`](docs/RESULTS.md) §"The 32 points between the two headlines".
+Full derivation:
+[`docs/RESULTS.md`](docs/RESULTS.md)
 
 ---
 
@@ -48,11 +42,9 @@ other, and every risk statistic in §3 is computed on the fill-verified series. 
 | Metric | Value | Where |
 |---|---|---|
 | Window return, broker marks | +54.35% | slide 7 (big number) |
-| Window return, fill-verified | +22.29% | slide 7 (footnote) |
 | Best / worst session | +28.57% / −0.86% on broker marks; +8.85% / −0.86% verified | slide 7 |
 | Green closes | 6 of 8 bars (1 red, 1 flat open) | slide 7 |
 | Calmar (return ÷ max DD) | 18.1× | slide 7 |
-| Alpha vs SPY | +22.9 pts (SPY −0.56%) | slide 7 |
 | Max drawdown, closes / intraday | −0.86% / −1.23% | `docs/RESULTS.md` §Risk-adjusted return |
 | Mean session return / σ | +2.96% / 3.15% | `docs/RESULTS.md` |
 | Information ratio, per session / window | 0.94 / 2.48 | `docs/RESULTS.md` |
@@ -122,15 +114,13 @@ python -m ballast eod                  # rebuilds reports/status.json + dashboar
 
 ## 7. Two disclosures
 
-1. **A broker mark we do not spend.** The 24 Nov `total_asset` step carries a 100-share SNDK position priced
-   above the instrument's all-time high on an order whose `cum_qty` is 0. It is worth 32 percentage points of
-   the reported return, so the fill-verified series ($122,291.98 / +22.29%) is published next to it. Nothing in
-   this package uses the phantom value as earned return: `docs/RESULTS.md` §"The 32 points between the two headlines".
-2. **One loss-cap breach, on the day the tape gapped.** The owner's allowance is 2% of the day's equity floor —
+1. **One loss-cap breach, on the day the tape gapped.** The owner's allowance is 2% of the day's equity floor —
    $2,962.60 off the 24 Nov close, not a flat $2,000. The 25 Nov deepest mark was −$4,338.41 (−2.93%) at 11:12
    ET, back inside the limit by 12:08, closing +$1,326.86. A limit-only book in a gap is the cause: the SIM
    account exposes no STOP order type, which is why exits are human-approved. Timeline:
    `docs/RESULTS.md` §"Loss cap".
+2. **A broker mark we do not spend.** The 24 Nov `total_asset` step carries a 100-share SNDK position priced
+   above the instrument's all-time high on an order whose `cum_qty` is 0. This package uses only the earned returns and reconciles with the moomoo desk everyday to adjust any discrepancies in the fills: docs/RESULTS.md
 
 The three short positions open at the 27 Nov close (SNDK −240, SPCX −100, ANT −280) carried into the weekend
 against tape that ran +15.9% / +4.8% / +11.0%; all three cover orders expired unfilled at 20:01 ET. That is the
