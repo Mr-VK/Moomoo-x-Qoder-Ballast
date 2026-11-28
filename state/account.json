@@ -5,22 +5,22 @@
   "title": "Moomoo x Qoder AI Paper Trading Agent Challenge",
   "contest": true,
   "source": "moomoo MCP",
-  "as_of": "2026-11-26T13:45:17+00:00",
-  "cash": 121731.69,
-  "frozen_cash": 18544.96,
+  "as_of": "2026-11-28T09:01:10+00:00",
+  "cash": 118157.94,
+  "frozen_cash": 95314.88,
   "positions": {
-    "SOXL": 380,
-    "TQQQ": 190,
-    "ANT": -140
+    "ANT": -280,
+    "SNDK": -240,
+    "SPCX": -100
   },
   "prices": {
-    "SOXL": 32.02,
-    "TQQQ": 45.28,
-    "ANT": 82.79
+    "ANT": 91.88,
+    "SNDK": 85.36,
+    "SPCX": 133.59
   },
-  "long_mv": 20770.8,
-  "short_mv": -11590.6,
-  "cash_available": 121731.69,
-  "equity": 149456.85,
+  "long_mv": 0,
+  "short_mv": -59571.8,
+  "cash_available": 118157.94,
+  "equity": 153901.02,
   "start_equity": 100000.0
 }

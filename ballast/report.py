@@ -201,6 +201,9 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
     prev = [r for r in eq_rows if r.get("day") < today]
     day_start = float(prev[-1]["equity"]) if prev else start
     state = store.read("state.json", {}) or {}
+    # state.json is written by the steps that run in the cloud, so the local peak can lag a broker read.
+    peak = max([float(state.get("peak_equity") or 0), float(eq)] + [float(r["equity"]) for r in eq_rows
+                                                                    if r.get("equity")])
     book = store.read("catalyst_book.json", {}) or {}
     gbook = store.read("guided.json", {}) or {}
     obook = store.read("owner_book.json", {}) or {}
@@ -331,9 +334,10 @@ def write_status(cfg: Cfg, live_mod=None) -> Path | None:
         "equity": round(eq, 2), "cash": round(acct["cash"], 2),
         "frozen_cash": round(float(acct.get("frozen_cash") or 0), 2) or None, "start_equity": start,
         "contest_return": round(eq / start - 1, 5), "day_pnl": round(eq / day_start - 1, 5),
-        "day_pnl_usd": round(eq - day_start, 2), "desk_marks_equity": desk_marks,
-        "mode": state.get("mode_today", "normal"), "peak_equity": state.get("peak_equity"),
-        "drawdown": round(eq / float(state.get("peak_equity") or eq) - 1, 5),
+        "day_pnl_usd": round(eq - day_start, 2), "day_base": round(day_start, 2),
+        "desk_marks_equity": desk_marks,
+        "mode": state.get("mode_today", "normal"), "peak_equity": round(peak, 2),
+        "drawdown": round(eq / peak - 1, 5),
         "stop_file": store.stop_requested(), "positions": positions,
         "link": store.read("link.json", {}) or None,
         "positions_summary": {"count": len(positions), "value": round(pv, 2),
