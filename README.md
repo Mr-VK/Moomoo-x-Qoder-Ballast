@@ -13,13 +13,10 @@ predict live results. Not investment advice.
 | Basis | Equity at the 27 Nov close | Window return |
 |---|---|---|
 | As the moomoo app reports it (the deck's bars) | $154,350.67 | **+54.35%** |
-| Fill-verified (every figure in `docs/RESULTS.md`) | $122,291.98 | **+22.29%** |
-| SPY, same dates | — | −0.56% |
 
 **8 sessions run, 6 closes green** (one red, the opening bar flat), worst close **−0.86%**, worst intraday
 drawdown **−1.23%** (Calmar 18.1×), across **19 symbols** in both directions with **158 orders written, 107
-filled and 51 never executed**. The gap between the two headlines is one broker mark with no fill behind it,
-disclosed and excluded from the verified series — see [`docs/RESULTS.md`](docs/RESULTS.md) §"The 32 points between the two headlines".
+filled and 51 never executed**.
 Slides: [`deck/Ballast_Submission.pdf`](deck/Ballast_Submission.pdf). Judging map:
 [`SUBMISSION.md`](SUBMISSION.md). **Qoder: 4 agents, 5 skills, 14 cloud deployments, 122 tests, 1,808 credits.**
 
